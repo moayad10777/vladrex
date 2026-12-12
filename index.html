@@ -409,9 +409,17 @@ tr.rm .pos{background:var(--gold-bright);color:#171106}
   .mc{padding:18px 14px}
   .bar-row{grid-template-columns:96px 1fr 30px;font-size:12px}
   .mnav{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:120;background:rgba(10,18,48,.98);border-top:2px solid var(--gold-bright);padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));justify-content:space-around}
-  .mnav a{color:#dbe1f5;text-decoration:none;font-weight:800;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px;border-radius:8px;min-height:44px;justify-content:center;flex:1 1 0;min-width:0;white-space:nowrap}
+  .mnav a{color:#dbe1f5;text-decoration:none;font-weight:800;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px;border-radius:8px;min-height:44px;justify-content:center;flex:1 1 0;min-width:0;white-space:nowrap}
   .mnav a span{font-size:17px;line-height:1}
   .mnav a.gold{color:var(--gold-bright)}
+  .mnav-more-btn{font-family:inherit;color:#dbe1f5;background:none;border:0;font-weight:800;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px;border-radius:8px;min-height:44px;justify-content:center;flex:1 1 0;min-width:0;white-space:nowrap;cursor:pointer}
+  .mnav-more-btn[aria-expanded="true"]{color:var(--gold-bright)}
+  .mnav-sheet{position:absolute;bottom:calc(100% + 10px);inset-inline:12px;background:linear-gradient(180deg,#0a1742,#03081d);border:1.5px solid var(--gold-bright);border-radius:16px;box-shadow:0 -14px 40px rgba(3,8,29,.5);padding:6px;display:flex;flex-direction:column;animation:mnavUp .22s ease}
+  .mnav-sheet[hidden]{display:none}
+  .mnav-sheet a{flex:none;flex-direction:row;justify-content:flex-start;text-align:right;font-size:15.5px;padding:13px 14px;min-height:48px;border-radius:0}
+  .mnav-sheet a:not(:last-child){border-bottom:1px solid rgba(219,225,245,.13)}
+  @keyframes mnavUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.mnav-sheet{animation:none}}
   #toTop{bottom:calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .hero-stats{padding-bottom:76px}
   .breaking-in{flex-direction:column;align-items:flex-start;gap:7px;padding:12px 0}
@@ -677,6 +685,51 @@ footer a{color:var(--gold-bright);font-weight:800;text-decoration:none}
 .btn-sc{background:#fffc00;color:#000;box-shadow:0 8px 22px rgba(255,252,0,.3);border-color:rgba(0,0,0,.18)}
 .btn-tt{background:#000;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.4);border-color:rgba(37,244,238,.5)}
 .btn-wa{background:#25d366;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.3)}
+
+/* ===== Nav "more" dropdown ===== */
+.nav-more{position:relative;display:inline-flex}
+.nav-more-btn{background:none;border:1px solid transparent;color:#dbe1f5;font-family:inherit;font-weight:700;font-size:15px;padding:10px 13px;border-radius:10px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.nav-more-btn:hover{background:rgba(238,195,63,.14);border-color:rgba(238,195,63,.4);color:#fff}
+.nav-menu{position:absolute;top:calc(100% + 10px);inset-inline-end:0;background:var(--surface);border:1.5px solid var(--gold-bright);border-radius:14px;box-shadow:0 20px 44px rgba(3,8,29,.4);min-width:216px;padding:6px;z-index:120;display:flex;flex-direction:column;text-align:right}
+.nav-menu[hidden]{display:none}
+nav.main .nav-menu a{color:var(--ink);font-size:14.5px;padding:10px 12px;border-radius:9px;min-height:42px}
+nav.main .nav-menu a:hover{background:var(--gold-soft);color:var(--ink)}
+
+/* ===== Hero social row — every account, one tap ===== */
+.hero-social{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.hero-social .hs-label{font-weight:900;font-size:14.5px;color:#ffe9a3}
+.hs-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;flex:none;border:1.5px solid rgba(255,255,255,.35);transition:transform .2s ease,box-shadow .2s ease}
+.hs-btn.yt{background:#c8102e}
+.hs-btn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.hs-btn.sc{background:#fffc00;color:#000;border-color:rgba(0,0,0,.2)}
+.hs-btn.tt{background:#000}
+.hs-btn.wa{background:#25d366}
+@media (hover:hover){.hs-btn:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.4)}}
+@media(max-width:640px){
+  .hero-social{flex-wrap:nowrap;gap:8px;margin-top:20px}
+  .hero-social .hs-label{display:none}
+  .hs-btn{width:44px;height:44px}
+}
+
+/* ===== Featured YouTube channel card ===== */
+.acct-feature{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#2b060d,#0a1742 58%,#03081d);color:#fff;border:1.5px solid rgba(238,195,63,.65);border-radius:var(--radius);padding:26px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 4px rgba(238,195,63,.1),0 22px 46px rgba(3,8,29,.32)}
+.acct-feature::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#ff4d4d,#c8102e)}
+.acct-feature .acct-ic{width:76px;height:76px;border-radius:20px;margin-bottom:0}
+.acct-feature-main{flex:1 1 300px;min-width:0}
+.acct-feature-main h3{margin:0 0 2px;font-size:clamp(21px,3.6vw,27px);font-weight:900;line-height:1.55}
+.acct-feature-main .acct-desc{margin-bottom:0}
+.acct-feature-side{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.acct-feature-side .btn{white-space:nowrap}
+.acct-vid-link{color:var(--gold-pale);font-weight:900;font-size:14.5px;text-decoration:none;text-align:center}
+.acct-vid-link:hover{text-decoration:underline}
+@media(max-width:640px){.acct-feature{padding:20px 16px;gap:16px}.acct-feature-side{width:100%}}
+@media (hover:hover){.acct-card{transition:transform .25s ease,box-shadow .25s ease}.acct-card:hover{transform:translateY(-5px);box-shadow:inset 0 0 0 4px rgba(238,195,63,.12),0 26px 48px rgba(3,8,29,.38)}}
+
+/* ===== Footer accounts row ===== */
+.foot-accts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px;position:relative;z-index:2}
+.foot-accts a{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(238,195,63,.45);color:#e8ebf8;border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:800;text-decoration:none;min-height:40px}
+.foot-accts a b{color:var(--gold-bright);font-family:"Montserrat",sans-serif;font-size:12.5px;letter-spacing:.02em}
+.foot-accts a:hover{background:rgba(238,195,63,.16)}
 </style>
 </head>
 <body>
@@ -694,16 +747,23 @@ footer a{color:var(--gold-bright);font-weight:800;text-decoration:none}
     <nav class="main" aria-label="التنقل الرئيسي">
       <a href="#live">المباشرة</a>
       <a href="#accounts">حساباتي</a>
-      <a href="#highlights">فيديوهات VLADREX</a>
       <a href="#news">الأخبار</a>
       <a href="#matches">المباريات</a>
       <a href="#table">الترتيب</a>
       <a href="#xi">التشكيلة</a>
-      <a href="#injuries">الإصابات</a>
-      <a href="#builder">تشكيلتي</a>
       <a href="#trophies">البطولات</a>
-      <a href="#points">نقاطي</a>
-      <a href="#squad">اللاعبون</a>
+      <span class="nav-more">
+        <button class="nav-more-btn" id="navMoreBtn" type="button" aria-haspopup="true" aria-expanded="false">المزيد ▾</button>
+        <span class="nav-menu" id="navMenu" hidden>
+          <a href="#highlights">فيديوهات VLADREX</a>
+          <a href="#injuries">الإصابات والإيقافات</a>
+          <a href="#builder">اصنع تشكيلتك</a>
+          <a href="#ratings">قيّم اللاعبين</a>
+          <a href="#points">نقاطي</a>
+          <a href="#squad">اللاعبون</a>
+          <a href="#fun">ركن المدريديستا</a>
+        </span>
+      </span>
       <a class="ig-btn" href="https://www.instagram.com/moayad.10777/" target="_blank" rel="noopener">إنستغرام VLADREX</a>
     </nav>
   </div>
@@ -747,6 +807,14 @@ footer a{color:var(--gold-bright);font-weight:800;text-decoration:none}
       <a class="btn btn-gold" href="#matches">المباراة الجاية</a>
       <a class="btn btn-ghost" href="#news">آخر الأخبار</a>
       <a class="btn btn-ghost" href="#fun">صوّت وتوقّع</a>
+    </div>
+    <div class="hero-social" aria-label="حسابات VLADREX في كل مكان">
+      <span class="hs-label">تابع VLADREX في كل مكان:</span>
+      <a class="hs-btn yt" href="https://www.youtube.com/@VLADREX-o5c" target="_blank" rel="noopener" aria-label="قناة VLADREX على يوتيوب"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2-2C18.7 4.8 12 4.8 12 4.8s-6.7 0-8.5.5a2.9 2.9 0 0 0-2 2C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.9 2.9 0 0 0 2-2c.5-1.85.5-5.7.5-5.7zM9.8 15.6V8.4L15.8 12z"/></svg></a>
+      <a class="hs-btn ig" href="https://www.instagram.com/moayad.10777" target="_blank" rel="noopener" aria-label="حساب VLADREX على إنستغرام"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a>
+      <a class="hs-btn sc" href="https://www.snapchat.com/add/moayad.10777" target="_blank" rel="noopener" aria-label="حساب VLADREX على سناب شات"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-2.9 0-4.9 2.2-4.9 5.1 0 .9.2 1.8.5 2.6-.6.1-1.2-.1-1.9-.7-.4-.3-1-.3-1.3.1-.3.4-.2.9.1 1.3l2 2.1c.3.3.7.4 1.1.3-.3.8-.6 1.7-.8 2.6-.1.5-.5.9-1 1.1l-.8.2c-.5.1-.8.6-.7 1 .1.5.5.8 1 .8h.6c.4 0 .8.2 1 .6l.3.9c.2.5.7.9 1.3.8.6-.1 1-.5 1.1-1.1l.2-.6c.1-.4.4-.7.8-.9.4-.2.9-.1 1.3.1.8.4 1.7.6 2.6.6s1.8-.2 2.6-.6c.4-.2.9-.3 1.3-.1.4.2.7.5.8.9l.2.6c.1.6.5 1 1.1 1.1.6.1 1.1-.3 1.3-.8l.3-.9c.2-.4.6-.6 1-.6h.6c.5 0 .9-.3 1-.8.1-.4-.2-.9-.7-1l-.8-.2c-.5-.2-.9-.6-1-1.1-.2-.9-.5-1.8-.8-2.6.4.1.8 0 1.1-.3l2-2.1c.3-.4.4-.9.1-1.3-.3-.4-.9-.4-1.3-.1-.7.6-1.3.8-1.9.7.3-.8.5-1.7.5-2.6 0-2.9-2-5.1-4.9-5.1z"/></svg></a>
+      <a class="hs-btn tt" href="https://www.tiktok.com/@moayad.10777" target="_blank" rel="noopener" aria-label="حساب VLADREX على تيك توك"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+      <a class="hs-btn wa" href="https://whatsapp.com/channel/0029Vb9LWejJuyA87pmzzl47" target="_blank" rel="noopener" aria-label="قناة VLADREX على واتساب"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
     </div>
     <div class="hero-stats">
       <div class="hstat"><b><span class="count" data-to="15">15</span></b><small>لقب دوري أبطال أوروبا</small></div>
@@ -836,14 +904,19 @@ footer a{color:var(--gold-bright);font-weight:800;text-decoration:none}
   <!-- MY ACCOUNTS -->
   <section id="accounts">
     <div class="sec-head reveal"><h2>حساباتي وقنواتي</h2><p>هذي قنوات وحسابات VLADREX الرسمية — تابعها عشان توصلك التغطية أول بأول</p><span class="line"></span></div>
-    <div class="acct-grid">
-      <div class="acct-card reveal">
-        <span class="acct-ic yt" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2-2C18.7 4.8 12 4.8 12 4.8s-6.7 0-8.5.5a2.9 2.9 0 0 0-2 2C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.9 2.9 0 0 0 2-2c.5-1.85.5-5.7.5-5.7zM9.8 15.6V8.4L15.8 12z"/></svg></span>
+    <div class="acct-feature reveal">
+      <span class="acct-ic yt" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2-2C18.7 4.8 12 4.8 12 4.8s-6.7 0-8.5.5a2.9 2.9 0 0 0-2 2C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2 2c1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5a2.9 2.9 0 0 0 2-2c.5-1.85.5-5.7.5-5.7zM9.8 15.6V8.4L15.8 12z"/></svg></span>
+      <div class="acct-feature-main">
         <h3>قناة VLADREX على يوتيوب</h3>
         <p class="acct-handle" dir="ltr">@VLADREX-o5c</p>
-        <p class="acct-desc">ملخصات المباريات، معاينات قبل كل مواجهة، وردود فعل على كل شي يخص الملكي — فيديوهات وشورتات أول بأول.</p>
-        <a class="btn btn-yt" href="https://www.youtube.com/@VLADREX-o5c" target="_blank" rel="noopener">اشترك في القناة</a>
+        <p class="acct-desc">ملخصات المباريات، معاينات قبل كل مواجهة، وردود فعل على كل شي يخص الملكي — فيديوهات وشورتات أول بأول. اشترك وفعّل الجرس عشان ما يفوتك أي فيديو.</p>
       </div>
+      <div class="acct-feature-side">
+        <a class="btn btn-yt" href="https://www.youtube.com/@VLADREX-o5c" target="_blank" rel="noopener">اشترك في القناة</a>
+        <a class="acct-vid-link" href="#highlights">شاهد آخر فيديو هنا ↓</a>
+      </div>
+    </div>
+    <div class="acct-grid">
       <div class="acct-card reveal">
         <span class="acct-ic ig" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></span>
         <h3>حساب VLADREX على إنستغرام</h3>
@@ -1391,21 +1464,31 @@ footer a{color:var(--gold-bright);font-weight:800;text-decoration:none}
   <div class="wrap">
     <div class="fbrand">VLAD<span>REX</span></div>
     <p>موقع جماهيري مستقل من مشجع مدريدي، وليس الموقع الرسمي لنادي ريال مدريد. الأخبار من مصادر موثوقة (الموقع الرسمي للنادي، UEFA، TNT Sports، BBC Sport، Marca، AS، وكالة EFE) ومُتحقق منها قبل النشر، والأخبار غير المؤكدة تُعلَّم بوضوح. آخر تحديث للمحتوى: الجمعة 11 ديسمبر 2026.</p>
-    <p>تابع التغطية لحظة بلحظة على إنستغرام: <a href="https://www.instagram.com/moayad.10777/" target="_blank" rel="noopener">@moayad.10777</a></p>
+    <p style="margin-bottom:0">حساباتي وقنواتي — تابع VLADREX في كل مكان:</p>
+    <div class="foot-accts">
+      <a href="https://www.youtube.com/@VLADREX-o5c" target="_blank" rel="noopener">يوتيوب <b dir="ltr">@VLADREX-o5c</b></a>
+      <a href="https://www.instagram.com/moayad.10777/" target="_blank" rel="noopener">إنستغرام <b dir="ltr">@moayad.10777</b></a>
+      <a href="https://www.tiktok.com/@moayad.10777" target="_blank" rel="noopener">تيك توك <b dir="ltr">@moayad.10777</b></a>
+      <a href="https://www.snapchat.com/add/moayad.10777" target="_blank" rel="noopener">سناب شات <b dir="ltr">moayad.10777</b></a>
+      <a href="https://whatsapp.com/channel/0029Vb9LWejJuyA87pmzzl47" target="_blank" rel="noopener">قناة واتساب <b dir="ltr">VLADREX</b></a>
+    </div>
     <div class="hala">¡Hala Madrid y nada más!</div>
     <p style="margin-top:14px;font-size:13px;color:#8f9ac4">© 2026 VLADREX — جميع الحقوق محفوظة. VLADREX علامة وموقع مستقل يملكه ويديره صاحبه.</p>
   </div>
 </footer>
 
 <nav class="mnav" aria-label="تنقل سريع للجوال">
+  <div class="mnav-sheet" id="mnavSheet" hidden>
+    <a href="#xi">التشكيلة</a>
+    <a href="#builder">اصنع تشكيلتك</a>
+    <a href="#points">نقاطي</a>
+    <a class="gold" href="https://www.instagram.com/moayad.10777/" target="_blank" rel="noopener">إنستغرام</a>
+  </div>
   <a href="#live">المباشرة</a>
-  <a href="#accounts">حساباتي</a>
   <a href="#news">الأخبار</a>
   <a href="#matches">المباريات</a>
-  <a href="#xi">التشكيلة</a>
-  <a href="#builder">تشكيلتي</a>
-  <a href="#points">نقاطي</a>
-  <a class="gold" href="https://www.instagram.com/moayad.10777/" target="_blank" rel="noopener">إنستغرام</a>
+  <a href="#accounts">حساباتي</a>
+  <button class="mnav-more-btn" id="mnavMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mnavSheet">المزيد</button>
 </nav>
 
 <button id="toTop" aria-label="العودة للأعلى">↑</button>
@@ -2008,6 +2091,38 @@ footer a{color:var(--gold-bright);font-weight:800;text-decoration:none}
   }
 
   renderPitch(); renderPicker(); renderPoints();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('navMoreBtn'), menu=document.getElementById('navMenu');
+  if(!btn || !menu) return;
+  function close(){ menu.hidden=true; btn.setAttribute('aria-expanded','false'); }
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=menu.hidden;
+    menu.hidden=!open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+  document.addEventListener('click',function(e){ if(!menu.hidden && !e.target.closest('.nav-more')) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('mnavMoreBtn'), sheet=document.getElementById('mnavSheet');
+  if(!btn || !sheet) return;
+  function close(){ sheet.hidden=true; btn.setAttribute('aria-expanded','false'); }
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=sheet.hidden;
+    sheet.hidden=!open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  sheet.addEventListener('click',function(e){ if(e.target.closest('a')) close(); });
+  document.addEventListener('click',function(e){ if(!sheet.hidden && !e.target.closest('.mnav')) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
 </body>

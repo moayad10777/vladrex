@@ -1,0 +1,28 @@
+name: Add derby video
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        required: true
+        default: video-upload-temp
+permissions:
+  contents: write
+jobs:
+  add-video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download "${{ inputs.tag }}" --pattern derby-summary.mp4 --dir .
+      - name: Commit video
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add derby-summary.mp4
+          git diff --cached --quiet || git commit -m "Add derby summary video"
+          git push origin main

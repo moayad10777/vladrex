@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="VLADREX — بيت المدريديستا: ليلة الأحد المزدوجة 20 ديسمبر 2026 — رونالدو نحو الهدف 992 (991/1000، باقي 9) الساعة 7 مساءً، وديبورتيفو لا كورونيا × ريال مدريد في الليغا 11 مساءً بتوقيت الرياض في أبانكا ريازور، بعدّادين حيين. أخبار الملكي أول بأول مع بحث وفلترة، أرشيف نتائج مرتب بالبطولة، والتشكيلات بصور اللاعبين." />
-<meta name="vladrex-version" content="2026-12-19-visual-fixes-v1" />
+<meta name="vladrex-version" content="2026-12-19-visual-fixes-v2" />
 <meta name="theme-color" content="#03081d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1295,9 +1295,15 @@ footer{overflow:hidden}
  .breaking-in{gap:6px;padding:9px 0}
 }
 </style>
+
 <style>
 /* Visual fixes 2026-12-19: inline crests, nav clipping, matchbar, section line */
-.news-card p img,.news-body p img,.news-card h3 img,p>img.crest,p>img.comp-logo{height:1.2em!important;width:auto!important;max-width:2.2em;display:inline-block!important;vertical-align:-.18em;object-fit:contain;border:0!important;margin:0 .15em;box-shadow:none;background:transparent}
+/* Any crest/logo inside a textual element (news-body, badge/kicker/chip/tag,
+   headings, paragraphs, meta/trust/related lines) stays line-sized.
+   Main card photos are direct children of .news-card, outside .news-body,
+   and intended large crests (.crest-lg/.crest-big/.comp-logo in section
+   heads, trophy-band, archive h3) are not matched here. */
+.news-body img,.news-card :is(.badge,.kicker,h3,h4,p,small,li,.news-meta,.trust-record,.related-links) img,.badge img,.hl-badge img,.kicker img,.chip img,.comp-tag img,.live-comp img,p>img.crest,p>img.comp-logo{height:1.2em!important;width:auto!important;max-width:5em;display:inline-block!important;vertical-align:-.18em;object-fit:contain;border:0!important;margin:0 .15em;box-shadow:none;background:transparent;flex:none}
 .topbar .wrap{max-width:1460px}
 .topbar-in{gap:10px}
 .brand-logo{width:42px;height:42px}

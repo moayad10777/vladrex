@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="VLADREX — بيت المدريديستا: ليلة الأحد المزدوجة 20 ديسمبر 2026 — رونالدو نحو الهدف 992 (991/1000، باقي 9) الساعة 7 مساءً، وديبورتيفو لا كورونيا × ريال مدريد في الليغا 11 مساءً بتوقيت الرياض في أبانكا ريازور، بعدّادين حيين. أخبار الملكي أول بأول مع بحث وفلترة، أرشيف نتائج مرتب بالبطولة، والتشكيلات بصور اللاعبين." />
-<meta name="vladrex-version" content="2026-12-19-players-data-search-en-v1" />
+<meta name="vladrex-version" content="2026-12-19-constitution-prefs-fixes-v1" />
 <meta name="theme-color" content="#03081d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1135,6 +1135,11 @@ table.stand tr.rm td{background:linear-gradient(90deg,rgba(238,195,63,.34),rgba(
 .vx-table{width:100%;border-collapse:collapse}.vx-table td,.vx-table th{padding:9px;border-bottom:1px solid rgba(255,255,255,.12);text-align:right}
 html[dir=ltr] .vx-table td,html[dir=ltr] .vx-table th{text-align:left}
 .vx-note{opacity:.85;line-height:1.8}
+.fav-box{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:16px;margin:0 0 18px}
+.fav-box select{font:inherit;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(212,175,55,.5)}
+.fav-card{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+.fav-card img{width:140px;height:140px;object-fit:cover;border-radius:16px;border:2px solid #d4af37}
+.fav-card .vx-list{min-width:240px;flex:1}
 .vx-search{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(212,175,55,.55);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:1.05em}
 .vx-results{display:grid;gap:10px;margin-top:14px}
 .vx-result{display:block;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:inherit;text-decoration:none}
@@ -2572,6 +2577,13 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   <!-- PLAYERS -->
   <section id="players">
     <div class="sec-head reveal"><h2 data-en="Player pages">صفحات اللاعبين</h2><p data-en="Each player: photo, position, his news and goals on VLADREX">كل لاعب: صورته ومركزه وأخباره وأهدافه في VLADREX</p><span class="line"></span></div>
+    <div class="fav-box" id="favBox">
+      <h3 data-en="Your favourite player">لاعبك المفضل</h3>
+      <p class="vx-note" data-en="Pick your player — saved in your browser only, no account. His news and goals show here.">اختر لاعبك، ينحفظ في متصفحك بس وبدون حساب، وتظهر لك أخباره وأهدافه هنا.</p>
+      <label><span data-en="Choose:">اختر:</span> <select id="favSelect" aria-label="اختر لاعبك المفضل"></select></label>
+      <button type="button" class="vx-chip" id="favClear" hidden>إلغاء الاختيار</button>
+      <div id="favCard"></div>
+    </div>
     <div class="vx-grid" id="playersGrid"></div>
   </section>
   <section id="playerPage" hidden>
@@ -2647,6 +2659,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
         <span class="trust-badge trust-unconfirmed">غير مؤكد</span> موسوم بوضوح وما يُقدَّم كحقيقة أبداً.
         والتشكيلات: الرسمية خضراء، والمتوقعة/الأفضل موسومة «توقع/رأي وليست رسمية».</div>
       <div class="about-card reveal"><h3 data-en="Visitor analytics">تحليلات الزوار</h3><span data-en="We use Google Analytics to learn what visitors read and share (search, filters, shares, player pages) so VLADREX improves. No fake numbers are shown here.">نستخدم Google Analytics لمعرفة وش يقرأ الزوار ويشاركون (البحث، الفلاتر، المشاركة، صفحات اللاعبين) عشان نطوّر VLADREX. ما نعرض هنا أي أرقام وهمية.</span></div>
+      <div class="about-card reveal"><h3>وعد VLADREX</h3>رياضة أولاً، مدريد قلبها الأول، والعالم هو السقف. وعدنا: تعرف في خمس ثوانٍ وش صاير ومتى المباراة الجاية، وكل خبر بمصدره ودرجة ثقته. نتقن لحظة المباراة أولاً، ونتوسع خطوة خطوة إذا رجع الناس من نفسهم — بدون أقسام ناقصة وبدون أرقام مخترعة.</div>
       <div class="about-card reveal"><h3>حساباتي وقنواتي</h3>
         <a href="https://www.youtube.com/@VLADREX-o5c" target="_blank" rel="noopener">يوتيوب @VLADREX-o5c</a><br>
         <a href="https://www.instagram.com/moayad.10777" target="_blank" rel="noopener">إنستغرام @moayad.10777</a><br>
@@ -4054,8 +4067,9 @@ function byAlias(text){var t=text||"";for(var i=0;i<PLAYERS.length;i++){for(var 
 function esc(t){return (t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 var newsCards=[].slice.call(document.querySelectorAll(".news-card"));
 var goalCards=[].slice.call(document.querySelectorAll("#goalsGrid > *"));
-function newsOf(p){return newsCards.filter(function(c){return p.aliases.some(function(a){return c.textContent.indexOf(a)>-1;});});}
-function goalsOf(p){return goalCards.filter(function(c){return p.aliases.some(function(a){return c.textContent.indexOf(a)>-1;});});}
+function subjectText(c){var h=c.querySelector("h3"),b=c.querySelector(".badge");return (h?h.textContent:"")+" "+(b?b.textContent:"");}
+function newsOf(p){return newsCards.filter(function(c){if(p.id==="ronaldo"&&(c.dataset.category||"").indexOf("ronaldo")>-1)return true;var t=subjectText(c);return p.aliases.some(function(a){return t.indexOf(a)>-1;});});}
+function goalsOf(p){return goalCards.filter(function(c){var h=c.querySelector("h3");var t=h?h.textContent:"";return p.aliases.some(function(a){return t.indexOf(a)>-1;});});}
 /* players grid */
 var grid=document.getElementById("playersGrid");
 if(grid){grid.innerHTML=PLAYERS.map(function(p){return '<a class="vx-card" href="#player-'+p.id+'"><img loading="lazy" src="'+p.img+'" alt="'+esc(p.name)+'"><b>'+esc(p.name)+'</b><span>'+esc(p.pos)+'</span></a>';}).join("");}
@@ -4080,7 +4094,7 @@ window.addEventListener("hashchange",route);route();
 /* links from squad, news titles, goal cards, xi dots */
 document.querySelectorAll("#squad li").forEach(function(li){var p=byAlias(li.textContent);if(p&&!li.querySelector("a")){var a=document.createElement("a");a.href="#player-"+p.id;a.textContent=" صفحة اللاعب";a.className="vx-chip";li.appendChild(a);}});
 newsCards.forEach(function(c){var h=c.querySelector("h3");if(!h)return;var p=byAlias(h.textContent);if(p){var a=document.createElement("a");a.href="#player-"+p.id;a.textContent="صفحة "+p.name;a.className="vx-chip";c.appendChild(a);}});
-goalCards.forEach(function(c){var p=byAlias(c.textContent);if(p){var a=document.createElement("a");a.href="#player-"+p.id;a.textContent="صفحة "+p.name;a.className="vx-chip";c.appendChild(a);}});
+goalCards.forEach(function(c){var gh=c.querySelector("h3");var p=byAlias(gh?gh.textContent:"");if(p){var a=document.createElement("a");a.href="#player-"+p.id;a.textContent="صفحة "+p.name;a.className="vx-chip";c.appendChild(a);}});
 document.addEventListener("click",function(e){
  var dot=e.target.closest?e.target.closest(".player-dot"):null;
  if(dot){var p=byAlias(dot.textContent);if(p)setTimeout(function(){var ex=document.getElementById("pcExtra");if(ex&&!ex.querySelector("a")){var a=document.createElement("a");a.href="#player-"+p.id;a.textContent="افتح صفحة "+p.name;a.className="vx-chip";ex.appendChild(document.createElement("br"));ex.appendChild(a);}},50);}
@@ -4102,14 +4116,19 @@ showData("scorers");
 /* global search */
 var INDEX=[];
 PLAYERS.forEach(function(p){INDEX.push({type:"لاعب",title:p.name+" — "+p.pos,href:"#player-"+p.id,text:p.name+" "+p.en+" "+p.pos});});
-newsCards.forEach(function(c){var h=c.querySelector("h3");if(h)INDEX.push({type:"خبر",title:h.textContent,href:"#news",text:c.textContent});});
+newsCards.forEach(function(c){var h=c.querySelector("h3");if(h)INDEX.push({type:"خبر",title:h.textContent,href:"#news",text:c.textContent,subject:subjectText(c),cat:c.dataset.category||""});});
 goalCards.forEach(function(c){INDEX.push({type:"هدف",title:c.textContent.replace(/\s+/g," ").trim().slice(0,110),href:"#goals",text:c.textContent});});
 document.querySelectorAll(".archive-row,.match-row").forEach(function(r){INDEX.push({type:"مباراة/نتيجة",title:r.textContent.replace(/\s+/g," ").trim().slice(0,110),href:"#archive",text:r.textContent});});
 var gs=document.getElementById("globalSearch"),gr=document.getElementById("globalResults"),deb=null;
 if(gs)gs.addEventListener("input",function(){
  clearTimeout(deb);deb=setTimeout(function(){
   var q=norm(gs.value);if(q.length<2){gr.innerHTML="";return;}
-  var hits=INDEX.filter(function(x){return norm(x.text).indexOf(q)>-1;}).slice(0,20);
+  var qp=null;PLAYERS.forEach(function(p){if(norm(p.name)===q||p.aliases.some(function(a){return norm(a)===q;}))qp=p;});
+  var hits=INDEX.filter(function(x){
+    if(qp&&x.type==="خبر"){if(qp.id==="ronaldo"&&x.cat.indexOf("ronaldo")>-1)return true;return qp.aliases.some(function(a){return (x.subject||"").indexOf(a)>-1;});}
+    if(qp&&x.type==="هدف"){return qp.aliases.some(function(a){return x.title.indexOf(a)>-1;});}
+    return norm(x.text).indexOf(q)>-1;
+  }).slice(0,20);
   gr.innerHTML=hits.length?hits.map(function(x){return '<a class="vx-result" href="'+x.href+'"><small>'+x.type+"</small><br>"+esc(x.title)+"</a>";}).join(""):'<p class="vx-note">لا نتائج — جرّب اسم لاعب أو مباراة.</p>';
   track("global_search",{query_length:q.length,results:hits.length});
  },250);
@@ -4126,15 +4145,39 @@ document.addEventListener("click",function(e){
 var pred=document.getElementById("predSave");if(pred)pred.addEventListener("click",function(){track("prediction_save",{});});
 document.querySelectorAll(".pred-btn").forEach(function(b){b.addEventListener("click",function(){track("prediction_vote",{});});});
 var dl=document.getElementById("builderDownload");if(dl)dl.addEventListener("click",function(){track("lineup_download",{});});
+/* favourite player preference — browser only, no account */
+var FAV_KEY="vladrex-fav-player";
+var favSel=document.getElementById("favSelect"),favCard=document.getElementById("favCard"),favClear=document.getElementById("favClear");
+function renderFav(){
+ if(!favSel||!favCard)return;
+ var id="";try{id=localStorage.getItem(FAV_KEY)||"";}catch(e){}
+ favSel.value=id; if(favClear)favClear.hidden=!id;
+ var p=null;PLAYERS.forEach(function(x){if(x.id===id)p=x;});
+ if(!p){favCard.innerHTML='<p class="vx-note">ما اخترت لاعبك بعد — اختره وتظهر بطاقته هنا كل مرة تفتح الموقع.</p>';return;}
+ var ns=newsOf(p).slice(0,5),gs=goalsOf(p);
+ favCard.innerHTML='<div class="fav-card"><img src="'+p.img+'" alt="'+esc(p.name)+'"><div><h3>لاعبك: '+esc(p.name)+'</h3><p>'+esc(p.pos)+'</p><p class="vx-note">'+esc(p.status)+'</p><p><a class="vx-chip" href="#player-'+p.id+'">صفحة '+esc(p.name)+'</a></p></div>'
+  +'<div class="vx-list"><h4>آخر أخباره</h4>'+(ns.length?ns.map(function(c){var h=c.querySelector("h3");return '<a class="vx-result" href="#news">'+esc(h?h.textContent:"")+'</a>';}).join(""):'<p class="vx-note">لا أخبار باسمه حالياً.</p>')
+  +'<h4>أهدافه في بطاقات VLADREX</h4>'+(gs.length?gs.map(function(c){return '<a class="vx-result" href="#goals">'+esc(c.textContent.replace(/\s+/g," ").trim().slice(0,140))+'</a>';}).join(""):'<p class="vx-note">لا بطاقات أهداف له حالياً.</p>')+'</div></div>';
+}
+if(favSel){
+ favSel.innerHTML='<option value="">— اختر لاعبك —</option>'+PLAYERS.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>';}).join("");
+ favSel.addEventListener("change",function(){
+   try{if(favSel.value)localStorage.setItem(FAV_KEY,favSel.value);else localStorage.removeItem(FAV_KEY);}catch(e){}
+   track("fav_player_select",{player:favSel.value||"none"});renderFav();
+ });
+ if(favClear)favClear.addEventListener("click",function(){try{localStorage.removeItem(FAV_KEY);}catch(e){}track("fav_player_clear",{});renderFav();});
+ renderFav();
+}
 /* English UI toggle — interface only, news stays Arabic */
 var DICT={"المباشرة":"Live","حساباتي":"My accounts","الأخبار":"News","المباريات":"Matches","الترتيب":"Tables","التشكيلة":"Lineup","البطولات":"Trophies","اللاعبون":"Players","مركز البيانات":"Data centre","بحث شامل":"Search","المزيد ▾":"More ▾","إنستغرام VLADREX":"VLADREX Instagram","بيت المدريديستا — ريال مدريد أول بأول":"Home of Madridistas — Real Madrid, first","ليلة الأحد المزدوجة — مباشر":"Sunday doubleheader — live","المباراة الجاية":"Next match","رحلة رونالدو إلى 1000 هدف":"Ronaldo's road to 1000 goals","مركز المباراة":"Match centre","حساباتي وقنواتي":"My accounts & channels","فيديوهات VLADREX":"VLADREX videos","آخر الأخبار":"Latest news","المباريات والنتائج":"Fixtures & results","أرشيف المباريات والنتائج":"Results archive","بطاقات الأهداف":"Goal cards","الترتيب — الليغا ودوري الأبطال":"Tables — LaLiga & Champions League","الإصابات والغيابات":"Injuries & absences","صانع تشكيلتك":"Build your XI","نجم الموسم":"Player of the season","خزنة البطولات":"Trophy vault","ركن المدريديستا":"Madridista corner","قيّم لاعبي الليلة":"Rate tonight's players","لوحة نقاطي":"My points","قائمة الفريق 2026/27":"Squad 2026/27","عن VLADREX":"About VLADREX","صفحات اللاعبين":"Player pages","بحث شامل في VLADREX":"Search VLADREX"};
 var lang="ar",orig=[];
-document.querySelectorAll("nav.main a,nav.main button,.brand-sub,section h2").forEach(function(el){orig.push({el:el,text:el.textContent});});
+document.querySelectorAll("[data-en]").forEach(function(el){el.dataset.ar=el.textContent;});
+document.querySelectorAll("nav.main a,nav.main button,.brand-sub,section h2").forEach(function(el){if(!el.hasAttribute("data-en"))orig.push({el:el,text:el.textContent});});
 var lt=document.getElementById("langToggle");
 function setLang(next){
  lang=next;document.documentElement.lang=next==="en"?"en":"ar";document.documentElement.dir=next==="en"?"ltr":"rtl";
  orig.forEach(function(o){o.el.textContent=next==="en"?(DICT[o.text.trim()]||o.text):o.text;});
- document.querySelectorAll("[data-en]").forEach(function(el){if(!el.dataset.ar)el.dataset.ar=el.textContent;el.textContent=next==="en"?el.dataset.en:el.dataset.ar;});
+ document.querySelectorAll("[data-en]").forEach(function(el){el.textContent=next==="en"?el.dataset.en:el.dataset.ar;});
  if(lt)lt.textContent=next==="en"?"العربية":"English";
  if(gs)gs.placeholder=next==="en"?"Search players, news, goals, results… (news articles remain in Arabic)":"ابحث: مبابي، رونالدو، أفيلا، مؤتمر…";
  var note=document.getElementById("enNote");

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="VLADREX — بيت المدريديستا: ليلة الأحد المزدوجة 20 ديسمبر 2026 — رونالدو نحو الهدف 992 (991/1000، باقي 9) الساعة 7 مساءً، وديبورتيفو لا كورونيا × ريال مدريد في الليغا 11 مساءً بتوقيت الرياض في أبانكا ريازور، بعدّادين حيين. أخبار الملكي أول بأول مع بحث وفلترة، أرشيف نتائج مرتب بالبطولة، والتشكيلات بصور اللاعبين." />
-<meta name="vladrex-version" content="2026-12-19-editorial-original-arena-v1" />
+<meta name="vladrex-version" content="2026-12-19-matchday-trust-search-v1" />
 <meta name="theme-color" content="#03081d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1173,6 +1173,24 @@ html[dir=ltr] .news-card,html[dir=ltr] #news .sec-head{direction:rtl;text-align:
 .match-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
 @media(max-width:640px){.vx-compare{grid-template-columns:1fr 1fr;gap:8px}.vx-compare img{width:78px;height:78px}}
 </style>
+
+<style>
+/* MATCHDAY journey + trust record + daily + calendar 2026-12-19 */
+.md-grid,.daily-grid,.cal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.md-card,.daily-card,.cal-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface2)}
+.md-card h3,.daily-card h3,.cal-card h3{margin-top:0}
+.md-step{display:inline-block;background:var(--gold-soft);color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:2px 12px;font-weight:900;font-size:12.5px;margin-bottom:8px}
+.md-card p,.daily-card p,.cal-card p{line-height:1.9;color:var(--muted);font-weight:700}
+.md-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.trust-record{margin-top:10px;border-top:1.5px dashed var(--line);padding-top:8px;color:var(--muted);font-size:12.5px;font-weight:800;line-height:1.9}
+.trust-record b{color:var(--gold)}
+.search-suggest{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.search-suggest button{cursor:pointer}
+.hist-list{display:grid;gap:10px;margin-top:14px}
+.hist-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface2);font-weight:800;line-height:1.8}
+.hist-row .when{color:var(--gold);font-weight:900}
+.share-card-box{border:2px solid var(--gold);border-radius:16px;padding:16px;margin-top:16px;background:var(--surface2);text-align:center}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1319,6 +1337,12 @@ html[dir=ltr] .news-card,html[dir=ltr] #news .sec-head{direction:rtl;text-align:
     <p><button type="button" class="vx-chip" id="foryouHide">إخفاء هذا الشريط</button></p>
   </section>
 
+
+  <section id="myday">
+    <div class="sec-head reveal"><h2>يومك في VLADREX</h2><p>ملخصك اليومي من أخبار الموقع بتاريخها — يتشكل حسب لاعبك المفضل ومحفوظاتك، وبدون حساب</p><span class="line"></span></div>
+    <div class="daily-grid" id="mydayGrid"></div>
+  </section>
+
   <!-- DOUBLEHEADER SUNDAY 20 DEC 2026 -->
   <section id="doubleheader">
     <div class="sec-head reveal"><h2>ليلة الأحد المزدوجة — مباشر</h2><p>الأحد 20 ديسمبر 2026 بتوقيت الرياض: رونالدو أولاً نحو الهدف 992، وبعده الملكي في ريازور — عدّاد حي وحالة لكل وحدة</p><span class="line"></span></div>
@@ -1369,6 +1393,25 @@ html[dir=ltr] .news-card,html[dir=ltr] #news .sec-head{direction:rtl;text-align:
     </div>
   </section>
 
+
+
+  <section id="matchday">
+    <div class="sec-head reveal"><h2>MATCHDAY — رحلة المباراة</h2><p>قبل وأثناء وبعد وذاكرة، في مسار واحد: من التشكيلة والتوقع إلى الأهداف والملخص والتصويت</p><span class="line"></span></div>
+    <div class="md-grid">
+      <article class="md-card"><span class="md-step">1 · قبل المباراة</span><h3>رونالدو نحو 992 + ديبورتيفو × ريال مدريد</h3>
+      <p>الأحد 20 ديسمبر 2026: رونالدو 7:00 مساءً بتوقيت الرياض عند 991/1000، ثم الملكي في ريازور 11:00 مساءً. التشكيلات بصور اللاعبين، والرسمية بشارتها الخضراء فور إعلانها، والمتوقعة موسومة توقع وليست رسمية.</p>
+      <div class="md-links"><a class="vx-chip" href="#match-ronaldo">صفحة رونالدو</a><a class="vx-chip" href="#match-deportivo">صفحة ديبورتيفو</a><a class="vx-chip" href="#xi">التشكيلات</a><a class="vx-chip" href="#doubleheader">العدّاد والتوقع</a><a class="vx-chip" href="#calendar">التقويم</a></div></article>
+      <article class="md-card"><span class="md-step">2 · أثناء المباراة</span><h3>مركز المباراة والأهداف أولاً بأول</h3>
+      <p>النتيجة والأهداف والتبديلات والبطاقات تُنشر بعد تأكيدها من مصادر موثوقة، بدون نتيجة وهمية. هدف رونالدو يحدّث عدّاد الألفية، وهدف الملكي يدخل بطاقات الأهداف.</p>
+      <div class="md-links"><a class="vx-chip" href="#live">مركز المباراة</a><a class="vx-chip" href="#goals">بطاقات الأهداف</a><a class="vx-chip" href="#ronaldo">عدّاد رونالدو 991</a><a class="vx-chip" href="#news">آخر الأخبار</a></div></article>
+      <article class="md-card"><span class="md-step">3 · بعد المباراة</span><h3>الملخص ورجل المباراة والتصويت</h3>
+      <p>النتيجة النهائية والمسجلون ورجل المباراة وتقييم اللاعبين وتصويت أجمل هدف، ثم أثر النتيجة على الترتيب — كلها مربوطة بصفحات اللاعبين.</p>
+      <div class="md-links"><a class="vx-chip" href="#archive">الأرشيف</a><a class="vx-chip" href="#ratings">قيّم اللاعبين</a><a class="vx-chip" href="#fun">التصويت</a><a class="vx-chip" href="#table">الترتيب</a><a class="vx-chip" href="#arena">بطاقة مشاركة توقعك</a></div></article>
+      <article class="md-card"><span class="md-step">4 · ذاكرة المباراة</span><h3>أفيلا 1-3 وأوساسونا 5-0 محفوظة</h3>
+      <p>آخر ذاكرتين موثقتين: تأهل الملكي من كأس الملك على ريال أفيلا 3-1 (17 ديسمبر)، وخماسية أوساسونا في البرنابيو (13 ديسمبر)، بأهدافهما ومسجليهما في الأرشيف التاريخي.</p>
+      <div class="md-links"><a class="vx-chip" href="#history">الأرشيف التاريخي</a><a class="vx-chip" href="#center">أرشيف مركز المباراة</a><a class="vx-chip" href="#data">مركز البيانات</a></div></article>
+    </div>
+  </section>
 
   <section id="matchpages">
     <div class="sec-head reveal"><h2>صفحات المباريات</h2><p>صفحة خاصة قابلة للمشاركة لكل مباراة قادمة — عدّاد وتوقع وتشكيلات ومقارنة من بيانات VLADREX فقط</p><span class="line"></span></div>
@@ -1620,7 +1663,7 @@ html[dir=ltr] .news-card,html[dir=ltr] #news .sec-head{direction:rtl;text-align:
   <!-- GLOBAL SEARCH -->
   <section id="globalsearch">
     <div class="sec-head reveal"><h2 data-en="Search VLADREX">بحث شامل في VLADREX</h2><p data-en="Players, news, goals and results in one search">لاعبون وأخبار وأهداف ونتائج في بحث واحد</p><span class="line"></span></div>
-    <input class="vx-search" id="globalSearch" type="search" placeholder="ابحث: مبابي، رونالدو، أفيلا، مؤتمر…" aria-label="بحث شامل">
+    <input class="vx-search" id="globalSearch" type="search" list="searchSuggest" autocomplete="off" placeholder="ابحث: مبابي، Mbappe، رونالدو، Ronaldo، أفيلا، مؤتمر…" aria-label="بحث شامل"><datalist id="searchSuggest"></datalist><div class="search-suggest" id="searchSuggestBtns" aria-label="اقتراحات بحث"></div>
     <div class="vx-results" id="globalResults"></div>
   </section>
 
@@ -2323,6 +2366,16 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   </section>
 
 
+
+  <section id="calendar">
+    <div class="sec-head reveal"><h2>تقويم VLADREX الموحد</h2><p>كل المواعيد القادمة بتوقيت الرياض — نزّل ملف تقويم أو افتحه في تقويم قوقل، والمواعيد غير المعلنة مكتوبة كذلك بدون اختراع توقيت</p><span class="line"></span></div>
+    <div class="cal-grid" id="calGrid"></div>
+  </section>
+  <section id="history">
+    <div class="sec-head reveal"><h2>الأرشيف التاريخي</h2><p>نتائج وأهداف VLADREX الموثقة مرتبة بالتاريخ من الأحدث — النطاق: مباريات الموقع الموثقة 28 نوفمبر – 17 ديسمبر 2026</p><span class="line"></span></div>
+    <div class="hist-list" id="histList"></div>
+  </section>
+
   <!-- GOALS ARCHIVE -->
   <section id="goals">
     <div class="sec-head reveal"><h2>بطاقات الأهداف</h2><p>أهداف الملكي الأخيرة من بيانات VLADREX الموثقة — فلتر حسب اللاعب وصوّت لأجمل هدف (تصويتك ينحفظ في متصفحك)</p><span class="line"></span></div>
@@ -2664,6 +2717,13 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
         <p class="vx-note" id="arenaQuizNote">كل إجابة صحيحة +10 نقاط على جهازك.</p></div>
     </div>
   </section>
+
+
+    <div class="share-card-box">
+      <h3>بطاقة مشاركة توقعك وتصويتك</h3>
+      <p class="vx-note" id="shareCardNote">اختر توقعك أو صوّت لأجمل هدف، ثم نزّل بطاقتك صورة ستوري 1080×1920 عليها اختيارك وVLADREX ورابط الموقع.</p>
+      <button type="button" class="btn btn-gold" id="shareCardBtn">نزّل بطاقة مشاركتي صورة ستوري</button>
+    </div>
 
 <section id="myvladrex">
     <div class="sec-head reveal"><h2>My VLADREX — محفوظاتي</h2><p>أخبارك المحفوظة في متصفحك بس، بدون حساب — اضغط «احفظ الخبر» على أي بطاقة وارجع لها هنا</p><span class="line"></span></div>
@@ -4221,16 +4281,62 @@ newsCards.forEach(function(c){var h=c.querySelector("h3");if(h)INDEX.push({type:
 goalCards.forEach(function(c){INDEX.push({type:"هدف",title:c.textContent.replace(/\s+/g," ").trim().slice(0,110),href:"#goals",text:c.textContent});});
 document.querySelectorAll(".archive-row,.match-row").forEach(function(r){INDEX.push({type:"مباراة/نتيجة",title:r.textContent.replace(/\s+/g," ").trim().slice(0,110),href:"#archive",text:r.textContent});});
 var gs=document.getElementById("globalSearch"),gr=document.getElementById("globalResults"),deb=null;
+/* synonyms Arabic/English for players, clubs, competitions */
+var SYN={mbappe:["mbappe","kylian","كيليان"],vinicius:["vinicius","vini","فيني"],bellingham:["bellingham","jude","جود"],valverde:["valverde","fede","فيديريكو"],courtois:["courtois","thibaut","تيبو"],rodrygo:["rodrygo","رودري"],endrick:["endrick"],guler:["guler","güler","arda","أردا"],bernardo:["bernardo","silva"],dumfries:["dumfries","denzel","دينزل"],espi:["espi","espí","carlos","كارلوس"],brahim:["brahim","diaz","díaz"],huijsen:["huijsen","dean","دين"],asencio:["asencio","raul","راؤول"],ronaldo:["ronaldo","cristiano","cr7","الدون","كريستيانو"]};
+var TERMS=[["ريال مدريد","Real Madrid","#news"],["ديبورتيفو لا كورونيا","Deportivo","#match-deportivo"],["ريال أفيلا","Real Avila","#archive"],["أوساسونا","Osasuna","#archive"],["أرسنال","Arsenal","#center"],["الليغا","LaLiga","#table"],["كأس الملك","Copa del Rey","#archive"],["دوري أبطال أوروبا","Champions League","#table"],["كأس السوبر السعودي","Saudi Super Cup","#match-ronaldo"],["الخلود","Al-Kholood","#match-ronaldo"],["مؤتمر صحفي","Press conference","#news"],["تشكيلة","Lineup","#xi"],["أهداف","Goals","#goals"]];
+function playerByQuery(q){
+  var found=null;
+  PLAYERS.forEach(function(p){
+    var keys=[norm(p.name),norm(p.en)].concat(p.aliases.map(norm)).concat((SYN[p.id]||[]).map(norm));
+    if(keys.some(function(k){return k===q||(q.length>=3&&k.indexOf(q)===0);}))found=p;
+  });
+  return found;
+}
+var dl=document.getElementById("searchSuggest"),sbtns=document.getElementById("searchSuggestBtns");
+function renderSuggest(q){
+  var opts=[];
+  PLAYERS.forEach(function(p){opts.push(p.name);opts.push(p.en);});
+  TERMS.forEach(function(t){opts.push(t[0]);opts.push(t[1]);});
+  if(dl)dl.innerHTML=opts.map(function(o){return '<option value="'+esc(o)+'">';}).join("");
+  if(!sbtns)return;
+  var nq=norm(q||"");
+  var show=opts.filter(function(o){return !nq||norm(o).indexOf(nq)>-1;}).slice(0,8);
+  sbtns.innerHTML=show.map(function(o){return '<button type="button" class="vx-chip" data-suggest="'+esc(o)+'">'+esc(o)+'</button>';}).join("");
+  sbtns.querySelectorAll("[data-suggest]").forEach(function(b){
+    b.addEventListener("click",function(){gs.value=b.getAttribute("data-suggest");gs.dispatchEvent(new Event("input",{bubbles:true}));});
+  });
+}
+renderSuggest("");
+function recordMissing(q){
+  try{
+    var key="vladrex-search-missing",arr=JSON.parse(localStorage.getItem(key)||"[]");
+    arr.unshift({q:q,at:new Date().toISOString()});arr=arr.slice(0,50);
+    localStorage.setItem(key,JSON.stringify(arr));
+  }catch(e){}
+  track("search_no_results",{search_term:q});
+}
 if(gs)gs.addEventListener("input",function(){
+ renderSuggest(gs.value);
  clearTimeout(deb);deb=setTimeout(function(){
-  var q=norm(gs.value);if(q.length<2){gr.innerHTML="";return;}
-  var qp=null;PLAYERS.forEach(function(p){if(norm(p.name)===q||p.aliases.some(function(a){return norm(a)===q;}))qp=p;});
+  var raw=gs.value.trim(),q=norm(raw);if(q.length<2){gr.innerHTML="";return;}
+  var qp=playerByQuery(q);
+  var termHit=null;TERMS.forEach(function(t){if(norm(t[0])===q||norm(t[1])===q)termHit=t;});
   var hits=INDEX.filter(function(x){
+    if(qp&&x.type==="لاعب")return x.href==="#player-"+qp.id;
     if(qp&&x.type==="خبر"){if(qp.id==="ronaldo"&&x.cat.indexOf("ronaldo")>-1)return true;return qp.aliases.some(function(a){return (x.subject||"").indexOf(a)>-1;});}
     if(qp&&x.type==="هدف"){return qp.aliases.some(function(a){return x.title.indexOf(a)>-1;});}
+    if(qp)return false;
     return norm(x.text).indexOf(q)>-1;
   }).slice(0,20);
-  gr.innerHTML=hits.length?hits.map(function(x){return '<a class="vx-result" href="'+x.href+'"><small>'+x.type+"</small><br>"+esc(x.title)+"</a>";}).join(""):'<p class="vx-note">لا نتائج — جرّب اسم لاعب أو مباراة.</p>';
+  if(termHit)hits=[{type:"قسم",title:termHit[0]+" — "+termHit[1],href:termHit[2]}].concat(hits).slice(0,20);
+  if(hits.length){
+    gr.innerHTML=hits.map(function(x){return '<a class="vx-result" href="'+x.href+'"><small>'+x.type+"</small><br>"+esc(x.title)+"</a>";}).join("");
+  }else{
+    recordMissing(raw);
+    var near=TERMS.concat(PLAYERS.map(function(p){return [p.name,p.en,"#player-"+p.id];})).slice(0,6);
+    gr.innerHTML='<p class="vx-note">ما لقينا «'+esc(raw)+'» في VLADREX بعد — سجلناها عندنا كبحث مفقود عشان نضيفها. جرّب اقتراحاً قريباً:</p>'
+      +near.map(function(t){return '<a class="vx-result" href="'+t[2]+'"><small>اقتراح</small><br>'+esc(t[0])+' — '+esc(t[1])+'</a>';}).join("");
+  }
   track("global_search",{query_length:q.length,results:hits.length});
  },250);
 });
@@ -4563,6 +4669,183 @@ function renderQuiz(){
   });
 }
 renderQuiz();
+})();
+</script>
+
+<script>
+/* VLADREX matchday/trust/daily/calendar/share 2026-12-19 */
+(function(){
+"use strict";
+function track(n,p){try{if(typeof gtag==="function")gtag("event",n,p||{});}catch(e){}}
+function esc(t){return (t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+var TRUST={official:"رسمي — من النادي أو الجهة المعنية",confirmed:"مؤكد — مصدران موثوقان على الأقل",report:"تقرير — مصدر صحفي منسوب أو رأي/توقع موسوم",rumor:"شائعة — غير مؤكدة، لا تُقدَّم كحقيقة"};
+/* 2) trust record on news cards from each card's own meta/date/class */
+document.querySelectorAll("#newsGrid .news-card").forEach(function(card){
+  if(card.querySelector(".trust-record"))return;
+  var meta=card.querySelector(".news-meta"),mt=meta?meta.textContent.replace(/\s+/g," ").trim():"";
+  var date=card.getAttribute("data-date")||"";
+  var kind=card.getAttribute("data-trust")||"report";
+  var src="";var m=mt.match(/المصادر?:\s*(.+)$/);if(m)src=m[1];
+  var d=document.createElement("div");d.className="trust-record";
+  d.innerHTML="سجل الثقة: <b>"+esc(TRUST[kind]||kind)+"</b>"
+    +(src?" · المصدر: "+esc(src):"")
+    +(date?" · تاريخ النشر/آخر تحديث في البطاقة: "+esc(date):" · التاريخ ظاهر في البطاقة");
+  card.appendChild(d);
+});
+/* trust lines for countdowns, tables, data */
+function trustLine(el,txt){if(!el||el.querySelector(".trust-record"))return;
+  var d=document.createElement("p");d.className="trust-record";d.innerHTML=txt;el.appendChild(d);}
+trustLine(document.querySelector('[data-dh="ronaldo"]'),
+  "سجل الثقة: <b>مؤكد</b> · المصادر في بطاقات رونالدو بالموقع · آخر تحديث للعدّاد: 19 ديسمبر 2026 · الرصيد 991/1000 والهدف الجاي 992.");
+trustLine(document.querySelector('[data-dh="deportivo"]'),
+  "سجل الثقة: <b>مؤكد</b> · الليغا الجولة 17، أبانكا ريازور · آخر تحديث: 19 ديسمبر 2026 · التشكيلة الرسمية تُنشر فور إعلانها.");
+trustLine(document.getElementById("next"),
+  "سجل الثقة: <b>مؤكد</b> · موعد ديبورتيفو × ريال مدريد الأحد 20 ديسمبر 2026، 11:00 مساءً بتوقيت الرياض · آخر تحديث: 19 ديسمبر 2026.");
+trustLine(document.getElementById("ronaldo"),
+  "سجل الثقة: <b>مؤكد</b> · آخر هدف 991 في الدقيقة 82، الأربعاء 16 ديسمبر 2026 · آخر تحديث للعدّاد: 19 ديسمبر 2026.");
+trustLine(document.getElementById("table"),
+  "سجل الثقة: <b>مؤكد</b> · آخر تحديث للترتيب: الاثنين 14 ديسمبر 2026 · المصدر مذكور أسفل الجدول، ولا يُقدَّم كترتيب لحظي بعد ذلك التاريخ.");
+trustLine(document.getElementById("data"),
+  "سجل الثقة: كل رقم في مركز البيانات معه نطاقه ومصدره داخل تبويبه · آخر تحديث: 19 ديسمبر 2026 · لا إحصائيات مخترعة.");
+/* 6) personal daily summary */
+var PLAYERS=[["mbappe","كيليان مبابي",["مبابي"]],["vinicius","فينيسيوس جونيور",["فينيسيوس"]],["bellingham","جود بيلينغهام",["بيلينغهام"]],["valverde","فيديريكو فالفيردي",["فالفيردي"]],["courtois","تيبو كورتوا",["كورتوا"]],["rodrygo","رودريغو",["رودريغو"]],["endrick","إندريك",["إندريك","اندريك"]],["guler","أردا غولر",["غولر"]],["bernardo","برناردو سيلفا",["برناردو"]],["dumfries","دينزل دومفريس",["دومفريس"]],["espi","كارلوس إسبي",["إسبي","اسبي"]],["brahim","إبراهيم دياز",["براهيم"]],["huijsen","دين هاوسن",["هاوسن","هويسن"]],["asencio","راؤول أسينسيو",["أسينسيو","اسينسيو"]],["ronaldo","كريستيانو رونالدو",["رونالدو"]]];
+var cards=[].slice.call(document.querySelectorAll("#newsGrid .news-card"));
+function title(c){var h=c.querySelector("h3");return h?h.textContent.trim():"";}
+function renderMyDay(){
+  var grid=document.getElementById("mydayGrid");if(!grid)return;
+  var today=cards.filter(function(c){return c.getAttribute("data-date")==="2026-12-19";}).slice(0,4);
+  var fav=ls("vladrex-fav-player")||"",p=null;
+  PLAYERS.forEach(function(x){if(x[0]===fav)p=x;});
+  var saved=[];try{saved=JSON.parse(ls("vladrex-saved-news")||"[]");}catch(e){}
+  var mine=p?cards.filter(function(c){
+    if(p[0]==="ronaldo"&&(c.dataset.category||"").indexOf("ronaldo")>-1)return true;
+    var h=c.querySelector("h3"),b=c.querySelector(".badge");
+    var t=(h?h.textContent:"")+" "+(b?b.textContent:"");
+    return p[2].some(function(a){return t.indexOf(a)>-1;});
+  }).slice(0,3):[];
+  grid.innerHTML=
+   '<article class="daily-card"><h3>وش صار اليوم — السبت 19 ديسمبر 2026</h3>'
+   +(today.length?today.map(function(c){return '<a class="vx-result" href="#news">'+esc(title(c))+'</a>';}).join(""):'<p>لا أخبار بتاريخ اليوم في البطاقات الحالية.</p>')
+   +'<div class="md-links"><a class="vx-chip" href="#news">كل الأخبار</a></div></article>'
+   +'<article class="daily-card"><h3>وش بكرة — الأحد 20 ديسمبر 2026</h3>'
+   +'<p>رونالدو نحو الهدف 992 الساعة 7:00 مساءً بتوقيت الرياض، ثم ديبورتيفو × ريال مدريد 11:00 مساءً في ريازور.</p>'
+   +'<div class="md-links"><a class="vx-chip" href="#matchday">رحلة MATCHDAY</a><a class="vx-chip" href="#calendar">التقويم</a><a class="vx-chip" href="#doubleheader">التوقع</a></div></article>'
+   +'<article class="daily-card"><h3>حسب اهتمامك</h3>'
+   +(p?'<p>لاعبك المفضل: <b>'+esc(p[1])+'</b></p>'+(mine.length?mine.map(function(c){return '<a class="vx-result" href="#news">'+esc(title(c))+'</a>';}).join(""):'<p>لا أخبار باسمه حالياً.</p>')
+      :'<p>ما اخترت لاعبك المفضل بعد — اختره ويصير ملخصك على مقاسك.</p><div class="md-links"><a class="vx-chip" href="#players">اختر لاعبك</a></div>')
+   +(saved.length?'<p>عندك '+saved.length+' خبر محفوظ.</p><div class="md-links"><a class="vx-chip" href="#myvladrex">محفوظاتي</a></div>':'')
+   +'</article>';
+}
+renderMyDay();
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest(".save-btn"))setTimeout(renderMyDay,60);
+});
+var favSel=document.getElementById("favSelect");
+if(favSel)favSel.addEventListener("change",function(){setTimeout(renderMyDay,60);});
+/* 7) unified calendar + historical archive */
+var EVENTS=[
+ {t:"كريستيانو رونالدو — نحو الهدف 992",when:"الأحد 20 ديسمبر 2026 · 7:00 مساءً بتوقيت الرياض",start:"20261220T160000Z",end:"20261220T180000Z",desc:"رونالدو عند 991/1000 — تغطية VLADREX عن رونالدو فقط.",href:"#match-ronaldo"},
+ {t:"ديبورتيفو لا كورونيا × ريال مدريد — الليغا ج17",when:"الأحد 20 ديسمبر 2026 · 11:00 مساءً بتوقيت الرياض · أبانكا ريازور",start:"20261220T200000Z",end:"20261220T220000Z",desc:"هلا مدريد! صفحة المباراة والتشكيلات في VLADREX.",href:"#match-deportivo"},
+ {t:"ريال مدريد × خيتافي — الليغا",when:"الأحد 3 يناير 2027 · البرنابيو · التوقيت يُعلن لاحقاً",start:"20270103",end:"20270104",allday:true,desc:"التوقيت غير معلن بعد — حدث يوم كامل حتى إعلان الموعد.",href:"#matches"},
+ {t:"سي إي أوروبا × ريال مدريد — كأس الملك دور الـ16",when:"بين 5 و7 يناير 2027 · نو ساردينيا، برشلونة · اليوم والتوقيت يُعلنان لاحقاً",start:"20270105",end:"20270108",allday:true,desc:"نافذة الموعد المعلنة 5-7 يناير — اليوم الدقيق غير معلن بعد.",href:"#news"},
+ {t:"ريال مدريد × ليفانتي — الليغا",when:"الأحد 10 يناير 2027 · البرنابيو · التوقيت يُعلن لاحقاً",start:"20270110",end:"20270111",allday:true,desc:"التوقيت غير معلن بعد — حدث يوم كامل حتى إعلان الموعد.",href:"#matches"}];
+function ics(ev){
+  var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VLADREX//Calendar//AR","BEGIN:VEVENT",
+   "UID:"+ev.start+"-"+Math.abs(ev.t.length*7919)+"@vladrex","DTSTAMP:20261219T120000Z",
+   ev.allday?("DTSTART;VALUE=DATE:"+ev.start):("DTSTART:"+ev.start),
+   ev.allday?("DTEND;VALUE=DATE:"+ev.end):("DTEND:"+ev.end),
+   "SUMMARY:"+ev.t,"DESCRIPTION:"+ev.desc+" https://moayad10777.github.io/vladrex/",
+   "END:VEVENT","END:VCALENDAR"];
+  return lines.join("\r\n");
+}
+var cal=document.getElementById("calGrid");
+if(cal){
+  cal.innerHTML=EVENTS.map(function(ev,i){
+    var g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(ev.t)
+      +"&dates="+ev.start+"/"+ev.end+"&details="+encodeURIComponent(ev.desc);
+    return '<article class="cal-card"><h3>'+esc(ev.t)+'</h3><p>'+esc(ev.when)+'</p>'
+      +'<div class="md-links"><button type="button" class="vx-chip" data-ics-ev="'+i+'">نزّل ملف تقويم</button>'
+      +'<a class="vx-chip" href="'+g+'" target="_blank" rel="noopener">أضف لتقويم قوقل</a>'
+      +'<a class="vx-chip" href="'+ev.href+'">صفحة الحدث</a></div></article>';
+  }).join("");
+  cal.querySelectorAll("[data-ics-ev]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var ev=EVENTS[+b.getAttribute("data-ics-ev")];
+      var blob=new Blob([ics(ev)],{type:"text/calendar;charset=utf-8"});
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+      a.download="vladrex-event.ics";document.body.appendChild(a);a.click();a.remove();
+      track("calendar_download",{event:ev.t});
+    });
+  });
+}
+var HIST=[
+ ["17 ديسمبر 2026","نتيجة","ريال أفيلا 1-3 ريال مدريد — كأس الملك، تأهل لدور الـ16","#archive"],
+ ["17 ديسمبر 2026","أهداف","دومفريس 5' · إسبي 63' بصناعة إندريك · فينيسيوس 74'","#goals"],
+ ["16 ديسمبر 2026","رونالدو","الهدفان 990 (66') و991 (82') — باقي 9 عن الألفية","#ronaldo"],
+ ["13 ديسمبر 2026","نتيجة","ريال مدريد 5-0 أوساسونا — الليغا","#archive"],
+ ["13 ديسمبر 2026","أهداف","مبابي 23' · برناردو 51' · غولر 69' · فينيسيوس 77' · إسبي 87'","#goals"],
+ ["9 ديسمبر 2026","نتيجة","أرسنال 2-4 ريال مدريد — دوري الأبطال","#center"],
+ ["6 ديسمبر 2026","نتيجة","أتلتيك بلباو 1-1 ريال مدريد — الليغا","#archive"],
+ ["2 ديسمبر 2026","نتيجة","ريال سوسيداد 0-4 ريال مدريد — الليغا","#archive"],
+ ["28 نوفمبر 2026","نتيجة","ريال مدريد 1-2 ديبورتيفو ألافيس — الليغا","#archive"]];
+var hist=document.getElementById("histList");
+if(hist)hist.innerHTML=HIST.map(function(r){
+  return '<div class="hist-row"><span class="when">'+esc(r[0])+'</span><span class="md-step">'+esc(r[1])+'</span><span>'+esc(r[2])+'</span><a class="vx-chip" href="'+r[3]+'">التفاصيل</a></div>';
+}).join("");
+/* 5) share card image 1080x1920 from saved prediction/vote */
+var GOAL_NAMES={"avila-dumfries":"دومفريس 5' ضد أفيلا","avila-espi":"إسبي 63' ضد أفيلا","avila-vinicius":"فينيسيوس 74' ضد أفيلا"};
+function choices(){
+  var out=[];
+  var cr=ls("vladrex-pred-ronaldo-20261220");
+  if(cr)out.push(cr==="yes"?"توقعي: رونالدو يسجّل الهدف 992 🔥":"توقعي: هدف رونالدو 992 يتأجل");
+  var dp=ls("vladrex-pred-deportivo-20261220");
+  if(dp)out.push("توقعي: ديبورتيفو "+dp.replace("-", " × ")+" ريال مدريد");
+  var bg=ls("vladrex-best-goal");
+  if(bg)out.push("أجمل هدف عندي: "+(GOAL_NAMES[bg]||bg));
+  var pts=+(ls("vladrex-arena-points")||0);
+  if(pts)out.push("نقاط ARENA على جهازي: "+pts);
+  return out;
+}
+function wrap(ctx,text,x,y,maxW,lh){
+  var words=text.split(" "),line="",yy=y;
+  words.forEach(function(w){
+    var test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh;}
+    else line=test;
+  });
+  if(line)ctx.fillText(line,x,yy);
+  return yy+lh;
+}
+var shareBtn=document.getElementById("shareCardBtn");
+if(shareBtn)shareBtn.addEventListener("click",function(){
+  var list=choices(),note=document.getElementById("shareCardNote");
+  if(!list.length){if(note)note.textContent="ما اخترت بعد — توقّع في قسم الليلة المزدوجة أو صوّت لأجمل هدف أولاً، ثم ارجع نزّل بطاقتك.";return;}
+  var c=document.createElement("canvas");c.width=1080;c.height=1920;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,"#03081d");g.addColorStop(.65,"#0a1633");g.addColorStop(1,"#1a2a5e");
+  x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  x.strokeStyle="#d4af37";x.lineWidth=10;x.strokeRect(48,48,984,1824);
+  x.textAlign="center";x.fillStyle="#d4af37";
+  x.font="900 96px Montserrat, Cairo, sans-serif";x.fillText("VLADREX",540,240);
+  x.fillStyle="#ffffff";x.font="800 54px Cairo, sans-serif";
+  x.fillText("بطاقة توقعي وتصويتي",540,340);
+  x.font="700 40px Cairo, sans-serif";x.fillStyle="#ccd4ef";
+  x.fillText("ليلة الأحد المزدوجة — 20 ديسمبر 2026",540,420);
+  var y=620;x.fillStyle="#ffffff";x.font="900 58px Cairo, sans-serif";
+  list.forEach(function(line){y=wrap(x,line,540,y,880,84)+70;});
+  x.fillStyle="#d4af37";x.font="800 44px Cairo, sans-serif";
+  x.fillText("رونالدو 991/1000 — الهدف الجاي 992",540,1580);
+  x.fillStyle="#ffffff";x.font="700 38px Montserrat, Cairo, sans-serif";
+  x.fillText("moayad10777.github.io/vladrex",540,1700);
+  x.font="700 34px Cairo, sans-serif";x.fillStyle="#ccd4ef";
+  x.fillText("@moayad.10777 · هلا مدريد",540,1780);
+  var a=document.createElement("a");
+  a.href=c.toDataURL("image/png");a.download="vladrex-my-prediction-story-1080x1920.png";
+  document.body.appendChild(a);a.click();a.remove();
+  if(note)note.textContent="نزلت بطاقتك صورة ستوري 1080×1920 — شاركها وخلك تجيب مدريديستا جدد.";
+  track("share_card_download",{choices:list.length});
+});
 })();
 </script>
 </body>

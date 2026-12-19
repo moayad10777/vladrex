@@ -1,0 +1,19 @@
+{
+  "name": "VLADREX — بيت المدريديستا",
+  "short_name": "VLADREX",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "https://moayad10777.github.io/vladrex/",
+  "scope": "https://moayad10777.github.io/vladrex/",
+  "display": "standalone",
+  "background_color": "#03081d",
+  "theme_color": "#03081d",
+  "icons": [
+    {
+      "src": "https://moayad10777.github.io/vladrex/vladrex-logo.jpg",
+      "sizes": "1084x1056",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

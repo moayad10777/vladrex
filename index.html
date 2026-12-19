@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="VLADREX — بيت المدريديستا: ليلة الأحد المزدوجة 20 ديسمبر 2026 — رونالدو نحو الهدف 992 (991/1000، باقي 9) الساعة 7 مساءً، وديبورتيفو لا كورونيا × ريال مدريد في الليغا 11 مساءً بتوقيت الرياض في أبانكا ريازور، بعدّادين حيين. أخبار الملكي أول بأول مع بحث وفلترة، أرشيف نتائج مرتب بالبطولة، والتشكيلات بصور اللاعبين." />
-<meta name="vladrex-version" content="2026-12-19-live-defects-v2" />
+<meta name="vladrex-version" content="2026-12-19-live-defects-v3" />
 <meta name="theme-color" content="#03081d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1506,7 +1506,41 @@ p img.crest,p img.comp-logo{margin-inline:.32em}
 nav.main{padding-block:6px}
 #vx3Score{direction:ltr;text-align:center;unicode-bidi:isolate}
 .score-ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline:.2em}
-</style></head>
+</style>
+<style id="vx5-final-live-defects">
+/* 1 timeline: two full-width station columns on desktop, one on mobile */
+#timeline .vx2-card{width:100%;max-width:none;box-sizing:border-box;padding:22px}
+#timeline .vx2-timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px;row-gap:6px;width:100%;max-width:none;margin:0}
+#timeline .vx2-tl{position:relative;display:grid;grid-template-columns:92px 28px minmax(0,1fr);column-gap:16px;align-items:start;width:100%;box-sizing:border-box;padding:14px 0;border-bottom:1px dashed var(--line)}
+#timeline .vx2-tl>b{grid-column:1;grid-row:1;text-align:end;white-space:nowrap}
+#timeline .vx2-tl>i{grid-column:2;grid-row:1;justify-self:center;margin-top:4px}
+#timeline .vx2-tl>div{grid-column:3;grid-row:1;min-width:0;width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-sizing:border-box}
+#timeline .vx2-tl::before{content:"";position:absolute;top:42px;bottom:-16px;inset-inline-start:calc(92px + 16px + 12px);width:3px;height:auto;margin:0;background:var(--line)}
+#timeline .vx2-tl:nth-last-child(-n+2)::before{display:none}
+@media(max-width:900px){#timeline .vx2-timeline{grid-template-columns:minmax(0,1fr)}#timeline .vx2-tl:nth-last-child(2)::before{display:block}#timeline .vx2-tl:last-child::before{display:none}}
+@media(max-width:640px){#timeline .vx2-card{padding:16px}#timeline .vx2-tl{grid-template-columns:64px 22px minmax(0,1fr);column-gap:12px}#timeline .vx2-tl::before{inset-inline-start:calc(64px + 12px + 9px)}}
+/* 4 community subtitle gets its own full row; divider stays beside title */
+#community .sec-head{display:grid;grid-template-columns:auto minmax(60px,1fr);align-items:center;column-gap:16px;row-gap:8px}
+#community .sec-head h2{grid-column:1;grid-row:1}
+#community .sec-head .line{grid-column:2;grid-row:1;width:100%}
+#community .sec-head p{grid-column:1/-1;grid-row:2;flex:none;max-width:none;width:100%}
+@media(max-width:640px){#community .sec-head{grid-template-columns:minmax(0,1fr)}#community .sec-head h2,#community .sec-head p{grid-column:1}#community .sec-head .line{display:none}#community .sec-head p{grid-row:2}}
+/* 5 theme toggle: dark navy button, bright moon/sun glyph */
+#vxThemeToggle{background:linear-gradient(135deg,#12265e,#03081d)!important;color:#ffe98a!important;border:1.5px solid var(--gold-bright)!important;box-shadow:0 6px 18px rgba(3,8,29,.35);clip-path:none!important}
+#vxThemeToggle:hover{background:#12265e!important;color:#fff3b0!important}
+/* 6 breaking link breathing room */
+.breaking-in{padding-inline:4px}
+#breakingText{padding-inline-end:10px}
+#breakingText a{display:inline-block;margin-inline-start:12px;padding-inline:6px;text-underline-offset:5px;text-decoration-thickness:2px}
+/* 7 studio equal-height cards, no dead gap */
+#studio .vx2-grid{align-items:stretch}
+#studio .vx2-grid>.vx2-card{height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+#studio .vx2-grid>.vx2-card:first-child .vx2-list{flex:1;align-content:space-between;gap:18px}
+#studio .vx2-grid>.vx2-card:first-child .vx2-row{margin-top:auto!important;padding-top:18px}
+#studio .vx2-grid>.vx2-card:last-child{justify-content:center;padding:18px}
+#studio .vx2-canvas{display:block;margin:auto;width:min(100%,400px)!important;height:auto}
+</style>
+</head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -1531,7 +1565,7 @@ nav.main{padding-block:6px}
       <a href="#data">مركز البيانات</a>
       <a href="#globalsearch">بحث شامل</a>
       <button class="ig-btn" id="langToggle" type="button">English</button>
-      <button class="ig-btn" id="vxThemeToggle" type="button">🌙 الليلي</button>
+      <button class="ig-btn" id="vxThemeToggle" type="button">☾ الليلي</button>
       <span class="nav-more">
         <button class="nav-more-btn" id="navMoreBtn" type="button" aria-haspopup="true" aria-expanded="false">المزيد ▾</button>
         <span class="nav-menu" id="navMenu" hidden>
@@ -2112,7 +2146,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
           <span class="badge unverified">غير مؤكد — سوق الانتقالات</span>
           <h3>غير مؤكد: أوليسي لم يرد على عرض تجديد بايرن، وريال مدريد وباريس يراقبان</h3>
           <p>غير مؤكد: لم يرد مايكل أوليسي حتى الآن على عرض تجديد عقده مع بايرن ميونخ، ويراقب ريال مدريد وباريس سان جيرمان موقفه عن قرب، دون أي عرض رسمي من أي طرف حتى لحظة النشر.</p>
-          <div class="news-meta"><span>الجمعة 18 ديسمبر 2026 — خبر غير مؤكد</span><span>المصدر: <bdi dir="ltr">@moayad.10777 | VLADREX</bdi></span></div>
+          <div class="news-meta"><span>الجمعة 18 ديسمبر 2026 — خبر غير مؤكد</span><span>المصدر: <bdi dir="ltr">VLADREX | @moayad.10777</bdi></span></div>
         </div>
       <div class="news-share"><a class="wa" href="https://wa.me/?text=%D8%BA%D9%8A%D8%B1%20%D9%85%D8%A4%D9%83%D8%AF%3A%20%D8%A3%D9%88%D9%84%D9%8A%D8%B3%D9%8A%20%D9%84%D9%85%20%D9%8A%D8%B1%D8%AF%20%D8%B9%D9%84%D9%89%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%A8%D8%A7%D9%8A%D8%B1%D9%86%D8%8C%20%D9%88%D8%B1%D9%8A%D8%A7%D9%84%20%D9%85%D8%AF%D8%B1%D9%8A%D8%AF%20%D9%88%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3%20%D9%8A%D8%B1%D8%A7%D9%82%D8%A8%D8%A7%D9%86%0Ahttps%3A//moayad10777.github.io/vladrex/%23news" target="_blank" rel="noopener" aria-label="مشاركة الخبر في واتساب">مشاركة واتساب</a><button type="button" class="copy-link" data-copy="غير مؤكد: أوليسي لم يرد على عرض تجديد بايرن، وريال مدريد وباريس يراقبان
 https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button></div></article>
@@ -2353,7 +2387,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
           <span class="badge unverified">غير مؤكد</span>
           <h3>غير مؤكد: مستقبل فينيسيوس وإندريك</h3>
           <p>غير مؤكد: تقارير عن «طلاق ودي» محتمل بين فينيسيوس جونيور وريال مدريد دون رحيل في يناير، مع حديث عن سعر بين 100 و108 ملايين جنيه إسترليني. وفي المقابل يتمسك مورينيو ببقاء إندريك ورفض رحيله في يناير رغم اهتمام أندية أوروبية.</p>
-          <div class="news-meta"><span>الثلاثاء 15 ديسمبر 2026 — خبر غير مؤكد</span><span>المصدر: <bdi dir="ltr">@moayad.10777 | VLADREX</bdi></span></div>
+          <div class="news-meta"><span>الثلاثاء 15 ديسمبر 2026 — خبر غير مؤكد</span><span>المصدر: <bdi dir="ltr">VLADREX | @moayad.10777</bdi></span></div>
         </div>
       <div class="news-share"><a class="wa" href="https://wa.me/?text=%D8%BA%D9%8A%D8%B1%20%D9%85%D8%A4%D9%83%D8%AF%3A%20%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%20%D9%81%D9%8A%D9%86%D9%8A%D8%B3%D9%8A%D9%88%D8%B3%20%D9%88%D8%A5%D9%86%D8%AF%D8%B1%D9%8A%D9%83%0Ahttps%3A//moayad10777.github.io/vladrex/%23news" target="_blank" rel="noopener" aria-label="مشاركة الخبر في واتساب">مشاركة واتساب</a><button type="button" class="copy-link" data-copy="غير مؤكد: مستقبل فينيسيوس وإندريك
 https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button></div></article>
@@ -5563,7 +5597,7 @@ function download(name,blob){var a=document.createElement("a");a.href=URL.create
 /* ---------- theme light/dark ---------- */
 var themeBtn=document.getElementById("vxThemeToggle");
 function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("vladrex-theme",t);if(t==="dark")localStorage.setItem("vladrex-night-badge","1");}catch(e){}
- if(themeBtn)themeBtn.textContent=t==="dark"?"☀️ النهاري":"🌙 الليلي";}
+ if(themeBtn)themeBtn.textContent=t==="dark"?"☀ النهاري":"☾ الليلي";}
 var savedTheme="light";try{savedTheme=localStorage.getItem("vladrex-theme")||"light";}catch(e){}
 applyTheme(savedTheme==="dark"?"dark":"light");
 if(themeBtn)themeBtn.addEventListener("click",function(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";applyTheme(t);track("theme_toggle",{theme:t});renderBadges();});
@@ -5574,7 +5608,7 @@ function newsCards(){
   var img=$$("img",c).filter(function(x){return !/crest/.test(x.className);})[0];
   var h=$("h3",c),badge=$(".badge",c),meta=$(".news-meta",c),body=$(".news-body p",c);
   return {i:i,title:h?h.textContent.trim():"",date:c.getAttribute("data-date")||"",cat:c.getAttribute("data-category")||"",
-   badge:badge?badge.textContent.trim():"",meta:meta?$$("span",meta).slice(1).map(function(x){return x.textContent.trim();}).filter(Boolean).join(" · "):"",
+   badge:badge?badge.textContent.trim():"",meta:meta?$$("span",meta).slice(1).map(function(x){return x.textContent.trim().replace(/^[·•|\s]+/,"").replace(/[·•\s]+$/,"");}).filter(Boolean).join(" · ").replace(/(?:\s*·\s*){2,}/g," · "):"",
    text:(body?body.textContent:"").replace(/\s+/g," ").trim(),img:img?img.getAttribute("src"):"",alt:img?img.alt:""};
  }).filter(function(x){return x.title;});
 }
@@ -5582,7 +5616,7 @@ var NEWS=newsCards();
 function itemHTML(n,extra){
  return '<div class="vx2-item">'+(n.img?'<img src="'+esc(n.img)+'" alt="'+esc(n.alt)+'" loading="lazy" decoding="async">':"")
  +'<div style="min-width:0"><h4>'+esc(n.title)+'</h4><p>'+(extra||"")+(n.badge?' <span class="vx2-tag">'+esc(n.badge)+'</span> ':' ')
- +'<bdi dir="ltr">'+esc(n.date)+'</bdi>'+(n.meta?' · '+esc(n.meta).replace(/VLADREX \| @moayad\.10777/g,'<bdi dir="ltr">VLADREX | @moayad.10777</bdi>').replace(/@moayad\.10777 \| VLADREX/g,'<bdi dir="ltr">@moayad.10777 | VLADREX</bdi>'):'')+'</p><p><a href="#news">افتح في الأخبار</a></p></div></div>';
+ +'<bdi dir="ltr">'+esc(n.date)+'</bdi>'+(n.meta?' · '+esc(n.meta).replace(/(?:VLADREX\s*\|\s*@moayad\.10777|@moayad\.10777\s*\|\s*VLADREX)/g,'<bdi dir="ltr">VLADREX | @moayad.10777</bdi>'):'')+'</p><p><a href="#news">افتح في الأخبار</a></p></div></div>';
 }
 
 /* ---------- 2 transfers ---------- */

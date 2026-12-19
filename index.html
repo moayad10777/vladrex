@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="VLADREX — بيت المدريديستا: ليلة الأحد المزدوجة 20 ديسمبر 2026 — رونالدو نحو الهدف 992 (991/1000، باقي 9) الساعة 7 مساءً، وديبورتيفو لا كورونيا × ريال مدريد في الليغا 11 مساءً بتوقيت الرياض في أبانكا ريازور، بعدّادين حيين. أخبار الملكي أول بأول مع بحث وفلترة، أرشيف نتائج مرتب بالبطولة، والتشكيلات بصور اللاعبين." />
-<meta name="vladrex-version" content="2026-12-19-section-nav-declutter-v1" />
+<meta name="vladrex-version" content="2026-12-19-17-features-v1" />
 <meta name="theme-color" content="#03081d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1406,6 +1406,61 @@ table.stand{min-width:520px}
 .mnav-sheet{max-height:min(62vh,560px);overflow-y:auto}
 @media(prefers-reduced-motion:reduce){.vx-float button{transition:none}}
 </style>
+<style id="vx2-style">
+/* ===== VLADREX 17 features + nav fixes ===== */
+.vx-sheet{max-height:calc(100dvh - 110px)!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin}
+@media(max-width:760px){.vx-sheet{max-height:calc(100dvh - 190px)!important}}
+.vx-sheet-grid{padding-bottom:6px}
+.vx-float button.is-off{opacity:0;visibility:hidden;pointer-events:none;min-height:0;height:0;padding-top:0;padding-bottom:0;border-width:0;margin-top:-9px;overflow:hidden;transform:none}
+.vx-float button{transition:opacity .2s ease,height .2s ease,min-height .2s ease,padding .2s ease,margin .2s ease}
+html[data-theme="dark"]{--bg:#050b26;--surface:#0b173f;--surface2:#12265e;--ink:#f4f6ff;--muted:#b9c4e4;--line:#2a3d7d;--gold:#eec33f;--gold-soft:#1a2a5e;--shadow:0 14px 36px rgba(0,0,0,.5)}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .news-card,html[data-theme="dark"] .panel{background:var(--surface);color:var(--ink)}
+.vx2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.vx2-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
+.vx2-card h3{margin:0 0 8px;font-size:17px;line-height:1.6}
+.vx2-card p{margin:0 0 8px;color:var(--muted);line-height:1.8;font-size:14.5px}
+.vx2-scope{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 14px}
+.vx2-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;min-height:42px}
+.vx2-chip.on{background:var(--gold-bright);color:#171106;border-color:var(--gold-bright)}
+.vx2-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.vx2-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#f2c94c,var(--gold-bright) 55%,#d9a92e);color:#171106;border:none;border-radius:12px;padding:11px 18px;font:inherit;font-weight:900;font-size:14.5px;cursor:pointer;min-height:46px;text-decoration:none}
+.vx2-btn.alt{background:var(--navy2);color:#fff;border:1.5px solid var(--gold-bright)}
+.vx2-btn:disabled{opacity:.45;cursor:not-allowed}
+.vx2-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vx2-list{display:grid;gap:10px}
+.vx2-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.vx2-item img{width:74px;height:74px;object-fit:cover;border-radius:10px;flex:none}
+.vx2-item h4{margin:0 0 4px;font-size:15px;line-height:1.65}
+.vx2-item p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.vx2-tag{display:inline-block;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-bright);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;margin-inline-end:6px}
+.vx2-timeline{position:relative;display:grid;gap:0;margin-inline-start:8px}
+.vx2-tl{display:grid;grid-template-columns:86px 22px 1fr;gap:10px;align-items:start;padding:10px 0}
+.vx2-tl b{color:var(--gold);font-size:16px;text-align:end;line-height:1.6}
+.vx2-tl i{width:15px;height:15px;border-radius:50%;background:var(--gold-bright);border:3px solid var(--navy2);margin-top:5px;justify-self:center;position:relative;z-index:1}
+.vx2-tl::before{content:"";grid-column:2;grid-row:1;justify-self:center;width:3px;height:calc(100% + 20px);background:var(--line);margin-top:14px}
+.vx2-tl:last-child::before{display:none}
+.vx2-tl div{min-width:0}.vx2-tl h4{margin:0 0 3px;font-size:15.5px;line-height:1.65}.vx2-tl p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+.vx2-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.vx2-photo{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.vx2-photo img{width:100%;height:170px;object-fit:cover;display:block}
+.vx2-photo figcaption{padding:10px 12px;font-size:13px;line-height:1.7;font-weight:700}
+.vx2-photo figcaption small{display:block;color:var(--muted);font-weight:600}
+.vx2-field{display:grid;gap:6px;font-weight:800;font-size:14px}
+.vx2-field select,.vx2-field input{font:inherit;padding:11px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:46px;width:100%;box-sizing:border-box}
+.vx2-badge{text-align:center;padding:18px 12px}
+.vx2-badge .ic{font-size:34px;line-height:1.2}
+.vx2-badge.locked{opacity:.48;filter:grayscale(.7)}
+.vx2-bar-row{display:grid;grid-template-columns:minmax(86px,150px) 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-weight:800;font-size:14px}
+.vx2-bar-track{height:20px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.vx2-bar-fill{height:100%;background:linear-gradient(90deg,var(--navy3),var(--gold-bright));border-radius:999px;transition:width .6s ease;min-width:3px}
+.vx2-canvas{max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--navy)}
+.vx2-empty{color:var(--muted);line-height:1.9;padding:14px;border:1.5px dashed var(--line);border-radius:14px;text-align:center}
+.vx2-quiz-opt{display:block;width:100%;text-align:start;margin:8px 0;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;min-height:48px}
+.vx2-quiz-opt.right{background:#0e7a4a;color:#fff;border-color:#0e7a4a}
+.vx2-quiz-opt.wrong{background:#c0392b;color:#fff;border-color:#c0392b}
+@media(max-width:640px){.vx2-tl{grid-template-columns:62px 18px 1fr;gap:7px}.vx2-item img{width:58px;height:58px}.vx2-bar-row{grid-template-columns:78px 1fr 44px;font-size:13px}}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1431,6 +1486,7 @@ table.stand{min-width:520px}
       <a href="#data">مركز البيانات</a>
       <a href="#globalsearch">بحث شامل</a>
       <button class="ig-btn" id="langToggle" type="button">English</button>
+      <button class="ig-btn" id="vxThemeToggle" type="button">🌙 الليلي</button>
       <span class="nav-more">
         <button class="nav-more-btn" id="navMoreBtn" type="button" aria-haspopup="true" aria-expanded="false">المزيد ▾</button>
         <span class="nav-menu" id="navMenu" hidden>
@@ -3042,6 +3098,155 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
       </div>
     </div>
   </section>
+
+<!-- 17 FEATURES -->
+<section id="timeline">
+  <div class="sec-head"><h2>تاريخ الملكي — خط زمني</h2><p>محطات موثقة من تاريخ ريال مدريد، وأعداد البطولات من خزنة VLADREX</p><span class="line"></span></div>
+  <p class="vx2-scope">النطاق: محطات تاريخية عامة موثقة. المصادر: ريال مدريد الرسمي، UEFA، فيفا. أعداد البطولات كما في قسم «خزنة البطولات» بالموقع: دوري الأبطال 15، الليغا 36، كأس الملك 20، السوبر الإسباني 13، السوبر الأوروبي 6، كأس العالم للأندية 5، كأس الاتحاد الأوروبي 2.</p>
+  <div class="vx2-card"><div class="vx2-timeline">
+    <div class="vx2-tl"><b>1902</b><i></i><div><h4>تأسيس النادي</h4><p>تأسس ريال مدريد في 6 مارس 1902، وبدأت حكاية الملكي.</p></div></div>
+    <div class="vx2-tl"><b>1947</b><i></i><div><h4>افتتاح الملعب</h4><p>افتُتح ملعب النادي الجديد في مدريد، الذي حمل لاحقاً اسم سانتياغو برنابيو.</p></div></div>
+    <div class="vx2-tl"><b>1956</b><i></i><div><h4>أول كأس أوروبية</h4><p>أول لقب في كأس أوروبا، بداية الهيمنة القارية.</p></div></div>
+    <div class="vx2-tl"><b>1960</b><i></i><div><h4>الخامسة التاريخية</h4><p>اللقب الأوروبي الخامس على التوالي بفوز 7-3 على آينتراخت فرانكفورت في غلاسكو.</p></div></div>
+    <div class="vx2-tl"><b>2000</b><i></i><div><h4>أفضل نادٍ في القرن</h4><p>فيفا يختار ريال مدريد أفضل نادٍ في القرن العشرين.</p></div></div>
+    <div class="vx2-tl"><b>2014</b><i></i><div><h4>العاشرة — La Décima</h4><p>اللقب الأوروبي العاشر بعد انتظار طويل، في لشبونة.</p></div></div>
+    <div class="vx2-tl"><b>2016–2018</b><i></i><div><h4>ثلاثية زيدان</h4><p>ثلاثة ألقاب متتالية في دوري أبطال أوروبا، إنجاز لم يتكرر في العصر الحديث.</p></div></div>
+    <div class="vx2-tl"><b>2022</b><i></i><div><h4>الرابعة عشرة</h4><p>لقب أوروبي جديد في باريس بعد مشوار إقصائي تاريخي.</p></div></div>
+    <div class="vx2-tl"><b>2024</b><i></i><div><h4>الخامسة عشرة</h4><p>ريال مدريد يرفع رصيده إلى 15 لقباً في دوري أبطال أوروبا، رقم قياسي تاريخي.</p></div></div>
+    <div class="vx2-tl"><b>2026</b><i></i><div><h4>اليوم في VLADREX</h4><p>الملكي ثاني الليغا بـ40 نقطة (آخر تحديث موثق 14 ديسمبر 2026)، ورونالدو عند 991 هدفاً نحو الألفية.</p></div></div>
+  </div></div>
+</section>
+
+<section id="transfers">
+  <div class="sec-head"><h2>سوق الانتقالات</h2><p>مقسّم بدرجة التأكيد — الشائعة ما تنعرض كحقيقة</p><span class="line"></span></div>
+  <p class="vx2-scope">النطاق: أخبار الانتقالات المنشورة أصلاً في VLADREX فقط، مصنّفة تلقائياً من نص الخبر وشاراته، مع تاريخه ومصادره كما هي في بطاقته. التصنيف تنظيمي ولا يغيّر درجة تأكيد الخبر الأصلية.</p>
+  <div class="vx2-chips" id="vxTransferFilters" role="group" aria-label="تصنيفات الانتقالات"></div>
+  <div class="vx2-list" id="vxTransferList"></div>
+</section>
+
+<section id="onthisday">
+  <div class="sec-head"><h2>ذاكرة الملكي — في مثل هذا اليوم</h2><p>من أرشيف VLADREX الموثق، بتاريخ اليوم في الرياض</p><span class="line"></span></div>
+  <p class="vx2-scope">النطاق: أحداث موثقة في أرشيف الموقع وأخباره فقط. إذا ما فيه حدث بنفس اليوم، نعرض أقرب أحداث موثقة ونقول ذلك صراحة.</p>
+  <div class="vx2-list" id="vxOnThisDay"></div>
+</section>
+
+<section id="media">
+  <div class="sec-head"><h2>مركز الوسائط — خلفيات وأفضل صور الأسبوع</h2><p>خلفيات VLADREX للجوال والكمبيوتر، وصور أخبار هذا الأسبوع</p><span class="line"></span></div>
+  <p class="vx2-scope">الخلفيات تُولّد على جهازك من صور الموقع وشعاره. أفضل الصور: أحدث صور أخبار VLADREX هذا الأسبوع مع عنوان خبرها وتاريخه.</p>
+  <div class="vx2-grid" style="margin-bottom:16px">
+    <div class="vx2-card"><h3>خلفية جوال 1080×1920</h3><p>برنابيو وكأس أوروبا وشعار VLADREX.</p><div class="vx2-row"><button class="vx2-btn" type="button" data-wall="phone-bernabeu">تحميل برنابيو</button><button class="vx2-btn alt" type="button" data-wall="phone-trophy">تحميل الكأس</button></div></div>
+    <div class="vx2-card"><h3>خلفية كمبيوتر 1920×1080</h3><p>نفس الهوية الكحلية والذهبية بمقاس عريض.</p><div class="vx2-row"><button class="vx2-btn" type="button" data-wall="desk-bernabeu">تحميل برنابيو</button><button class="vx2-btn alt" type="button" data-wall="desk-trophy">تحميل الكأس</button></div></div>
+  </div>
+  <h3 style="margin:0 0 12px">أفضل صور الأسبوع</h3>
+  <div class="vx2-photos" id="vxBestPhotos"></div>
+</section>
+
+<section id="myhub">
+  <div class="sec-head"><h2>مساحتي — قد يهمك وسجل قراءتك ومتابعاتك</h2><p>كلها على جهازك فقط، بدون حساب وبدون خادم</p><span class="line"></span></div>
+  <h3 style="margin:0 0 10px">قد يهمك</h3>
+  <p class="vx2-scope">اقتراحات من أخبار الموقع بناءً على لاعبك المفضل وسجل قراءتك ومحفوظاتك، مع سبب كل اقتراح.</p>
+  <div class="vx2-list" id="vxRecommend" style="margin-bottom:20px"></div>
+  <h3 style="margin:0 0 10px">قائمة متابعتي</h3>
+  <p class="vx2-scope">اختر لاعبين ومواضيع، وتجمع لك أخبارهم من بطاقات الموقع في مكان واحد.</p>
+  <div class="vx2-chips" id="vxWatchChips"></div>
+  <div class="vx2-list" id="vxWatchFeed" style="margin-bottom:20px"></div>
+  <h3 style="margin:0 0 10px">سجل قراءتي</h3>
+  <p class="vx2-scope">ينحفظ عند الضغط على أي بطاقة خبر في الموقع، على هذا الجهاز فقط.</p>
+  <div class="vx2-list" id="vxReading"></div>
+  <div class="vx2-row" style="margin-top:12px"><button class="vx2-btn alt" type="button" id="vxClearReading">مسح سجل القراءة</button></div>
+</section>
+
+<section id="coach">
+  <div class="sec-head"><h2>المدرب — جوزيه مورينيو</h2><p>صفحة المدرب من أخبار VLADREX الموثقة فقط</p><span class="line"></span></div>
+  <div class="vx2-grid">
+    <div class="vx2-card"><img src="data:image/jpeg;base64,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" alt="جوزيه مورينيو مدرب ريال مدريد الحالي في المؤتمر الصحفي" loading="lazy" decoding="async" style="width:100%;height:260px;object-fit:cover;border-radius:12px;display:block"><h3 style="margin-top:12px">جوزيه مورينيو — مدرب ريال مدريد</h3><p>قاد الملكي للفوز 5-0 على أوساسونا و3-1 على ريال أفيلا في كأس الملك، ويستعد لمواجهة ديبورتيفو لا كورونيا في الليغا.</p></div>
+    <div class="vx2-card"><h3>أرقام وتصريحات موثقة</h3>
+      <p><span class="vx2-tag">100 فوز</span> وصل مورينيو إلى 100 فوز في الليغا خلال 131 مباراة، بعد الفوز على أوساسونا.</p>
+      <p><span class="vx2-tag">قبل ديبورتيفو</span> «مباراة بالغة الأهمية.. والفوز أساسي» — مؤتمره الصحفي 19 ديسمبر 2026. المصادر: ريال مدريد الرسمي، كورة بلس.</p>
+      <p><span class="vx2-tag">ضاحكاً</span> «48 مؤتمراً في 6 أشهر!» — من المؤتمر نفسه.</p>
+      <p><span class="vx2-tag">الكأس</span> كان عضواً في CE Europa موسم 1997-98، خصم الملكي في دور الـ16 من كأس الملك. المصادر: beIN Sports، الشرق الأوسط.</p>
+      <p>الجهاز الفني: لا ننشر أسماء غير موثقة؛ كل ما يثبت من مصادر موثوقة ينزل في الأخبار أولاً.</p>
+      <div class="vx2-row"><a class="vx2-btn" href="#news">أخبار مورينيو في الموقع</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="predictions">
+  <div class="sec-head"><h2>مركز التوقعات</h2><p>أول مسجل ورجل المباراة وعدد الأهداف — ترفيه بدون مراهنات</p><span class="line"></span></div>
+  <p class="vx2-scope">توقعك لمباراة ديبورتيفو لا كورونيا × ريال مدريد، الأحد 20 ديسمبر 2026 الساعة 23:00 بتوقيت الرياض. يقفل التوقع عند انطلاق المباراة، وينحفظ على جهازك فقط.</p>
+  <div class="vx2-card">
+    <div class="vx2-grid">
+      <label class="vx2-field">أول مسجل<select id="vxPredScorer"></select></label>
+      <label class="vx2-field">رجل المباراة<select id="vxPredMotm"></select></label>
+      <label class="vx2-field">عدد أهداف المباراة<select id="vxPredGoals"><option value="">اختر</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+    </div>
+    <div class="vx2-row" style="margin-top:14px"><button class="vx2-btn" type="button" id="vxPredSave">احفظ توقعي</button><span id="vxPredMsg" role="status" style="font-weight:800"></span></div>
+    <p id="vxPredSummary" style="margin-top:12px;font-weight:800;line-height:1.9"></p>
+  </div>
+</section>
+
+<section id="badges">
+  <div class="sec-head"><h2>إنجازاتي وشاراتي</h2><p>شارات محلية بمعايير واضحة، من نشاطك الحقيقي على هذا الجهاز</p><span class="line"></span></div>
+  <p class="vx2-scope">بدون حساب وبدون لوحة متصدرين عامة. الشارة تنفتح لما تحقق شرطها المكتوب تحتها.</p>
+  <div class="vx2-grid" id="vxBadges"></div>
+</section>
+
+<section id="charts">
+  <div class="sec-head"><h2>إحصائيات تفاعلية</h2><p>رسوم من بيانات VLADREX الموثقة، وكل رسم معه نطاقه</p><span class="line"></span></div>
+  <div class="vx2-chips" id="vxChartTabs">
+    <button class="vx2-chip on" type="button" data-chart="goals">أهداف آخر مباراتين</button>
+    <button class="vx2-chip" type="button" data-chart="trophies">خزنة البطولات</button>
+    <button class="vx2-chip" type="button" data-chart="ronaldo">رونالدو نحو 1000</button>
+  </div>
+  <div class="vx2-card"><div id="vxChartBody"></div><p class="vx2-scope" id="vxChartScope" style="margin:12px 0 0"></p></div>
+</section>
+
+<section id="studio">
+  <div class="sec-head"><h2>استوديو صناعة المحتوى</h2><p>صمّم بطاقتك وصدّرها صورة بأحجام الشبكات</p><span class="line"></span></div>
+  <p class="vx2-scope">بطاقة نتيجة أو نجم مباراة أو توقع أو خبر، بهوية VLADREX الكحلية والذهبية. التصدير يتم على جهازك.</p>
+  <div class="vx2-grid">
+    <div class="vx2-card">
+      <div class="vx2-list">
+        <label class="vx2-field">نوع البطاقة<select id="vxStudioType"><option>نتيجة المباراة</option><option>نجم المباراة</option><option>توقعي</option><option>خبر عاجل</option></select></label>
+        <label class="vx2-field">العنوان<input id="vxStudioTitle" maxlength="70" value="ديبورتيفو × ريال مدريد"></label>
+        <label class="vx2-field">سطر إضافي<input id="vxStudioSub" maxlength="90" value="الأحد 23:00 بتوقيت الرياض — هلا مدريد"></label>
+        <label class="vx2-field">المقاس<select id="vxStudioSize"><option value="story">ستوري 1080×1920</option><option value="square">مربع 1080×1080</option></select></label>
+      </div>
+      <div class="vx2-row" style="margin-top:14px"><button class="vx2-btn" type="button" id="vxStudioDraw">معاينة</button><button class="vx2-btn alt" type="button" id="vxStudioDl">تحميل الصورة</button></div>
+    </div>
+    <div class="vx2-card"><canvas class="vx2-canvas" id="vxStudioCanvas" width="540" height="960" aria-label="معاينة بطاقة VLADREX"></canvas></div>
+  </div>
+</section>
+
+<section id="quizpro">
+  <div class="sec-head"><h2>اختبارات الملكي — مستويات وتوقيت</h2><p>أسئلة من محتوى VLADREX الموثق فقط، ونتيجتك فورية</p><span class="line"></span></div>
+  <div class="vx2-chips" id="vxQuizLevels">
+    <button class="vx2-chip on" type="button" data-level="easy">سهل — 60 ثانية</button>
+    <button class="vx2-chip" type="button" data-level="mid">متوسط — 45 ثانية</button>
+    <button class="vx2-chip" type="button" data-level="hard">صعب — 30 ثانية</button>
+  </div>
+  <div class="vx2-card">
+    <div class="vx2-row" style="justify-content:space-between"><b id="vxQuizMeta">اختر المستوى وابدأ</b><b id="vxQuizTimer" aria-live="polite"></b></div>
+    <div id="vxQuizBody" style="margin-top:12px"></div>
+    <div class="vx2-row" style="margin-top:12px"><button class="vx2-btn" type="button" id="vxQuizStart">ابدأ الاختبار</button><span id="vxQuizBest" style="font-weight:800"></span></div>
+  </div>
+</section>
+
+<section id="opendata">
+  <div class="sec-head"><h2>بيانات VLADREX المفتوحة</h2><p>نزّل بيانات الموقع الموثقة بمصادرها ونطاقها</p><span class="line"></span></div>
+  <p class="vx2-scope">الملفات تُولّد من محتوى الموقع الحالي على جهازك: فهرس الأخبار بعناوينها وتواريخها وتصنيفاتها ومصادرها كما هي مكتوبة، وأهداف آخر مباراتين الموثقة، وأعداد البطولات من خزنة الموقع. لا بيانات مخترعة ولا أرقام خارج النطاق المكتوب.</p>
+  <div class="vx2-grid">
+    <div class="vx2-card"><h3>فهرس الأخبار CSV</h3><p id="vxDataNewsCount">كل بطاقات أخبار الموقع.</p><button class="vx2-btn" type="button" data-dl="news-csv">تحميل CSV</button></div>
+    <div class="vx2-card"><h3>كل البيانات JSON</h3><p>الأخبار والأهداف والبطولات في ملف واحد مع النطاق والمصادر.</p><button class="vx2-btn" type="button" data-dl="all-json">تحميل JSON</button></div>
+    <div class="vx2-card"><h3>الأهداف والبطولات CSV</h3><p>أهداف أوساسونا وأفيلا الموثقة وأعداد خزنة البطولات.</p><button class="vx2-btn" type="button" data-dl="goals-csv">تحميل CSV</button></div>
+  </div>
+</section>
+
+<section id="quality">
+  <div class="sec-head"><h2>فحص جودة الموقع</h2><p>مراقبة داخلية للروابط والصور والأقسام — شفافة للزائر</p><span class="line"></span></div>
+  <p class="vx2-scope">يفحص على جهازك: المعرفات المكررة، الروابط الداخلية المكسورة، الصور بدون مصدر، وعدد الأقسام والأخبار. الصور الكسولة غير المحملة بعد تُحسب «بانتظار التحميل» لا معطلة.</p>
+  <div class="vx2-card"><div class="vx2-row"><button class="vx2-btn" type="button" id="vxQualityRun">شغّل الفحص</button><b id="vxQualitySummary" role="status"></b></div><div class="vx2-list" id="vxQualityBody" style="margin-top:14px"></div></div>
+</section>
 
   <!-- ABOUT VLADREX -->
   <section id="about">
@@ -5144,10 +5349,376 @@ if(grid){
 })();
 </script>
 
+<script id="vx2-js">
+(function(){
+"use strict";
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function track(n,p){try{if(typeof gtag==="function")gtag("event",n,p||{});}catch(e){}}
+function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+
+/* ---------- theme light/dark ---------- */
+var themeBtn=document.getElementById("vxThemeToggle");
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("vladrex-theme",t);}catch(e){}
+ if(themeBtn)themeBtn.textContent=t==="dark"?"☀️ النهاري":"🌙 الليلي";}
+var savedTheme="light";try{savedTheme=localStorage.getItem("vladrex-theme")||"light";}catch(e){}
+applyTheme(savedTheme==="dark"?"dark":"light");
+if(themeBtn)themeBtn.addEventListener("click",function(){var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";applyTheme(t);track("theme_toggle",{theme:t});renderBadges();});
+
+/* ---------- news index from DOM ---------- */
+function newsCards(){
+ return $$("#newsGrid .news-card").map(function(c,i){
+  var img=$$("img",c).filter(function(x){return !/crest/.test(x.className);})[0];
+  var h=$("h3",c),badge=$(".badge",c),meta=$(".news-meta",c),body=$(".news-body p",c);
+  return {i:i,title:h?h.textContent.trim():"",date:c.getAttribute("data-date")||"",cat:c.getAttribute("data-category")||"",
+   badge:badge?badge.textContent.trim():"",meta:meta?meta.textContent.replace(/\s+/g," ").trim():"",
+   text:(body?body.textContent:"").replace(/\s+/g," ").trim(),img:img?img.getAttribute("src"):"",alt:img?img.alt:""};
+ }).filter(function(x){return x.title;});
+}
+var NEWS=newsCards();
+function itemHTML(n,extra){
+ return '<div class="vx2-item">'+(n.img?'<img src="'+esc(n.img)+'" alt="'+esc(n.alt)+'" loading="lazy" decoding="async">':"")
+ +'<div style="min-width:0"><h4>'+esc(n.title)+'</h4><p>'+(extra||"")+(n.badge?'<span class="vx2-tag">'+esc(n.badge)+'</span>':"")
+ +esc(n.date)+' · '+esc(n.meta)+'</p><p><a href="#news">افتح في الأخبار</a></p></div></div>';
+}
+
+/* ---------- 2 transfers ---------- */
+var TRANSFER_CATS=["الكل","رسمي","مفاوضات واهتمام","شائعة / غير مؤكد","رحيل","تجديد عقود"];
+function transferCat(n){
+ var t=n.title+" "+n.badge+" "+n.text;
+ if(!/انتقال|صفقة|صفقات|رحيل|يرحل|تجديد|يجدد|اهتمام|مفاوضات|شائعة|غير مؤكد|عقد|إعارة|يوقع|توقيع|ضم|يضم|خروج|مغادرة|يبقى|بقاء/.test(t))return null;
+ if(/غير مؤكد|شائعة/.test(t))return "شائعة / غير مؤكد";
+ if(/تجديد|يجدد/.test(t))return "تجديد عقود";
+ if(/رحيل|يرحل|خروج|مغادرة/.test(t))return "رحيل";
+ if(/رسمي|رسمياً|يوقع|توقيع/.test(t))return "رسمي";
+ return "مفاوضات واهتمام";
+}
+var transfers=NEWS.map(function(n){var c=transferCat(n);return c?{n:n,cat:c}:null;}).filter(Boolean);
+var tf=$("#vxTransferFilters"),tl=$("#vxTransferList");
+function renderTransfers(cat){
+ if(!tl)return;
+ var rows=transfers.filter(function(x){return cat==="الكل"||x.cat===cat;});
+ tl.innerHTML=rows.length?rows.map(function(x){return itemHTML(x.n,'<span class="vx2-tag">'+esc(x.cat)+'</span>');}).join("")
+  :'<div class="vx2-empty">لا توجد أخبار انتقالات منشورة في الموقع بهذا التصنيف حتى الآن.</div>';
+}
+if(tf){tf.innerHTML=TRANSFER_CATS.map(function(c,i){return '<button class="vx2-chip'+(i===0?" on":"")+'" type="button" data-cat="'+esc(c)+'">'+esc(c)+' ('+(c==="الكل"?transfers.length:transfers.filter(function(x){return x.cat===c;}).length)+')</button>';}).join("");
+ tf.addEventListener("click",function(e){var b=e.target.closest("button[data-cat]");if(!b)return;$$("button",tf).forEach(function(x){x.classList.toggle("on",x===b);});renderTransfers(b.dataset.cat);track("transfers_filter",{cat:b.dataset.cat});});
+ renderTransfers("الكل");}
+
+/* ---------- 3 on this day ---------- */
+var DOCUMENTED=[
+ ["2026-12-17","ريال أفيلا 1-3 ريال مدريد — كأس الملك، تأهل لدور الـ16 · نجم المباراة دومفريس 9.5"],
+ ["2026-12-16","رونالدو يسجل الهدفين 990 و991 — باقي 9 عن الألفية · رجل المباراة"],
+ ["2026-12-13","ريال مدريد 5-0 أوساسونا — الليغا · نجم المباراة غولر بتقييم 10 · مورينيو 100 فوز في الليغا"],
+ ["2026-12-12","ديربي رونالدو: الهدف 989 وصناعة هدف الفوز"],
+ ["2026-12-09","أرسنال 2-4 ريال مدريد — دوري الأبطال"],
+ ["2026-12-06","أتلتيك بلباو 1-1 ريال مدريد — الليغا"],
+ ["2026-12-02","ريال سوسيداد 0-4 ريال مدريد — الليغا"],
+ ["2026-11-28","ريال مدريد 1-2 ديبورتيفو ألافيس — الليغا"]];
+(function(){
+ var el=$("#vxOnThisDay");if(!el)return;
+ var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Riyadh"}));
+ var md=String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+ var same=DOCUMENTED.filter(function(r){return r[0].slice(5)===md;});
+ var todayIso=now.getFullYear()+"-"+md;var newsSame=NEWS.filter(function(n){return n.date.slice(5)===md&&n.date<todayIso;});
+ var html="";
+ if(same.length||newsSame.length){
+  html=same.map(function(r){return '<div class="vx2-item"><div><h4>'+esc(r[1])+'</h4><p>'+esc(r[0])+' · أرشيف VLADREX الموثق</p></div></div>';}).join("")
+   +newsSame.slice(0,4).map(function(n){return itemHTML(n);}).join("");
+ }else{
+  html='<div class="vx2-empty">لا يوجد حدث موثق في أرشيف VLADREX بنفس يوم اليوم ('+esc(md)+'). أقرب أحداث موثقة:</div>'
+   +DOCUMENTED.slice(0,4).map(function(r){return '<div class="vx2-item"><div><h4>'+esc(r[1])+'</h4><p>'+esc(r[0])+' · أرشيف VLADREX الموثق</p></div></div>';}).join("");
+ }
+ el.innerHTML=html;
+})();
+
+/* ---------- 4 wallpapers + 7 best photos ---------- */
+function findImgSrc(keys){var imgs=$$("img");for(var i=0;i<imgs.length;i++){var s=imgs[i].getAttribute("src")||"";for(var j=0;j<keys.length;j++)if(s.indexOf(keys[j])>-1)return s;}return "";}
+function loadImage(src){return new Promise(function(res,rej){var im=new Image();im.onload=function(){res(im);};im.onerror=rej;im.src=src;});}
+function drawCover(ctx,im,w,h){var sc=Math.max(w/im.width,h/im.height),dw=im.width*sc,dh=im.height*sc;ctx.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh);}
+function brandCanvas(ctx,w,h,title,sub){
+ var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(3,8,29,.25)");g.addColorStop(.65,"rgba(3,8,29,.55)");g.addColorStop(1,"rgba(3,8,29,.94)");
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.textAlign="center";ctx.fillStyle="#eec33f";ctx.font="900 "+Math.round(w*.085)+"px sans-serif";
+ ctx.fillText("VLADREX",w/2,h*.82);
+ ctx.fillStyle="#ffffff";ctx.font="800 "+Math.round(w*.042)+"px sans-serif";
+ ctx.fillText(title,w/2,h*.875);
+ ctx.fillStyle="#ffedb0";ctx.font="700 "+Math.round(w*.034)+"px sans-serif";
+ ctx.fillText(sub,w/2,h*.92);
+}
+$$("[data-wall]").forEach(function(b){b.addEventListener("click",function(){
+ var kind=b.dataset.wall,phone=kind.indexOf("phone")===0,trophy=kind.indexOf("trophy")>-1;
+ var w=phone?1080:1920,h=phone?1920:1080;
+ var src=trophy?findImgSrc(["trophy.jpg"]):findImgSrc(["bernabeu"]);
+ if(!src){b.textContent="الصورة غير متاحة";return;}
+ b.disabled=true;var old=b.textContent;b.textContent="جارٍ التوليد…";
+ loadImage(src).then(function(im){
+  var c=document.createElement("canvas");c.width=w;c.height=h;var ctx=c.getContext&&c.getContext("2d");if(!ctx||!c.toBlob)throw new Error("canvas");
+  ctx.fillStyle="#03081d";ctx.fillRect(0,0,w,h);drawCover(ctx,im,w,h);
+  brandCanvas(ctx,w,h,trophy?"ملوك أوروبا — 15 مرة":"بيت المدريديستا","@moayad.10777");
+  c.toBlob(function(blob){download("vladrex-wallpaper-"+kind+".png",blob);b.disabled=false;b.textContent=old;track("wallpaper_download",{kind:kind});},"image/png");
+ }).catch(function(){b.disabled=false;b.textContent="تعذر التوليد، جرّب مجدداً";});
+});});
+(function(){var el=$("#vxBestPhotos");if(!el)return;var seen={},rows=[];
+ NEWS.forEach(function(n){if(n.img&&!seen[n.img]&&rows.length<8){seen[n.img]=1;rows.push(n);}});
+ el.innerHTML=rows.map(function(n){return '<figure class="vx2-photo"><img src="'+esc(n.img)+'" alt="'+esc(n.alt)+'" loading="lazy" decoding="async"><figcaption>'+esc(n.title)+'<small>'+esc(n.date)+' · '+esc(n.badge)+'</small></figcaption></figure>';}).join("");})();
+
+/* ---------- 5 reading history ---------- */
+var READ_KEY="vladrex-reading";
+function renderReading(){var el=$("#vxReading");if(!el)return;var rows=lsGet(READ_KEY,[]);
+ el.innerHTML=rows.length?rows.map(function(r){return '<div class="vx2-item"><div style="min-width:0"><h4>'+esc(r.title)+'</h4><p>قرأته: '+esc(r.at)+' · تاريخ الخبر: '+esc(r.date)+'</p><p><a href="#news">ارجع للأخبار</a></p></div></div>';}).join("")
+ :'<div class="vx2-empty">سجل قراءتك فارغ. اضغط على أي بطاقة خبر وينحفظ هنا على جهازك.</div>';}
+$$("#newsGrid .news-card").forEach(function(card){card.addEventListener("click",function(e){
+ if(e.target.closest("a,button"))return;
+ var h=$("h3",card);if(!h)return;var title=h.textContent.trim();
+ var rows=lsGet(READ_KEY,[]).filter(function(r){return r.title!==title;});
+ rows.unshift({title:title,date:card.getAttribute("data-date")||"",at:new Date().toLocaleString("ar-SA",{timeZone:"Asia/Riyadh"})});
+ lsSet(READ_KEY,rows.slice(0,30));renderReading();renderRecommend();renderBadges();
+});});
+var clearBtn=$("#vxClearReading");if(clearBtn)clearBtn.addEventListener("click",function(){lsSet(READ_KEY,[]);renderReading();renderRecommend();renderBadges();});
+
+/* ---------- 8 recommendations ---------- */
+function renderRecommend(){var el=$("#vxRecommend");if(!el)return;
+ var fav="";try{fav=localStorage.getItem("vladrex-fav-player")||"";}catch(e){}
+ try{var fp=JSON.parse(fav);if(fp&&fp.name)fav=fp.name;}catch(e){}
+ var read=lsGet(READ_KEY,[]),saved=lsGet("vladrex-saved-news",[]);
+ var words={};read.concat(saved.map(function(s){return{title:typeof s==="string"?s:(s.title||"")};})).forEach(function(r){
+  String(r.title||"").split(/\s+/).forEach(function(w){if(w.length>3)words[w]=(words[w]||0)+1;});});
+ var scored=NEWS.map(function(n){var score=0,why=[];
+  if(fav&&n.title.indexOf(fav)>-1){score+=5;why.push("لأن لاعبك المفضل: "+fav);}
+  Object.keys(words).forEach(function(w){if(n.title.indexOf(w)>-1){score+=words[w];}});
+  if(score&&!why.length)why.push("لأنه قريب من أخبار قرأتها أو حفظتها");
+  return {n:n,score:score,why:why.join(" · ")};}).sort(function(a,b){return b.score-a.score;});
+ var top=scored.filter(function(x){return x.score>0;}).slice(0,6);
+ if(!top.length)top=NEWS.slice(0,4).map(function(n){return{n:n,score:0,why:"من أحدث أخبار الموقع — اختر لاعبك المفضل واقرأ أخباراً لتتخصص الاقتراحات"};});
+ el.innerHTML=top.map(function(x){return itemHTML(x.n,'<span class="vx2-tag">'+esc(x.why)+'</span>');}).join("");
+}
+
+/* ---------- 15 watchlist ---------- */
+var WATCH_TOPICS=["مبابي","فينيسيوس","رونالدو","مورينيو","غولر","بيلينغهام","رودريغو","إندريك","الانتقالات","الإصابات","المؤتمرات","كأس الملك"];
+var WATCH_KEY="vladrex-watchlist";
+function watchMatch(n,t){
+ if(t==="الانتقالات")return !!transferCat(n);
+ if(t==="الإصابات")return /إصابة|إصابات|غياب|غائب|عودة/.test(n.title+n.badge+n.text);
+ if(t==="المؤتمرات")return /مؤتمر/.test(n.title+n.badge);
+ if(t==="كأس الملك")return /كأس الملك|أفيلا|أوروبا/.test(n.title+n.badge+n.text);
+ return (n.title+" "+n.text).indexOf(t)>-1;
+}
+function renderWatch(){var chips=$("#vxWatchChips"),feed=$("#vxWatchFeed");if(!chips||!feed)return;
+ var sel=lsGet(WATCH_KEY,[]);
+ chips.innerHTML=WATCH_TOPICS.map(function(t){return '<button class="vx2-chip'+(sel.indexOf(t)>-1?" on":"")+'" type="button" data-watch="'+esc(t)+'">'+esc(t)+'</button>';}).join("");
+ if(!sel.length){feed.innerHTML='<div class="vx2-empty">اختر لاعباً أو موضوعاً من الأعلى وتظهر أخباره هنا.</div>';return;}
+ var rows=NEWS.filter(function(n){return sel.some(function(t){return watchMatch(n,t);});}).slice(0,10);
+ feed.innerHTML=rows.length?rows.map(function(n){return itemHTML(n);}).join(""):'<div class="vx2-empty">لا توجد أخبار منشورة في الموقع تطابق متابعاتك حتى الآن.</div>';
+}
+var wc=$("#vxWatchChips");if(wc)wc.addEventListener("click",function(e){var b=e.target.closest("button[data-watch]");if(!b)return;
+ var sel=lsGet(WATCH_KEY,[]),t=b.dataset.watch;
+ sel=sel.indexOf(t)>-1?sel.filter(function(x){return x!==t;}):sel.concat([t]);
+ lsSet(WATCH_KEY,sel);renderWatch();renderBadges();track("watchlist_toggle",{topic:t});});
+
+/* ---------- 9 predictions ---------- */
+var PRED_PLAYERS=["مبابي","فينيسيوس","بيلينغهام","غولر","برناردو سيلفا","فالفيردي","دومفريس","إسبي","رودريغو","لاعب ديبورتيفو","لا أهداف في المباراة"];
+var PRED_KEY="vladrex-pred-detail-deportivo-20261220",KICKOFF=new Date("2026-12-20T23:00:00+03:00");
+function fillSelect(id,opts){var s=$(id);if(s)s.innerHTML='<option value="">اختر</option>'+opts.map(function(o){return '<option>'+esc(o)+'</option>';}).join("");return s;}
+var pScorer=fillSelect("#vxPredScorer",PRED_PLAYERS),pMotm=fillSelect("#vxPredMotm",PRED_PLAYERS.slice(0,9)),pGoals=$("#vxPredGoals");
+function renderPred(){var v=lsGet(PRED_KEY,null),sum=$("#vxPredSummary"),btn=$("#vxPredSave"),msg=$("#vxPredMsg");
+ var locked=Date.now()>=KICKOFF.getTime();
+ [pScorer,pMotm,pGoals,btn].forEach(function(x){if(x)x.disabled=locked;});
+ if(msg)msg.textContent=locked?"أُقفل التوقع عند انطلاق المباراة":"";
+ if(v){if(pScorer)pScorer.value=v.scorer||"";if(pMotm)pMotm.value=v.motm||"";if(pGoals)pGoals.value=v.goals||"";
+  if(sum)sum.textContent="توقعك المحفوظ: أول مسجل "+v.scorer+" · رجل المباراة "+v.motm+" · عدد الأهداف "+v.goals;}
+}
+var predBtn=$("#vxPredSave");if(predBtn)predBtn.addEventListener("click",function(){
+ if(!pScorer.value||!pMotm.value||!pGoals.value){$("#vxPredMsg").textContent="اختر الثلاثة أولاً";return;}
+ lsSet(PRED_KEY,{scorer:pScorer.value,motm:pMotm.value,goals:pGoals.value,at:new Date().toISOString()});
+ $("#vxPredMsg").textContent="انحفظ توقعك على جهازك ✅";renderPred();renderBadges();track("prediction_detail_save",{});
+});
+
+/* ---------- 10 badges ---------- */
+function badgeState(){
+ var pts=0;try{pts=parseInt(localStorage.getItem("vladrex-arena-points")||"0",10)||0;}catch(e){}
+ var saved=lsGet("vladrex-saved-news",[]),read=lsGet(READ_KEY,[]),watch=lsGet(WATCH_KEY,[]);
+ var fav=false;try{fav=!!localStorage.getItem("vladrex-fav-player");}catch(e){}
+ var pred=!!lsGet(PRED_KEY,null)||!!localStorage.getItem("vladrex-pred-deportivo-20261220");
+ var quizBest=lsGet("vladrex-quizpro-best",{});
+ var quizDone=Object.keys(quizBest).length>0;
+ return [
+  ["👑","المدريديستا الجديد","زرت VLADREX وبدأت رحلتك",true],
+  ["⭐","عاشق الملكي","اختر لاعبك المفضل في قسم اللاعبين",fav],
+  ["📰","قارئ الأخبار","اقرأ 3 أخبار من الموقع",read.length>=3],
+  ["🔖","حافظ الأخبار","احفظ خبرين في محفوظاتك",saved.length>=2],
+  ["🎯","خبير التوقعات","احفظ توقعاً لمباراة قادمة",pred],
+  ["🧠","ذاكرة الملكي","أنهِ اختباراً في اختبارات الملكي",quizDone],
+  ["👀","المتابع","تابع 3 لاعبين أو مواضيع",watch.length>=3],
+  ["🏆","محلل المباريات","اجمع 50 نقطة في تحديات ARENA",pts>=50],
+  ["🌙","وضع الليل الملكي","فعّل الوضع الليلي مرة",document.documentElement.getAttribute("data-theme")==="dark"]
+ ];
+}
+function renderBadges(){var el=$("#vxBadges");if(!el)return;
+ el.innerHTML=badgeState().map(function(b){return '<div class="vx2-card vx2-badge'+(b[3]?"":" locked")+'"><div class="ic">'+b[0]+'</div><h3>'+esc(b[1])+'</h3><p>'+esc(b[2])+'</p><span class="vx2-tag">'+(b[3]?"مفتوحة ✅":"مقفلة")+'</span></div>';}).join("");
+}
+
+/* ---------- 11 charts ---------- */
+var CHARTS={
+ goals:{rows:[["فينيسيوس",2],["إسبي",2],["مبابي",1],["برناردو سيلفا",1],["غولر",1],["دومفريس",1]],
+  scope:"النطاق: أهداف ريال مدريد الموثقة في آخر مباراتين بالموقع فقط — أوساسونا 5-0 (13 ديسمبر) وريال أفيلا 1-3 (17 ديسمبر 2026)، مجموعها 8 أهداف."},
+ trophies:{rows:[["الليغا",36],["دوري الأبطال",15],["السوبر الإسباني",13],["كأس الملك",20],["السوبر الأوروبي",6],["كأس العالم للأندية",5],["كأس الاتحاد الأوروبي",2]],
+  scope:"النطاق: أعداد خزنة بطولات VLADREX كما هي معروضة في الموقع. المصادر: ريال مدريد الرسمي، UEFA، فيفا."},
+ ronaldo:{rows:[["أهداف رونالدو",991],["المتبقي للألفية",9]],
+  scope:"النطاق: عداد VLADREX الموثق — 991/1000 بعد هدفيه ضد الفيحاء 16 ديسمبر 2026، والمتبقي 9 أهداف."}
+};
+function renderChart(key){var body=$("#vxChartBody"),scope=$("#vxChartScope");if(!body)return;var d=CHARTS[key];
+ var max=Math.max.apply(null,d.rows.map(function(r){return r[1];}));
+ body.innerHTML=d.rows.map(function(r){return '<div class="vx2-bar-row"><span>'+esc(r[0])+'</span><span class="vx2-bar-track"><span class="vx2-bar-fill" style="display:block;width:'+Math.max(2,Math.round(r[1]/max*100))+'%"></span></span><b>'+r[1]+'</b></div>';}).join("");
+ if(scope)scope.textContent=d.scope;
+}
+var ct=$("#vxChartTabs");if(ct)ct.addEventListener("click",function(e){var b=e.target.closest("button[data-chart]");if(!b)return;
+ $$("button",ct).forEach(function(x){x.classList.toggle("on",x===b);});renderChart(b.dataset.chart);track("chart_view",{chart:b.dataset.chart});});
+renderChart("goals");
+
+/* ---------- 14 creator studio ---------- */
+function wrapText(ctx,text,x,y,maxW,lh){var words=text.split(/\s+/),line="",yy=y;
+ words.forEach(function(w){var test=line?line+" "+w:w;if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh;}else line=test;});
+ if(line)ctx.fillText(line,x,yy);return yy;}
+function drawStudio(){var c=$("#vxStudioCanvas");if(!c)return;
+ var size=$("#vxStudioSize").value,w=1080,h=size==="story"?1920:1080;
+ c.width=w;c.height=h;c.style.width="min(100%,360px)";
+ var ctx=c.getContext&&c.getContext("2d");if(!ctx)return;
+ var g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#12265e");g.addColorStop(.55,"#050b26");g.addColorStop(1,"#03081d");
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle="#eec33f";ctx.lineWidth=10;ctx.strokeRect(36,36,w-72,h-72);
+ ctx.textAlign="center";
+ ctx.fillStyle="#eec33f";ctx.font="900 92px sans-serif";ctx.fillText("VLADREX",w/2,h*.16);
+ ctx.fillStyle="#ffedb0";ctx.font="800 54px sans-serif";ctx.fillText($("#vxStudioType").value,w/2,h*.24);
+ ctx.fillStyle="#ffffff";ctx.font="900 84px sans-serif";
+ var y=wrapText(ctx,$("#vxStudioTitle").value||"VLADREX",w/2,h*.42,w-180,104);
+ ctx.fillStyle="#dbe3ff";ctx.font="700 50px sans-serif";
+ wrapText(ctx,$("#vxStudioSub").value||"",w/2,y+110,w-180,66);
+ ctx.fillStyle="#eec33f";ctx.font="900 46px sans-serif";ctx.fillText("@moayad.10777",w/2,h*.9);
+ ctx.fillStyle="#ffffff";ctx.font="700 38px sans-serif";ctx.fillText("بيت المدريديستا",w/2,h*.945);
+ var logoSrc=findImgSrc(["vladrex-logo"]);
+ if(logoSrc)loadImage(logoSrc).then(function(im){var s=210;ctx.save();ctx.beginPath();ctx.arc(w/2,h*.31,s/2,0,7);ctx.clip();ctx.drawImage(im,w/2-s/2,h*.31-s/2,s,s);ctx.restore();}).catch(function(){});
+}
+["#vxStudioType","#vxStudioTitle","#vxStudioSub","#vxStudioSize"].forEach(function(id){var el=$(id);if(el)el.addEventListener("input",drawStudio);});
+var sd=$("#vxStudioDraw");if(sd)sd.addEventListener("click",drawStudio);
+var sdl=$("#vxStudioDl");if(sdl)sdl.addEventListener("click",function(){drawStudio();setTimeout(function(){
+ var cv=$("#vxStudioCanvas");if(cv.toBlob)cv.toBlob(function(b){download("vladrex-card.png",b);track("studio_export",{});renderBadges();},"image/png");},350);});
+drawStudio();
+
+/* ---------- 16 quiz levels timed ---------- */
+var QUIZ={
+ easy:{time:60,qs:[
+  ["كم مرة فاز ريال مدريد بدوري أبطال أوروبا؟",["13","15","11"],1],
+  ["كم هدفاً عند رونالدو في عداد VLADREX؟",["989","1000","991"],2],
+  ["في أي سنة تأسس ريال مدريد؟",["1902","1912","1899"],0],
+  ["من نجم مباراة أوساسونا بتقييم 10؟",["مبابي","غولر","فينيسيوس"],1],
+  ["من خصم الملكي في دور الـ16 من كأس الملك؟",["CE Europa","برشلونة","أتلتيكو"],0]]},
+ mid:{time:45,qs:[
+  ["من سجل أول هدف ضد ريال أفيلا؟",["إسبي","فينيسيوس","دومفريس"],2],
+  ["كم فوزاً وصل مورينيو في الليغا بعد أوساسونا؟",["90","100","110"],1],
+  ["من صنع هدف إسبي ضد أفيلا؟",["إندريك","بيلينغهام","غولر"],0],
+  ["كم هدفاً باقي لرونالدو عن الألفية؟",["11","9","7"],1],
+  ["من نجم مباراة أفيلا بتقييم 9.5؟",["دومفريس","لونين","إسبي"],0]]},
+ hard:{time:30,qs:[
+  ["في أي دقيقة سجل رونالدو هدفه 991؟",["66'","82'","58'"],1],
+  ["من خارج قائمة ديبورتيفو رغم إكمال التدريب كاملاً؟",["مبابي","رودريغو","كورتوا"],1],
+  ["متى عودة أسينسيو المتوقعة بعد العملية؟",["يناير","فبراير","مارس"],1],
+  ["كم مؤتمراً قال مورينيو ضاحكاً إنه عقد في 6 أشهر؟",["38","48","58"],1],
+  ["نتيجة أرسنال × ريال مدريد الموثقة في الأرشيف؟",["2-4 للملكي","1-1","3-2 لأرسنال"],0]]}
+};
+var quizLevel="easy",quizIdx=0,quizScore=0,quizTimer=null,quizLeft=0,quizRunning=false;
+function quizBestText(){var b=lsGet("vladrex-quizpro-best",{});var el=$("#vxQuizBest");
+ if(el)el.textContent=b[quizLevel]!=null?"أفضل نتيجة لك في هذا المستوى: "+b[quizLevel]+" / 5":"";}
+var ql=$("#vxQuizLevels");if(ql)ql.addEventListener("click",function(e){var b=e.target.closest("button[data-level]");if(!b||quizRunning)return;
+ quizLevel=b.dataset.level;$$("button",ql).forEach(function(x){x.classList.toggle("on",x===b);});quizBestText();});
+function quizRenderQ(){var body=$("#vxQuizBody"),meta=$("#vxQuizMeta");var q=QUIZ[quizLevel].qs[quizIdx];
+ meta.textContent="السؤال "+(quizIdx+1)+" من 5 · نتيجتك: "+quizScore;
+ body.innerHTML="<h3 style='line-height:1.8'>"+esc(q[0])+"</h3>"+q[1].map(function(o,i){return '<button class="vx2-quiz-opt" type="button" data-opt="'+i+'">'+esc(o)+'</button>';}).join("");
+ $$(".vx2-quiz-opt",body).forEach(function(btn){btn.addEventListener("click",function(){
+  var right=parseInt(btn.dataset.opt,10)===q[2];
+  btn.classList.add(right?"right":"wrong");
+  $$(".vx2-quiz-opt",body).forEach(function(x){x.disabled=true;if(parseInt(x.dataset.opt,10)===q[2])x.classList.add("right");});
+  if(right)quizScore++;
+  setTimeout(function(){quizIdx++;if(quizIdx<5)quizRenderQ();else quizFinish();},650);
+ });});
+}
+function quizFinish(){quizRunning=false;clearInterval(quizTimer);$("#vxQuizTimer").textContent="";
+ var best=lsGet("vladrex-quizpro-best",{});if(best[quizLevel]==null||quizScore>best[quizLevel])best[quizLevel]=quizScore;
+ lsSet("vladrex-quizpro-best",best);
+ $("#vxQuizMeta").textContent="انتهى الاختبار";
+ $("#vxQuizBody").innerHTML='<div class="vx2-empty">نتيجتك: <b>'+quizScore+' / 5</b> في مستوى '+esc(quizLevel)+'. كل الأسئلة من محتوى VLADREX الموثق.</div>';
+ quizBestText();renderBadges();track("quizpro_finish",{level:quizLevel,score:quizScore});
+}
+var qStart=$("#vxQuizStart");if(qStart)qStart.addEventListener("click",function(){
+ if(quizRunning)return;quizRunning=true;quizIdx=0;quizScore=0;quizLeft=QUIZ[quizLevel].time;
+ $("#vxQuizTimer").textContent="⏱ "+quizLeft+" ثانية";
+ clearInterval(quizTimer);
+ quizTimer=setInterval(function(){quizLeft--;$("#vxQuizTimer").textContent="⏱ "+Math.max(0,quizLeft)+" ثانية";
+  if(quizLeft<=0)quizFinish();},1000);
+ quizRenderQ();track("quizpro_start",{level:quizLevel});
+});
+quizBestText();
+
+/* ---------- 17 open data ---------- */
+var GOALS_DATA=[["2026-12-13","أوساسونا","مبابي","23'"],["2026-12-13","أوساسونا","برناردو سيلفا","51'"],["2026-12-13","أوساسونا","غولر","69'"],["2026-12-13","أوساسونا","فينيسيوس","77'"],["2026-12-13","أوساسونا","إسبي","87'"],["2026-12-17","ريال أفيلا","دومفريس","5'"],["2026-12-17","ريال أفيلا","إسبي","63'"],["2026-12-17","ريال أفيلا","فينيسيوس","74'"]];
+var TROPHIES_DATA=[["دوري أبطال أوروبا",15],["الدوري الإسباني",36],["كأس ملك إسبانيا",20],["كأس السوبر الإسباني",13],["كأس السوبر الأوروبي",6],["كأس العالم للأندية",5],["كأس الاتحاد الأوروبي",2]];
+function csv(rows){return "\ufeff"+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");}
+var dn=$("#vxDataNewsCount");if(dn)dn.textContent=NEWS.length+" بطاقة خبر منشورة في الموقع حالياً.";
+$$("[data-dl]").forEach(function(b){b.addEventListener("click",function(){
+ var kind=b.dataset.dl;
+ if(kind==="news-csv"){
+  var rows=[["العنوان","التاريخ","التصنيف","الشارة","المصادر كما في البطاقة"]].concat(NEWS.map(function(n){return[n.title,n.date,n.cat,n.badge,n.meta];}));
+  download("vladrex-news.csv",new Blob([csv(rows)],{type:"text/csv;charset=utf-8"}));
+ }else if(kind==="goals-csv"){
+  var rows2=[["النوع","التاريخ/البطولة","اللاعب/العدد","الدقيقة"]].concat(
+   GOALS_DATA.map(function(g){return["هدف موثق",g[0]+" ضد "+g[1],g[2],g[3]];}),
+   TROPHIES_DATA.map(function(t){return["بطولات",t[0],t[1],""]; }));
+  download("vladrex-goals-trophies.csv",new Blob([csv(rows2)],{type:"text/csv;charset=utf-8"}));
+ }else{
+  var data={source:"VLADREX — https://moayad10777.github.io/vladrex/",generated:new Date().toISOString(),
+   scope:"أخبار الموقع المنشورة كما هي، أهداف آخر مباراتين موثقة (أوساسونا 13 ديسمبر وأفيلا 17 ديسمبر 2026)، أعداد خزنة البطولات بالموقع. المصادر مكتوبة في كل بطاقة خبر.",
+   news:NEWS.map(function(n){return{title:n.title,date:n.date,category:n.cat,badge:n.badge,sources:n.meta};}),
+   goals:GOALS_DATA.map(function(g){return{date:g[0],opponent:g[1],scorer:g[2],minute:g[3]};}),
+   trophies:TROPHIES_DATA.map(function(t){return{name:t[0],count:t[1]};})};
+  download("vladrex-open-data.json",new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"}));
+ }
+ track("open_data_download",{kind:kind});
+});});
+
+/* ---------- 13 quality monitor ---------- */
+var qBtn=$("#vxQualityRun");
+function runQuality(){var body=$("#vxQualityBody"),sum=$("#vxQualitySummary");if(!body)return;
+ var ids={},dup=0;$$("[id]").forEach(function(el){if(ids[el.id])dup++;ids[el.id]=1;});
+ var brokenAnchors=$$("a[href^='#']").filter(function(a){var h=a.getAttribute("href");return h.length>1&&!/^#(player|match)-/.test(h)&&!document.getElementById(h.slice(1));});
+ var imgs=$$("img"),noSrc=imgs.filter(function(i){return !i.getAttribute("src")&&i.id!=="ppImg";});
+ var pending=imgs.filter(function(i){return i.getAttribute("src")&&!i.complete;});
+ var loadedBroken=imgs.filter(function(i){return i.complete&&i.naturalWidth===0&&i.getAttribute("src");});
+ var sections=$$("main section[id]").length;
+ var rows=[
+  ["المعرفات المكررة",dup===0,dup===0?"لا توجد معرفات مكررة":dup+" معرف مكرر"],
+  ["الروابط الداخلية",brokenAnchors.length===0,brokenAnchors.length===0?"كل روابط الأقسام سليمة":brokenAnchors.length+" رابط مكسور"],
+  ["الصور بدون مصدر",noSrc.length===0,noSrc.length===0?"كل الصور لها مصدر":noSrc.length+" صورة بدون مصدر"],
+  ["الصور المحملة المعطلة",loadedBroken.length===0,loadedBroken.length===0?"لا صور معطلة بين المحملة ("+pending.length+" بانتظار التحميل الكسول)":loadedBroken.length+" صورة معطلة"],
+  ["الأقسام والأخبار",true,sections+" قسماً · "+NEWS.length+" بطاقة خبر · "+transfers.length+" خبر انتقالات مصنف"],
+  ["الهوية والعداد",true,"رونالدو 991/1000 · هوية كحلية وذهبية · بدون حسابات أو خادم"]
+ ];
+ var pass=rows.filter(function(r){return r[1];}).length;
+ if(sum)sum.textContent="النتيجة: "+pass+" / "+rows.length+" فحوصات ناجحة";
+ body.innerHTML=rows.map(function(r){return '<div class="vx2-item"><div><h4>'+(r[1]?"✅":"⚠️")+" "+esc(r[0])+'</h4><p>'+esc(r[2])+'</p></div></div>';}).join("");
+ track("quality_check",{pass:pass,total:rows.length});
+}
+if(qBtn)qBtn.addEventListener("click",runQuality);
+
+renderReading();renderRecommend();renderWatch();renderPred();renderBadges();
+})();
+</script>
 <script id="vx-nav-declutter-js">
 (function(){
 "use strict";
-var LABELS={foryou:"لك في VLADREX",myday:"يومك في VLADREX",doubleheader:"ليلة الأحد المزدوجة",matchday:"رحلة المباراة",matchpages:"صفحات المباريات",next:"المباراة الجاية",ronaldo:"رحلة رونالدو 991",live:"مركز المباراة",accounts:"حساباتي وقنواتي",highlights:"فيديوهات VLADREX",globalsearch:"البحث الشامل",missed:"كل ما فاتك",news:"آخر الأخبار",original:"المحتوى الأصلي",center:"أرشيف مركز المباراة",matches:"المباريات والنتائج",archive:"أرشيف النتائج",calendar:"التقويم الموحد",history:"الأرشيف التاريخي",goals:"بطاقات الأهداف",data:"مركز البيانات",table:"الترتيب",xi:"التشكيلة",injuries:"الإصابات والغيابات",builder:"صانع تشكيلتك",spotlight:"نجم الموسم",trophies:"خزنة البطولات",fun:"ركن المدريديستا",ratings:"تقييم اللاعبين",points:"لوحة نقاطي",arena:"تحديات ARENA",myvladrex:"محفوظاتي",players:"صفحات اللاعبين",playerPage:"صفحة اللاعب",squad:"قائمة الفريق",fans:"الجماهير",about:"عن VLADREX"};
+var LABELS={foryou:"لك في VLADREX",myday:"يومك في VLADREX",doubleheader:"ليلة الأحد المزدوجة",matchday:"رحلة المباراة",matchpages:"صفحات المباريات",next:"المباراة الجاية",ronaldo:"رحلة رونالدو 991",live:"مركز المباراة",accounts:"حساباتي وقنواتي",highlights:"فيديوهات VLADREX",globalsearch:"البحث الشامل",missed:"كل ما فاتك",news:"آخر الأخبار",original:"المحتوى الأصلي",center:"أرشيف مركز المباراة",matches:"المباريات والنتائج",archive:"أرشيف النتائج",calendar:"التقويم الموحد",history:"الأرشيف التاريخي",goals:"بطاقات الأهداف",data:"مركز البيانات",table:"الترتيب",xi:"التشكيلة",injuries:"الإصابات والغيابات",builder:"صانع تشكيلتك",spotlight:"نجم الموسم",trophies:"خزنة البطولات",fun:"ركن المدريديستا",ratings:"تقييم اللاعبين",points:"لوحة نقاطي",arena:"تحديات ARENA",myvladrex:"محفوظاتي",players:"صفحات اللاعبين",playerPage:"صفحة اللاعب",squad:"قائمة الفريق",fans:"الجماهير",timeline:"تاريخ الملكي",transfers:"سوق الانتقالات",onthisday:"ذاكرة الملكي",media:"الوسائط والخلفيات",myhub:"مساحتي",coach:"المدرب مورينيو",predictions:"مركز التوقعات",badges:"إنجازاتي وشاراتي",charts:"إحصائيات تفاعلية",studio:"استوديو المحتوى",quizpro:"اختبارات الملكي",opendata:"البيانات المفتوحة",quality:"فحص الجودة",about:"عن VLADREX"};
 var sections=[].slice.call(document.querySelectorAll("main section[id],body>section[id],section[id]")).filter(function(s,i,a){return a.indexOf(s)===i&&LABELS[s.id];});
 function label(s){return LABELS[s.id]||s.id;}
 function track(n,p){try{if(typeof gtag==="function")gtag("event",n,p||{});}catch(e){}}
@@ -5199,23 +5770,16 @@ if(!document.querySelector(".vx-float")){
   var y=window.scrollY||0,max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   up.classList.toggle("is-off",y<420);
   down.classList.toggle("is-off",max-y<420);
+  var probe=y+(topbar?topbar.getBoundingClientRect().height:0)+140,curId=sections.length?sections[0].id:"";
+  sections.forEach(function(sec){if(sec.offsetTop<=probe)curId=sec.id;});
+  if(max-y<8&&sections.length)curId=sections[sections.length-1].id;
+  if(curId!==current){current=curId;grid.querySelectorAll("a").forEach(function(a){a.classList.toggle("current",a.dataset.section===current);});}
  }
  var ticking=false;
  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){sync();ticking=false;});}}
  window.addEventListener("scroll",onScroll,{passive:true});
  window.addEventListener("resize",onScroll);
- if("IntersectionObserver" in window){
-  var io=new IntersectionObserver(function(entries){
-   entries.forEach(function(en){
-    if(en.isIntersecting){
-     current=en.target.id;
-     grid.querySelectorAll("a").forEach(function(a){a.classList.toggle("current",a.dataset.section===current);});
-    }
-   });
-  },{rootMargin:"-32% 0px -58% 0px",threshold:0});
-  sections.forEach(function(s){io.observe(s);});
- }
- sync();setTimeout(sync,350);
+  sync();setTimeout(sync,350);
 }
 /* A clear transition bar at the end of every section: previous / all / next. */
 sections.forEach(function(s,i){

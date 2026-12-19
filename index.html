@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="VLADREX — بيت المدريديستا: ليلة الأحد المزدوجة 20 ديسمبر 2026 — رونالدو نحو الهدف 992 (991/1000، باقي 9) الساعة 7 مساءً، وديبورتيفو لا كورونيا × ريال مدريد في الليغا 11 مساءً بتوقيت الرياض في أبانكا ريازور، بعدّادين حيين. أخبار الملكي أول بأول مع بحث وفلترة، أرشيف نتائج مرتب بالبطولة، والتشكيلات بصور اللاعبين." />
-<meta name="vladrex-version" content="2026-12-19-visual-fixes-v2" />
+<meta name="vladrex-version" content="2026-12-19-section-nav-declutter-v1" />
 <meta name="theme-color" content="#03081d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1320,6 +1320,91 @@ nav.main a{padding:8px 8px;font-size:13.5px}
 .sec-head p{flex:1 1 300px;max-width:680px}
 .sec-head .line{flex:1 1 80px;min-width:48px;align-self:center}
 @media(max-width:900px){.sec-head .line{display:none}}
+</style>
+
+<style id="vx-nav-declutter-20261219">
+/* Final declutter + organized section navigation + floating up/down */
+:root{--vx-header-h:122px;--vx-safe-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+html{scroll-padding-top:calc(var(--vx-header-h) + 14px)!important;overflow-x:clip}
+body{overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,canvas,svg{max-width:100%}
+section,.wrap,.panel,.news-card,.md-card,.daily-card,.cal-card,.orig-card,.arena-card,.missed-card,.dh-card{min-width:0}
+h1,h2,h3,h4,p,li,a,button,.vx-chip,.badge,.chip{overflow-wrap:break-word}
+section{scroll-margin-top:calc(var(--vx-header-h) + 14px)}
+/* Compact sticky header: never a tall wrapped block */
+.topbar{z-index:140}
+.topbar-in{min-height:58px;align-items:center}
+@media(max-width:1280px) and (min-width:641px){
+ .topbar-in{flex-wrap:nowrap!important}
+ nav.main{order:initial!important;flex:1 1 auto!important;flex-basis:auto!important;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;padding:4px 2px}
+ nav.main::-webkit-scrollbar{display:none}
+}
+@media(max-width:760px){
+ nav.main{display:none!important}
+ .topbar-in{justify-content:space-between;min-height:54px;padding:5px 0!important}
+ .brand-logo{width:40px!important;height:40px!important}
+ .brand-name{font-size:19px!important}
+ .matchbar-in{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px!important;align-items:center;padding:5px 0!important}
+ .mb-teams{grid-column:1;min-width:0;line-height:1.45}
+ .mb-cd{grid-column:2;grid-row:1 / span 2;text-align:center;line-height:1.45}
+ .mb-when{grid-column:1;min-width:0;line-height:1.45}
+ .mb-links,.mb-remind{display:none!important}
+ body{padding-bottom:calc(72px + var(--vx-safe-bottom))}
+}
+/* Hero / cards / grids: no negative overlap, no narrow-screen overflow */
+.nextmatch{margin-top:18px!important}
+.hero-in{padding-bottom:34px!important}
+.hero-stats{padding-bottom:4px!important}
+.news-grid,.md-grid,.daily-grid,.cal-grid,.orig-grid,.arena-grid,.inj-grid,.missed-grid,.goals-grid,.about-grid,.vx-grid,.acct-grid,.squad-grid,.trophy-grid,.fun-grid,.dh-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+.news-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important}
+@media(max-width:580px){.news-grid,.squad-grid,.trophy-grid,.acct-grid{grid-template-columns:1fr!important}.featured{grid-column:span 1!important}}
+.panel{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+table.stand{min-width:520px}
+.filters{max-width:100%}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.sec-head h2{flex:0 1 auto;min-width:0}
+.sec-head p{flex:1 1 280px;min-width:0}
+.badge,.chip,.vx-chip{max-width:100%;white-space:normal!important}
+.btn,.ig-btn,.nav-more-btn{max-width:100%;white-space:normal;text-align:center}
+/* Per-section transition bar */
+.vx-section-jump{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 6px;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(238,195,63,.10),rgba(255,255,255,.03))}
+.vx-section-jump a,.vx-section-jump button{appearance:none;border:1.5px solid var(--gold-bright);background:var(--navy);color:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:900;line-height:1.5;text-decoration:none;cursor:pointer;text-align:center;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.vx-section-jump .vx-jump-all{background:var(--gold-bright);color:#171106;flex:none}
+.vx-section-jump .vx-jump-side{flex:1 1 0;min-width:0}
+.vx-section-jump .vx-jump-side[aria-disabled="true"]{opacity:.38;pointer-events:none}
+@media(max-width:640px){.vx-section-jump{padding:9px;gap:7px}.vx-section-jump a,.vx-section-jump button{padding:8px 9px;font-size:12px}.vx-section-jump .vx-jump-label{display:none}}
+/* Floating organized controls: sections / top / bottom, one reserved column */
+#toTop{display:none!important}
+.vx-float{position:fixed;inset-inline-end:14px;bottom:calc(16px + var(--vx-safe-bottom));z-index:260;display:flex;flex-direction:column;gap:9px;align-items:stretch}
+.vx-float button{width:58px;min-height:52px;border-radius:17px;border:2px solid var(--gold-bright);background:rgba(10,18,48,.97);color:#fff;font:inherit;font-size:11px;font-weight:900;line-height:1.25;cursor:pointer;box-shadow:0 12px 28px rgba(3,8,29,.42);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px}
+.vx-float button .vx-ico{font-size:20px;line-height:1;color:var(--gold-bright)}
+.vx-float button.vx-sections{background:var(--gold-bright);color:#171106}
+.vx-float button.vx-sections .vx-ico{color:#171106}
+.vx-float button.is-off{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px)}
+.vx-float button{transition:opacity .2s ease,visibility .2s ease,transform .2s ease}
+@media(max-width:760px){.vx-float{inset-inline-end:10px;bottom:calc(82px + var(--vx-safe-bottom));gap:8px}.vx-float button{width:54px;min-height:50px;border-radius:16px}}
+/* Section sheet */
+.vx-sheet-backdrop{position:fixed;inset:0;z-index:320;background:rgba(3,8,29,.62);backdrop-filter:blur(3px)}
+.vx-sheet{position:fixed;z-index:330;inset-inline-end:82px;bottom:calc(16px + var(--vx-safe-bottom));width:min(430px,calc(100vw - 96px));max-height:min(76vh,720px);overflow:auto;background:linear-gradient(165deg,#101d4d,#050b26);color:#fff;border:2px solid var(--gold-bright);border-radius:22px;box-shadow:0 28px 70px rgba(0,0,0,.55);padding:16px}
+.vx-sheet[hidden],.vx-sheet-backdrop[hidden]{display:none!important}
+.vx-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.vx-sheet-head h2{margin:0;font-size:21px}
+.vx-sheet-close{width:42px;height:42px;flex:none;border-radius:50%;border:1.5px solid var(--gold-bright);background:transparent;color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.vx-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vx-sheet-grid a{display:flex;align-items:center;gap:8px;min-height:48px;padding:9px 11px;border:1px solid rgba(238,195,63,.35);border-radius:13px;color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;line-height:1.55;background:rgba(255,255,255,.045)}
+.vx-sheet-grid a .vx-num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(238,195,63,.16);color:var(--gold-bright);font-size:11px}
+.vx-sheet-grid a.current{background:var(--gold-bright);color:#171106;border-color:#fff}
+.vx-sheet-grid a.current .vx-num{background:#171106;color:var(--gold-bright)}
+@media(max-width:760px){.vx-sheet{inset-inline-end:72px;bottom:calc(82px + var(--vx-safe-bottom));width:calc(100vw - 84px);max-height:72vh;padding:13px}.vx-sheet-grid{grid-template-columns:1fr}}
+/* Toasts/update bar reserve the floating-control column */
+#ptsToast{max-width:min(560px,calc(100vw - 104px))!important;white-space:normal!important;text-align:center;line-height:1.6}
+@media(max-width:760px){#ptsToast{bottom:calc(150px + var(--vx-safe-bottom))!important;left:auto!important;inset-inline-start:76px!important;transform:translateY(20px);max-width:calc(100vw - 92px)!important}#ptsToast.show{transform:translateY(0)}}
+#updateBar{inset-inline-end:86px!important;inset-inline-start:14px!important}
+@media(max-width:760px){#updateBar{inset-inline-end:74px!important;inset-inline-start:10px!important;bottom:calc(82px + var(--vx-safe-bottom))!important}}
+.mnav{z-index:250!important}
+.mnav-sheet{max-height:min(62vh,560px);overflow-y:auto}
+@media(prefers-reduced-motion:reduce){.vx-float button{transition:none}}
 </style>
 </head>
 <body>
@@ -5056,6 +5141,97 @@ if(grid){
    +'<a class="vx-result" href="#match-deportivo">ديبورتيفو لا كورونيا × ريال مدريد — الليغا ج17<small>الأحد 20 ديسمبر 2026 · 11:00 مساءً بتوقيت الرياض · أبانكا ريازور</small></a>'
    +'<div class="md-links"><a class="vx-chip" href="#calendar">التقويم الموحد</a><a class="vx-chip" href="#matchday">رحلة المباراة</a></div></article>';
 }
+})();
+</script>
+
+<script id="vx-nav-declutter-js">
+(function(){
+"use strict";
+var LABELS={foryou:"لك في VLADREX",myday:"يومك في VLADREX",doubleheader:"ليلة الأحد المزدوجة",matchday:"رحلة المباراة",matchpages:"صفحات المباريات",next:"المباراة الجاية",ronaldo:"رحلة رونالدو 991",live:"مركز المباراة",accounts:"حساباتي وقنواتي",highlights:"فيديوهات VLADREX",globalsearch:"البحث الشامل",missed:"كل ما فاتك",news:"آخر الأخبار",original:"المحتوى الأصلي",center:"أرشيف مركز المباراة",matches:"المباريات والنتائج",archive:"أرشيف النتائج",calendar:"التقويم الموحد",history:"الأرشيف التاريخي",goals:"بطاقات الأهداف",data:"مركز البيانات",table:"الترتيب",xi:"التشكيلة",injuries:"الإصابات والغيابات",builder:"صانع تشكيلتك",spotlight:"نجم الموسم",trophies:"خزنة البطولات",fun:"ركن المدريديستا",ratings:"تقييم اللاعبين",points:"لوحة نقاطي",arena:"تحديات ARENA",myvladrex:"محفوظاتي",players:"صفحات اللاعبين",playerPage:"صفحة اللاعب",squad:"قائمة الفريق",fans:"الجماهير",about:"عن VLADREX"};
+var sections=[].slice.call(document.querySelectorAll("main section[id],body>section[id],section[id]")).filter(function(s,i,a){return a.indexOf(s)===i&&LABELS[s.id];});
+function label(s){return LABELS[s.id]||s.id;}
+function track(n,p){try{if(typeof gtag==="function")gtag("event",n,p||{});}catch(e){}}
+/* Remove duplicated links in the More menus and fix the duplicated squad label. */
+document.querySelectorAll(".nav-menu,.mnav-sheet").forEach(function(menu){
+ var seen={};
+ menu.querySelectorAll("a[href^='#']").forEach(function(a){
+  if(a.getAttribute("href")==="#squad")a.textContent="قائمة الفريق";
+  var key=a.getAttribute("href")+"|"+a.textContent.trim();
+  if(seen[key])a.remove();else seen[key]=1;
+ });
+});
+/* Floating controls + section sheet (built once). */
+if(!document.querySelector(".vx-float")){
+ var backdrop=document.createElement("div");backdrop.className="vx-sheet-backdrop";backdrop.hidden=true;
+ var sheet=document.createElement("aside");sheet.className="vx-sheet";sheet.id="vxSectionSheet";sheet.hidden=true;
+ sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","false");sheet.setAttribute("aria-label","الانتقال بين أقسام VLADREX");
+ sheet.innerHTML='<div class="vx-sheet-head"><h2>أقسام VLADREX</h2><button class="vx-sheet-close" type="button" aria-label="إغلاق قائمة الأقسام">×</button></div><nav class="vx-sheet-grid" aria-label="كل أقسام الموقع"></nav>';
+ var grid=sheet.querySelector(".vx-sheet-grid");
+ sections.forEach(function(s,i){
+  var a=document.createElement("a");a.href="#"+s.id;a.dataset.section=s.id;
+  a.innerHTML='<span class="vx-num">'+(i+1)+'</span><span></span>';
+  a.lastChild.textContent=label(s);grid.appendChild(a);
+ });
+ var float=document.createElement("div");float.className="vx-float";float.setAttribute("aria-label","أدوات الانتقال في الصفحة");
+ float.innerHTML='<button class="vx-sections" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="vxSectionSheet"><span class="vx-ico">☰</span><span>الأقسام</span></button>'
+  +'<button class="vx-up" type="button" aria-label="الصعود إلى أعلى الصفحة"><span class="vx-ico">↑</span><span>الأعلى</span></button>'
+  +'<button class="vx-down" type="button" aria-label="النزول إلى أسفل الصفحة"><span class="vx-ico">↓</span><span>الأسفل</span></button>';
+ document.body.appendChild(backdrop);document.body.appendChild(sheet);document.body.appendChild(float);
+ var sectionsBtn=float.querySelector(".vx-sections"),up=float.querySelector(".vx-up"),down=float.querySelector(".vx-down");
+ function reduced(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+ function setSheet(open){
+  sheet.hidden=!open;backdrop.hidden=!open;sectionsBtn.setAttribute("aria-expanded",open?"true":"false");
+  if(open){var cur=sheet.querySelector("a.current")||sheet.querySelector("a");if(cur)cur.focus({preventScroll:true});}
+ }
+ sectionsBtn.addEventListener("click",function(){setSheet(sheet.hidden);track("section_sheet_toggle",{open:!sheet.hidden});});
+ sheet.querySelector(".vx-sheet-close").addEventListener("click",function(){setSheet(false);sectionsBtn.focus();});
+ backdrop.addEventListener("click",function(){setSheet(false);});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheet.hidden){setSheet(false);sectionsBtn.focus();}});
+ grid.addEventListener("click",function(e){var a=e.target.closest("a");if(a){setSheet(false);track("section_jump",{section:a.dataset.section,from:"sheet"});}});
+ up.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced()?"auto":"smooth"});track("scroll_top",{});});
+ down.addEventListener("click",function(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:reduced()?"auto":"smooth"});track("scroll_bottom",{});});
+ window.__vxOpenSections=function(){setSheet(true);};
+ /* Current-section highlight + smart up/down visibility + real header height. */
+ var current="";
+ function sync(){
+  var topbar=document.querySelector(".topbar");
+  if(topbar)document.documentElement.style.setProperty("--vx-header-h",Math.ceil(topbar.getBoundingClientRect().height)+"px");
+  var y=window.scrollY||0,max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  up.classList.toggle("is-off",y<420);
+  down.classList.toggle("is-off",max-y<420);
+ }
+ var ticking=false;
+ function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){sync();ticking=false;});}}
+ window.addEventListener("scroll",onScroll,{passive:true});
+ window.addEventListener("resize",onScroll);
+ if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+   entries.forEach(function(en){
+    if(en.isIntersecting){
+     current=en.target.id;
+     grid.querySelectorAll("a").forEach(function(a){a.classList.toggle("current",a.dataset.section===current);});
+    }
+   });
+  },{rootMargin:"-32% 0px -58% 0px",threshold:0});
+  sections.forEach(function(s){io.observe(s);});
+ }
+ sync();setTimeout(sync,350);
+}
+/* A clear transition bar at the end of every section: previous / all / next. */
+sections.forEach(function(s,i){
+ if(s.querySelector(":scope > .vx-section-jump"))return;
+ var prev=sections[i-1],next=sections[i+1];
+ var nav=document.createElement("nav");nav.className="vx-section-jump";
+ nav.setAttribute("aria-label","الانتقال من قسم "+label(s));
+ function side(sec,text,arrow){
+  if(!sec)return '<a class="vx-jump-side" aria-disabled="true" href="#'+s.id+'">'+arrow+' <span class="vx-jump-label">'+text+'</span></a>';
+  return '<a class="vx-jump-side" href="#'+sec.id+'" data-jump="'+sec.id+'">'+arrow+' <span class="vx-jump-label">'+text+': </span>'+label(sec)+'</a>';
+ }
+ nav.innerHTML=side(prev,"السابق","↑")+'<button class="vx-jump-all" type="button">☰ كل الأقسام</button>'+side(next,"التالي","↓");
+ nav.querySelector(".vx-jump-all").addEventListener("click",function(){if(window.__vxOpenSections)window.__vxOpenSections();});
+ nav.addEventListener("click",function(e){var a=e.target.closest("a[data-jump]");if(a)track("section_jump",{section:a.dataset.jump,from:s.id});});
+ s.appendChild(nav);
+});
 })();
 </script>
 </body>

@@ -1,19 +1,82 @@
 {
   "name": "VLADREX — بيت المدريديستا",
   "short_name": "VLADREX",
+  "description": "بيت المدريديستا — أخبار ريال مدريد وكريستيانو رونالدو أول بأول، تشكيلات وأهداف وعدّادات مباريات.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "https://moayad10777.github.io/vladrex/",
-  "scope": "https://moayad10777.github.io/vladrex/",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#03081d",
   "theme_color": "#03081d",
+  "categories": [
+    "sports",
+    "news"
+  ],
   "icons": [
     {
-      "src": "https://moayad10777.github.io/vladrex/vladrex-logo.jpg",
-      "sizes": "1084x1056",
-      "type": "image/jpeg",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "آخر الأخبار",
+      "short_name": "الأخبار",
+      "url": "./#news",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "المباراة الجاية",
+      "short_name": "المباراة",
+      "url": "./#next",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "رحلة رونالدو 991",
+      "short_name": "رونالدو",
+      "url": "./#ronaldo",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

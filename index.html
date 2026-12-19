@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="VLADREX — بيت المدريديستا: ليلة الأحد المزدوجة 20 ديسمبر 2026 — رونالدو نحو الهدف 992 (991/1000، باقي 9) الساعة 7 مساءً، وديبورتيفو لا كورونيا × ريال مدريد في الليغا 11 مساءً بتوقيت الرياض في أبانكا ريازور، بعدّادين حيين. أخبار الملكي أول بأول مع بحث وفلترة، أرشيف نتائج مرتب بالبطولة، والتشكيلات بصور اللاعبين." />
-<meta name="vladrex-version" content="2026-12-19-owner-privacy-nav-v1" />
+<meta name="vladrex-version" content="2026-12-19-reminder-visible-v2" />
 <meta name="theme-color" content="#03081d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1558,6 +1558,17 @@ nav.main{padding-block:6px}
 .vx-badge-count{font-weight:900;font-size:13px;margin:0 0 9px!important}
 .vx-badge-do{display:inline-flex;margin-top:9px}
 </style>
+<style id="vx-reminder-visible-v2">
+/* Reminder must never sit inside the mobile-hidden .mb-links parent */
+.matchbar .mb-remind{display:flex!important;visibility:visible!important;opacity:1!important;gap:8px;flex-wrap:wrap;align-items:stretch}
+.matchbar .mb-remind .ics-btn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;visibility:visible!important;opacity:1!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35;text-align:center}
+.matchbar .mb-remind .ics-btn small{font-size:11px;font-weight:800;opacity:.92}
+@media(max-width:760px){
+ .matchbar .mb-links{display:none!important}
+ .matchbar .mb-remind{display:flex!important;grid-column:1/-1!important;width:100%;flex-wrap:nowrap!important;padding:4px 0 5px}
+ .matchbar .mb-remind .ics-btn{flex:1 1 0!important;min-width:0;min-height:48px!important;padding:6px 4px!important;font-size:12px!important}
+}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -1613,8 +1624,8 @@ nav.main{padding-block:6px}
       <span class="mb-links">
         <a class="mb-link" href="#live">المباراة ↓</a>
         <a class="mb-link" href="#xi">التشكيلة ↓</a>
-        <span class="mb-remind"><button type="button" class="ics-btn" data-ics="ronaldo">🔔 ذكّرني: رونالدو 7م</button><button type="button" class="ics-btn" data-ics="deportivo">🔔 ذكّرني: ديبورتيفو 11م</button></span>
       </span>
+      <span class="mb-remind" aria-label="تذكير وإضافة المباريات للتقويم"><button type="button" class="ics-btn" data-ics="ronaldo"><span>🔔 ذكرني · إضافة للتقويم</span><small>رونالدو — الأحد 7 مساءً</small></button><button type="button" class="ics-btn" data-ics="deportivo"><span>🔔 ذكرني · إضافة للتقويم</span><small>ديبورتيفو — الأحد 11 مساءً</small></button></span>
     </div>
   </div>
 </header>
@@ -1730,7 +1741,7 @@ nav.main{padding-block:6px}
           <div class="pred-row">
             <button type="button" class="pred-btn" data-cr-pred="yes">نعم — الهدف 992 جاي</button>
             <button type="button" class="pred-btn" data-cr-pred="no">لا — يتأجل</button>
-            <button type="button" class="ics-btn" data-ics="ronaldo" style="color:var(--gold);border-color:var(--gold)">ذكّرني بملف تقويم</button>
+            <button type="button" class="ics-btn" data-ics="ronaldo" style="color:var(--gold);border-color:var(--gold)">🔔 ذكرني · إضافة للتقويم</button>
           </div>
           <p class="pred-note" data-pred-note>توقعك ينحفظ في متصفحك بس، ويقفل مع صافرة البداية 19:00 بتوقيت الرياض.</p>
         </div>
@@ -1753,7 +1764,7 @@ nav.main{padding-block:6px}
             <span aria-hidden="true">×</span>
             <label>ريال مدريد <input type="number" id="predAway" min="0" max="15" inputmode="numeric" aria-label="توقع أهداف ريال مدريد"></label>
             <button type="button" class="pred-btn" id="predSave">احفظ توقعي</button>
-            <button type="button" class="ics-btn" data-ics="deportivo" style="color:var(--gold);border-color:var(--gold)">ذكّرني بملف تقويم</button>
+            <button type="button" class="ics-btn" data-ics="deportivo" style="color:var(--gold);border-color:var(--gold)">🔔 ذكرني · إضافة للتقويم</button>
           </div>
           <p class="pred-note" data-pred-note>توقعك ينحفظ في متصفحك بس، ويقفل مع صافرة البداية 23:00 بتوقيت الرياض. هلا مدريد!</p>
         </div>

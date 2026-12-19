@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>لوحة تحكم VLADREX — خاصة بالمالك</title>
+<style>
+:root{--navy:#07113a;--navy2:#0d1d5c;--gold:#eec33f;--ink:#f5f7ff;--muted:#b9c4e4;--line:#2a3d7d;--bad:#ff9b8a;--ok:#8ff0b3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#03081d,#0a1742 55%,#03081d);color:var(--ink);line-height:1.8}
+.wrap{max-width:1120px;margin:auto;padding:22px 16px 70px}h1{margin:6px 0;color:var(--gold)}h2{margin:0 0 12px}h3{margin:0 0 8px}
+.card{background:rgba(13,29,92,.72);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.warn{border-color:#f59e0b;background:rgba(245,158,11,.12)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+label{display:block;font-weight:800;margin:10px 0}input,textarea,select{width:100%;margin-top:5px;padding:11px;border-radius:11px;border:1.5px solid var(--line);background:#050b26;color:var(--ink);font:inherit}
+textarea{min-height:96px}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(135deg,#f2c94c,var(--gold),#d9a92e);color:#171106;font:inherit;font-weight:900;cursor:pointer;text-decoration:none;min-height:46px;margin:5px 0 5px 7px}
+button.alt{background:var(--navy2);color:#fff;border:1.5px solid var(--gold)}button:disabled{opacity:.5}.muted{color:var(--muted)}pre{white-space:pre-wrap;word-break:break-word;background:#03081d;border:1px solid var(--line);border-radius:13px;padding:14px;max-height:420px;overflow:auto;direction:ltr;text-align:left}
+.preview{border:2px dashed var(--gold);border-radius:15px;padding:15px;background:#fff;color:#101736}.ticker{background:#7a1208;color:#fff;border-radius:10px;padding:9px 12px;font-weight:900}.badge{display:inline-block;background:var(--gold);color:#171106;border-radius:999px;padding:2px 11px;font-weight:900;font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}li{margin:5px 0}code{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body><main class="wrap">
+<p class="badge">خاص بالمالك — لا تشارك الرابط</p>
+<h1>👑 لوحة تحكم VLADREX</h1>
+<p class="muted">عدّل الشريط العاجل والخبر والتشكيلة، عاينها، ثم صدّر طلب التغيير وأرسله إلى Muse لينشره ويتحقق منه حياً على الموقع العام.</p>
+
+<section class="card warn"><h2>⚠️ حدود الخصوصية — اقرأها</h2>
+<ul>
+<li>هذه الصفحة نفسها <b>لا تحتوي أي كلمة مرور أو مفتاح أو توكن</b>، ولا ترتبط من الموقع العام، وفيها منع فهرسة.</li>
+<li>لكن مستودع GitHub عام، فاسم ملف اللوحة قد يظهر لمن يتصفح المستودع؛ الرابط غير المتوقع يقلل الوصول ولا يجعله حماية كاملة. لا تحط فيها أي معلومة سرية.</li>
+<li>النشر الفعلي يتم بطلب تغيير JSON ترسله إلى Muse، لأنه يتحقق من المصادر والصور وينشر ويفحص الموقع الحي. ملف الموقع الواحد كبير (~21MB) فلا نستبدله تلقائياً من المتصفح بدون تحقق.</li>
+<li>توكن GitHub اختياري بالأسفل، وينحفظ فقط في <code>localStorage</code> على جهازك إن اخترت حفظه، ولا يدخل في كود الصفحة أبداً.</li>
+</ul></section>
+
+<section class="card"><h2>1) الشريط العاجل</h2>
+<label>نص العاجل<input id="tickerText" placeholder="مثال: التشكيلة الرسمية ضد ديبورتيفو نزلت"></label>
+<label>رابط القسم<input id="tickerLink" dir="ltr" placeholder="#news"></label>
+</section>
+
+<section class="card"><h2>2) خبر جديد / تعديل خبر</h2>
+<div class="grid">
+<label>العنوان<input id="newsTitle" placeholder="عنوان الخبر"></label>
+<label>التاريخ<input id="newsDate" placeholder="الأحد 20 ديسمبر 2026"></label>
+<label>الشارة<input id="newsBadge" placeholder="ريال مدريد — رسمي"></label>
+<label>التصنيف<select id="newsClass"><option>رسمي</option><option>مؤكد</option><option>تقرير</option><option>شائعة — غير مؤكد</option><option>توقع وليست رسمية</option></select></label>
+</div>
+<label>نص الخبر<textarea id="newsBody" placeholder="اكتب الخبر بلهجة سعودية واضحة، بدون اختراع اقتباس أو رقم"></textarea></label>
+<label>المصادر<input id="newsSources" placeholder="المصادر: ريال مدريد الرسمي، EFE"></label>
+<label>صورة الموضوع — رابط أو وصف الصورة الحالية<input id="newsPhoto" placeholder="رابط صورة حقيقية حالية، أو: صورة مبابي بقميص هذا الموسم"></label>
+</section>
+
+<section class="card"><h2>3) التشكيلة</h2>
+<div class="grid">
+<label>المباراة<input id="lineupMatch" placeholder="ديبورتيفو × ريال مدريد"></label>
+<label>النوع<select id="lineupType"><option>رسمية</option><option>توقع وليست رسمية</option><option>أفضل تشكيلة — رأي وليست رسمية</option></select></label>
+<label>الخطة<input id="lineupFormation" dir="ltr" placeholder="4-3-3"></label>
+<label>الغيابات<input id="lineupOut" placeholder="رودريغو، أسينسيو، هويسن"></label>
+</div>
+<label>الأحد عشر — كل لاعب في سطر، بصورهم على الملعب عند النشر<textarea id="lineupXI" placeholder="كورتوا&#10;فالفيردي&#10;..."></textarea></label>
+<label>ملاحظات للمالك / Muse<textarea id="notes" placeholder="أي تعليمات إضافية"></textarea></label>
+</section>
+
+<section class="card"><h2>معاينة مباشرة</h2><div class="preview" id="preview"></div>
+<div style="margin-top:14px">
+<button type="button" id="copyJson">نسخ طلب التغيير JSON</button>
+<button type="button" id="downloadJson">تنزيل طلب التغيير</button>
+<span id="exportMsg" role="status"></span></div>
+<pre id="jsonOut" aria-label="طلب التغيير"></pre></section>
+
+<section class="card"><h2>فحص الجودة — خاص</h2>
+<p class="muted">يفحص نسخة <code>index.html</code> المنشورة بجانب اللوحة: المعرفات المكررة، روابط الأقسام، الصور بدون مصدر، عدد الأقسام والأخبار، وسم النسخة، وعدم ظهور اللوحة أو أقسام الجودة/البيانات أو تعليقات الإعلانات في الموقع العام.</p>
+<button type="button" id="qualityBtn">شغّل فحص الجودة</button><span id="qualityMsg" role="status"></span>
+<ul id="qualityOut"></ul></section>
+
+<section class="card"><h2>البيانات — خاصة</h2>
+<p class="muted">تُولّد من بطاقات أخبار الموقع المنشور كما هي، مع أهداف آخر مباراتين الموثقة وأعداد البطولات من خزنة الموقع. لا أرقام خارج هذا النطاق.</p>
+<button type="button" data-dl="news">فهرس الأخبار CSV</button>
+<button type="button" data-dl="goals">الأهداف والبطولات CSV</button>
+<button type="button" data-dl="json">كل البيانات JSON</button>
+<span id="dataMsg" role="status"></span></section>
+
+<section class="card"><h2>ملخص القياس — خاص</h2>
+<ul>
+<li>أسبوعياً من Google Analytics: عودة الزوار، تفاعل يوم المباراة، نجاح البحث وعمليات البحث بلا نتائج، المشاركة والحفظ، صفحات اللاعبين والمباريات.</li>
+<li>خط الأساس لم يُقَس بعد؛ لا أهداف رقمية ولا أرقام معروضة قبل قياس حقيقي.</li>
+<li>قرار واحد كل أسبوع مبني على رقم حقيقي، ويسجل في سجل القرارات مع تاريخه وسببه.</li>
+<li>لا تنشر أرقام الزوار أو خطة القياس في الموقع العام.</li>
+</ul></section>
+
+<section class="card"><h2>GitHub — اختياري</h2>
+<p class="muted">إن استخدمته: أنشئ Fine-grained token لمستودع <code>moayad10777/vladrex</code> فقط، بصلاحية Contents للقراءة/الكتابة وبأقصر مدة، ولا تشاركه مع أحد. الحفظ هنا على جهازك فقط، وزر الاختبار يتحقق من الوصول للمستودع ولا ينشر شيئاً.</p>
+<label>التوكن<input id="ghToken" type="password" autocomplete="off" placeholder="لا تلصقه إلا على جهازك"></label>
+<button type="button" id="ghSave">احفظ على جهازي</button>
+<button type="button" class="alt" id="ghTest">اختبر الاتصال</button>
+<button type="button" class="alt" id="ghClear">امسح التوكن من جهازي</button>
+<span id="ghMsg" role="status"></span></section>
+</main>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function val(id){return $(id).value.trim()}
+function changeRequest(){return{
+ type:"vladrex-change-request",created:new Date().toISOString(),
+ ticker:{text:val("tickerText"),link:val("tickerLink")},
+ news:{title:val("newsTitle"),date:val("newsDate"),badge:val("newsBadge"),classification:val("newsClass"),body:val("newsBody"),sources:val("newsSources"),photo:val("newsPhoto")},
+ lineup:{match:val("lineupMatch"),type:val("lineupType"),formation:val("lineupFormation"),absentees:val("lineupOut"),xi:val("lineupXI").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean)},
+ notes:val("notes"),
+ instruction:"انشر هذا التغيير في VLADREX بعد التحقق من المصادر والصورة الحالية، ثم تحقق منه حياً على الموقع العام."
+}}
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function render(){var r=changeRequest();
+ $("preview").innerHTML='<div class="ticker">عاجل: '+esc(r.ticker.text||"—")+'</div>'
+ +'<p><span class="badge">'+esc(r.news.badge||"خبر")+'</span> <b>'+esc(r.news.classification)+'</b> · '+esc(r.news.date||"بدون تاريخ")+'</p>'
+ +'<h3>'+esc(r.news.title||"عنوان الخبر")+'</h3><p>'+esc(r.news.body||"نص الخبر")+'</p><p>'+esc(r.news.sources||"المصادر: —")+'</p>'
+ +'<hr><h3>التشكيلة — '+esc(r.lineup.type)+'</h3><p>'+esc(r.lineup.match||"المباراة")+' · <bdi dir="ltr">'+esc(r.lineup.formation||"")+'</bdi></p><ol>'
+ +r.lineup.xi.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</ol><p>الغيابات: '+esc(r.lineup.absentees||"—")+'</p>';
+ $("jsonOut").textContent=JSON.stringify(r,null,2);
+}
+document.querySelectorAll("input,textarea,select").forEach(function(el){el.addEventListener("input",render)});render();
+function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+$("copyJson").addEventListener("click",function(){navigator.clipboard.writeText(JSON.stringify(changeRequest(),null,2)).then(function(){$("exportMsg").textContent="اننسخ ✅ الصقه إلى Muse";},function(){$("exportMsg").textContent="ما اننسخ — انسخه من الصندوق تحت";})});
+$("downloadJson").addEventListener("click",function(){download("vladrex-change-request.json",new Blob([JSON.stringify(changeRequest(),null,2)],{type:"application/json;charset=utf-8"}));$("exportMsg").textContent="نزل ملف طلب التغيير ✅";});
+var cachedDoc=null,cachedHtml="";
+function loadIndex(){if(cachedDoc)return Promise.resolve(cachedDoc);
+ return fetch("./index.html",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(html){cachedHtml=html;cachedDoc=new DOMParser().parseFromString(html,"text/html");return cachedDoc;});}
+$("qualityBtn").addEventListener("click",function(){$("qualityMsg").textContent="جارٍ الفحص…";
+ loadIndex().then(function(doc){
+  var ids={},dup=0;doc.querySelectorAll("[id]").forEach(function(el){if(ids[el.id])dup++;ids[el.id]=1});
+  var broken=[].filter.call(doc.querySelectorAll("a[href^='#']"),function(a){var h=a.getAttribute("href");return h.length>1&&!/^#(player|match)-/.test(h)&&!doc.getElementById(h.slice(1))});
+  var imgs=[].slice.call(doc.querySelectorAll("img")),noSrc=imgs.filter(function(i){return !i.getAttribute("src")});
+  var meta=doc.querySelector('meta[name="vladrex-version"]');
+  var rows=[
+   ["المعرفات المكررة",dup===0,dup?dup+" مكرر":"لا توجد"],
+   ["روابط الأقسام",broken.length===0,broken.length?broken.length+" مكسور":"سليمة"],
+   ["الصور بدون مصدر",noSrc.length===0,imgs.length+" صورة في الصفحة، "+noSrc.length+" بدون مصدر"],
+   ["الأقسام والأخبار",true,doc.querySelectorAll("main section[id]").length+" قسماً · "+doc.querySelectorAll(".news-card").length+" بطاقة خبر"],
+   ["وسم النسخة",!!meta,meta?meta.getAttribute("content"):"مفقود"],
+   ["خصوصية الموقع العام",cachedHtml.indexOf("panel-")===-1&&!doc.getElementById("quality")&&!doc.getElementById("opendata")&&cachedHtml.indexOf("AdSense")===-1,"لا رابط للوحة، ولا قسم جودة/بيانات، ولا تعليق إعلانات"],
+   ["عداد رونالدو",cachedHtml.indexOf("991")>-1,"991/1000 ظاهر في المحتوى"]
+  ];
+  var pass=rows.filter(function(r){return r[1]}).length;
+  $("qualityMsg").textContent="النتيجة: "+pass+" / "+rows.length;
+  $("qualityOut").innerHTML=rows.map(function(r){return'<li class="'+(r[1]?"ok":"bad")+'">'+(r[1]?"✅":"⚠️")+" <b>"+esc(r[0])+"</b> — "+esc(r[2])+"</li>"}).join("");
+ }).catch(function(e){$("qualityMsg").textContent="تعذر تحميل index.html ("+e.message+") — افتح اللوحة من رابطها المنشور بجانب الموقع.";});
+});
+var GOALS=[["2026-12-13","أوساسونا","مبابي","23'"],["2026-12-13","أوساسونا","برناردو سيلفا","51'"],["2026-12-13","أوساسونا","غولر","69'"],["2026-12-13","أوساسونا","فينيسيوس","77'"],["2026-12-13","أوساسونا","إسبي","87'"],["2026-12-17","ريال أفيلا","دومفريس","5'"],["2026-12-17","ريال أفيلا","إسبي","63'"],["2026-12-17","ريال أفيلا","فينيسيوس","74'"]];
+var TROPHIES=[["دوري أبطال أوروبا",15],["الدوري الإسباني",36],["كأس ملك إسبانيا",20],["كأس السوبر الإسباني",13],["كأس السوبر الأوروبي",6],["كأس العالم للأندية",5],["كأس الاتحاد الأوروبي",2]];
+function csv(rows){return"\ufeff"+rows.map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n")}
+function newsRows(doc){return[].map.call(doc.querySelectorAll(".news-card"),function(c){
+ var t=c.querySelector("h3"),b=c.querySelector(".badge"),m=c.querySelector(".news-meta");
+ return{title:t?t.textContent.trim():"",badge:b?b.textContent.trim():"",meta:m?m.textContent.replace(/\s+/g," ").trim():""};});}
+document.querySelectorAll("[data-dl]").forEach(function(btn){btn.addEventListener("click",function(){
+ loadIndex().then(function(doc){var news=newsRows(doc),kind=btn.dataset.dl;
+  if(kind==="news")download("vladrex-news.csv",new Blob([csv([["العنوان","الشارة","التاريخ والمصادر كما في البطاقة"]].concat(news.map(function(n){return[n.title,n.badge,n.meta]})))],{type:"text/csv;charset=utf-8"}));
+  else if(kind==="goals")download("vladrex-goals-trophies.csv",new Blob([csv([["النوع","التاريخ/البطولة","اللاعب/العدد","الدقيقة"]].concat(GOALS.map(function(g){return["هدف موثق",g[0]+" ضد "+g[1],g[2],g[3]]}),TROPHIES.map(function(t){return["بطولات",t[0],t[1],""]})))],{type:"text/csv;charset=utf-8"}));
+  else download("vladrex-data.json",new Blob([JSON.stringify({generated:new Date().toISOString(),scope:"أخبار الموقع المنشورة كما هي؛ أهداف أوساسونا 13 ديسمبر وأفيلا 17 ديسمبر 2026؛ أعداد خزنة البطولات.",news:news,goals:GOALS,trophies:TROPHIES},null,2)],{type:"application/json;charset=utf-8"}));
+  $("dataMsg").textContent="نزل الملف ✅ ("+news.length+" بطاقة خبر)";
+ }).catch(function(e){$("dataMsg").textContent="تعذر تحميل بيانات الموقع ("+e.message+")";});
+});});
+var GH_KEY="vladrex-owner-github-token";
+try{if(localStorage.getItem(GH_KEY))$("ghMsg").textContent="فيه توكن محفوظ على جهازك.";}catch(e){}
+$("ghSave").addEventListener("click",function(){var t=val("ghToken");if(!t){$("ghMsg").textContent="الصق التوكن أولاً";return}
+ try{localStorage.setItem(GH_KEY,t);$("ghToken").value="";$("ghMsg").textContent="انحفظ على جهازك فقط ✅";}catch(e){$("ghMsg").textContent="المتصفح منع الحفظ";}});
+$("ghClear").addEventListener("click",function(){try{localStorage.removeItem(GH_KEY)}catch(e){}$("ghToken").value="";$("ghMsg").textContent="انمسح من جهازك ✅";});
+$("ghTest").addEventListener("click",function(){var t=val("ghToken");try{t=t||localStorage.getItem(GH_KEY)||""}catch(e){}
+ if(!t){$("ghMsg").textContent="ما فيه توكن";return}$("ghMsg").textContent="جارٍ الاختبار…";
+ fetch("https://api.github.com/repos/moayad10777/vladrex",{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"}})
+ .then(function(r){$("ghMsg").textContent=r.ok?"الاتصال بالمستودع شغال ✅ (ما نُشر شي)":"رفض GitHub الاتصال: "+r.status;})
+ .catch(function(){$("ghMsg").textContent="تعذر الاتصال بـGitHub";});});
+</script>
+</body></html>

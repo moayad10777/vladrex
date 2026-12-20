@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="VLADREX — بيت المدريديستا: ليلة الأحد المزدوجة 20 ديسمبر 2026 — رونالدو نحو الهدف 992 (991/1000، باقي 9) الساعة 7 مساءً، وديبورتيفو لا كورونيا × ريال مدريد في الليغا 11 مساءً بتوقيت الرياض في أبانكا ريازور، بعدّادين حيين. أخبار الملكي أول بأول مع بحث وفلترة، أرشيف نتائج مرتب بالبطولة، والتشكيلات بصور اللاعبين." />
-<meta name="vladrex-version" content="2026-12-20-notification-engine-v1" />
+<meta name="vladrex-version" content="2026-12-20-notification-engine-v2" />
 <meta name="theme-color" content="#03081d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -6184,16 +6184,17 @@ sections.forEach(function(s,i){
 @keyframes vxVarScan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
 #vxVarOverlay.decision-ok{background:radial-gradient(ellipse at 50% 35%,rgba(20,180,90,.4),rgba(0,0,0,.96) 62%),#000}
 #vxVarOverlay.decision-no{background:radial-gradient(ellipse at 50% 35%,rgba(220,20,40,.55),rgba(0,0,0,.97) 62%),#000}
-#vxVarBtn{position:fixed;inset-inline-start:14px;bottom:92px;z-index:99980;background:#0a0a0a;color:#fff;border:2px solid #c8102e;border-radius:99px;padding:9px 16px;font-weight:900;letter-spacing:.14em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#vxVarBtn{position:fixed;right:14px;left:auto;bottom:calc(82px + var(--vx-safe-bottom,0px));min-height:44px;z-index:99980;background:#0a0a0a;color:#fff;border:2px solid #c8102e;border-radius:99px;padding:9px 16px;font-weight:900;letter-spacing:.14em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 @media(min-width:900px){#vxVarBtn{bottom:22px}}
-#vxVarSheet{position:fixed;inset-inline:12px;bottom:148px;z-index:99985;max-width:460px;margin:auto;background:#0d1020;color:#fff;border:1px solid #c8102e;border-radius:18px;padding:18px;display:none;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+#vxVarSheet{position:fixed;inset-inline:12px;bottom:calc(194px + var(--vx-safe-bottom,0px));z-index:99985;max-width:460px;max-height:calc(100dvh - 220px);overflow:auto;margin:auto;background:#0d1020;color:#fff;border:1px solid #c8102e;border-radius:18px;padding:18px;display:none;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 #vxVarSheet.on{display:block}
+@media(min-width:900px){#vxVarSheet{bottom:130px;max-height:calc(100dvh - 156px)}#vxVarToast{bottom:130px}}
 #vxVarSheet h3{margin:0 0 4px;letter-spacing:.1em}
 #vxVarSheet .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}
 #vxVarSheet input[type=range]{flex:1;accent-color:#c8102e}
 #vxVarSheet .tests{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 #vxVarSheet .tests button{background:#171b31;color:#fff;border:1px solid #343a5e;border-radius:10px;padding:9px 6px;cursor:pointer;font-weight:700}
-#vxVarToast{position:fixed;inset-inline:12px;bottom:148px;z-index:99986;max-width:420px;margin:auto;background:#111;color:#fff;border:1px solid #c8102e;border-radius:12px;padding:12px 16px;display:none;text-align:center;font-weight:700}
+#vxVarToast{position:fixed;inset-inline:12px;bottom:calc(194px + var(--vx-safe-bottom,0px));z-index:99986;max-width:420px;margin:auto;background:#111;color:#fff;border:1px solid #c8102e;border-radius:12px;padding:12px 16px;display:none;text-align:center;font-weight:700}
 @media(prefers-reduced-motion:reduce){#vxVarWord{animation:none}#vxVarTimeline span.now::after{animation:none}}
 </style>
 <div id="vxVarOverlay" role="alert" aria-live="assertive"><div class="vx-var-box">
@@ -6226,7 +6227,7 @@ toggle.checked=ls("vladrex-var-sound")==="1";
 vol.value=ls("vladrex-var-volume")||"85"; audio.volume=(+vol.value)/100;
 toggle.addEventListener("change",function(){ls("vladrex-var-sound",toggle.checked?"1":"0");if(toggle.checked)unlock();});
 vol.addEventListener("input",function(){audio.volume=(+vol.value)/100;ls("vladrex-var-volume",vol.value);});
-document.getElementById("vxVarBtn").addEventListener("click",function(){sheet.classList.toggle("on");});
+document.getElementById("vxVarBtn").addEventListener("click",function(){var other=document.getElementById("vxNotifySheet");if(other)other.classList.remove("on");sheet.classList.toggle("on");this.setAttribute("aria-expanded",sheet.classList.contains("on")?"true":"false");var nb=document.getElementById("vxNotifyBtn");if(nb)nb.setAttribute("aria-expanded","false");});
 var tests=document.getElementById("vxVarTests");
 Object.keys(LABELS).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=LABELS[k];
   b.addEventListener("click",function(){play(k,"test-"+Date.now(),true);});tests.appendChild(b);});
@@ -6263,11 +6264,11 @@ window.VladrexVAR={play:play,show:show,enabled:function(){return VX_VAR_ENABLED;
 
 <!-- VLADREX ULTIMATE NOTIFICATION ENGINE phase 1 — prepared locally, gated OFF until user approves sounds -->
 <style>
-#vxNotifyBtn{position:fixed;inset-inline-end:14px;bottom:92px;z-index:99980;background:#0a0f24;color:#f5c518;border:2px solid #f5c518;border-radius:99px;padding:9px 16px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-@media(min-width:900px){#vxNotifyBtn{bottom:22px}}
+#vxNotifyBtn{position:fixed;right:14px;left:auto;bottom:calc(138px + var(--vx-safe-bottom,0px));min-height:44px;z-index:99980;background:#0a0f24;color:#f5c518;border:2px solid #f5c518;border-radius:99px;padding:9px 16px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@media(min-width:900px){#vxNotifyBtn{bottom:76px}}
 #vxNotifyBadge{background:#dc2626;color:#fff;border-radius:99px;padding:0 7px;margin-inline-start:6px;display:none}
-#vxNotifySheet{position:fixed;inset-inline:12px;bottom:148px;z-index:99985;max-width:560px;max-height:72vh;overflow:auto;margin:auto;background:#0d1020;color:#fff;border:1px solid #f5c518;border-radius:18px;padding:18px;display:none;box-shadow:0 24px 60px rgba(0,0,0,.65)}
-@media(min-width:900px){#vxNotifySheet{bottom:76px}}
+#vxNotifySheet{position:fixed;inset-inline:12px;bottom:calc(194px + var(--vx-safe-bottom,0px));z-index:99985;max-width:560px;max-height:calc(100dvh - 220px);overflow:auto;margin:auto;background:#0d1020;color:#fff;border:1px solid #f5c518;border-radius:18px;padding:18px;display:none;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+@media(min-width:900px){#vxNotifySheet{bottom:130px;max-height:calc(100dvh - 156px)}}
 #vxNotifySheet.on{display:block}
 #vxNotifySheet h3{margin:0 0 4px;letter-spacing:.06em}
 #vxNotifySheet .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
@@ -6382,7 +6383,7 @@ document.getElementById("vxNotifyAllOff").addEventListener("click",function(){TY
 document.getElementById("vxNotifyReadAll").addEventListener("click",function(){history.forEach(function(h){h.read=true;});save();renderHistory();renderBadge();});
 document.getElementById("vxNotifyClear").addEventListener("click",function(){history=[];save();renderHistory();renderBadge();});
 search.addEventListener("input",renderHistory);
-btn.addEventListener("click",function(){sheet.classList.toggle("on");});
+btn.addEventListener("click",function(){var other=document.getElementById("vxVarSheet");if(other)other.classList.remove("on");sheet.classList.toggle("on");btn.setAttribute("aria-expanded",sheet.classList.contains("on")?"true":"false");var vb=document.getElementById("vxVarBtn");if(vb)vb.setAttribute("aria-expanded","false");});
 function showNext(){
   if(showing||!queue.length)return;showing=true;
   var ev=queue.shift(),t=byId[ev.type]||byId.officialNews;

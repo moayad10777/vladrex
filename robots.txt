@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moayad10777.github.io/vladrex/sitemap.xml

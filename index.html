@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-ai2300" />
+<meta name="vladrex-version" content="2027-01-01-ai2301" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-ai2300"></head>
+</style><meta name="vx-version" content="2027-01-01-ai2301"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -7804,6 +7804,10 @@ vault();setInterval(vault,4000);
     <button class="vxai-hbtn" id="vxaiVoice" type="button" aria-pressed="true" title="تشغيل أو إيقاف قراءة الردود بصوت عربي">🔊 الصوت يعمل</button>
     <button class="vxai-hbtn vxai-back" id="vxaiClose" type="button" aria-label="رجوع للموقع">رجوع للموقع</button>
   </div>
+  <div class="vxai-hero">
+    <div class="vxai-character" aria-hidden="true"><span class="vxai-character-face">🤖</span><span class="vxai-online"></span></div>
+    <div class="vxai-hero-text"><b>مساعد VLADREX</b><small>ذكاء اصطناعي يرد عليك صوتًا وكتابة، ويبحث لك بأخبار وأقسام الموقع وكل شي</small></div>
+  </div>
   <div id="vxaiMsgs" aria-live="polite"></div>
   <div id="vxaiChips"></div>
   <form class="vxai-form" id="vxaiForm">
@@ -7866,7 +7870,7 @@ var restored=false;
 try{var old=JSON.parse(localStorage.getItem("vxaiChat")||"[]");
   if(old.length){old.forEach(function(m){bubble(m.x,m.t)});restored=true}}catch(e){}
 if(!restored)bubble("هلا بك في VLADREX 👑 أنا مساعد VLADREX 🤖 ذكاء اصطناعي من الموقع نفسه، أجاوبك من بياناتنا نفسها: المباراة الجاية، عدّاد رونالدو نحو الألفية، الإصابات، التشكيلة، آخر الأخبار، وأدلك على أقسام الموقع. اسألني كتابة أو اضغط الميكروفون 🎙️ واسأل بصوتك.","bot");
-var chips=["متى المباراة الجاية؟","كم عدّاد رونالدو؟","من المصاب؟","التشكيلة المتوقعة","وش آخر الأخبار؟","وين ختم الملكي؟","وين الكنز؟","حسابات VLADREX"];
+var chips=["متى المباراة الجاية؟","كم عدّاد رونالدو؟","من المصاب؟","التشكيلة المتوقعة","وش آخر الأخبار؟","وين ختم الملكي؟","وين الكنز؟","حسابات VLADREX","ابحث لي عن كورتوا"];
 chips.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;
   b.addEventListener("click",function(){ask(c)});$("vxaiChips").appendChild(b)});
 function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ").replace(/\s+/g," ").trim()}
@@ -7954,6 +7958,19 @@ function answer(raw){
     var b=document.createElement("button");b.type="button";b.textContent="ورّني الخبر بالموقع";
     b.addEventListener("click",function(){showCard(top)});row.appendChild(b);d.appendChild(row);
     speak("لقيت لك خبرًا بالموقع عن سؤالك.");save();return;
+  }
+  /* بحث فعلي بأقسام الموقع: عناوين الأقسام نفسها */
+  var secWords=norm(raw).split(" ").filter(function(w){return w.length>2});
+  var secs=Array.prototype.slice.call(document.querySelectorAll("section[id],div[id]")).map(function(el){
+    var h=el.querySelector("h1,h2,h3");
+    return {id:el.id,title:h?h.textContent.trim():""};
+  }).filter(function(x){return x.id&&x.title&&x.title.length<80});
+  var secHit=secs.map(function(x){var t=norm(x.title),sc=0;
+    secWords.forEach(function(w){if(t.indexOf(w)>-1)sc++});return{x:x,sc:sc}})
+    .filter(function(x){return x.sc>0}).sort(function(a,b){return b.sc-a.sc}).slice(0,3);
+  if(secHit.length){
+    return addBot("بحثت لك بالموقع ولقيت أقرب قسم لسؤالك: "+secHit.map(function(x){return "«"+x.x.title+"»"}).join("، ")+". اضغط الزر وأوديك له على طول.",false,
+      secHit.map(function(x){return [x.x.title,"#"+x.x.id]}));
   }
   addBot("ما لقيت جوابًا أكيدًا بسؤالك ببيانات الموقع، وما أخترع أخبار. جرّب تسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، التشكيلة، أو اكتب كلمة من الخبر وأبحث لك ببطاقات الأخبار.",false,[["آخر الأخبار","#news"],["تجربة الأساطير","#legends"],["حساباتي وقنواتي","#accounts"]]);
 }
@@ -9761,6 +9778,27 @@ document.querySelectorAll(".mb-remind,.vx-remind-btn").forEach(function(el){el.s
  #vxaiMsgs{padding:16px 12px!important}
  .vxai-form{padding-inline:12px!important;gap:8px!important}
  .vxai-send{padding:0 18px!important}
+}
+</style>
+<style id="vx-ai-character-20270101">
+/* شخصية مساعد VLADREX ظاهرة أعلى صفحة المحادثة */
+.vxai-hero{flex:0 0 auto;display:flex;align-items:center;gap:14px;width:min(860px,100%);margin-inline:auto;box-sizing:border-box;
+ padding:16px 18px 6px}
+.vxai-character{position:relative;flex:none;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 28%,#3559c9,#0a1742 72%);border:3px solid #d4af37;
+ box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 6px rgba(212,175,55,.14)}
+.vxai-character-face{font-size:46px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.vxai-online{position:absolute;inset-inline-end:4px;bottom:6px;width:16px;height:16px;border-radius:50%;
+ background:#2ecc71;border:3px solid #071633}
+.vxai-hero-text{min-width:0}
+.vxai-hero-text b{display:block;font-size:24px;color:#f3d97b;line-height:1.35}
+.vxai-hero-text small{display:block;color:#dbe6ff;font-size:14px;font-weight:700;line-height:1.7}
+@media(max-width:640px){
+ .vxai-hero{padding:12px 14px 2px;gap:11px}
+ .vxai-character{width:62px;height:62px}
+ .vxai-character-face{font-size:37px}
+ .vxai-hero-text b{font-size:20px}
+ .vxai-hero-text small{font-size:12.5px}
 }
 </style>
 </body>

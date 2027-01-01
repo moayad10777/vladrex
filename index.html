@@ -2303,6 +2303,104 @@ checkShow();
 </script>
 
 <div id="vxGate" role="dialog" aria-label="بوابة البرنابيو"><div class="vx-door l">👑</div><div class="vx-door r">🤍</div><div id="vxGateMid"><div style="color:#f3d97b;font-weight:900;letter-spacing:3px">VLADREX</div><div style="color:#fff;font-size:30px;font-weight:900">أهلًا بك في بيت المدريديستا</div><button class="iv-btn" id="vxGateOpen">ادخل من بوابة البرنابيو 🚪</button><button class="iv-btn ghost" id="vxGateSkip">تخطي</button></div></div>
+
+<section id="royal4" aria-label="مدرجات الملكي في VLADREX">
+<style>
+#royal4{max-width:1180px;margin:26px auto;padding:28px 18px;background:linear-gradient(160deg,rgba(212,175,55,.10),rgba(3,8,24,.55));border:1px solid rgba(212,175,55,.4);border-radius:22px}
+#royal4 h2{color:#f3d97b;margin:6px 0}
+.vx4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:18px}
+.vx4-tile{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.05));border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:16px;cursor:pointer;text-align:right;color:#fff;font:inherit;width:100%}
+.vx4-tile:hover{transform:translateY(-4px);border-color:#f3d97b}.vx4-tile b{font-size:19px;color:#f3d97b;display:block;margin-bottom:6px}.vx4-tile span{color:#dbe6ff;line-height:1.8;font-size:14px}
+.vx4-panel{display:none;margin-top:18px;background:rgba(3,8,24,.78);border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:20px;color:#eef3ff;line-height:2}
+.vx4-panel.on{display:block}.vx4-panel h3{color:#f3d97b}
+.vx4-btn{background:linear-gradient(90deg,#d4af37,#f3d97b);color:#071233;border:none;border-radius:999px;padding:11px 22px;font-weight:900;cursor:pointer;font:inherit;margin:6px 4px}
+.vx4-btn.ghost{background:transparent;color:#f3d97b;border:1px solid #d4af37}
+.vx4-in{background:#0a1738;color:#fff;border:1px solid rgba(212,175,55,.5);border-radius:12px;padding:11px 14px;font:inherit;margin:6px 4px;max-width:94%}
+.vx4-seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:560px;margin:12px auto}
+.vx4-seat{aspect-ratio:1;border-radius:8px 8px 3px 3px;border:1px solid rgba(212,175,55,.6);background:rgba(212,175,55,.15);color:#f3d97b;cursor:pointer;font-size:11px}
+.vx4-seat.sel{background:#d4af37;color:#071233;font-weight:900}
+.vx4-pitch{position:relative;height:340px;border-radius:18px;border:2px solid rgba(255,255,255,.5);background:repeating-linear-gradient(90deg,#0b3d24 0 60px,#0d4a2c 60px 120px);overflow:hidden;touch-action:none}
+.vx4-pitch:before{content:"";position:absolute;inset:12px;border:2px solid rgba(255,255,255,.55);border-radius:10px}
+.vx4-pitch:after{content:"";position:absolute;top:50%;left:50%;width:110px;height:110px;border:2px solid rgba(255,255,255,.55);border-radius:50%;transform:translate(-50%,-50%)}
+.vx4-dot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:linear-gradient(160deg,#fff,#f3d97b);color:#071233;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:grab;z-index:2;border:2px solid #d4af37;user-select:none}
+.vx4-mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:12px auto}
+.vx4-card{aspect-ratio:.8;border-radius:14px;border:1px solid #d4af37;background:linear-gradient(160deg,#0a1738,#071233);color:#f3d97b;font:inherit;font-weight:900;cursor:pointer;padding:8px}
+.vx4-card.open{background:linear-gradient(160deg,#d4af37,#f3d97b);color:#071233}
+.vx4-bar{height:16px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:8px 0}
+.vx4-bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f3d97b);transition:width 1s}
+.vx4-res{display:block;width:100%;text-align:right;background:rgba(212,175,55,.10);border:1px solid rgba(212,175,55,.4);color:#eef3ff;border-radius:14px;padding:12px 16px;margin:8px 0;cursor:pointer;font:inherit;line-height:1.9}
+.vx4-res b{color:#f3d97b}.vx4-tag{font-size:12px;border:1px solid #d4af37;color:#f3d97b;border-radius:999px;padding:1px 9px;margin-inline-start:6px}
+.vx4-wave{font-size:34px;letter-spacing:4px;text-align:center;min-height:52px}
+@keyframes vx4pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.vx4-heart{display:inline-block;animation:vx4pulse 1.1s infinite;font-size:40px}
+</style>
+<p style="color:#f3d97b;font-weight:900;letter-spacing:2px;margin:0">VLADREX ROYAL STANDS</p>
+<h2>مدرجات الملكي 🏟️</h2>
+<p style="color:#dbe6ff;line-height:2">دفعة رابعة من اختراعاتنا في VLADREX، ومعها بحث ذكي يفهمك بالعربي والخليجي حتى لو غلطت بالإملاء، ومساعد يتذكر سياق سوالفك. أشياء ما تلقاها عند غيرنا، وكلها مجانية وتنحفظ على جهازك بس.</p>
+<div class="vx4-grid">
+<button class="vx4-tile" data-vx4="search"><b>🧠 البحث الذكي الملكي</b><span>اكتب بالعربي أو الخليجي أو حتى غلط إملائي، ويبحث بالأخبار واللاعبين والمباريات والأقسام ويرتب لك النتائج.</span></button>
+<button class="vx4-tile" data-vx4="stand"><b>🏟️ مدرج الملكي</b><span>اختر مقعدك بالمدرج الذهبي وشوف زاويتك وبطاقة مقعدك لليلة خيتافي.</span></button>
+<button class="vx4-tile" data-vx4="pulse"><b>💓 نبض البرنابيو</b><span>نبض حماس اليوم من عدّاد المباراة وأخبار اليوم الحقيقية.</span></button>
+<button class="vx4-tile" data-vx4="titles"><b>🏆 خزنة الألقاب</b><span>ألقابك من أختامك وكنوزك وسلسلتك، ببطاقة تنزّلها.</span></button>
+<button class="vx4-tile" data-vx4="story"><b>🌙 ليلة في البرنابيو</b><span>قصة تفاعلية باختياراتك ليلة مباراة — خيالية للوناسة.</span></button>
+<button class="vx4-tile" data-vx4="radar"><b>📡 رادار الأخبار الملكية</b><span>ينبهك داخل الموقع إذا نزل خبر جديد منذ آخر زيارة.</span></button>
+<button class="vx4-tile" data-vx4="memory"><b>🃏 تحدي الذاكرة الملكية</b><span>طابق بطاقات لاعبي الملكي ولياليه من محتوى الموقع.</span></button>
+<button class="vx4-tile" data-vx4="chant"><b>📣 صانع هتاف الملكي</b><span>اكتب هتافك وينرسم ببطاقة ذهبية للمشاركة، بلا موسيقى.</span></button>
+<button class="vx4-tile" data-vx4="passport"><b>🛂 جواز المدريديستا</b><span>جوازك المحلي بأختام الليالي والمحطات اللي عشتها معنا.</span></button>
+<button class="vx4-tile" data-vx4="predict1000"><b>🎯 عدّاد الألفية الشخصي</b><span>ثبّت توقعك لموعد هدف رونالدو 1000 وارجع شوفه.</span></button>
+<button class="vx4-tile" data-vx4="tactic"><b>🧩 غرفة التكتيك الملكية</b><span>اسحب اللاعبين على الملعب وارسم خطتك وشاركها صورة.</span></button>
+<button class="vx4-tile" data-vx4="wave"><b>🌊 موجة الملكي</b><span>سوِّ موجة المدرج الذهبية بضغطة، واحفظ عدد موجاتك.</span></button>
+<button class="vx4-tile" data-vx4="ticket1000"><b>🎫 بطاقة دخول الألفية</b><span>بطاقتك الذهبية لرحلة رونالدو من 992 إلى 1000 باسمك.</span></button>
+</div>
+
+<div class="vx4-panel" id="vx4-search"><h3>🧠 البحث الذكي الملكي</h3>
+<p>اكتب مثل ما تتكلم: «متى مباراه خيتافي»، «كم باقي لرونالدو»، «كورتوا مصاب؟»، «تشكيله»… يفهم الخليجي والأخطاء الإملائية ويبحث بالأخبار واللاعبين والمباريات والأقسام.</p>
+<input class="vx4-in" id="vx4Q" style="width:min(560px,94%)" placeholder="وش تدور عليه يا مدريديستا؟" autocomplete="off">
+<div id="vx4Sug"></div><div id="vx4Res"></div></div>
+
+<div class="vx4-panel" id="vx4-stand"><h3>🏟️ مدرج الملكي</h3><p>اختر مقعدك لليلة ريال مدريد × خيتافي، الأحد 3 يناير 6:15 مساءً بتوقيت الرياض. مقعد خيالي للوناسة، مو تذكرة حقيقية.</p>
+<div class="vx4-seats" id="vx4Seats"></div><p id="vx4SeatOut"></p>
+<input class="vx4-in" id="vx4SeatName" placeholder="اسمك على بطاقة المقعد"><button class="vx4-btn" id="vx4SeatCard">نزّل بطاقة مقعدي</button></div>
+
+<div class="vx4-panel" id="vx4-pulse"><h3>💓 نبض البرنابيو</h3><div style="text-align:center"><span class="vx4-heart">🤍</span></div>
+<div class="vx4-bar"><i id="vx4PulseBar" style="width:0%"></i></div><p id="vx4PulseOut"></p></div>
+
+<div class="vx4-panel" id="vx4-titles"><h3>🏆 خزنة الألقاب</h3><p id="vx4TitlesOut"></p>
+<input class="vx4-in" id="vx4TitleName" placeholder="اسمك"><button class="vx4-btn" id="vx4TitleCard">نزّل بطاقة ألقابي</button></div>
+
+<div class="vx4-panel" id="vx4-story"><h3>🌙 ليلة في البرنابيو</h3><p>قصة خيالية للوناسة، اختياراتك تصنع نهايتها. مو خبر ولا نتيجة حقيقية.</p>
+<p id="vx4StoryText" style="font-size:19px"></p><div id="vx4StoryBtns"></div></div>
+
+<div class="vx4-panel" id="vx4-radar"><h3>📡 رادار الأخبار الملكية</h3><p id="vx4RadarOut"></p>
+<button class="vx4-btn" id="vx4RadarOn">فعّل تنبيه الأخبار الجديدة</button><button class="vx4-btn ghost" id="vx4RadarGo">ورّني آخر الأخبار</button>
+<p>التنبيه داخل الموقع بس إذا فتحته، بلا إشعارات وهمية والموقع مسكّر.</p></div>
+
+<div class="vx4-panel" id="vx4-memory"><h3>🃏 تحدي الذاكرة الملكية</h3><p id="vx4MemOut">طابق كل لاعب مع نفسه بأقل محاولات.</p>
+<div class="vx4-mem" id="vx4Mem"></div><button class="vx4-btn" id="vx4MemRestart">العب من جديد</button></div>
+
+<div class="vx4-panel" id="vx4-chant"><h3>📣 صانع هتاف الملكي</h3>
+<input class="vx4-in" id="vx4ChantIn" style="width:min(560px,94%)" maxlength="90" placeholder="اكتب هتافك للملكي…">
+<button class="vx4-btn" id="vx4ChantCard">اصنع بطاقة هتافي</button><button class="vx4-btn ghost" id="vx4ChantWa">شاركه واتساب</button></div>
+
+<div class="vx4-panel" id="vx4-passport"><h3>🛂 جواز المدريديستا</h3><p id="vx4PassOut"></p>
+<input class="vx4-in" id="vx4PassName" placeholder="اسمك بالجواز"><button class="vx4-btn" id="vx4PassCard">نزّل جوازي</button></div>
+
+<div class="vx4-panel" id="vx4-predict1000"><h3>🎯 عدّاد الألفية الشخصي</h3>
+<p>رونالدو عند 992 وباقي له 8 عن 1000. متى تتوقع يوصل؟ ثبّت توقعك وارجع شوفه كل زيارة.</p>
+<input class="vx4-in" type="date" id="vx4PredDate"><button class="vx4-btn" id="vx4PredSave">ثبّت توقعي</button><p id="vx4PredOut"></p></div>
+
+<div class="vx4-panel" id="vx4-tactic"><h3>🧩 غرفة التكتيك الملكية</h3><p>اسحب اللاعبين بأصبعك أو الفأرة ورتّب خطتك لليلة خيتافي، وبعدها نزّلها صورة وشاركها.</p>
+<div class="vx4-pitch" id="vx4Pitch"></div>
+<button class="vx4-btn" id="vx4TacticCard">نزّل خطتي صورة</button><button class="vx4-btn ghost" id="vx4TacticReset">رجّع التشكيلة</button></div>
+
+<div class="vx4-panel" id="vx4-wave"><h3>🌊 موجة الملكي</h3><div class="vx4-wave" id="vx4WaveOut">👑👑👑👑👑👑👑👑</div>
+<button class="vx4-btn" id="vx4WaveBtn">سوِّ الموجة 🌊</button><p id="vx4WaveCount"></p></div>
+
+<div class="vx4-panel" id="vx4-ticket1000"><h3>🎫 بطاقة دخول الألفية</h3>
+<p>رحلة رونالدو: 992 من 1000، باقي 8. بطاقتك الذهبية لمرافقة الرحلة لين الهدف 1000.</p>
+<input class="vx4-in" id="vx4T1000Name" placeholder="اسمك"><button class="vx4-btn" id="vx4T1000Card">نزّل بطاقتي</button></div>
+</section>
+
 <section id="accounts">
     <div class="sec-head reveal"><h2>حساباتي وقنواتي</h2><p>هذي قنوات وحسابات VLADREX الرسمية — تابعها عشان توصلك التغطية أول بأول</p><span class="line"></span></div>
     <div class="acct-brand reveal">
@@ -7895,6 +7993,210 @@ $$("h2,h3,h4,p,span,button,a,li,td").forEach(function(el){
   var t=el.textContent;if(!t||t.length>400)return;
   swaps.forEach(function(sw){if(t.indexOf(sw[0])>-1&&!/ديسمبر 2026/.test(t)){el.textContent=t.replace(sw[0],sw[1]);t=el.textContent;}});
 });
+})();
+</script>
+
+
+<script id="vx4-script">
+(function(){
+function $(i){return document.getElementById(i)}
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+document.querySelectorAll("[data-vx4]").forEach(function(t){t.addEventListener("click",function(){
+  document.querySelectorAll(".vx4-panel").forEach(function(p){p.classList.remove("on")});
+  var p=$("vx4-"+t.getAttribute("data-vx4")); if(p){p.classList.add("on");p.scrollIntoView({behavior:"smooth",block:"center"})}
+})});
+function card(title,lines,file){var c=document.createElement("canvas");c.width=1080;c.height=1350;var x=c.getContext("2d");
+ var g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#071233");g.addColorStop(1,"#0a1738");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.strokeStyle="#d4af37";x.lineWidth=10;x.strokeRect(40,40,1000,1270);x.textAlign="center";
+ x.fillStyle="#f3d97b";x.font="900 54px Arial";x.fillText("VLADREX",540,150);
+ x.font="900 64px Arial";x.fillText(title,540,280);x.fillStyle="#ffffff";x.font="700 44px Arial";
+ lines.forEach(function(l,i){x.fillText(l,540,430+i*95)});
+ x.fillStyle="#f3d97b";x.font="900 40px Arial";x.fillText("بيت المدريديستا 👑",540,1240);
+ var a=document.createElement("a");a.download=file;a.href=c.toDataURL("image/png");a.click()}
+/* ===== البحث الذكي ===== */
+function norm(t){return (t||"").toLowerCase().replace(/[إأآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[\u064B-\u0652]/g,"").replace(/[^a-z0-9\u0600-\u06FF ]/g," ").replace(/\s+/g," ").trim()}
+var SYN={"مباراه":"مباراة خيتافي موعد","متى":"موعد مباراة","يلعب":"مباراة موعد","اصابه":"إصابة مصاب غياب","مصاب":"إصابة غياب","تشكيله":"تشكيلة لاعبين","اهداف":"هدف رونالدو عدّاد","كم":"عدّاد باقي","باقي":"عدّاد 992 1000","رونالدو":"992 ألفية هدف","الدون":"رونالدو 992","كريستيانو":"رونالدو 992","الملكي":"ريال مدريد","مدريد":"ريال مدريد","ترتيب":"نقاط ثاني 43","نقاط":"ترتيب 43","اخبار":"آخر خبر","جديد":"آخر أخبار","حسابات":"إنستغرام يوتيوب تيك توك سناب واتساب","قنوات":"حسابات يوتيوب","كاس":"يوروبا 6 يناير","اوروبا":"يوروبا كأس","يوروبا":"كأس 6 يناير"};
+function expand(q){var out=q;norm(q).split(" ").forEach(function(w){if(SYN[w])out+=" "+SYN[w]});return norm(out)}
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;var m=[];for(var i=0;i<=b.length;i++)m[i]=[i];for(var j=0;j<=a.length;j++)m[0][j]=j;
+ for(var i2=1;i2<=b.length;i2++)for(var j2=1;j2<=a.length;j2++)m[i2][j2]=Math.min(m[i2-1][j2]+1,m[i2][j2-1]+1,m[i2-1][j2-1]+(a[j2-1]===b[i2-1]?0:1));return m[b.length][a.length]}
+function score(q,text){var nq=expand(q),nt=norm(text),sc=0;if(nt.indexOf(nq)>-1&&nq.length>2)sc+=50;
+ nq.split(" ").forEach(function(w){if(w.length<2)return;if(nt.indexOf(w)>-1)sc+=12;
+  else if(w.length>3){var ws=nt.split(" ");for(var i=0;i<ws.length;i++){if(lev(w,ws[i])<=1){sc+=6;break}}}});return sc}
+var INDEX=[];
+function buildIndex(){
+ document.querySelectorAll("#news article, #news .news-card, .news-card").forEach(function(el,i){
+  var t=(el.querySelector("h3,h4")||{}).textContent||el.textContent.slice(0,90);
+  INDEX.push({kind:"خبر",title:t.trim().slice(0,110),text:el.textContent,el:el})});
+ [["مباراة خيتافي الجاية","ريال مدريد خيتافي الأحد 3 يناير 18:15 موعد عدّاد","#next"],
+  ["مباراة يوروبا كأس الملك","سي إي يوروبا الأربعاء 6 يناير كأس الملك ثمن النهائي","#matches"],
+  ["عدّاد رونالدو 992/1000","رونالدو باقي 8 هدف ألفية 993 1000","#ronaldo"],
+  ["التشكيلة المتوقعة لخيتافي","تشكيلة لونين لاعبين توقع وليست رسمية","#xi"],
+  ["الإصابات والغيابات","كورتوا أسبوعين لونين إندريك كسر عملية رودريغو هويسن","#injuries"],
+  ["ترتيب الليغا","ريال مدريد ثاني 43 نقطة برشلونة 51","#table"],
+  ["آخر نتيجة ديبورتيفو 0-3","ديبورتيفو ريال مدريد مبابي بيلينغهام 20 ديسمبر","#live"],
+  ["حساباتي وقنواتي","إنستغرام تيك توك سناب يوتيوب واتساب moayad.10777","#accounts"],
+  ["تجربة الأساطير","ختم الملكي ذاكرة البرنابيو رحلة الألفية غرفة الأساطير","#legends"],
+  ["اختراعات الملكي","بوابة البرنابيو كنز تذكرة رادار الألفية","#inventions"],
+  ["كنوز الملكي","عدسة الملكي ساعة البرنابيو ممر الأساطير خريطة","#treasures"],
+  ["مبابي 25 هدفًا","مبابي 25 كل البطولات 17 ليغا هداف","#players"],
+  ["مساعد VLADREX","اسأل المساعد صوت كتابة","#royal4"]
+ ].forEach(function(r){INDEX.push({kind:"قسم",title:r[0],text:r[0]+" "+r[1],href:r[2]})});
+ ["رونالدو","مبابي","بيلينغهام","فينيسيوس","فالفيردي","غولر","كورتوا","لونين","رودريغو","إندريك","هويسن","مورينيو"].forEach(function(n){
+  INDEX.push({kind:"لاعب",title:n,text:n+" لاعب ريال مدريد أخبار",href:"#players"})});
+}
+function goRes(r){if(r.el){r.el.scrollIntoView({behavior:"smooth",block:"center"});r.el.style.outline="3px solid #d4af37";setTimeout(function(){r.el.style.outline=""},2600)}
+ else if(r.href){var t=document.querySelector(r.href);if(t)t.scrollIntoView({behavior:"smooth"})}}
+var SUGS=["متى مباراة خيتافي؟","كم باقي لرونالدو عن 1000؟","كورتوا مصاب؟","التشكيلة المتوقعة","ترتيب مدريد","آخر الأخبار","حسابات VLADREX"];
+function renderSug(){$("vx4Sug").innerHTML=SUGS.map(function(s){return "<button class='vx4-btn ghost' data-sug='"+s+"'>"+s+"</button>"}).join("");
+ document.querySelectorAll("[data-sug]").forEach(function(b){b.addEventListener("click",function(){$("vx4Q").value=b.getAttribute("data-sug");doSearch()})})}
+function doSearch(){var q=$("vx4Q").value.trim();if(!q){$("vx4Res").innerHTML="";return}
+ if(!INDEX.length)buildIndex();
+ var res=INDEX.map(function(r){return{r:r,sc:score(q,r.title+" "+r.text)}}).filter(function(x){return x.sc>5})
+  .sort(function(a,b){return b.sc-a.sc}).slice(0,8);
+ if(!res.length){$("vx4Res").innerHTML="<p>ما لقيت نتيجة أكيدة، جرّب كلمة ثانية أو اسأل مساعد VLADREX 👑</p>";return}
+ $("vx4Res").innerHTML=res.map(function(x,i){return "<button class='vx4-res' data-res='"+i+"'><b>"+x.r.title+"</b><span class='vx4-tag'>"+x.r.kind+"</span></button>"}).join("");
+ document.querySelectorAll("[data-res]").forEach(function(b){b.addEventListener("click",function(){goRes(res[+b.getAttribute("data-res")].r)})})}
+var deb;document.addEventListener("input",function(e){if(e.target.id==="vx4Q"){clearTimeout(deb);deb=setTimeout(doSearch,220)}});
+renderSug();
+/* ===== مدرج الملكي ===== */
+var seat=ls("vx4seat",null),seatsEl=$("vx4Seats");
+for(var r2=0;r2<4;r2++)for(var c2=0;c2<10;c2++){(function(r,c){var b=document.createElement("button");b.className="vx4-seat";b.textContent=(r+1)+"-"+(c+1);
+ if(seat&&seat.r===r&&seat.c===c)b.classList.add("sel");
+ b.addEventListener("click",function(){seat={r:r,c:c};sv("vx4seat",seat);
+  seatsEl.querySelectorAll(".vx4-seat").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");seatOut()});
+ seatsEl.appendChild(b)})(r2,c2)}
+function seatOut(){if(!seat)return;var zone=seat.r<2?"قريب من الملعب، تشوف اللاعبين بوضوح 🔥":"إطلالة شاملة على الملعب كامل 👑";
+ $("vx4SeatOut").innerHTML="مقعدك: صف <b style='color:#f3d97b'>"+(seat.r+1)+"</b> مقعد <b style='color:#f3d97b'>"+(seat.c+1)+"</b> — "+zone+"<br>ريال مدريد × خيتافي، الأحد 3 يناير 6:15 مساءً. هلا مدريد 🤍"}
+seatOut();
+$("vx4SeatCard").addEventListener("click",function(){if(!seat){alert("اختر مقعدك أولًا 🏟️");return}
+ card("بطاقة مقعدي 🏟️",[($("vx4SeatName").value||"مدريديستا"),"صف "+(seat.r+1)+" · مقعد "+(seat.c+1),"ريال مدريد × خيتافي","الأحد 3 يناير · 6:15 مساءً","مقعد خيالي للوناسة"],"vladrex-seat.png")});
+/* ===== نبض البرنابيو ===== */
+function pulse(){var target=new Date("2027-01-03T18:15:00+03:00").getTime(),now=Date.now();
+ var hours=Math.max(0,(target-now)/3600000),near=Math.max(0,100-hours*1.4);
+ var newsToday=0;document.querySelectorAll("#news article, .news-card").forEach(function(el){if(/1 يناير|اليوم/.test(el.textContent))newsToday++});
+ var val=Math.min(100,Math.round(near*0.75+Math.min(25,newsToday*3)+8));
+ $("vx4PulseBar").style.width=val+"%";
+ $("vx4PulseOut").innerHTML="نبض اليوم: <b style='color:#f3d97b;font-size:26px'>"+val+"%</b><br>من قرب مباراة خيتافي ("+Math.floor(hours)+" ساعة باقية) وأخبار اليوم بالموقع. كل ما قربت الليلة، ارتفع النبض 💓"}
+pulse();setInterval(pulse,60000);
+/* ===== خزنة الألقاب وجواز المدريديستا ===== */
+function stats(){var stamps=0;try{stamps=Object.keys(JSON.parse(localStorage.getItem("lgStamps")||"{}")).length}catch(e){}
+ var treasures=(ls("vxTreasure",{count:0}).count||0),waves=ls("vx4waves",0),mem=ls("vx4memBest",0);
+ return{stamps:stamps,treasures:treasures,waves:waves,mem:mem}}
+function titles(){var s=stats(),t=[];
+ if(s.stamps>=20)t.push("أسطورة الأختام 👑");else if(s.stamps>=10)t.push("حارس الألفية 🐐");else if(s.stamps>=5)t.push("ابن البرنابيو 🏟️");else if(s.stamps>=1)t.push("خاتم الملكي الأول 🔏");
+ if(s.treasures>=3)t.push("صياد كنوز المدريديستا 💎");else if(s.treasures>=1)t.push("مكتشف الكنز الأول 🗝️");
+ if(s.waves>=10)t.push("قائد موجة المدرج 🌊");if(s.mem)t.push("ذاكرة ملكية 🃏");
+ if(!t.length)t.push("مدريديستا صاعد — اختم الأخبار واجمع الكنوز لتفتح ألقابك");
+ return t}
+function renderTitles(){var s=stats();$("vx4TitlesOut").innerHTML="أختامك: <b style='color:#f3d97b'>"+s.stamps+"</b> · كنوزك: <b style='color:#f3d97b'>"+s.treasures+"</b> · موجاتك: <b style='color:#f3d97b'>"+s.waves+"</b><br>ألقابك: <b style='color:#f3d97b'>"+titles().join(" · ")+"</b>"}
+renderTitles();
+$("vx4TitleCard").addEventListener("click",function(){card("خزنة ألقابي 🏆",[($("vx4TitleName").value||"مدريديستا")].concat(titles().slice(0,4)),"vladrex-titles.png")});
+function renderPass(){var s=stats(),stamps=[];
+ if(s.stamps>=1)stamps.push("🔏 ختم الملكي");if(s.treasures>=1)stamps.push("💎 كنز المدريديستا");
+ if(seat)stamps.push("🏟️ مقعد المدرج");if(ls("vx4pred1000",null))stamps.push("🎯 توقع الألفية");
+ if(s.waves>=1)stamps.push("🌊 موجة الملكي");if(s.mem)stamps.push("🃏 ذاكرة ملكية");
+ $("vx4PassOut").innerHTML=stamps.length?"أختام جوازك: <b style='color:#f3d97b'>"+stamps.join(" · ")+"</b><br>كل تجربة بالموقع تضيف ختمًا جديدًا لجوازك.":"جوازك فاضي للحين — اختم خبرًا، اختر مقعدك، أو سوِّ موجة، ويبدأ جوازك يمتلئ 👑";
+ return stamps}
+renderPass();
+$("vx4PassCard").addEventListener("click",function(){card("جواز المدريديستا 🛂",[($("vx4PassName").value||"مدريديستا")].concat(renderPass().slice(0,5).length?renderPass().slice(0,5):["بداية الرحلة 👑"]),"vladrex-passport.png")});
+/* ===== ليلة في البرنابيو ===== */
+var STORY={start:{t:"وصلت البرنابيو قبل مباراة خيتافي بساعة، والأجواء نار 🔥 وش تسوي أول؟",o:[["أروح مدرجي الذهبي 🏟️","stand"],["أمر على خزنة الألقاب 🏆","vault"]]},
+ stand:{t:"جلست بمقعدك والموجة بدأت 🌊 تشارك ولا تصور اللحظة؟",o:[["أشارك بالموجة 🌊","wave"],["أعيش اللحظة بعيني 👑","goal"]]},
+ vault:{t:"شفت ألقاب الملكي تلمع، وقررت إن الليلة ليلتك. ترجع لمقعدك ولا تكمل جولة؟",o:[["أرجع لمقعدي 🏟️","wave"],["أكمل الجولة 🏛️","goal"]]},
+ wave:{t:"الموجة لفت الملعب كامل، والفريق دخل الملعب! هلا مدريد 🤍",o:[["أهتف مع الجمهور 📣","goal"]]},
+ goal:{t:"هدف للملكي والبرنابيو انفجر فرحًا 🎆 نهاية ليلتك: ذكرى ما تنسى. هلا مدريد 🤍",o:[["العب القصة من جديد 🌙","start"]]}};
+function story(k){var n=STORY[k];$("vx4StoryText").textContent=n.t;
+ $("vx4StoryBtns").innerHTML=n.o.map(function(o){return "<button class='vx4-btn' data-story='"+o[1]+"'>"+o[0]+"</button>"}).join("");
+ document.querySelectorAll("[data-story]").forEach(function(b){b.addEventListener("click",function(){story(b.getAttribute("data-story"))})})}
+story("start");
+/* ===== رادار الأخبار ===== */
+function newsCount(){return document.querySelectorAll("#news article, .news-card").length}
+function radar(){var seen=ls("vx4radarSeen",null),now=newsCount(),on=ls("vx4radarOn",false);
+ if(seen===null){sv("vx4radarSeen",now);seen=now}
+ var diff=Math.max(0,now-seen);
+ $("vx4RadarOut").innerHTML=(on?"الرادار مفعّل 📡":"الرادار موقوف")+" — أخبار جديدة منذ آخر مرة شفتها: <b style='color:#f3d97b;font-size:24px'>"+diff+"</b>"+(diff?"<br>فيه جديد ينتظرك بقسم آخر الأخبار 🔥":"<br>ما فيه جديد للحين، ارجع بعد شوي 👑");
+ return diff}
+radar();
+$("vx4RadarOn").addEventListener("click",function(){sv("vx4radarOn",true);sv("vx4radarSeen",newsCount());radar();
+ $("vx4RadarOut").innerHTML+=" <br>تمام، بنبهك هنا داخل الموقع إذا نزل جديد 📡"});
+$("vx4RadarGo").addEventListener("click",function(){sv("vx4radarSeen",newsCount());var t=document.querySelector("#news");if(t)t.scrollIntoView({behavior:"smooth"})});
+/* ===== تحدي الذاكرة ===== */
+var MEM=["رونالدو 🐐","مبابي ⚡","بيلينغهام 👑","فالفيردي 🦅","فينيسيوس 🔥","غولر ✨"];
+var memOpen=[],memMatched=0,memTries=0;
+function memStart(){memOpen=[];memMatched=0;memTries=0;
+ var deck=MEM.concat(MEM).sort(function(){return Math.random()-.5});
+ $("vx4Mem").innerHTML=deck.map(function(n,i){return "<button class='vx4-card' data-mem='"+n+"'>👑</button>"}).join("");
+ $("vx4MemOut").textContent="طابق كل لاعب مع نفسه بأقل محاولات.";
+ document.querySelectorAll("[data-mem]").forEach(function(b){b.addEventListener("click",function(){
+  if(b.classList.contains("open")||memOpen.length>=2)return;
+  b.classList.add("open");b.textContent=b.getAttribute("data-mem");memOpen.push(b);
+  if(memOpen.length===2){memTries++;var a=memOpen[0],c=memOpen[1];
+   if(a.getAttribute("data-mem")===c.getAttribute("data-mem")){memMatched++;memOpen=[];
+    if(memMatched===MEM.length){var best=ls("vx4memBest",0);if(!best||memTries<best)sv("vx4memBest",memTries);
+     $("vx4MemOut").innerHTML="كفو يا أسطورة 👑 خلصتها بـ<b style='color:#f3d97b'>"+memTries+"</b> محاولة. أفضل رقم لك: "+ls("vx4memBest",memTries);renderTitles();renderPass()}}
+   else setTimeout(function(){a.classList.remove("open");c.classList.remove("open");a.textContent="👑";c.textContent="👑";memOpen=[]},750)}})})}
+memStart();$("vx4MemRestart").addEventListener("click",memStart);
+/* ===== هتاف الملكي ===== */
+$("vx4ChantCard").addEventListener("click",function(){var h=$("vx4ChantIn").value.trim()||"هلا مدريد 🤍";
+ card("هتاف الملكي 📣",[h,"من مدرجات VLADREX"],"vladrex-chant.png")});
+$("vx4ChantWa").addEventListener("click",function(){var h=$("vx4ChantIn").value.trim()||"هلا مدريد 🤍";
+ window.open("https://wa.me/?text="+encodeURIComponent(h+" 👑 VLADREX بيت المدريديستا"),"_blank")});
+/* ===== عدّاد الألفية الشخصي ===== */
+function predOut(){var d=ls("vx4pred1000",null);
+ $("vx4PredOut").innerHTML=d?"توقعك مثبّت: رونالدو يوصل 1000 بتاريخ <b style='color:#f3d97b'>"+d+"</b> 🎯 ارجع كل زيارة وشوف العدّاد يقرب.":"ما ثبّت توقعك للحين."}
+predOut();
+$("vx4PredSave").addEventListener("click",function(){if(!$("vx4PredDate").value){alert("اختر التاريخ أولًا 🎯");return}
+ sv("vx4pred1000",$("vx4PredDate").value);predOut();renderPass()});
+/* ===== غرفة التكتيك ===== */
+var XI=[["لونين",50,90],["فالفيردي",82,72],["كوناتي",62,78],["روديغير",38,78],["كوكوريا",18,72],["كامافينغا",38,55],["برناردو",62,55],["غولر",82,38],["بيلينغهام",50,42],["ديوماندي",18,38],["مبابي",50,16]];
+function tactic(){var p=$("vx4Pitch");p.innerHTML="";
+ XI.forEach(function(pl){var d=document.createElement("div");d.className="vx4-dot";d.textContent=pl[0];
+  d.style.left=pl[1]+"%";d.style.top=pl[2]+"%";p.appendChild(d);
+  d.addEventListener("pointerdown",function(e){d.setPointerCapture(e.pointerId);
+   function mv(ev){var r=p.getBoundingClientRect();
+    d.style.left=Math.min(96,Math.max(4,(ev.clientX-r.left)/r.width*100))+"%";
+    d.style.top=Math.min(94,Math.max(6,(ev.clientY-r.top)/r.height*100))+"%"}
+   function up(){d.removeEventListener("pointermove",mv);d.removeEventListener("pointerup",up)}
+   d.addEventListener("pointermove",mv);d.addEventListener("pointerup",up)})})}
+tactic();$("vx4TacticReset").addEventListener("click",tactic);
+$("vx4TacticCard").addEventListener("click",function(){var c=document.createElement("canvas");c.width=1080;c.height=1080;var x=c.getContext("2d");
+ x.fillStyle="#0b3d24";x.fillRect(0,0,1080,1080);x.strokeStyle="rgba(255,255,255,.6)";x.lineWidth=4;x.strokeRect(40,40,1000,1000);
+ x.beginPath();x.arc(540,540,150,0,7);x.stroke();x.textAlign="center";
+ document.querySelectorAll("#vx4Pitch .vx4-dot").forEach(function(d){var px=parseFloat(d.style.left)/100*1080,py=parseFloat(d.style.top)/100*1080;
+  x.fillStyle="#f3d97b";x.beginPath();x.arc(px,py,52,0,7);x.fill();x.fillStyle="#071233";x.font="900 30px Arial";x.fillText(d.textContent,px,py+10)});
+ x.fillStyle="#f3d97b";x.font="900 44px Arial";x.fillText("خطة الملكي · VLADREX 👑",540,1035);
+ var a=document.createElement("a");a.download="vladrex-tactic.png";a.href=c.toDataURL("image/png");a.click()});
+/* ===== موجة الملكي وبطاقة الألفية ===== */
+function waveCount(){$("vx4WaveCount").innerHTML="موجاتك: <b style='color:#f3d97b'>"+ls("vx4waves",0)+"</b> 🌊"}
+waveCount();
+$("vx4WaveBtn").addEventListener("click",function(){sv("vx4waves",ls("vx4waves",0)+1);waveCount();renderTitles();renderPass();
+ var el=$("vx4WaveOut"),n=0;var iv=setInterval(function(){var s="";for(var i=0;i<8;i++)s+=(i===n%8?"🌊":"👑");el.textContent=s;if(++n>16){clearInterval(iv);el.textContent="👑👑👑👑👑👑👑👑"}},110)});
+$("vx4T1000Card").addEventListener("click",function(){card("بطاقة دخول الألفية 🎫",[($("vx4T1000Name").value||"مدريديستا"),"رونالدو 992 / 1000","باقي 8 أهداف عن الألفية","أنا معه لين الهدف 1000 🐐"],"vladrex-1000.png")});
+/* ===== تطوير مساعد VLADREX: سياق محلي وأسئلة متابعة ===== */
+(function(){var msgs=$("vxaiMsgs"),panel=$("vxaiPanel");if(!msgs||!panel)return;
+ var ctx=ls("vx4aiCtx",{topics:[],last:""});
+ var bar=document.createElement("div");bar.id="vx4Follow";bar.style.cssText="display:flex;gap:6px;flex-wrap:wrap;padding:8px";
+ panel.appendChild(bar);
+ var FOLLOW={"مباراة":["التشكيلة المتوقعة؟","من المصاب؟","متى مباراة يوروبا؟"],
+  "رونالدو":["كم باقي عن 1000؟","آخر هدف لرونالدو؟","وش محطات الألفية؟"],
+  "إصابات":["من يلعب بدال كورتوا؟","متى يرجع كورتوا؟","رودريغو جاهز؟"],
+  "أخبار":["آخر الأخبار","حسابات VLADREX","ترتيب مدريد"]};
+ function topicOf(t){if(/خيتافي|مباراة|يوروبا/.test(t))return"مباراة";if(/رونالدو|992|1000|ألفية/.test(t))return"رونالدو";
+  if(/كورتوا|إندريك|مصاب|إصابة/.test(t))return"إصابات";return"أخبار"}
+ function renderFollow(){var t=ctx.topics[ctx.topics.length-1]||"أخبار";
+  bar.innerHTML="<span style='color:#f3d97b;font-size:13px'>اسألني بعد:</span>"+(FOLLOW[t]||FOLLOW["أخبار"]).map(function(q){
+   return "<button class='vx4-btn ghost' style='padding:6px 12px;font-size:13px' data-follow='"+q+"'>"+q+"</button>"}).join("");
+  bar.querySelectorAll("[data-follow]").forEach(function(b){b.addEventListener("click",function(){
+   var inp=$("vxaiIn"),form=$("vxaiForm");if(inp&&form){inp.value=b.getAttribute("data-follow");
+    form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))}})})}
+ var seen=msgs.children.length;
+ new MutationObserver(function(){if(msgs.children.length<=seen)return;seen=msgs.children.length;
+  var last=msgs.lastElementChild;if(!last)return;var txt=last.textContent||"";
+  var t=topicOf(txt);if(ctx.topics[ctx.topics.length-1]!==t)ctx.topics.push(t);
+  ctx.topics=ctx.topics.slice(-8);ctx.last=txt.slice(0,160);sv("vx4aiCtx",ctx);renderFollow()})
+  .observe(msgs,{childList:true});
+ renderFollow()})();
 })();
 </script>
 

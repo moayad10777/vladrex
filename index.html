@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-nox2304" />
+<meta name="vladrex-version" content="2027-01-01-ai2305" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-nox2304"></head>
+</style><meta name="vx-version" content="2027-01-01-ai2305"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -9906,5 +9906,283 @@ header .matchbar .mb-close{display:none!important}
  header .matchbar .mb-remind .ics-btn{flex:1 1 100%!important;width:100%!important;min-height:44px!important;padding:8px 10px!important;font-size:14px!important;justify-content:center!important;text-align:center!important;white-space:normal!important;line-height:1.45!important}
 }
 </style>
+
+<style id="vx-ai-tasks-style-20270101">
+/* مهام مساعد VLADREX: أزرار تنفيذ فخمة داخل المحادثة */
+.vxai-taskrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.vxai-taskrow button{background:linear-gradient(180deg,#f3d97b,#d4af37)!important;color:#0a1f44!important;border:2px solid #fff3c4!important;border-radius:999px!important;min-height:40px!important;padding:8px 15px!important;font-size:13.5px!important;font-weight:900!important;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.vxai-taskrow button.ghost{background:rgba(10,23,66,.9)!important;color:#f3d97b!important;border-color:rgba(212,175,55,.75)!important}
+#vxaiChips button.vxai-chip-task{background:linear-gradient(180deg,#f3d97b,#d4af37)!important;color:#0a1f44!important;border-color:#fff3c4!important}
+</style>
+<script id="vx-ai-tasks-20270101">
+(function(){"use strict";
+/* مساعد VLADREX ينفّذ مهام داخل الموقع فعليًا + دردشة عامة محلية.
+   محلي من بيانات الموقع ومعرفة مدمجة، بلا خادم ولا مفاتيح ولا ادعاء ذكاء حر. */
+var panel=document.getElementById("vxaiPanel"),msgs=document.getElementById("vxaiMsgs"),
+    form=document.getElementById("vxaiForm"),input=document.getElementById("vxaiIn"),
+    chips=document.getElementById("vxaiChips");
+if(!panel||!msgs||!form||!input)return;
+var SITE="https://moayad10777.github.io/vladrex/";
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ").replace(/\s+/g," ").trim()}
+function has(q,ws){return ws.some(function(w){return q.indexOf(norm(w))>-1})}
+function save(){try{var arr=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){arr.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});localStorage.setItem("vxaiChat",JSON.stringify(arr.slice(-40)))}catch(e){}}
+function bubble(text,who,tasks){
+ var d=document.createElement("div");d.className="vxai-msg "+(who==="me"?"vxai-me":"vxai-bot");
+ d.setAttribute("data-text",text);d.textContent=text;
+ if(tasks&&tasks.length){var row=document.createElement("div");row.className="vxai-taskrow";
+  tasks.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];
+   if(t[2])b.className="ghost";
+   b.addEventListener("click",function(){t[1]()});row.appendChild(b)});
+  d.appendChild(row)}
+ msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;save();return d;
+}
+function bot(text,tasks){return bubble(text,"bot",tasks)}
+function closePanel(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");
+ var fab=document.getElementById("vxaiFab");if(fab)fab.setAttribute("aria-expanded","false");
+ if("speechSynthesis" in window)speechSynthesis.cancel()}
+function go(hash,label){
+ closePanel();
+ var el=document.querySelector(hash);
+ if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"});
+  el.style.outline="3px solid #d4af37";el.style.outlineOffset="4px";
+  setTimeout(function(){el.style.outline=""},2600)},80);
+}
+/* ---- مهام تنفيذية ---- */
+function taskCalendar(){
+ var btn=document.querySelector('[data-ics="getafe"]');
+ if(btn){btn.click();bot("تم ✅ نزّلت لك ملف تقويم مباراة ريال مدريد × خيتافي، الأحد 3 يناير 2027 الساعة 18:15 بتوقيت الرياض، بتنبيه قبل ساعة. افتح الملف وبيُضاف لتقويمك على طول.");return}
+ bot("ما لقيت زر التقويم بالصفحة، جرّب تحدّث الصفحة واطلبني مرة ثانية.");
+}
+function taskInstall(){
+ var btn=document.getElementById("pwaInstallBtn");
+ bot("أجهّز لك تثبيت VLADREX 📲 أوديك لقسم التثبيت وأضغط الزر، وإن متصفحك يدعم التثبيت المباشر بيطلع لك تأكيده، وإلا بتظهر خطوات جهازك.",
+  [["ثبّت الحين",function(){go("#installApp");setTimeout(function(){if(btn)btn.click()},650)}]]);
+}
+function taskNotify(){
+ bot("أفتح لك مركز الإشعارات 🔔 تتحكم فيه بأنواع التنبيهات والأصوات. تنبيهات الموقع الداخلية تشتغل وأنت داخل الموقع.",
+  [["افتح مركز الإشعارات",function(){closePanel();setTimeout(function(){
+    var b=document.getElementById("vxNotifyBtn");if(b)b.click();
+    var sh=document.getElementById("vxNotifySheet");if(sh)sh.classList.add("on")},120)}]]);
+}
+function copyText(txt,done){
+ function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(txt).then(done).catch(fallback);
+ else fallback();
+}
+function taskCopyLink(){copyText(SITE,function(){bot("اننسخ رابط VLADREX ✓ الصقه وين ما تبي وشاركه مع المدريديستا 🤍")})}
+function taskCopyCounter(){copyText("عدّاد رونالدو: 992/1000 🐐 باقي 8 أهداف عن الألفية — VLADREX "+SITE,
+ function(){bot("اننسخ عدّاد رونالدو 992/1000 ✓ جاهز تلصقه وين ما تبي 🐐")})}
+function taskShare(){
+ var data={title:"VLADREX — بيت المدريديستا",text:"VLADREX 🤍 أخبار ريال مدريد ورونالدو أول بأول، وعدّاد رونالدو نحو الألفية 992/1000",url:SITE};
+ if(navigator.share){navigator.share(data).then(function(){bot("تمت المشاركة ✓ يعطيك العافية يا مدريديستا 🤍")})
+  .catch(function(){bot("لغيت المشاركة، ولا يهمك. أقدر أنسخ لك الرابط بدلها.",[["انسخ الرابط",taskCopyLink]])})}
+ else bot("متصفحك ما يدعم المشاركة المباشرة، أنسخ لك الرابط وتشاركه بنفسك.",
+  [["انسخ الرابط",taskCopyLink],
+   ["واتساب",function(){window.open("https://wa.me/?text="+encodeURIComponent(data.text+" "+SITE),"_blank","noopener")},1]]);
+}
+function taskSearch(raw){
+ var q=raw.replace(/ابحث( لي)?( عن)?|دور( لي)?( على)?|فتش( عن)?/g,"").trim()||raw;
+ var words=norm(q).split(" ").filter(function(w){return w.length>2});
+ var cards=Array.prototype.slice.call(document.querySelectorAll(".news-card")).map(function(c){
+   var p=c.querySelector("p"),h=c.querySelector("h3");
+   return{el:c,text:((p?p.textContent:"")||(h?h.textContent:"")).trim()}}).filter(function(x){return x.text});
+ var hits=cards.map(function(c){var t=norm(c.text),sc=0;
+   words.forEach(function(w){if(t.indexOf(w)>-1)sc++});return{c:c,sc:sc}})
+  .filter(function(x){return x.sc>0}).sort(function(a,b){return b.sc-a.sc}).slice(0,3);
+ if(hits.length){
+  bot("بحثت لك عن «"+q+"» ولقيت:\n• "+hits.map(function(x){return x.c.text}).join("\n• "),
+   hits.map(function(x,i){return ["ورّني الخبر "+(i+1),function(){closePanel();
+     x.c.el.style.display="";x.c.el.style.outline="3px solid #d4af37";x.c.el.style.outlineOffset="3px";
+     setTimeout(function(){x.c.el.scrollIntoView({behavior:"smooth",block:"center"});
+      setTimeout(function(){x.c.el.style.outline=""},3500)},80)}]}));
+  return true}
+ var secs=Array.prototype.slice.call(document.querySelectorAll("section[id]")).map(function(el){
+   var h=el.querySelector("h1,h2,h3");return{id:el.id,title:h?h.textContent.trim():""}})
+  .filter(function(x){return x.title&&x.title.length<80});
+ var sh=secs.map(function(x){var t=norm(x.title),sc=0;
+   words.forEach(function(w){if(t.indexOf(w)>-1)sc++});return{x:x,sc:sc}})
+  .filter(function(x){return x.sc>0}).sort(function(a,b){return b.sc-a.sc}).slice(0,3);
+ if(sh.length){bot("ما لقيت خبرًا عن «"+q+"»، بس أقرب أقسام الموقع لسؤالك: "+
+   sh.map(function(x){return "«"+x.x.title+"»"}).join("، "),
+   sh.map(function(x){return [x.x.title,function(){go("#"+x.x.id)}]}));return true}
+ bot("بحثت ببطاقات الأخبار وأقسام الموقع عن «"+q+"» وما لقيت نتيجة أكيدة، وما أخترع لك خبر. جرّب كلمة ثانية أو شف آخر الأخبار.",
+  [["آخر الأخبار",function(){go("#news")}]]);return true;
+}
+var SECTIONS=[["المباراة الجاية","#next"],["آخر الأخبار","#news"],["التشكيلة","#xi"],["رونالدو","#ronaldo"],
+ ["تجربة الأساطير","#legends"],["اختراعات الملكي","#inventions"],["كنوز الملكي","#treasures"],["البحث الذكي","#royal4"],
+ ["حساباتي وقنواتي","#accounts"],["جدول الترتيب","#table"],["الإصابات","#injuries"],["المباريات والنتائج","#matches"],
+ ["التقويم","#calendar"],["مركز البيانات","#data"],["التشكيلة بصناعتك","#builder"],["الاختبارات","#quizpro"],
+ ["الأرشيف","#archive"],["تاريخ الملكي","#history"],["الأهداف","#goals"],["الفريق","#squad"],["اللاعبون","#players"],
+ ["الانتقالات","#transfers"],["الميديا","#media"],["عن VLADREX","#about"]];
+function taskNavigate(raw){
+ var q=norm(raw);
+ for(var i=0;i<SECTIONS.length;i++){
+  if(q.indexOf(norm(SECTIONS[i][0]))>-1||has(q,["ودني","خذني","افتح","روح","انتقل","وديني"])){
+   if(q.indexOf(norm(SECTIONS[i][0]))>-1){
+    (function(sec){bot("أبشر، أوديك لقسم «"+sec[0]+"» على طول 👑",
+      [["روح للقسم",function(){go(sec[1])}]])}) (SECTIONS[i]);return true}}}
+ if(has(q,["ودني","خذني","افتح","روح","انتقل","وديني","اقسام","الأقسام"])){
+  bot("وين تبي أوديك؟ اختر قسمًا وأنا أنقّلك له على طول 👑",
+   SECTIONS.slice(0,8).map(function(sec){return[sec[0],function(){go(sec[1])},1]}));return true}
+ return false;
+}
+/* ---- دردشة عامة محلية ---- */
+var JOKES=["ليه الكمبيوتر ما يحب الشمس؟ لأنه يخاف من الفيروسات… أقصد النوافذ المفتوحة 😄",
+ "وش قال الجدار للجدار الثاني؟ نتقابل عند الزاوية 😄",
+ "ليه السمكة ما تحب الكمبيوتر؟ تخاف تعلق بالشبكة 😄",
+ "وش أسرع شي بالدنيا؟ فكرة تجيك وقت النوم وتنساها الصباح 😄"];
+var TRANS={"هدف":"goal","مباراة":"match","فريق":"team","لاعب":"player","بطولة":"championship","فوز":"win",
+ "خسارة":"loss","تعادل":"draw","حارس":"goalkeeper","مدافع":"defender","مهاجم":"striker","مدرب":"coach",
+ "ملعب":"stadium","جمهور":"fans","كأس":"cup","دوري":"league","شكرا":"thank you","سلام":"peace / hello",
+ "صباح الخير":"good morning","مساء الخير":"good evening","كيف حالك":"how are you","حب":"love","كتاب":"book",
+ "مدرسة":"school","دراسة":"study","نجاح":"success","وقت":"time","يوم":"day","ليل":"night","ماء":"water","قهوة":"coffee"};
+var KNOW=[["عاصمة السعودية","عاصمة السعودية الرياض 🇸🇦"],["عاصمة اسبانيا","عاصمة إسبانيا مدريد، مدينة الملكي 🤍"],
+ ["اكبر كوكب","أكبر كوكب بالمجموعة الشمسية المشتري."],["اقرب كوكب للشمس","أقرب كوكب للشمس عطارد."],
+ ["سرعة الضوء","سرعة الضوء تقريبًا 300 ألف كيلومتر بالثانية."],
+ ["كم عدد ايام السنة","السنة 365 يومًا، والكبيسة 366."],
+ ["من اخترع","ما عندي معلومة أكيدة بمعرفتي المدمجة عن هالمخترع، وما أخترع لك جواب."],
+ ["لون السماء","السماء زرقاء لأن الهواء يشتت ضوء الشمس الأزرق أكثر من غيره."]];
+function general(raw,q){
+ if(has(q,["كم الساعه","وش الوقت","الوقت الحين","الساعه كم"])){
+  var t;try{t=new Date().toLocaleTimeString("ar-SA-u-nu-latn",{hour:"numeric",minute:"2-digit"})}catch(e){t=new Date().toLocaleTimeString()}
+  bot("الساعة عندك الحين "+t+" ⏰");return true}
+ if(has(q,["وش اليوم","تاريخ اليوم","كم التاريخ","اليوم كم"])){
+  var d;try{d=new Date().toLocaleDateString("ar-SA-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){d=new Date().toDateString()}
+  bot("اليوم "+d+" 📅");return true}
+ var math=raw.replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)})
+   .match(/(-?\d+(?:\.\d+)?)\s*([+\-*/x×÷])\s*(-?\d+(?:\.\d+)?)/);
+ if(math&&(has(q,["كم","احسب","حساب","يساوي"])||/^\s*-?\d/.test(raw))){
+  var a=parseFloat(math[1]),b=parseFloat(math[3]),op=math[2],r=null;
+  if(op==="+")r=a+b;else if(op==="-")r=a-b;else if(op==="*"||op==="x"||op==="×")r=a*b;
+  else if((op==="/"||op==="÷")&&b!==0)r=a/b;
+  if(r!==null){bot("الحساب: "+a+" "+op+" "+b+" = "+(Math.round(r*10000)/10000)+" 🧮");return true}
+  bot("القسمة على صفر ما تنفع رياضيًا 🧮 جرّب رقمًا ثاني.");return true}
+ if(has(q,["نسبه","نسبة"])&&math){bot("اكتبها لي بصيغة مثل: كم 20% من 150؟ وأحسبها لك 🧮");return true}
+ var pct=raw.match(/(\d+(?:\.\d+)?)\s*%\s*من\s*(\d+(?:\.\d+)?)/);
+ if(pct){bot(pct[1]+"% من "+pct[2]+" = "+(Math.round(pct[1]/100*pct[2]*100)/100)+" 🧮");return true}
+ if(has(q,["ترجم","معنى كلمه","معنى كلمة","بالانجليزي","بالإنجليزي"])){
+  for(var k in TRANS){if(q.indexOf(norm(k))>-1){bot("«"+k+"» بالإنجليزي: "+TRANS[k]+" 🌍");return true}}
+  bot("عندي ترجمة كلمات شائعة مثل: هدف، مباراة، فريق، بطولة، شكرًا، صباح الخير. اكتب الكلمة وأترجمها لك 🌍");return true}
+ if(has(q,["نکته","نكته","نكتة","ضحكني","قول شي يضحك"])){
+  bot(JOKES[Math.floor(Math.random()*JOKES.length)]);return true}
+ if(has(q,["ادرس","مذاكره","مذاكرة","اختبار","اختبارات","دراسه","دراسة","نصائح دراسه"])){
+  bot("نصائح مذاكرة تنفع صدق 📚: ذاكر بجلسات قصيرة 25 دقيقة وراحة 5، ابدأ بالأصعب وأنت مصحصح، حل أسئلة بدل القراءة بس، وعلّم غيرك أو اشرح بصوتك. ونم زين قبل الاختبار، النوم يثبّت المعلومة.");return true}
+ if(has(q,["تعبان","زهقان","طفشان","ملل","ضايق"])){
+  bot("سلامتك يا وحش 🤍 خذ نفسًا عميقًا، اشرب موية، وغيّر جوك شوي. تبيني أوديك لتجربة الأساطير أو أقول لك نكتة خفيفة؟",
+   [["تجربة الأساطير",function(){go("#legends")}],["نكتة",function(){bot(JOKES[Math.floor(Math.random()*JOKES.length)])},1]]);return true}
+ if(has(q,["وش تقدر تسوي","وش تسوي","مهامك","قدراتك","ساعدني","وش عندك"])){
+  bot("أقدر أنفّذ لك مهام داخل الموقع فعليًا 👑: أبحث بالأخبار والأقسام، أنقّلك لأي قسم، أضيف مباراة خيتافي لتقويمك، أجهّز تثبيت الموقع، أفتح مركز الإشعارات، أنسخ الرابط أو عدّاد رونالدو، وأشارك الموقع. وأدردش معك بعد: وقت وتاريخ وحسابات وترجمة كلمات ونصائح دراسة ونكت خفيفة. اطلبني بصوتك أو كتابة.",
+   [["أضف خيتافي للتقويم",taskCalendar],["ثبّت الموقع",taskInstall,1],
+    ["افتح الإشعارات",taskNotify,1],["شارك الموقع",taskShare,1]]);return true}
+ for(var i=0;i<KNOW.length;i++){if(q.indexOf(norm(KNOW[i][0]))>-1){bot(KNOW[i][1]);return true}}
+ return false;
+}
+function handle(raw){
+ var q=norm(raw);
+ if(has(q,["تقويم","ذكرني بالمباراه","ضيف المباراه","اضف المباراه","أضف المباراة"])){taskCalendar();return true}
+ if(has(q,["ثبت الموقع","تثبيت الموقع","ثبت التطبيق","نزل التطبيق","حمل التطبيق"])){taskInstall();return true}
+ if(has(q,["افتح الاشعارات","مركز الاشعارات","فعل الاشعارات","شغل الاشعارات"])){taskNotify();return true}
+ if(has(q,["انسخ الرابط","انسخ رابط","عطني الرابط"])){taskCopyLink();return true}
+ if(has(q,["انسخ العداد","انسخ عدّاد","انسخ عدد اهداف"])){taskCopyCounter();return true}
+ if(has(q,["شارك الموقع","شارك الرابط","مشاركه الموقع","مشاركة الموقع"])){taskShare();return true}
+ if(has(q,["ابحث","دور لي","فتش"])){return taskSearch(raw)}
+ if(taskNavigate(raw))return true;
+ if(general(raw,q))return true;
+ return false;
+}
+/* اعتراض الإرسال قبل المعالج الأصلي: مهام ودردشة عامة عندنا، والباقي للأصلي */
+form.addEventListener("submit",function(e){
+ var text=(input.value||"").trim();if(!text)return;
+ var q=norm(text);
+ var mine=has(q,["تقويم","ثبت الموقع","تثبيت الموقع","ثبت التطبيق","نزل التطبيق","افتح الاشعارات","مركز الاشعارات",
+  "فعل الاشعارات","انسخ الرابط","انسخ رابط","عطني الرابط","انسخ العداد","شارك الموقع","شارك الرابط","ابحث","دور لي",
+  "ودني","خذني","وديني","كم الساعه","وش الوقت","وش اليوم","تاريخ اليوم","ترجم","نكته","ضحكني","مذاكره","نصائح دراسه",
+  "وش تقدر تسوي","مهامك","تعبان","طفشان","عاصمة","اكبر كوكب","سرعة الضوء"])||
+  /(-?\d+)\s*([+\-*/x×÷])\s*(-?\d+)/.test(text)||/(\d+)\s*%\s*من\s*(\d+)/.test(text);
+ if(!mine)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ bubble(text,"me");input.value="";
+ setTimeout(function(){handle(text)},160);
+},true);
+/* أسئلة جاهزة للمهام */
+if(chips){
+ [["📅 أضف خيتافي للتقويم",taskCalendar],["📲 ثبّت الموقع",taskInstall],
+  ["🔔 افتح الإشعارات",taskNotify],["🔗 انسخ الرابط",taskCopyLink],
+  ["📤 شارك الموقع",taskShare],["🧮 كم 992 + 8؟",function(){bot("992 + 8 = 1000 🐐 ذي ألفية رونالدو، باقي له 8 أهداف بس!")}],
+  ["😄 قول نكتة",function(){bot(JOKES[Math.floor(Math.random()*JOKES.length)])}]
+ ].forEach(function(t){var b=document.createElement("button");b.type="button";
+   b.className="vxai-chip-task";b.textContent=t[0];
+   b.addEventListener("click",function(){bubble(t[0],"me");setTimeout(t[1],160)});
+   chips.appendChild(b)});
+}
+
+/* إرسال صور وفيديوهات للمساعد: عرض وتحليل محلي على جهاز الزائر، بلا رفع لأي خادم */
+var attach=document.createElement("button");attach.id="vxaiAttach";attach.type="button";
+attach.textContent="📎";attach.title="أرسل صورة أو فيديو";attach.setAttribute("aria-label","أرسل صورة أو فيديو للمساعد");
+attach.style.cssText="flex:0 0 auto;width:54px;height:54px;min-height:54px;border-radius:50%;border:2px solid #d4af37;background:#0a1742;color:#f3d97b;font-size:21px;cursor:pointer";
+var fileIn=document.createElement("input");fileIn.type="file";fileIn.accept="image/*,video/*";fileIn.hidden=true;
+form.insertBefore(attach,form.firstChild);form.appendChild(fileIn);
+attach.addEventListener("click",function(){fileIn.click()});
+function fmtSize(n){return n>1048576?(Math.round(n/104857.6)/10)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function mediaBubble(kind,url,name){
+ var d=document.createElement("div");d.className="vxai-msg vxai-me";
+ d.setAttribute("data-text","أرسلت "+(kind==="image"?"صورة":"فيديو")+": "+name);
+ var el=document.createElement(kind==="image"?"img":"video");
+ el.src=url;el.style.cssText="display:block;max-width:100%;max-height:320px;border-radius:14px";
+ if(kind==="video"){el.controls=true;el.playsInline=true;el.preload="metadata"}
+ el.alt=name;d.appendChild(el);
+ var cap=document.createElement("div");cap.textContent=name;cap.style.cssText="font-size:12px;margin-top:6px;word-break:break-all";
+ d.appendChild(cap);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+}
+fileIn.addEventListener("change",function(){
+ var f=fileIn.files&&fileIn.files[0];fileIn.value="";if(!f)return;
+ var isImg=/^image\//.test(f.type),isVid=/^video\//.test(f.type);
+ if(!isImg&&!isVid){bot("هذا النوع ما أقدر أعرضه هنا. أرسل صورة أو فيديو من جهازك 📎");return}
+ var url=URL.createObjectURL(f);
+ mediaBubble(isImg?"image":"video",url,f.name);
+ if(isImg){
+  var img=new Image();
+  img.onload=function(){bot("وصلتني صورتك 📷 "+f.name+" — أبعادها "+img.naturalWidth+"×"+img.naturalHeight+" بكسل، وحجمها "+fmtSize(f.size)+"، ونوعها "+(f.type||"صورة")+". عرضتها لك بالمحادثة وحلّلتها محليًا على جهازك بلا رفع لأي خادم. بصراحة ما أفهم محتوى الصورة فهمًا كاملًا مثل الإنسان، بس أقدر أوديك لأقرب قسم أو أبحث لك بالموقع عن أي شي تكتبه لي.",
+   [["ابحث بالموقع",function(){input.focus();input.placeholder="اكتب وش تبي أبحث عنه…"}],
+    ["آخر الأخبار",function(){go("#news")},1]])};
+  img.onerror=function(){bot("وصلني الملف بس متصفحك ما قدر يقرأ أبعاد الصورة. حجمها "+fmtSize(f.size)+".")};
+  img.src=url;
+ }else{
+  var v=document.createElement("video");v.preload="metadata";v.muted=true;v.playsInline=true;v.src=url;
+  v.onloadedmetadata=function(){
+   var dur=isFinite(v.duration)?Math.round(v.duration):0;
+   var mm=Math.floor(dur/60),ss=("0"+(dur%60)).slice(-2);
+   function report(frameUrl){
+    var d=bot("وصلني فيديوك 🎬 "+f.name+" — مدته "+mm+":"+ss+"، وأبعاده "+v.videoWidth+"×"+v.videoHeight+"، وحجمه "+fmtSize(f.size)+". شغّله من المحادثة، وحلّلته محليًا على جهازك بلا رفع لأي خادم. بصراحة ما أفهم محتوى الفيديو فهمًا كاملًا، بس أقدر أبحث لك بالموقع أو أنقّلك لأي قسم.");
+    if(frameUrl){var im=document.createElement("img");im.src=frameUrl;im.alt="إطار من الفيديو";
+     im.style.cssText="display:block;max-width:100%;border-radius:14px;margin-top:9px";d.appendChild(im);
+     var c=document.createElement("div");c.textContent="إطار من بداية الفيديو 👆";c.style.cssText="font-size:12px;margin-top:5px";d.appendChild(c);
+     msgs.scrollTop=msgs.scrollHeight}
+   }
+   try{v.currentTime=Math.min(0.5,Math.max(0,(v.duration||1)-0.1));
+    v.onseeked=function(){try{var cv=document.createElement("canvas");
+      cv.width=v.videoWidth||320;cv.height=v.videoHeight||180;
+      cv.getContext("2d").drawImage(v,0,0,cv.width,cv.height);
+      report(cv.toDataURL("image/jpeg",0.82))}catch(e){report(null)}};
+    setTimeout(function(){if(!v.onseeked)return},3000);
+   }catch(e){report(null)}
+  };
+  v.onerror=function(){bot("وصلني الملف بس متصفحك ما قدر يقرأ بيانات الفيديو. حجمه "+fmtSize(f.size)+"، وتقدر تشغّله من المحادثة إن دعمه جهازك.")};
+ }
+});
+if(chips){var mb=document.createElement("button");mb.type="button";mb.className="vxai-chip-task";
+ mb.textContent="📎 أرسل صورة أو فيديو";
+ mb.addEventListener("click",function(){fileIn.click()});chips.appendChild(mb)}
+/* ترحيب بالمهام مرة بالجلسة */
+try{if(!sessionStorage.getItem("vxaiTasksWelcomed")){
+ sessionStorage.setItem("vxaiTasksWelcomed","1");
+ setTimeout(function(){if(panel.classList.contains("open"))
+  bot("وصرت أنفّذ مهام بعد 👑 اطلبني: «أضف خيتافي للتقويم»، «ثبّت الموقع»، «افتح الإشعارات»، «انسخ الرابط»، «شارك الموقع»، أو «ابحث لي عن كورتوا» — وأدردش معك بأمور ثانية بعد، صوتًا وكتابة.",
+   [["أضف خيتافي للتقويم",taskCalendar],["وش تقدر تسوي؟",function(){handle("وش تقدر تسوي")},1]]);
+ },900)}}catch(e){}
+})();
+</script>
 </body>
 </html>

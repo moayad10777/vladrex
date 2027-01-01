@@ -7242,5 +7242,60 @@ var sb=$("lgSound");if(sb)sb.addEventListener("click",function(){try{
   o.connect(gn);gn.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.6)});}catch(e){}});
 })();
 </script>
+<script>
+/* VLADREX ORIGINALS — invented here, not copied: Royal Stamp, Bernabeu Memory, 993 Celebration Preview */
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var grid=document.querySelector("#legends .lg-grid"),sec=$("legends");
+if(!grid||!sec)return;
+function tile(id,title,desc){var b=document.createElement("button");b.className="lg-tile";b.setAttribute("data-lg",id);
+ b.innerHTML="<b>"+title+"</b><span>"+desc+"</span>";
+ b.addEventListener("click",function(){document.querySelectorAll("#legends .lg-panel").forEach(function(p){p.classList.remove("on")});
+  var p=$("lg-"+id);if(p){p.classList.add("on");p.scrollIntoView({behavior:"smooth",block:"nearest"})}});
+ grid.appendChild(b)}
+function panel(id,html){var d=document.createElement("div");d.className="lg-panel";d.id="lg-"+id;d.innerHTML=html;sec.appendChild(d);return d}
+tile("stamp","👑 ختم الملكي","اختراع VLADREX: اختم كل خبر تقرأه بختم ذهبي، واجمع أختامًا تفتح لك محطات الأساطير.");
+tile("memory","🏟️ ذاكرة البرنابيو","امشِ بنفسك على خط ليالي الملكي الأخيرة، ليلة ليلة، لين ليلة خيتافي الجاية.");
+tile("celebrate","🎆 معاينة احتفال 993","جرّب احتفال VLADREX الذهبي الجاهز للحظة هدف رونالدو الجاي — معاينة بس، الهدف الحقيقي له احتفاله.");
+var sp=panel("stamp","<h3 style='color:#f3d97b'>👑 ختم الملكي</h3><p style='color:#dbe6ff;line-height:2'>كل بطاقة خبر بالموقع صار فيها زر «اختمه 👑». اختم اللي تقرأه، وكل 5 أختام تفتح محطة: 5 محطة البرنابيو، 10 محطة الألفية، 20 محطة الأسطورة. أختامك تنحفظ على جهازك بس.</p><p id='lgStampMeta' style='font-size:20px'></p><p><a class='lg-btn' style='display:inline-block;text-decoration:none' href='#news'>روح للأخبار واختم</a></p>");
+function stamps(){try{return JSON.parse(ls("vx-lg-stamps")||"[]")}catch(e){return[]}}
+function stampMeta(){var n=stamps().length,el=$("lgStampMeta");if(!el)return;
+ var station=n>=20?"محطة الأسطورة 👑":n>=10?"محطة الألفية 🐐":n>=5?"محطة البرنابيو 🏟️":"لسا ما فتحت أول محطة — باقي "+(5-n)+" أختام";
+ el.innerHTML="أختامك: <b style='color:#f3d97b'>"+n+" 👑</b> · "+station}
+stampMeta();
+document.querySelectorAll("#newsGrid .news-card").forEach(function(c,i){
+ if(c.querySelector(".lg-stamp-btn"))return;var h=c.querySelector("h3");if(!h)return;
+ var key=h.textContent.trim().slice(0,80),b=document.createElement("button");b.type="button";b.className="lg-stamp-btn";
+ b.style.cssText="background:transparent;border:1px solid #d4af37;color:#8a6d1a;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-weight:800;margin-top:8px";
+ function paint(){b.textContent=stamps().indexOf(key)>-1?"مختوم 👑":"اختمه 👑"}
+ paint();b.addEventListener("click",function(){var a=stamps();if(a.indexOf(key)===-1){a.push(key);ls("vx-lg-stamps",JSON.stringify(a))}paint();stampMeta()});
+ c.appendChild(b)});
+var nights=[
+["13 ديسمبر","خماسية أوساسونا 5-0","غولر بتقييم 10 كامل، ومورينيو وصل فوزه رقم 100 بالليغا."],
+["16 ديسمبر","ثنائية رونالدو ضد الفيحاء","هدفا 990 و991، ورجل المباراة بتقييم 9.3."],
+["17 ديسمبر","ليلة الكأس ضد أفيلا","فوز 3-1 وتأهل لثمن النهائي ضد يوروبا."],
+["20 ديسمبر","ثلاثية ريازور","ديبورتيفو 0-3 مدريد: مبابي ثنائية وبيلينغهام، والملكي ثانيًا بـ43 نقطة."],
+["23 ديسمبر","992 وبطل السوبر","جزائية رونالدو بنهائي السوبر ضد الأهلي رفعت عدّاده لـ992."],
+["28 ديسمبر","ليلة غلوب سوكر","مبابي أفضل لاعب ومهاجم بالعالم، ورونالدو جائزة «الأعظم» بـ992 بلورة."],
+["الأحد 3 يناير","الليلة الجاية: خيتافي","6:15 مساءً بالبرنابيو. لونين متوقع، والتشكيلة المتوقعة جاهزة — كن جزءًا من الذاكرة."]];
+var mp=panel("memory","<h3 style='color:#f3d97b'>🏟️ ذاكرة البرنابيو — امشِ على الليالي</h3><div class='lg-steps' id='lgNights'></div><p id='lgNightText' style='line-height:2;color:#dbe6ff'>اضغط أي ليلة لتعيشها.</p>");
+var nw=$("lgNights");
+nights.forEach(function(n){var b=document.createElement("button");b.className="lg-step";b.innerHTML="<b style='font-size:16px'>"+n[0]+"</b>"+n[1];
+ b.addEventListener("click",function(){nw.querySelectorAll(".lg-step").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  $("lgNightText").innerHTML="<b style='color:#f3d97b'>"+n[1]+"</b> — "+n[2]});nw.appendChild(b)});
+panel("celebrate","<h3 style='color:#f3d97b'>🎆 معاينة احتفال الهدف 993</h3><p style='color:#dbe6ff;line-height:2'>هذا احتفال VLADREX الذهبي المجهّز للحظة هدف رونالدو الجاي. جرّبه الحين كمعاينة — ولما يجي الهدف الحقيقي، الاحتفال بيكون على الموقع كله.</p><button class='lg-btn' id='lgBoom'>شغّل المعاينة 🎆</button><div id='lgBoomOut' style='position:relative;height:10px'></div>");
+var boom=$("lgBoom");
+if(boom)boom.addEventListener("click",function(){var out=$("lgBoomOut");out.innerHTML="";
+ var msg=document.createElement("div");msg.textContent="993 🐐 باقي 7 عن الألفية";
+ msg.style.cssText="text-align:center;font-size:clamp(28px,7vw,54px);font-weight:900;color:#f3d97b;padding:18px 0";
+ out.appendChild(msg);
+ for(var i=0;i<60;i++){var s=document.createElement("span");var sz=5+Math.random()*8;
+  s.style.cssText="position:absolute;top:0;left:"+(Math.random()*100)+"%;width:"+sz+"px;height:"+sz+"px;border-radius:50%;background:"+(Math.random()>.5?"#d4af37":"#ffffff")+";transition:all 1.6s ease-out;opacity:1";
+  out.appendChild(s);(function(el){requestAnimationFrame(function(){el.style.transform="translateY("+(120+Math.random()*220)+"px)";el.style.opacity="0"})})(s)}
+ setTimeout(function(){out.innerHTML=""},2200)});
+})();
+</script>
 </body>
 </html>

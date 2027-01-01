@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-fix2353" />
+<meta name="vladrex-version" content="2027-01-01-back2355" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-fix2353"></head>
+</style><meta name="vx-version" content="2027-01-01-back2355"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -7002,7 +7002,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=ai2335-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=back2355-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -7010,7 +7010,7 @@ sections.forEach(function(s,i){
     }
     navigator.serviceWorker.addEventListener("controllerchange",function(){
       if(vxReloaded)return;
-      try{if(sessionStorage.getItem("vxReloadedFor")==="ai2335")return;sessionStorage.setItem("vxReloadedFor","ai2335")}catch(e){}
+      try{if(sessionStorage.getItem("vxReloadedFor")==="back2355")return;sessionStorage.setItem("vxReloadedFor","back2355")}catch(e){}
       vxReloaded=true;location.reload();
     });
     navigator.serviceWorker.addEventListener("message",function(ev){
@@ -11949,7 +11949,8 @@ window.__vxPersona={thinking:thinking,happy:happy,idle:idle};
 </script>
 <style id="vx-ai-identity2348-style">
 /* مالك أخير للترتيب: لا تداخل نصوص أبدًا بصفحة المساعد */
-#vxaiPanel{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#vxaiPanel.open{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#vxaiPanel:not(.open){display:none!important;visibility:hidden!important;pointer-events:none!important}
 #vxaiPanel .vxai-head,#vxaiPanel .vxai-hero,#vxaiPanel .vxai-chips,#vxaiPanel .vxai-quick,#vxaiPanel #vxaiForm{flex:0 0 auto!important;position:static!important}
 #vxaiMsgs{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;display:flex!important;flex-direction:column!important;gap:12px!important}
 #vxaiMsgs>*{flex:0 0 auto!important;position:static!important;transform:none!important}
@@ -12382,6 +12383,60 @@ if(window.MutationObserver){
  if(status)new MutationObserver(apply).observe(status,{childList:true,characterData:true,subtree:true});
 }
 window.__vxFix2353={apply:apply,desired:desired};
+})();
+</script>
+<style id="vx-ai-back2355-style">
+/* مالك أخير لزر الرجوع: اللوحة مخفية تمامًا ما لم تحمل open */
+#vxaiPanel:not(.open){display:none!important;visibility:hidden!important;pointer-events:none!important}
+#vxaiPanel.open{display:flex!important;visibility:visible!important;pointer-events:auto!important}
+#vxaiPanel .vxai-head{position:relative!important;z-index:20!important;pointer-events:auto!important}
+#vxaiPanel #vxaiClose{position:relative!important;z-index:21!important;pointer-events:auto!important;touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important}
+</style>
+<script id="vx-ai-back2355-js">
+(function(){"use strict";
+/* رجوع فوري مضمون: التقاط الضغط قبل أي طبقة قديمة، بكل المتصفحات */
+var panel=document.getElementById("vxaiPanel"),
+    closeBtn=document.getElementById("vxaiClose"),
+    fab=document.getElementById("vxaiFab");
+if(!panel||!closeBtn)return;
+function isCloseTarget(node){
+ while(node&&node!==document){
+  if(node===closeBtn||node.id==="vxaiClose")return true;
+  node=node.parentNode;
+ }
+ return false;
+}
+function closeNow(e){
+ if(e){if(e.preventDefault)e.preventDefault();
+  if(e.stopPropagation)e.stopPropagation();
+  if(e.stopImmediatePropagation)e.stopImmediatePropagation();}
+ panel.className=(" "+panel.className+" ").replace(/\sopen\s/g," ").replace(/^\s+|\s+$/g,"");
+ panel.setAttribute("aria-hidden","true");
+ panel.style.display="none";
+ panel.style.visibility="hidden";
+ panel.style.pointerEvents="none";
+ if(fab)fab.setAttribute("aria-expanded","false");
+ try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(err){}
+ try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(err){}
+ return false;
+}
+function onPress(e){if(isCloseTarget(e.target))return closeNow(e)}
+document.addEventListener("click",onPress,true);
+document.addEventListener("touchend",onPress,true);
+closeBtn.onclick=closeNow;
+document.addEventListener("keydown",function(e){
+ if((e.key==="Escape"||e.keyCode===27)&&(" "+panel.className+" ").indexOf(" open ")>-1)closeNow(e);
+},true);
+/* عند إعادة الفتح نظّف الإخفاء المباشر حتى تظهر اللوحة طبيعيًا */
+if(window.MutationObserver){
+ new MutationObserver(function(){
+  if((" "+panel.className+" ").indexOf(" open ")>-1){
+   panel.style.display="";panel.style.visibility="";panel.style.pointerEvents="";
+   panel.setAttribute("aria-hidden","false");
+  }
+ }).observe(panel,{attributes:true,attributeFilter:["class"]});
+}
+window.__vxBack2355={close:closeNow};
 })();
 </script>
 </body>

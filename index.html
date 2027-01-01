@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-ai2308" />
+<meta name="vladrex-version" content="2027-01-01-ai2314" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-ai2308"></head>
+</style><meta name="vx-version" content="2027-01-01-ai2314"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -10334,5 +10334,683 @@ if(chips){[["📰 ملخص الأخبار",summary],["🔊 اقرأ الأخبا
   chips.appendChild(b)})}
 })();
 </script>
-<style>/* عاجل ثابتة بلا وميض */.breaking .tag-b{animation:none!important;opacity:1!important;transform:none!important}</style></body>
+<style>/* عاجل ثابتة بلا وميض */.breaking .tag-b{animation:none!important;opacity:1!important;transform:none!important}</style><script id="vxai-plus-script">
+(function(){"use strict";
+var msgs=document.getElementById("vxaiMsgs"),form=document.getElementById("vxaiForm"),input=document.getElementById("vxaiIn"),chips=document.getElementById("vxaiChips");
+if(!msgs||!form||!input)return;
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ").replace(/\s+/g," ").trim()}
+function has(q,ws){return ws.some(function(w){return q.indexOf(norm(w))>-1})}
+function save(){try{var a=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){a.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});localStorage.setItem("vxaiChat",JSON.stringify(a.slice(-40)))}catch(e){}}
+function bubble(text,who,tasks){var d=document.createElement("div");d.className="vxai-msg "+(who==="me"?"vxai-me":"vxai-bot");d.setAttribute("data-text",text);d.textContent=text;
+ if(tasks&&tasks.length){var r=document.createElement("div");r.className="vxai-taskrow";tasks.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];if(t[2])b.className="ghost";b.addEventListener("click",function(){t[1]()});r.appendChild(b)});d.appendChild(r)}
+ msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;save();return d}
+function bot(t,tasks){return bubble(t,"bot",tasks)}
+function speak(t){if(!("speechSynthesis" in window)){bot("جهازك ما يدعم القراءة الصوتية، والنص قدامك كتابة 🔊");return}
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,""));u.lang="ar-SA";u.rate=.95;
+ var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^ar/.test(x.lang)})[0];if(v)u.voice=v;setTimeout(function(){speechSynthesis.speak(u)},80)}catch(e){bot("ما اشتغل النطق بمتصفحك، جرّب كروم أو اقرأ النص كتابة.")}}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){bot("اننسخ ✅ الصقه وين ما تبي.")},function(){bot("ما قدرت أنسخ تلقائيًا، حدّد النص وانسخه يدويًا.")});
+ var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");bot("اننسخ ✅")}catch(e){bot("حدّد النص وانسخه يدويًا.")}ta.remove()}
+function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},900)}
+function beep(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.12;o.connect(g);g.connect(c.destination);o.start();setTimeout(function(){o.stop();c.close()},650)}catch(e){}}
+function mediaBubble(kind,src,label){var d=bubble(label,"bot");var el=document.createElement(kind);el.src=src;el.style.cssText="display:block;max-width:100%;border-radius:14px;margin-top:8px";if(kind!=="img")el.controls=true;d.appendChild(el);msgs.scrollTop=msgs.scrollHeight;return d}
+/* أزرار كاميرا وتسجيل بالمحادثة */
+var camBtn=document.createElement("button");camBtn.type="button";camBtn.className="vxai-mic";camBtn.textContent="📷";camBtn.title="صوّر بالكاميرا وأرسل للمساعد";camBtn.setAttribute("aria-label",camBtn.title);
+var recBtn=document.createElement("button");recBtn.type="button";recBtn.className="vxai-mic";recBtn.textContent="⏺️";recBtn.title="سجّل صوتك وأرسله للمساعد";recBtn.setAttribute("aria-label",recBtn.title);
+form.insertBefore(recBtn,form.firstChild);form.insertBefore(camBtn,form.firstChild);
+var camFile=document.createElement("input");camFile.type="file";camFile.accept="image/*";camFile.setAttribute("capture","environment");camFile.style.display="none";document.body.appendChild(camFile);
+camFile.addEventListener("change",function(){var f=camFile.files&&camFile.files[0];if(f){mediaBubble("img",URL.createObjectURL(f),"وصلتني صورتك 📷 على جهازك بس، ما انرفعت لأي خادم.");bot("تبي أحوّلها أسود وأبيض أو ذهبي؟ اكتب: حوّل الصورة ذهبي",[["🖤 أسود وأبيض",function(){editImage(f,"bw")}],["👑 ذهبي",function(){editImage(f,"gold")}],["🔎 استخراج النص",function(){ocrImage(f)}]])}camFile.value=""});
+function openCamera(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){bot("متصفحك ما يدعم الكاميرا المباشرة، أفتح لك اختيار صورة من الكاميرا أو المعرض.");camFile.click();return}
+ navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false}).then(function(stream){
+  var d=bubble("الكاميرا شغالة 📷 وجّهها واضغط «التقط» — الصورة تبقى على جهازك.","bot");
+  var v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.srcObject=stream;v.style.cssText="display:block;width:100%;border-radius:14px;margin-top:8px";d.appendChild(v);
+  var row=document.createElement("div");row.className="vxai-taskrow";
+  var shot=document.createElement("button");shot.type="button";shot.textContent="📸 التقط وأرسل";
+  var stop=document.createElement("button");stop.type="button";stop.className="ghost";stop.textContent="إغلاق الكاميرا";
+  function end(){stream.getTracks().forEach(function(t){t.stop()});v.remove();row.remove()}
+  shot.addEventListener("click",function(){var c=document.createElement("canvas");c.width=v.videoWidth||720;c.height=v.videoHeight||540;c.getContext("2d").drawImage(v,0,0,c.width,c.height);end();
+   c.toBlob(function(b){if(!b)return;mediaBubble("img",URL.createObjectURL(b),"التقطتها وأرسلتها لي 📸 على جهازك بس.");
+    bot("تبي تعديل عليها؟",[["🖤 أسود وأبيض",function(){editImage(b,"bw")}],["👑 ذهبي",function(){editImage(b,"gold")}],["🔎 استخراج النص",function(){ocrImage(b)}],["⬇️ تنزيل الصورة",function(){download("vladrex-photo.png",b)},1]])}, "image/png")});
+  stop.addEventListener("click",end);row.appendChild(shot);row.appendChild(stop);d.appendChild(row);msgs.scrollTop=msgs.scrollHeight;
+ }).catch(function(){bot("ما قدرت أفتح الكاميرا — يمكن الإذن مرفوض. أفتح لك اختيار صورة بدلها.");camFile.click()})}
+camBtn.addEventListener("click",openCamera);
+/* تسجيل صوتي + تحويل كلام */
+var recorder=null,recChunks=[],recStream=null,recog=null,transcript="";
+function stopRec(){if(recorder&&recorder.state!=="inactive")recorder.stop();if(recog){try{recog.stop()}catch(e){}}}
+recBtn.addEventListener("click",function(){
+ if(recorder&&recorder.state==="recording"){stopRec();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){bot("متصفحك ما يدعم التسجيل الصوتي هنا. جرّب كروم، أو اكتب لي.");return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){recStream=stream;recChunks=[];transcript="";
+  recorder=new MediaRecorder(stream);recorder.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data)};
+  recorder.onstop=function(){stream.getTracks().forEach(function(t){t.stop()});recBtn.textContent="⏺️";
+   var blob=new Blob(recChunks,{type:recorder.mimeType||"audio/webm"});mediaBubble("audio",URL.createObjectURL(blob),"وصلني تسجيلك الصوتي 🎙️ على جهازك بس.");
+   if(transcript){bot("حوّلت كلامك لنص: «"+transcript+"»",[["▶️ نفّذ كلامي",function(){input.value=transcript;form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))}]])}
+   else bot("التسجيل وصل، بس تحويل الكلام لنص ما اشتغل بمتصفحك — اكتب لي طلبك وأنا أنفذه.")};
+  recorder.start();recBtn.textContent="⏹️";bot("أسجّل الحين 🎙️ تكلم، واضغط ⏹️ إذا خلصت.");
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){try{recog=new SR();recog.lang="ar-SA";recog.interimResults=false;recog.onresult=function(e){transcript=e.results[0][0].transcript};recog.start()}catch(e){}}
+ }).catch(function(){bot("ما قدرت أفتح الميكروفون — يمكن الإذن مرفوض. اكتب لي وأنا أرد.")})});
+/* تعديل صورة وOCR */
+var imgFile=document.createElement("input");imgFile.type="file";imgFile.accept="image/*";imgFile.style.display="none";document.body.appendChild(imgFile);
+var imgMode="gold";
+imgFile.addEventListener("change",function(){var f=imgFile.files&&imgFile.files[0];if(f){if(imgMode==="ocr")ocrImage(f);else editImage(f,imgMode)}imgFile.value=""});
+function pickImage(mode){imgMode=mode;bot(mode==="ocr"?"اختر صورة أستخرج نصها إن دعم متصفحك 🔎":"اختر صورة أحوّلها "+(mode==="bw"?"أسود وأبيض 🖤":"ذهبي 👑")+" على جهازك.");imgFile.click()}
+function editImage(file,mode){var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){var scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");
+  c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);var x=c.getContext("2d");
+  x.filter=mode==="bw"?"grayscale(1) contrast(1.08)":"sepia(.85) saturate(2.2) hue-rotate(-12deg) contrast(1.05) brightness(1.05)";
+  x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  c.toBlob(function(b){if(!b)return;mediaBubble("img",URL.createObjectURL(b),(mode==="bw"?"صارت أسود وأبيض 🖤":"صارت ذهبية 👑")+" — على جهازك بس.");
+   bot("جاهزة للتنزيل.",[["⬇️ نزّل الصورة",function(){download(mode==="bw"?"vladrex-bw.png":"vladrex-gold.png",b)}]])},"image/png")};
+ img.onerror=function(){bot("ما قدرت أفتح الصورة، جرّب صورة ثانية.")};img.src=url}
+function ocrImage(file){
+ if(!("TextDetector" in window)){bot("متصفحك ما يدعم استخراج النص من الصور محليًا، وما أبي أخترع نصًا. جرّب كروم حديث، أو اكتب النص لي وأقرأه لك.");return}
+ createImageBitmap(file).then(function(bmp){return new TextDetector().detect(bmp)}).then(function(res){
+  var txt=(res||[]).map(function(r){return r.rawValue}).filter(Boolean).join("\n");
+  if(!txt){bot("ما لقيت نصًا واضحًا بالصورة.");return}
+  bot("النص المستخرج من الصورة 🔎\n"+txt,[["📋 انسخ النص",function(){copyText(txt)}],["🔊 اقرأ النص",function(){speak(txt)}]])})
+ .catch(function(){bot("ما اشتغل استخراج النص بمتصفحك هالمرة، جرّب صورة أوضح أو كروم حديث.")})}
+/* توقيع ذهبي */
+function signature(){var d=bubble("ارسم توقيعك بإصبعك أو اكتب اسمك وارسمه لك بخط ذهبي ✍️👑","bot");
+ var c=document.createElement("canvas");c.width=900;c.height=340;c.style.cssText="display:block;width:100%;background:#0a1742;border:2px solid #d4af37;border-radius:16px;margin-top:8px;touch-action:none";d.appendChild(c);
+ var x=c.getContext("2d");x.lineWidth=7;x.lineCap="round";x.strokeStyle="#f5d76e";x.shadowColor="#d4af37";x.shadowBlur=8;
+ var drawing=false,last=null;
+ function pos(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+ c.addEventListener("pointerdown",function(e){drawing=true;last=pos(e);c.setPointerCapture(e.pointerId)});
+ c.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p});
+ c.addEventListener("pointerup",function(){drawing=false});
+ var name=document.createElement("input");name.type="text";name.placeholder="اكتب اسمك هنا";name.style.cssText="width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1px solid #d4af37;background:#fff;color:#0a1742;font-size:17px";d.appendChild(name);
+ var row=document.createElement("div");row.className="vxai-taskrow";
+ [["✍️ ارسم اسمي ذهبي",function(){var n=name.value.trim();if(!n){bot("اكتب اسمك أولًا.");return}x.clearRect(0,0,c.width,c.height);
+   var grad=x.createLinearGradient(0,80,0,260);grad.addColorStop(0,"#fff3b0");grad.addColorStop(.5,"#d4af37");grad.addColorStop(1,"#9a7b1e");
+   x.fillStyle=grad;x.textAlign="center";x.font="italic bold 110px Georgia,serif";x.fillText(n,c.width/2,205);
+   x.font="28px sans-serif";x.fillText("VLADREX 👑",c.width/2,285)}],
+  ["🧹 امسح",function(){x.clearRect(0,0,c.width,c.height)},1],
+  ["⬇️ نزّل التوقيع",function(){c.toBlob(function(b){if(b)download("vladrex-signature.png",b)},"image/png")}]]
+ .forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];if(t[2])b.className="ghost";b.addEventListener("click",t[1]);row.appendChild(b)});
+ d.appendChild(row);msgs.scrollTop=msgs.scrollHeight}
+/* مؤقّتات ومنبّه مباراة */
+var timers=[];
+function startTimer(mins,label){mins=Math.max(1,Math.min(600,mins||25));var end=Date.now()+mins*60000;
+ var d=bubble("⏱️ "+label+": "+mins+" دقيقة — أبدأ الحين وأعلّمك بصوت إذا خلص والموقع مفتوح.","bot");
+ var left=document.createElement("b");left.style.cssText="display:block;font-size:34px;margin-top:6px";d.appendChild(left);
+ var iv=setInterval(function(){var s=Math.max(0,Math.round((end-Date.now())/1000));
+  left.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  if(s<=0){clearInterval(iv);beep();bot("خلص "+label+" ⏰ كفو عليك!");speak("خلص "+label)}},500);
+ timers.push(iv);
+ var row=document.createElement("div");row.className="vxai-taskrow";
+ var cancel=document.createElement("button");cancel.type="button";cancel.className="ghost";cancel.textContent="إلغاء المؤقّت";
+ cancel.addEventListener("click",function(){clearInterval(iv);left.textContent="ملغي";bot("ألغيت المؤقّت.")});
+ row.appendChild(cancel);d.appendChild(row)}
+function matchAlarm(minsBefore){minsBefore=minsBefore||60;var kick=new Date("2027-01-03T18:15:00+03:00").getTime(),when=kick-minsBefore*60000,delay=when-Date.now();
+ if(delay<=0){bot("وقت المنبّه فات أو المباراة قربت مرة — المباراة الأحد 3 يناير 18:15. أضفها للتقويم عشان تنبيه جهازك.");return}
+ setTimeout(function(){beep();bot("🔔 منبّه المباراة: ريال مدريد × خيتافي بعد "+minsBefore+" دقيقة — الأحد 18:15 بتوقيت الرياض. هلا مدريد 🤍");speak("منبه المباراة. ريال مدريد ضد خيتافي بعد "+minsBefore+" دقيقة")},delay);
+ bot("ضبطت منبّه مباراة خيتافي 🔔 قبلها بـ"+minsBefore+" دقيقة بصوت، بشرط الموقع يبقى مفتوح. للتنبيه والجهاز مقفل أضفها للتقويم.",
+  [["📅 أضف خيتافي للتقويم",function(){input.value="أضف خيتافي للتقويم";form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))}],["🔔 جرّب الصوت",function(){beep();speak("هذا صوت منبه المباراة")},1]])}
+/* جدول مذاكرة ودرجات واختيار وعدّ */
+function studyPlan(text){var m=text.match(/جدول مذاكرة[:\s]*(.*)/),raw=m?m[1]:"";
+ var subjects=raw?raw.split(/[,،و]/).map(function(s){return s.trim()}).filter(Boolean):["رياضيات","علوم","إنجليزي","لغة عربية"];
+ var t=new Date();t.setMinutes(t.getMinutes()<30?30:60,0,0);var lines=["📚 جدول مذاكرة اليوم — 45 دقيقة مذاكرة و10 راحة:"];
+ subjects.slice(0,8).forEach(function(s,i){var a=new Date(t.getTime()+i*55*60000),b=new Date(a.getTime()+45*60000);
+  function f(d){return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+  lines.push((i+1)+". "+s+" — "+f(a)+" إلى "+f(b))});
+ var out=lines.join("\n");try{localStorage.setItem("vxaiStudyPlan",out)}catch(e){}
+ bot(out,[["📋 انسخ الجدول",function(){copyText(out)}],["🔊 اقرأ الجدول",function(){speak(out)}],["⬇️ نزّل الجدول",function(){download("study-plan.txt",new Blob([out],{type:"text/plain;charset=utf-8"}))},1]])}
+function gradeCalc(text){var nums=(text.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+ if(nums.length>=2&&/من/.test(text)){var pct=nums[0]/nums[1]*100;bot("نسبتك "+pct.toFixed(1)+"% — "+nums[0]+" من "+nums[1]+" 🎓"+(pct>=90?" ممتاز، كفو!":pct>=75?" جيد جدًا، واصل.":pct>=60?" جيد، تقدر ترفعها.":" شد حيلك، الجاي أفضل."));return}
+ if(nums.length>=2){var avg=nums.reduce(function(a,b){return a+b},0)/nums.length;bot("معدل درجاتك "+avg.toFixed(2)+" من "+nums.length+" درجات 🎓 أعلى درجة "+Math.max.apply(null,nums)+" وأقلها "+Math.min.apply(null,nums)+".");return}
+ bot("اكتب مثل: نسبة 45 من 60 — أو درجاتي 18 20 17")}
+function randomChoice(text){var m=text.match(/بين\s+(.+)/);if(!m){bot("اكتب مثل: اختر بين ريال مدريد وبرشلونة ومانشستر");return}
+ var opts=m[1].split(/\s+و\s+|[,،]/).map(function(s){return s.trim()}).filter(Boolean);
+ if(opts.length<2){bot("عطني خيارين على الأقل بينهم «و».");return}
+ var pick=opts[Math.floor(Math.random()*opts.length)];bot("اخترت لك عشوائيًا 🎲: "+pick,[["🎲 اختر مرة ثانية",function(){randomChoice(text)}]])}
+function wordCount(text){var m=text.match(/(?:عدّ|عد|احسب)\s*(?:الكلمات|كلمات|الحروف)[:\s]*(.*)/s),raw=(m?m[1]:"").trim();
+ if(!raw){input.value="عدّ الكلمات: ";input.focus();bot("الصق النص بعد «عدّ الكلمات:» وأحسبه لك.");return}
+ var words=raw.split(/\s+/).filter(Boolean).length,chars=raw.length,noSpace=raw.replace(/\s/g,"").length,sent=(raw.match(/[.!؟?]/g)||[]).length;
+ bot("النص فيه "+words+" كلمة، و"+chars+" حرفًا مع المسافات ("+noSpace+" بدونها)، و"+sent+" جملة تقريبًا 🔢")}
+/* منشور/تعليق وتوقّع وتصويت */
+function writePost(text){var topic=text.replace(/.*?(?:منشور|تعليق)\s*(?:عن)?\s*/,"").trim()||"ريال مدريد × خيتافي الأحد 18:15";
+ var post="🔥 "+topic+"\nالملكي ما يعرف إلا الفوز 🤍👑\nوش توقعاتكم يا مدريديستا؟\n#هلا_مدريد #ريال_مدريد #VLADREX";
+ var comment="كفو يا ملكي 🤍👑 "+topic+" — هلا مدريد دائمًا وأبدًا 🔥";
+ bot("منشور جاهز 📝\n"+post+"\n\nوتعليق جاهز:\n"+comment,
+  [["📋 انسخ المنشور",function(){copyText(post)}],["📋 انسخ التعليق",function(){copyText(comment)}],["🔊 اقرأ المنشور",function(){speak(post)},1]])}
+function prediction(text){var m=text.match(/(\d+)\s*[-–:]\s*(\d+)/);
+ if(!m){bot("اكتب توقّعك مثل: توقّعي ريال مدريد 3-1 خيتافي — وأحفظه على جهازك.",[["⚽ 2-0 للملكي",function(){prediction("توقعي 2-0")}],["⚽ 3-1 للملكي",function(){prediction("توقعي 3-1")}]]);return}
+ var val="ريال مدريد "+m[1]+"-"+m[2]+" خيتافي";try{localStorage.setItem("vxaiPrediction",val)}catch(e){}
+ bot("حفظت توقّعك على جهازك ⚽: "+val+" — نشوف الأحد مين يصيب!",[["📋 انسخ توقّعي",function(){copyText("توقّعي: "+val+" 🤍 #هلا_مدريد #VLADREX")}]])}
+function dailyVote(choice){var day=new Date().toISOString().slice(0,10),key="vxaiVote"+day,data={};
+ try{data=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+ if(choice){data[choice]=(data[choice]||0)+1;data.mine=choice;try{localStorage.setItem(key,JSON.stringify(data))}catch(e){}}
+ bot("تصويت اليوم 🗳️ مين يفوز الأحد؟ ريال مدريد × خيتافي\nتصويتك على جهازك بس: مدريد "+(data.madrid||0)+" · تعادل "+(data.draw||0)+" · خيتافي "+(data.getafe||0),
+  [["🤍 ريال مدريد",function(){dailyVote("madrid")}],["🤝 تعادل",function(){dailyVote("draw")}],["💙 خيتافي",function(){dailyVote("getafe")}]])}
+/* ألعاب */
+var game=null;
+var players=[["مبابي","مهاجم فرنسي سريع، هداف الملكي هالموسم"],["فينيسيوس","جناح برازيلي مهاري يلعب يسار"],["بيلينغهام","وسط إنجليزي يسجل ويصنع"],["فالفيردي","قائد أوروغوياني ما يوقف ركض"],["غولر","موهبة تركية يسارية القدم"],["رونالدو","الأسطورة البرتغالية، عدّاده 992 نحو الألفية"]];
+var quiz=[["كم عدّاد رونالدو الحين؟","992"],["متى مباراة خيتافي؟","الاحد"],["كم نقطة ريال مدريد بالدوري؟","43"],["مين حارس الملكي ضد خيتافي المتوقع؟","لونين"]];
+function startGame(kind){if(kind==="player"){var p=players[Math.floor(Math.random()*players.length)];game={type:"player",answer:p[0]};
+  bot("لعبة تخمين لاعب 🕵️\nتلميح: "+p[1]+"\nاكتب اسم اللاعب.")}
+ else{var q=quiz[Math.floor(Math.random()*quiz.length)];game={type:"quiz",answer:q[1]};bot("سؤال مدريديستا 🧠\n"+q[0]+"\nاكتب جوابك.")}}
+/* عملات وعمر وأيام */
+var rates={SAR:1,USD:3.75,EUR:4.05,GBP:4.75,KWD:12.2,AED:1.02,QAR:1.03,EGP:.075};
+var curNames={ريال:"SAR",دولار:"USD",يورو:"EUR",جنيه:"GBP",دينار:"KWD",درهم:"AED",قطري:"QAR",مصري:"EGP"};
+function currency(text){var amt=parseFloat((text.match(/\d+(?:\.\d+)?/)||[])[0]);if(!amt){bot("اكتب مثل: حوّل 100 دولار لريال");return}
+ var found=[];Object.keys(curNames).forEach(function(k){if(text.indexOf(k)>-1)found.push(curNames[k])});
+ Object.keys(rates).forEach(function(k){if(text.toUpperCase().indexOf(k)>-1&&found.indexOf(k)<0)found.push(k)});
+ var from=found[0]||"USD",to=found[1]||"SAR",res=amt*rates[from]/rates[to];
+ bot(amt+" "+from+" ≈ "+res.toFixed(2)+" "+to+" 💱\nتحويل تقريبي بأسعار ثابتة، مو سعر صرف لحظي.")}
+function ageDays(text){var m=text.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/)||text.match(/(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+ if(!m){bot("اكتب تاريخك مثل: عمري 2010-05-20 — أو كم يوم لين 2027-06-01");return}
+ var d=m[1].length===4?new Date(+m[1],+m[2]-1,+m[3]):new Date(+m[3],+m[2]-1,+m[1]),now=new Date();
+ var diff=Math.round((now-d)/86400000);
+ if(diff>=0){var years=Math.floor(diff/365.25);bot("عمرك تقريبًا "+years+" سنة، وعشت "+diff.toLocaleString("en-US")+" يوم 🎂")}
+ else bot("باقي "+Math.abs(diff).toLocaleString("en-US")+" يوم على هالتاريخ 📅")}
+function readPasted(text){var m=text.match(/(?:اقرأ|اقرا)\s*(?:النص)?[:\s]+(.+)/s),raw=m?m[1].trim():"";
+ if(!raw){input.value="اقرأ النص: ";input.focus();bot("الصق النص بعد «اقرأ النص:» وأقرأه لك صوتًا 🔊");return}
+ bot("أقرأ لك النص 🔊\n"+raw.slice(0,500)+(raw.length>500?"…":""),[["⏹️ وقّف القراءة",function(){if("speechSynthesis" in window)speechSynthesis.cancel()}]]);
+ speak(raw)}
+function handle(text){var q=norm(text);
+ if(game){var ok=norm(text).indexOf(norm(game.answer))>-1;var ans=game.answer;game=null;
+  bot(ok?"صح عليك 🎉 كفو يا مدريديستا!":"مو هذي — الجواب: "+ans+" 🤍",
+   [["🕵️ تخمين لاعب",function(){startGame("player")}],["🧠 سؤال ثاني",function(){startGame("quiz")}]]);return true}
+ if(has(q,["افتح الكاميرا","صور بالكاميرا","كاميرا مباشره"]))openCamera();
+ else if(has(q,["سجل صوتي","تسجيل صوتي","سجل صوتك"]))recBtn.click();
+ else if(has(q,["اسود وابيض","أسود وأبيض"]))pickImage("bw");
+ else if(has(q,["حول الصوره ذهبي","صوره ذهبيه","ذهبي الصوره"]))pickImage("gold");
+ else if(has(q,["استخرج نص","استخراج النص","نص من صوره"]))pickImage("ocr");
+ else if(has(q,["توقيع","ارسم اسمي","خط ذهبي"]))signature();
+ else if(has(q,["منبه مباراه","منبه المباراه","نبهني للمباراه"])){var mm=text.match(/(\d+)\s*دقيق/);matchAlarm(mm?+mm[1]:60)}
+ else if(has(q,["مؤقت مذاكره","موقت مذاكره","بومودورو"])){var m2=text.match(/(\d+)\s*دقيق/);startTimer(m2?+m2[1]:25,"مؤقّت المذاكرة 📚")}
+ else if(has(q,["عد تنازلي","عدّاد تنازلي","مؤقت","موقت"])){var m3=text.match(/(\d+)\s*دقيق/);startTimer(m3?+m3[1]:5,"العدّ التنازلي")}
+ else if(has(q,["جدول مذاكره","نظم مذاكرتي","خطه مذاكره"]))studyPlan(text);
+ else if(has(q,["نسبه","نسبة","درجاتي","احسب درجتي","معدل درجات"]))gradeCalc(text);
+ else if(has(q,["اختر بين","اختار بين","اختيار عشوائي"]))randomChoice(text);
+ else if(/عدّ?\s*(الكلمات|كلمات|الحروف)/.test(text)||has(q,["عد الكلمات","كم كلمه"]))wordCount(text);
+ else if(has(q,["اكتب منشور","اكتب تعليق","منشور جاهز","تعليق جاهز"]))writePost(text);
+ else if(has(q,["توقعي","توقع نتيجه","توقع النتيجه"]))prediction(text);
+ else if(has(q,["تصويت اليوم","صوت اليوم","تصويت"]))dailyVote();
+ else if(has(q,["تخمين لاعب","خمن اللاعب","لعبه لاعب"]))startGame("player");
+ else if(has(q,["اسئله مدريديستا","سؤال مدريديستا","اختبرني"]))startGame("quiz");
+ else if(has(q,["حول عمله","تحويل عملات","كم يساوي"])||/حوّل\s*\d/.test(text))currency(text);
+ else if(has(q,["عمري","حساب عمر","كم يوم لين","كم يوم عشت"]))ageDays(text);
+ else if(/اقرأ\s*(النص)?[:\s]/.test(text)||has(q,["اقرا النص","اقرأ النص"]))readPasted(text);
+ else return false;
+ return true}
+document.addEventListener("submit",function(e){if(e.target!==form)return;var text=(input.value||"").trim();if(!text)return;
+ var q=norm(text);
+ var mine=!!game||has(q,["افتح الكاميرا","صور بالكاميرا","كاميرا مباشره","سجل صوتي","تسجيل صوتي","اسود وابيض","حول الصوره ذهبي","استخرج نص","استخراج النص","توقيع","ارسم اسمي","منبه مباراه","نبهني للمباراه","مؤقت مذاكره","بومودورو","عد تنازلي","جدول مذاكره","نظم مذاكرتي","نسبه","درجاتي","احسب درجتي","اختر بين","اختار بين","عد الكلمات","كم كلمه","اكتب منشور","اكتب تعليق","منشور جاهز","توقعي","توقع نتيجه","تصويت اليوم","تخمين لاعب","اسئله مدريديستا","سؤال مدريديستا","اختبرني","حول عمله","تحويل عملات","عمري","كم يوم لين"])||/اقرأ\s*(النص)?[:\s]/.test(text)||/حوّل\s*\d/.test(text)||/عدّ?\s*(الكلمات|كلمات|الحروف)/.test(text);
+ if(!mine)return;e.preventDefault();e.stopPropagation();
+ bubble(text,"me");input.value="";setTimeout(function(){handle(text)},140)},true);
+if(chips){[["📷 كاميرا",openCamera],["⏺️ سجّل صوتك",function(){recBtn.click()}],
+ ["👑 صورة ذهبية",function(){pickImage("gold")}],["🖤 أسود وأبيض",function(){pickImage("bw")}],
+ ["🔎 نص من صورة",function(){pickImage("ocr")}],["✍️ توقيع ذهبي",signature],
+ ["🔔 منبّه المباراة",function(){matchAlarm(60)}],["📚 مؤقّت مذاكرة",function(){startTimer(25,"مؤقّت المذاكرة 📚")}],
+ ["🗓️ جدول مذاكرة",function(){studyPlan("جدول مذاكرة")}],["🎓 حاسبة نسبة",function(){bot("اكتب مثل: نسبة 45 من 60")}],
+ ["🎲 اختر بين",function(){input.value="اختر بين ";input.focus()}],["🔢 عدّ الكلمات",function(){wordCount("عدّ الكلمات:")}],
+ ["📝 منشور جاهز",function(){writePost("اكتب منشور عن ريال مدريد × خيتافي")}],["⚽ توقّع نتيجة",function(){prediction("توقعي")}],
+ ["🗳️ تصويت اليوم",function(){dailyVote()}],["🕵️ تخمين لاعب",function(){startGame("player")}],
+ ["🧠 أسئلة مدريديستا",function(){startGame("quiz")}],["💱 تحويل عملات",function(){bot("اكتب مثل: حوّل 100 دولار لريال")}],
+ ["🎂 حساب عمر",function(){bot("اكتب مثل: عمري 2010-05-20")}],["🔊 اقرأ نصًا",function(){readPasted("اقرأ النص:")}]]
+ .forEach(function(t){var b=document.createElement("button");b.type="button";b.className="vxai-chip-task";b.textContent=t[0];
+  b.addEventListener("click",function(){bubble(t[0],"me");setTimeout(t[1],140)});chips.appendChild(b)})}
+})();
+</script>
+<script id="vxai-plus3-script">
+(function(){"use strict";
+var msgs=document.getElementById("vxaiMsgs"),form=document.getElementById("vxaiForm"),input=document.getElementById("vxaiIn"),chips=document.getElementById("vxaiChips");
+if(!msgs||!form||!input)return;
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ").replace(/\s+/g," ").trim()}
+function has(q,ws){return ws.some(function(w){return q.indexOf(norm(w))>-1})}
+function save(){try{var a=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){a.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});localStorage.setItem("vxaiChat",JSON.stringify(a.slice(-40)))}catch(e){}}
+function bubble(text,who,tasks){var d=document.createElement("div");d.className="vxai-msg "+(who==="me"?"vxai-me":"vxai-bot");d.setAttribute("data-text",text);d.textContent=text;
+ if(tasks&&tasks.length){var r=document.createElement("div");r.className="vxai-taskrow";tasks.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];if(t[2])b.className="ghost";b.addEventListener("click",function(){t[1]()});r.appendChild(b)});d.appendChild(r)}
+ msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;save();return d}
+function bot(t,tasks){return bubble(t,"bot",tasks)}
+function speak(t){if(!("speechSynthesis" in window)){bot("جهازك ما يدعم القراءة الصوتية 🔊");return}
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,""));u.lang="ar-SA";u.rate=.95;
+ var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^ar/.test(x.lang)})[0];if(v)u.voice=v;setTimeout(function(){speechSynthesis.speak(u)},80)}catch(e){}}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){bot("اننسخ ✅")},function(){bot("انسخه يدويًا من النص فوق.")});else bot("انسخه يدويًا من النص فوق.")}
+function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},900)}
+function showCanvas(c,label,name){var d=bubble(label,"bot");c.style.cssText="display:block;max-width:100%;border-radius:14px;margin-top:8px";d.appendChild(c);
+ var r=document.createElement("div");r.className="vxai-taskrow";var b=document.createElement("button");b.type="button";b.textContent="⬇️ نزّل الصورة";
+ b.addEventListener("click",function(){c.toBlob(function(bl){if(bl)download(name||"vladrex-image.png",bl)},"image/png")});r.appendChild(b);d.appendChild(r);msgs.scrollTop=msgs.scrollHeight}
+function loadImg(file){return new Promise(function(res,rej){var img=new Image(),url=URL.createObjectURL(file);
+ img.onload=function(){URL.revokeObjectURL(url);res(img)};img.onerror=rej;img.src=url})}
+/* QR إنشاء ومسح */
+function makeQr(text){var m=text.match(/(?:qr|كيو ار)[:\s]+(.+)/i),val=m?m[1].trim():"https://moayad10777.github.io/vladrex/";
+ if(!window.VXQR){bot("منشئ QR المحلي مو جاهز هاللحظة.");return}
+ try{var qr=window.VXQR.encode(val),quiet=4,total=qr.size+quiet*2,scale=Math.max(4,Math.floor(560/total)),c=document.createElement("canvas");
+  c.width=c.height=total*scale;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#071633";
+  for(var yy=0;yy<qr.size;yy++)for(var xx=0;xx<qr.size;xx++)if(qr.modules[yy][xx])x.fillRect((xx+quiet)*scale,(yy+quiet)*scale,scale,scale);
+  showCanvas(c,"رمز QR لـ: "+val+" 📷 انرسم على جهازك.","vladrex-qr.png")}catch(e){bot("النص طويل على QR المحلي، قصّره وجرّب.")}}
+var qrFile=document.createElement("input");qrFile.type="file";qrFile.accept="image/*";qrFile.style.display="none";document.body.appendChild(qrFile);
+qrFile.addEventListener("change",function(){var f=qrFile.files&&qrFile.files[0];if(f)scanQrFile(f);qrFile.value=""});
+function scanQr(){if(!("BarcodeDetector" in window)){bot("متصفحك ما يدعم مسح QR محليًا، جرّب كروم حديث أو كاميرا جوالك نفسها.");return}
+ bot("اختر صورة فيها QR وأمسحه على جهازك 📷",[["📷 اختر صورة QR",function(){qrFile.click()}]])}
+function scanQrFile(f){createImageBitmap(f).then(function(b){return new BarcodeDetector({formats:["qr_code"]}).detect(b)}).then(function(r){
+ if(!r||!r.length){bot("ما لقيت QR واضح بالصورة.");return}var v=r[0].rawValue;
+ bot("محتوى QR 📷\n"+v,[["📋 انسخ المحتوى",function(){copyText(v)}]])}).catch(function(){bot("ما اشتغل مسح QR بمتصفحك هالمرة.")})}
+/* نص لصوت */
+function tts(text){var m=text.match(/(?:حوّل|حول)\s*(?:النص)?\s*(?:لصوت|الى صوت|إلى صوت)[:\s]+(.+)/s),raw=m?m[1].trim():"";
+ if(!raw){input.value="حوّل لصوت: ";input.focus();bot("اكتب النص بعد «حوّل لصوت:» وأقرأه لك.");return}
+ bot("أقرأ النص صوتًا 🔊 تنزيل الصوت نفسه ما يدعمه متصفحك مباشرة، فما أخترع ملفًا — تقدر تنزّل النص.",
+  [["⏹️ وقّف",function(){if("speechSynthesis" in window)speechSynthesis.cancel()}],
+   ["⬇️ نزّل النص",function(){download("vladrex-tts.txt",new Blob([raw],{type:"text/plain;charset=utf-8"}))},1]]);
+ speak(raw)}
+/* عمليات صور */
+var imgFile=document.createElement("input");imgFile.type="file";imgFile.accept="image/*";imgFile.style.display="none";document.body.appendChild(imgFile);
+var imgMode="",mergeFirst=null,writeText="";
+imgFile.addEventListener("change",function(){var f=imgFile.files&&imgFile.files[0];if(f)imageOp(f);imgFile.value=""});
+function pickImg(mode,label){imgMode=mode;bot(label+" — اختر الصورة، كل شي على جهازك.");imgFile.click()}
+function imageOp(f){loadImg(f).then(function(img){var c=document.createElement("canvas"),x;
+ if(imgMode==="merge"&&!mergeFirst){mergeFirst=img;bot("وصلت الصورة الأولى 🖼️ اختر الثانية للدمج.");imgFile.click();return}
+ if(imgMode==="merge"){c.width=1200;c.height=700;x=c.getContext("2d");
+  x.drawImage(mergeFirst,0,0,600,700);x.drawImage(img,600,0,600,700);mergeFirst=null;
+  showCanvas(c,"دمجت الصورتين جنب بعض 🖼️","vladrex-merged.png");return}
+ if(imgMode==="square"||imgMode==="sticker"){var s=Math.min(img.naturalWidth,img.naturalHeight);c.width=c.height=900;x=c.getContext("2d");
+  if(imgMode==="sticker"){x.beginPath();x.arc(450,450,430,0,7);x.clip()}
+  x.drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,900,900);
+  if(imgMode==="sticker"){x.strokeStyle="#d4af37";x.lineWidth=26;x.beginPath();x.arc(450,450,425,0,7);x.stroke()}
+  showCanvas(c,imgMode==="sticker"?"ملصق دائري بإطار ذهبي 👑":"قص مربع جاهز ⬛","vladrex-square.png");return}
+ if(imgMode==="frame"){c.width=1000;c.height=1000;x=c.getContext("2d");x.fillStyle="#0a1742";x.fillRect(0,0,1000,1000);
+  x.drawImage(img,60,60,880,880);x.strokeStyle="#d4af37";x.lineWidth=18;x.strokeRect(30,30,940,940);
+  x.fillStyle="#f5d76e";x.font="bold 44px sans-serif";x.textAlign="center";x.fillText("VLADREX 👑",500,965);
+  showCanvas(c,"إطار ذهبي VLADREX 👑","vladrex-frame.png");return}
+ if(imgMode==="write"){c.width=img.naturalWidth;c.height=img.naturalHeight;x=c.getContext("2d");x.drawImage(img,0,0);
+  x.font="bold "+Math.max(36,c.width/14)+"px sans-serif";x.textAlign="center";
+  x.shadowColor="#000";x.shadowBlur=12;x.fillStyle="#f5d76e";x.fillText(writeText||"هلا مدريد 🤍",c.width/2,c.height-50);
+  showCanvas(c,"كتبت على الصورة ✍️","vladrex-written.png");return}
+ /* compress/resize */
+ var max=imgMode==="resize"?800:1280,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+ c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);
+ c.toBlob(function(b){if(!b)return;var d=bubble("ضغطت الصورة 🗜️ من "+Math.round(f.size/1024)+"KB إلى "+Math.round(b.size/1024)+"KB، أبعادها "+c.width+"×"+c.height,"bot");
+  var im=document.createElement("img");im.src=URL.createObjectURL(b);im.style.cssText="display:block;max-width:100%;border-radius:14px;margin-top:8px";d.appendChild(im);
+  var r=document.createElement("div");r.className="vxai-taskrow";var btn=document.createElement("button");btn.type="button";btn.textContent="⬇️ نزّل المضغوطة";
+  btn.addEventListener("click",function(){download("vladrex-compressed.jpg",b)});r.appendChild(btn);d.appendChild(r)},"image/jpeg",.72);
+ }).catch(function(){bot("ما قدرت أفتح الصورة، جرّب ثانية.")})}
+/* تنفس وتركيز واختبار سريع */
+function breathing(){var d=bubble("عدّاد تنفس وتركيز 🧘 اتبع الإيقاع: شهيق 4، حبس 4، زفير 4.","bot");
+ var big=document.createElement("div");big.style.cssText="font-size:42px;text-align:center;padding:18px;transition:transform 4s";big.textContent="🫁";d.appendChild(big);
+ var label=document.createElement("b");label.style.cssText="display:block;text-align:center;font-size:24px";d.appendChild(label);
+ var phases=[["شهيق…",1.35],["احبس…",1.35],["زفير…",1]],i=0,cycles=0;
+ function step(){label.textContent=phases[i][0];big.style.transform="scale("+phases[i][1]+")";speak(phases[i][0].replace("…",""));
+  i=(i+1)%3;if(i===0)cycles++;if(cycles<3)setTimeout(step,4000);else setTimeout(function(){label.textContent="خلصنا 🧘 كفو، تركيزك جاهز.";speak("خلصنا. كفو")},4000)}
+ step()}
+var quick=null,quickScore=0,quickIdx=0;
+var quickQs=[["كم هدف باقي لرونالدو عن 1000؟","8"],["مين خصم الملكي الأحد؟","خيتافي"],["كم نقطة مدريد؟","43"],["مين سجل هدفين ضد ديبورتيفو؟","مبابي"],["وش لون الملكي الأساسي؟","ابيض"]];
+function quickQuiz(){quickIdx=0;quickScore=0;nextQuick()}
+function nextQuick(){if(quickIdx>=quickQs.length){quick=null;bot("خلص الاختبار السريع ⚡ نتيجتك "+quickScore+" من "+quickQs.length+(quickScore===5?" — مدريديستا أصلي 👑":" 🤍"),
+ [["⚡ العب مرة ثانية",quickQuiz]]);return}
+ quick=quickQs[quickIdx];bot("اختبار سريع ⚡ سؤال "+(quickIdx+1)+" من "+quickQs.length+":\n"+quick[0])}
+/* بطاقة تهنئة وتشكيلة عشوائية */
+function greeting(text){var m=text.match(/(?:بطاقة تهنئة|بطاقه تهنئه|بطاقة دعاء|بطاقه دعاء)[:\s]*(.*)/),raw=(m&&m[1].trim())||"بارك الله فيك وحفظك 🤍";
+ var c=document.createElement("canvas");c.width=1080;c.height=1080;var x=c.getContext("2d");
+ var g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,"#0a1742");g.addColorStop(1,"#071633");x.fillStyle=g;x.fillRect(0,0,1080,1080);
+ x.strokeStyle="#d4af37";x.lineWidth=14;x.strokeRect(40,40,1000,1000);x.textAlign="center";
+ x.fillStyle="#f5d76e";x.font="bold 64px sans-serif";x.fillText("VLADREX 👑",540,190);
+ x.fillStyle="#fff";x.font="bold 58px sans-serif";
+ var words=raw.split(/\s+/),line="",yy=430;
+ words.forEach(function(w){if((line+" "+w).length>24){x.fillText(line,540,yy);yy+=85;line=w}else line=line?line+" "+w:w});
+ if(line)x.fillText(line,540,yy);
+ x.fillStyle="#f5d76e";x.font="40px sans-serif";x.fillText("هلا مدريد 🤍",540,940);
+ showCanvas(c,"بطاقة تهنئة/دعاء جاهزة 💌","vladrex-greeting.png")}
+function randomXI(){var gk=["لونين","كورتوا"],df=["فالفيردي","كوناتي","روديغير","كوكوريا","ميليتاو","كاريراس"],
+ mf=["تشواميني","كامافينغا","بيلينغهام","غولر","برناردو"],fw=["مبابي","فينيسيوس","ديوماندي","رودريغو"];
+ function pick(a,n){return a.slice().sort(function(){return Math.random()-.5}).slice(0,n)}
+ var xi=pick(gk,1).concat(pick(df,4),pick(mf,3),pick(fw,3));
+ bot("تشكيلة عشوائية 🎲 4-3-3:\n🧤 "+xi[0]+"\n🛡️ "+xi.slice(1,5).join(" · ")+"\n🎩 "+xi.slice(5,8).join(" · ")+"\n⚽ "+xi.slice(8).join(" · "),
+  [["🎲 تشكيلة ثانية",randomXI],["📋 انسخها",function(){copyText(xi.join("، "))}]])}
+/* محادثات متعددة */
+function chats(){var all={};try{all=JSON.parse(localStorage.getItem("vxaiChats")||"{}")}catch(e){}
+ var names=Object.keys(all);
+ bot("محادثاتك المحفوظة على جهازك 💬"+(names.length?"\n• "+names.join("\n• "):"\nما فيه محفوظة بعد."),
+  [["💾 احفظ الحالية",function(){var n="محادثة "+new Date().toLocaleString("ar-SA");
+     var a=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){a.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});
+     all[n]=a;try{localStorage.setItem("vxaiChats",JSON.stringify(all))}catch(e){}bot("انحفظت: "+n)}],
+   ["🆕 محادثة جديدة",function(){msgs.innerHTML="";bot("محادثة جديدة 🤖 اسألني.")}]]
+  .concat(names.slice(-5).map(function(n){return["📂 "+n,function(){msgs.innerHTML="";
+    (all[n]||[]).forEach(function(m){bubble(m.x,m.t)});bot("فتحت: "+n)}]})))}
+/* هدف وقوائم وتسبيح */
+function goalDays(text){var m=text.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+ if(!m){bot("اكتب مثل: عدّاد أيام لهدف 2027-06-01");return}
+ var d=new Date(+m[1],+m[2]-1,+m[3]),days=Math.ceil((d-new Date())/86400000);
+ try{localStorage.setItem("vxaiGoal",m[0])}catch(e){}
+ bot(days>=0?"باقي "+days+" يوم على هدفك 🎯 "+m[0]+" — خطوة كل يوم وتوصل.":"هدفك بتاريخ "+m[0]+" فات من "+Math.abs(days)+" يوم 🎯 حدّد هدفًا جديدًا.")}
+function listOp(text,kind){var key=kind==="shop"?"vxaiShopping":"vxaiTasks2",arr=[];
+ try{arr=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+ var m=text.match(/(?:ضيف|أضف|اضف)\s+(?:للقائمة|للقائمه|للتسوق|للمهام)?[:\s]+(.+)/);
+ if(m&&!/^(قائمة|قائمه)/.test(m[1])){arr.push(m[1].trim());try{localStorage.setItem(key,JSON.stringify(arr))}catch(e){}}
+ var label=kind==="shop"?"قائمة التسوق 🛒":"قائمة المهام ✅";
+ bot(label+(arr.length?"\n• "+arr.join("\n• "):"\nفارغة — اكتب: ضيف للقائمة حليب"),
+  [["🔊 اقرأ القائمة",function(){speak(arr.join("، ")||"القائمة فارغة")}],
+   ["🧹 امسح القائمة",function(){try{localStorage.removeItem(key)}catch(e){}bot("انمسحت القائمة.")},1]])}
+function tasbih(){var count=0;try{count=+localStorage.getItem("vxaiTasbih")||0}catch(e){}
+ var d=bubble("عدّاد تسبيح وذكر 📿 اضغط الزر مع كل ذكر، وينحفظ على جهازك.","bot");
+ var big=document.createElement("div");big.style.cssText="font-size:54px;text-align:center;padding:10px";big.textContent=count;d.appendChild(big);
+ var phrases=["سبحان الله","الحمد لله","الله أكبر","لا إله إلا الله"],pi=0;
+ var ph=document.createElement("b");ph.style.cssText="display:block;text-align:center;font-size:24px";ph.textContent=phrases[0];d.appendChild(ph);
+ var r=document.createElement("div");r.className="vxai-taskrow";
+ var b=document.createElement("button");b.type="button";b.textContent="📿 سبّح +1";
+ b.addEventListener("click",function(){count++;big.textContent=count;try{localStorage.setItem("vxaiTasbih",count)}catch(e){}
+  if(count%33===0){pi=(pi+1)%phrases.length;ph.textContent=phrases[pi];speak(phrases[pi])}});
+ var reset=document.createElement("button");reset.type="button";reset.className="ghost";reset.textContent="تصفير";
+ reset.addEventListener("click",function(){count=0;big.textContent=0;try{localStorage.setItem("vxaiTasbih",0)}catch(e){}});
+ r.appendChild(b);r.appendChild(reset);d.appendChild(r)}
+/* صلاة وقبلة تقريبية */
+function prayerTimes(){function calc(lat,lon,tz,label){var now=new Date(),start=new Date(now.getFullYear(),0,0);
+  var day=Math.floor((now-start)/86400000),decl=-23.44*Math.cos((360/365)*(day+10)*Math.PI/180)*Math.PI/180;
+  var latR=lat*Math.PI/180;
+  function hourAngle(alt){var c=(Math.sin(alt*Math.PI/180)-Math.sin(latR)*Math.sin(decl))/(Math.cos(latR)*Math.cos(decl));
+   return Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI/15}
+  var noon=12+(tz*15-lon)/15;
+  function fmt(h){h=(h+24)%24;return String(Math.floor(h)).padStart(2,"0")+":"+String(Math.round((h%1)*60)%60).padStart(2,"0")}
+  var sunrise=noon-hourAngle(-0.833),sunset=noon+hourAngle(-0.833);
+  var asrAlt=Math.atan(1/(1+Math.tan(Math.abs(latR-decl))))*180/Math.PI;
+  bot("مواقيت صلاة تقريبية 🕌 "+label+" — حساب محلي تقريبي، تأكد من تقويم مدينتك:\nالفجر "+fmt(noon-hourAngle(-18.5))+
+   " · الشروق "+fmt(sunrise)+" · الظهر "+fmt(noon)+" · العصر "+fmt(noon+hourAngle(asrAlt))+
+   " · المغرب "+fmt(sunset)+" · العشاء "+fmt(noon+hourAngle(-17)))}
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(
+  function(p){calc(p.coords.latitude,p.coords.longitude,-new Date().getTimezoneOffset()/60,"حسب موقعك")},
+  function(){calc(24.7136,46.6753,3,"الرياض افتراضيًا")},{timeout:5000});
+ else calc(24.7136,46.6753,3,"الرياض افتراضيًا")}
+function qibla(){function bearing(lat,lon){var kaabaLat=21.4225*Math.PI/180,kaabaLon=39.8262*Math.PI/180,latR=lat*Math.PI/180;
+   var y=Math.sin(kaabaLon-lon*Math.PI/180),x=Math.cos(latR)*Math.tan(kaabaLat)-Math.sin(latR)*Math.cos(kaabaLon-lon*Math.PI/180);
+   return (Math.atan2(y,x)*180/Math.PI+360)%360}
+ function show(lat,lon){var b=bearing(lat,lon);
+  var d=bubble("بوصلة القبلة 🧭 اتجاه القبلة من موقعك "+Math.round(b)+"° من الشمال. لفّ جوالك حتى يطابق السهم الاتجاه.","bot");
+  var arrow=document.createElement("div");arrow.style.cssText="font-size:72px;text-align:center;transition:transform .3s";arrow.textContent="⬆️";d.appendChild(arrow);
+  function onOrient(e){var heading=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.alpha!=null?360-e.alpha:null);
+   if(heading!=null)arrow.style.transform="rotate("+((b-heading+360)%360)+"deg)"}
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function")
+   DeviceOrientationEvent.requestPermission().then(function(r){if(r==="granted")window.addEventListener("deviceorientation",onOrient)}).catch(function(){});
+  else if(window.DeviceOrientationEvent)window.addEventListener("deviceorientation",onOrient);
+  else bot("جهازك ما يعرض بوصلة مباشرة، الاتجاه الرقمي فوق يكفي مع بوصلة جوالك.")}
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(
+  function(p){show(p.coords.latitude,p.coords.longitude)},
+  function(){bot("ما قدرت آخذ موقعك — اسمح بالموقع أو جرّب من الرياض: القبلة تقريبًا 243° من الشمال.")},{timeout:5000});
+ else bot("جهازك ما يدعم الموقع — من الرياض القبلة تقريبًا 243° من الشمال 🧭")}
+/* إخفاء واسم مستخدم */
+function hideText(text){var m=text.match(/(?:اخف|أخف|اخفي)\s*(?:رقم|كلمة|كلمه)?[:\s]+(.+)/s),raw=m?m[1].trim():"";
+ if(!raw){input.value="اخف رقم: ";input.focus();bot("اكتب النص بعد «اخف رقم:» وأخفي الأرقام منه.");return}
+ var out=raw.replace(/\d/g,"•");
+ bot("النص بعد الإخفاء 🙈\n"+out,[["📋 انسخه",function(){copyText(out)}]])}
+function username(){var a=["Madridista","VladRex","HalaMadrid","Bernabeu","Galactico","Ronaldo","Mbappe"],
+ b=["King","Legend","Royal","White","Gold","Star","Hero"];
+ var names=[];for(var i=0;i<5;i++)names.push(a[Math.floor(Math.random()*a.length)]+"_"+b[Math.floor(Math.random()*b.length)]+Math.floor(10+Math.random()*990));
+ bot("أسماء مستخدم مدريديستا 👑\n• "+names.join("\n• "),[["🎲 أسماء ثانية",username],["📋 انسخ الأول",function(){copyText(names[0])}]])}
+function handle(text){var q=norm(text);
+ if(quick){var ok=norm(text).indexOf(norm(quick[1]))>-1;if(ok)quickScore++;
+  bot(ok?"صح ✅":"الجواب: "+quick[1]);quickIdx++;setTimeout(nextQuick,500);return true}
+ if(has(q,["امسح qr","مسح qr","امسح كيو"]))scanQr();
+ else if(has(q,["انشئ qr","انشاء qr","اصنع qr","رمز qr"]))makeQr(text);
+ else if(/حوّل|حول/.test(text)&&has(q,["لصوت","الى صوت"]))tts(text);
+ else if(has(q,["اضغط صوره","ضغط صوره"]))pickImg("compress","أضغط صورتك 🗜️");
+ else if(has(q,["غير حجم صوره","تغيير حجم","صغر صوره"]))pickImg("resize","أغيّر حجم صورتك 📐");
+ else if(has(q,["قص مربع","قص الصوره مربع"]))pickImg("square","أقص صورتك مربع ⬛");
+ else if(has(q,["ملصق دائري","ملصق"]))pickImg("sticker","أصنع ملصقًا دائريًا 👑");
+ else if(has(q,["اطار ذهبي","إطار ذهبي"]))pickImg("frame","أحط إطارًا ذهبيًا 👑");
+ else if(has(q,["ادمج صورتين","دمج صورتين"]))pickImg("merge","أدمج صورتين 🖼️");
+ else if(has(q,["اكتب على صوره","كتابه على صوره"])){var wm=text.match(/اكتب على صورة[:\s]+(.+)/);writeText=wm?wm[1].trim():"هلا مدريد 🤍";pickImg("write","أكتب «"+writeText+"» على صورتك ✍️")}
+ else if(has(q,["تنفس","تركيز"]))breathing();
+ else if(has(q,["اختبار سريع","اسئله سريعه"]))quickQuiz();
+ else if(has(q,["بطاقه تهنئه","بطاقة تهنئة","بطاقه دعاء","بطاقة دعاء"]))greeting(text);
+ else if(has(q,["تشكيله عشوائيه","تشكيلة عشوائية"]))randomXI();
+ else if(has(q,["محادثاتي","محادثات متعدده","احفظ المحادثه"]))chats();
+ else if(has(q,["عدّاد ايام لهدف","عداد ايام","ايام لهدف","كم باقي لهدفي"]))goalDays(text);
+ else if(has(q,["قائمه تسوق","قائمة تسوق","ضيف للتسوق"]))listOp(text,"shop");
+ else if(has(q,["قائمه مهام","قائمة مهام","ضيف للمهام","مهامي بصوت"]))listOp(text,"task");
+ else if(has(q,["تسبيح","عداد ذكر","سبحه"]))tasbih();
+ else if(has(q,["مواقيت الصلاه","مواقيت صلاه","اوقات الصلاه"]))prayerTimes();
+ else if(has(q,["قبله","قبلة","بوصله"]))qibla();
+ else if(/اخف|أخف/.test(text))hideText(text);
+ else if(has(q,["اسم مستخدم","يوزر مدريديستا","اسم مدريديستا"]))username();
+ else return false;
+ return true}
+document.addEventListener("submit",function(e){if(e.target!==form)return;var text=(input.value||"").trim();if(!text)return;
+ var q=norm(text);
+ var mine=!!quick||has(q,["امسح qr","مسح qr","انشئ qr","انشاء qr","رمز qr","اضغط صوره","ضغط صوره","غير حجم صوره","قص مربع","ملصق دائري","اطار ذهبي","ادمج صورتين","اكتب على صوره","تنفس","اختبار سريع","بطاقه تهنئه","بطاقه دعاء","تشكيله عشوائيه","محادثاتي","محادثات متعدده","عداد ايام","ايام لهدف","قائمه تسوق","قائمه مهام","تسبيح","عداد ذكر","مواقيت الصلاه","اوقات الصلاه","قبله","بوصله","اسم مستخدم","يوزر مدريديستا"])||(/حوّل|حول/.test(text)&&has(q,["لصوت","الى صوت"]))||/اخف|أخف/.test(text);
+ if(!mine)return;e.preventDefault();e.stopPropagation();
+ bubble(text,"me");input.value="";setTimeout(function(){handle(text)},140)},true);
+if(chips){[["📷 أنشئ QR",function(){makeQr("انشئ qr")}],["🔎 امسح QR",scanQr],
+ ["🔊 نص لصوت",function(){tts("حوّل لصوت:")}],["🗜️ اضغط صورة",function(){pickImg("compress","أضغط صورتك")}],
+ ["⬛ قص مربع",function(){pickImg("square","أقص صورتك مربع")}],["👑 ملصق ذهبي",function(){pickImg("sticker","ملصق دائري")}],
+ ["🖼️ ادمج صورتين",function(){pickImg("merge","أدمج صورتين")}],["✍️ اكتب على صورة",function(){writeText="هلا مدريد 🤍";pickImg("write","أكتب على صورتك")}],
+ ["🧘 تنفس وتركيز",breathing],["⚡ اختبار سريع",quickQuiz],
+ ["💌 بطاقة تهنئة",function(){greeting("بطاقة تهنئة")}],["🎲 تشكيلة عشوائية",randomXI],
+ ["💬 محادثاتي",chats],["🎯 عدّاد هدف",function(){bot("اكتب مثل: عدّاد أيام لهدف 2027-06-01")}],
+ ["🛒 قائمة تسوق",function(){listOp("قائمة تسوق","shop")}],["✅ قائمة مهام",function(){listOp("قائمة مهام","task")}],
+ ["📿 تسبيح",tasbih],["🕌 مواقيت الصلاة",prayerTimes],["🧭 القبلة",qibla],
+ ["🙈 اخف رقم",function(){hideText("اخف رقم:")}],["👑 اسم مستخدم",username]]
+ .forEach(function(t){var b=document.createElement("button");b.type="button";b.className="vxai-chip-task";b.textContent=t[0];
+  b.addEventListener("click",function(){bubble(t[0],"me");setTimeout(t[1],140)});chips.appendChild(b)})}
+})();
+</script>
+<script id="vxai-plus4-script">
+(function(){"use strict";
+var msgs=document.getElementById("vxaiMsgs"),form=document.getElementById("vxaiForm"),input=document.getElementById("vxaiIn"),chips=document.getElementById("vxaiChips");
+if(!msgs||!form||!input)return;
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ").replace(/\s+/g," ").trim()}
+function has(q,ws){return ws.some(function(w){return q.indexOf(norm(w))>-1})}
+function save(){try{var a=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){a.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});localStorage.setItem("vxaiChat",JSON.stringify(a.slice(-40)))}catch(e){}}
+function bubble(text,who,tasks){var d=document.createElement("div");d.className="vxai-msg "+(who==="me"?"vxai-me":"vxai-bot");d.setAttribute("data-text",text);d.textContent=text;
+ if(tasks&&tasks.length){var r=document.createElement("div");r.className="vxai-taskrow";tasks.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];if(t[2])b.className="ghost";b.addEventListener("click",function(){t[1]()});r.appendChild(b)});d.appendChild(r)}
+ msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;save();return d}
+function bot(t,tasks){return bubble(t,"bot",tasks)}
+function speak(t){if(!("speechSynthesis" in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,""));u.lang="ar-SA";u.rate=.95;var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^ar/.test(x.lang)})[0];if(v)u.voice=v;setTimeout(function(){speechSynthesis.speak(u)},80)}catch(e){}}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){bot("اننسخ ✅")},function(){bot("انسخه يدويًا.")});else bot("انسخه يدويًا.")}
+function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},900)}
+function nums(t){return (t.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number)}
+function afterColon(t){var i=t.indexOf(":");return i>-1?t.slice(i+1).trim():""}
+/* نصوص */
+function summarize(t){var raw=afterColon(t);if(!raw){input.value="لخّص النص: ";input.focus();bot("الصق النص بعد «لخّص النص:»");return}
+ var sents=raw.split(/(?<=[.!؟?])\s+/).filter(Boolean);
+ var freq={};raw.split(/\s+/).forEach(function(w){w=norm(w);if(w.length>3)freq[w]=(freq[w]||0)+1});
+ var scored=sents.map(function(s,i){return{s:s,i:i,score:s.split(/\s+/).reduce(function(a,w){return a+(freq[norm(w)]||0)},0)}})
+  .sort(function(a,b){return b.score-a.score}).slice(0,Math.max(1,Math.ceil(sents.length/3)))
+  .sort(function(a,b){return a.i-b.i}).map(function(o){return o.s}).join(" ");
+ bot("ملخص النص 📝\n"+scored,[["📋 انسخ الملخص",function(){copyText(scored)}],["🔊 اقرأه",function(){speak(scored)}]])}
+function textTool(kind,t){var raw=afterColon(t);if(!raw){input.value=kind+": ";input.focus();bot("اكتب النص بعد النقطتين.");return}
+ var out=raw;
+ if(kind==="اعكس النص")out=raw.split("").reverse().join("");
+ else if(kind==="شيل التشكيل")out=raw.replace(/[\u064B-\u0652]/g,"");
+ else if(kind==="كبر الحروف")out=raw.toUpperCase();
+ else if(kind==="صغر الحروف")out=raw.toLowerCase();
+ else if(kind==="زخرف النص")out="👑✨ "+raw.split("").join("ـ")+" ✨👑";
+ else if(kind==="وقت القراءة"){var w=raw.split(/\s+/).length;out=w+" كلمة، وقت قراءتها تقريبًا "+Math.max(1,Math.round(w/180*60))+" ثانية 📖"}
+ bot(out,[["📋 انسخه",function(){copyText(out)}]])}
+function cipher(t,decode){var raw=afterColon(t);if(!raw){bot("اكتب مثل: شفّر: هلا مدريد");return}
+ try{var out=decode?decodeURIComponent(escape(atob(raw))):btoa(unescape(encodeURIComponent(raw)));
+  bot((decode?"فك التشفير 🔓\n":"التشفير 🔐\n")+out,[["📋 انسخه",function(){copyText(out)}]])}
+ catch(e){bot("ما قدرت، تأكد من النص المشفّر.")}}
+function morse(t){var raw=afterColon(t).toUpperCase();var map={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--.."," ":"/"};
+ if(!raw){bot("اكتب مثل: مورس: HALA MADRID");return}
+ bot(raw.split("").map(function(c){return map[c]||c}).join(" ")+" 📡")}
+/* حسابات وصحة ومال */
+function bmi(t){var n=nums(t);if(n.length<2){bot("اكتب مثل: مؤشر كتلة 70 175 — الوزن كيلو والطول سم");return}
+ var v=n[0]/Math.pow(n[1]/100,2);bot("مؤشر كتلة جسمك "+v.toFixed(1)+" ⚖️ "+(v<18.5?"نحافة":v<25?"طبيعي كفو":v<30?"زيادة وزن":"سمنة")+" — مؤشر عام مو تشخيص طبي.")}
+function water(t){var n=nums(t);if(!n.length){bot("اكتب وزنك مثل: كم أشرب ماء 70");return}
+ bot("احتياجك التقريبي "+(n[0]*35/1000).toFixed(1)+" لتر ماء باليوم 💧 يزيد مع الحر والرياضة.")}
+function sleepCalc(){var now=new Date(),outs=[];
+ [4,5,6].forEach(function(c){var d=new Date(now.getTime()+(c*90+15)*60000);
+  outs.push(c+" دورات: اصحَ "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"))});
+ bot("لو نمت الحين 🌙\n"+outs.join("\n")+"\nدورة النوم تقريبًا 90 دقيقة.")}
+function splitBill(t){var n=nums(t);if(n.length<2){bot("اكتب مثل: قسّم 240 على 4");return}
+ bot("كل واحد يدفع "+(n[0]/n[1]).toFixed(2)+" ريال 🧾")}
+function discount(t){var n=nums(t);if(n.length<2){bot("اكتب مثل: خصم 20% من 500");return}
+ var pct=Math.min(n[0],n[1]),price=Math.max(n[0],n[1]);
+ bot("بعد خصم "+pct+"% يصير السعر "+(price*(1-pct/100)).toFixed(2)+"، وتوفّر "+(price*pct/100).toFixed(2)+" 🏷️")}
+function vat(t){var n=nums(t);if(!n.length){bot("اكتب مثل: ضريبة 100");return}
+ bot(n[0]+" + ضريبة 15% = "+(n[0]*1.15).toFixed(2)+"، والضريبة "+(n[0]*.15).toFixed(2)+" 🧾")}
+function pctChange(t){var n=nums(t);if(n.length<2){bot("اكتب مثل: تغيّر من 80 إلى 100");return}
+ bot("التغيّر "+(((n[1]-n[0])/n[0])*100).toFixed(1)+"% 📈")}
+function convert(t){var n=nums(t);if(!n.length){bot("اكتب مثل: حوّل 5 كيلو لباوند");return}
+ var v=n[0],q=norm(t),out=null;
+ if(has(q,["كيلو","kg"])&&has(q,["باوند","رطل"]))out=v+" كيلو = "+(v*2.2046).toFixed(2)+" باوند";
+ else if(has(q,["باوند"])&&has(q,["كيلو"]))out=v+" باوند = "+(v/2.2046).toFixed(2)+" كيلو";
+ else if(has(q,["ميل"])&&has(q,["كيلومتر","كم"]))out=v+" ميل = "+(v*1.609).toFixed(2)+" كم";
+ else if(has(q,["كم","كيلومتر"])&&has(q,["ميل"]))out=v+" كم = "+(v/1.609).toFixed(2)+" ميل";
+ else if(has(q,["فهرنهايت"]))out=v+"°ف = "+((v-32)*5/9).toFixed(1)+"°م";
+ else if(has(q,["مئوي","سيليزيوس"]))out=v+"°م = "+(v*9/5+32).toFixed(1)+"°ف";
+ else if(has(q,["متر"])&&has(q,["قدم"]))out=v+" متر = "+(v*3.281).toFixed(2)+" قدم";
+ else if(has(q,["لتر"])&&has(q,["غالون"]))out=v+" لتر = "+(v/3.785).toFixed(2)+" غالون";
+ bot(out?out+" 📐":"جرّب: حوّل 5 كيلو لباوند / 100 فهرنهايت / 10 ميل لكم")}
+function bases(t){var n=nums(t);if(!n.length){bot("اكتب مثل: ثنائي 25");return}
+ var v=Math.round(n[0]);bot(v+" بالنظام الثنائي "+v.toString(2)+"، وبالست عشري "+v.toString(16).toUpperCase()+" 🔢")}
+function roman(t){var n=nums(t);if(!n.length||n[0]<1||n[0]>3999){bot("اكتب رقمًا 1-3999 مثل: روماني 2027");return}
+ var table=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]],v=Math.round(n[0]),out="";
+ table.forEach(function(p){while(v>=p[0]){out+=p[1];v-=p[0]}});bot(n[0]+" بالأرقام الرومانية "+out+" 🏛️")}
+/* وقت وتاريخ وجهاز */
+function hijri(){try{bot("اليوم هجريًا 🌙 "+new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{dateStyle:"full"}).format(new Date())+
+ "\nوميلاديًا "+new Intl.DateTimeFormat("ar-SA",{dateStyle:"full"}).format(new Date()))}catch(e){bot("متصفحك ما يدعم التقويم الهجري.")}}
+function worldClock(){var zones=[["الرياض","Asia/Riyadh"],["مدريد","Europe/Madrid"],["لندن","Europe/London"],["القاهرة","Africa/Cairo"],["دبي","Asia/Dubai"],["نيويورك","America/New_York"]];
+ bot("ساعات العالم 🕐\n"+zones.map(function(z){return z[0]+": "+new Intl.DateTimeFormat("ar-SA",{hour:"2-digit",minute:"2-digit",timeZone:z[1]}).format(new Date())}).join("\n"))}
+function deviceInfo(){var lines=["معلومات جهازك 📱","الشاشة: "+screen.width+"×"+screen.height,
+ "المتصفح: "+navigator.userAgent.slice(0,80),"اللغة: "+navigator.language,
+ "الاتصال: "+(navigator.onLine?"متصل ✅":"غير متصل")];
+ if(navigator.connection)lines.push("نوع الشبكة: "+(navigator.connection.effectiveType||"غير معروف"));
+ bot(lines.join("\n"));
+ if(navigator.getBattery)navigator.getBattery().then(function(b){bot("بطاريتك 🔋 "+Math.round(b.level*100)+"%"+(b.charging?" وتشحن الحين":""))}).catch(function(){})}
+function stopwatch(){var start=Date.now(),laps=[];
+ var d=bubble("ساعة إيقاف ⏱️","bot");var big=document.createElement("div");
+ big.style.cssText="font-size:44px;text-align:center";d.appendChild(big);
+ var iv=setInterval(function(){var s=(Date.now()-start)/1000;
+  big.textContent=Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")+"."+Math.floor((s%1)*10)},100);
+ var r=document.createElement("div");r.className="vxai-taskrow";
+ [["🏁 لفة",function(){laps.push(((Date.now()-start)/1000).toFixed(1));bot("لفة "+laps.length+": "+laps[laps.length-1]+" ثانية")}],
+  ["⏹️ إيقاف",function(){clearInterval(iv);bot("وقفنا عند "+((Date.now()-start)/1000).toFixed(1)+" ثانية ⏱️")}]]
+ .forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];b.addEventListener("click",t[1]);r.appendChild(b)});
+ d.appendChild(r)}
+function metronome(){var bpm=80,iv=null;
+ var d=bubble("ميترونوم إيقاع 🎵 اضغط تشغيل.","bot");var r=document.createElement("div");r.className="vxai-taskrow";
+ function tick(){try{var C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();
+  o.frequency.value=1000;g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();setTimeout(function(){o.stop();c.close()},80)}catch(e){}}
+ [["▶️ تشغيل 80",function(){clearInterval(iv);iv=setInterval(tick,60000/bpm);tick()}],
+  ["⏹️ إيقاف",function(){clearInterval(iv)}]].forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];b.addEventListener("click",t[1]);r.appendChild(b)});
+ d.appendChild(r)}
+/* ألعاب وعشوائي */
+var guessNum=null;
+function rps(t){var opts=["حجر","ورقة","مقص"],mine=opts.find(function(o){return t.indexOf(o)>-1});
+ if(!mine){bot("اختر: حجر ✊ أو ورقة ✋ أو مقص ✌️",opts.map(function(o){return[o,function(){rps(o)}]}));return}
+ var cpu=opts[Math.floor(Math.random()*3)];
+ var win=(mine==="حجر"&&cpu==="مقص")||(mine==="ورقة"&&cpu==="حجر")||(mine==="مقص"&&cpu==="ورقة");
+ bot("أنت: "+mine+" · أنا: "+cpu+"\n"+(mine===cpu?"تعادل 🤝":win?"فزت عليّ 🎉":"فزت عليك 😎"),
+  [["✊ العب ثانية",function(){rps("")}]])}
+function guessGame(){guessNum=1+Math.floor(Math.random()*100);bot("خمّن الرقم 🎯 اخترت رقمًا بين 1 و100، اكتب تخمينك.")}
+function randomPick(label,arr){bot(label+": "+arr[Math.floor(Math.random()*arr.length)]+" 🎲")}
+/* ألوان وتدرج */
+function palette(){var base=Math.floor(Math.random()*360),cols=[];
+ for(var i=0;i<5;i++)cols.push("hsl("+((base+i*36)%360)+",75%,"+(45+i*7)+"%)");
+ var d=bubble("لوحة ألوان 🎨\n"+cols.join("\n"),"bot");
+ var row=document.createElement("div");row.style.cssText="display:flex;gap:6px;margin-top:8px";
+ cols.forEach(function(c){var s=document.createElement("div");s.style.cssText="flex:1;height:56px;border-radius:10px;background:"+c;row.appendChild(s)});
+ d.appendChild(row);
+ var r=document.createElement("div");r.className="vxai-taskrow";var b=document.createElement("button");b.type="button";b.textContent="🎨 لوحة ثانية";
+ b.addEventListener("click",palette);r.appendChild(b);d.appendChild(r)}
+function gradientCard(){var c=document.createElement("canvas");c.width=c.height=1080;var x=c.getContext("2d");
+ var h1=Math.floor(Math.random()*360),h2=(h1+90)%360,g=x.createLinearGradient(0,0,1080,1080);
+ g.addColorStop(0,"hsl("+h1+",80%,45%)");g.addColorStop(1,"hsl("+h2+",80%,35%)");
+ x.fillStyle=g;x.fillRect(0,0,1080,1080);x.fillStyle="#fff";x.textAlign="center";
+ x.font="bold 90px sans-serif";x.fillText("VLADREX 👑",540,560);
+ var d=bubble("خلفية تدرج لوني 🌈","bot");c.style.cssText="display:block;max-width:100%;border-radius:14px;margin-top:8px";d.appendChild(c);
+ var r=document.createElement("div");r.className="vxai-taskrow";
+ [["⬇️ نزّلها",function(){c.toBlob(function(b){if(b)download("vladrex-gradient.png",b)},"image/png")}],
+  ["🌈 ثانية",gradientCard]].forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];b.addEventListener("click",t[1]);r.appendChild(b)});
+ d.appendChild(r)}
+/* صور إضافية */
+var imgFile=document.createElement("input");imgFile.type="file";imgFile.accept="image/*";imgFile.style.display="none";document.body.appendChild(imgFile);
+var imgMode="";
+imgFile.addEventListener("change",function(){var f=imgFile.files&&imgFile.files[0];if(!f)return;
+ var img=new Image(),url=URL.createObjectURL(f);
+ img.onload=function(){URL.revokeObjectURL(url);var c=document.createElement("canvas"),x;
+  if(imgMode==="rotate"){c.width=img.naturalHeight;c.height=img.naturalWidth;x=c.getContext("2d");
+   x.translate(c.width/2,c.height/2);x.rotate(Math.PI/2);x.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2)}
+  else{c.width=img.naturalWidth;c.height=img.naturalHeight;x=c.getContext("2d");
+   if(imgMode==="blur")x.filter="blur(6px)";
+   else if(imgMode==="bright")x.filter="brightness(1.35) saturate(1.2)";
+   else if(imgMode==="invert")x.filter="invert(1)";
+   else if(imgMode==="flip"){x.translate(c.width,0);x.scale(-1,1)}
+   x.drawImage(img,0,0)}
+  var d=bubble("جهزت الصورة 🖼️","bot");c.style.cssText="display:block;max-width:100%;border-radius:14px;margin-top:8px";d.appendChild(c);
+  var r=document.createElement("div");r.className="vxai-taskrow";var b=document.createElement("button");b.type="button";b.textContent="⬇️ نزّلها";
+  b.addEventListener("click",function(){c.toBlob(function(bl){if(bl)download("vladrex-edited.png",bl)},"image/png")});r.appendChild(b);d.appendChild(r)};
+ img.src=url;imgFile.value=""});
+function pickImg(mode,label){imgMode=mode;bot(label+" — اختر الصورة.");imgFile.click()}
+/* مدريديستا */
+function chant(){var chants=["هلا مدريد، هلا مدريد، الملكي ما ينكسر 👑","من البرنابيو للعالم، أبيضنا يلمع 🤍",
+ "992 ونحو الألفية، الأسطورة ما توقف 🐐","مدريد مدريد، فوق الكل دايمًا 🔥"];
+ var c=chants[Math.floor(Math.random()*chants.length)];
+ bot("هتاف مدريديستا 📣\n"+c,[["📋 انسخه",function(){copyText(c)}],["🔊 اقرأه",function(){speak(c)}],["📣 هتاف ثاني",chant]])}
+function checklist(){var items=["قميص الملكي جاهز 🤍","توقّعك محفوظ ⚽","منبّه المباراة مضبوط 🔔","بطارية الجوال مشحونة 🔋","مشروبك جاهز 🥤"];
+ bot("قائمة يوم المباراة ✅ ريال مدريد × خيتافي الأحد 18:15\n• "+items.join("\n• "),
+  [["🔔 منبّه المباراة",function(){input.value="منبه مباراة قبل 60 دقيقة";form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))}]])}
+function quote(){var qs=["الملكي ما يستسلم، يرجع دايمًا 🤍","خطوة كل يوم توصلك لهدفك 🎯",
+ "ذاكر اليوم، وافتخر بكرا 📚","الصبر مفتاح الفرج 🌙","هلا مدريد دائمًا وأبدًا 👑"];
+ var q=qs[Math.floor(Math.random()*qs.length)];bot(q,[["✨ ثانية",quote],["🔊 اقرأها",function(){speak(q)}]])}
+function handle(text){var q=norm(text);
+ if(guessNum!=null&&/^\d+$/.test(text.trim())){var g=+text.trim();
+  if(g===guessNum){guessNum=null;bot("صح عليك 🎉 الرقم "+g+" — كفو!",[["🎯 العب ثانية",guessGame]])}
+  else bot(g<guessNum?"أكبر ⬆️ جرّب ثانية.":"أصغر ⬇️ جرّب ثانية.");return true}
+ if(has(q,["لخص النص","تلخيص نص"]))summarize(text);
+ else if(has(q,["اعكس النص"]))textTool("اعكس النص",text);
+ else if(has(q,["شيل التشكيل","احذف التشكيل"]))textTool("شيل التشكيل",text);
+ else if(has(q,["كبر الحروف"]))textTool("كبر الحروف",text);
+ else if(has(q,["صغر الحروف"]))textTool("صغر الحروف",text);
+ else if(has(q,["زخرف النص","زخرفه"]))textTool("زخرف النص",text);
+ else if(has(q,["وقت القراءه","وقت القراءة"]))textTool("وقت القراءة",text);
+ else if(has(q,["فك التشفير"]))cipher(text,true);
+ else if(has(q,["شفر","تشفير"]))cipher(text,false);
+ else if(has(q,["مورس"]))morse(text);
+ else if(has(q,["مؤشر كتله","كتلة الجسم","bmi"]))bmi(text);
+ else if(has(q,["كم اشرب ماء","احتياج ماء"]))water(text);
+ else if(has(q,["متى اصحى","دورات النوم","حاسبه نوم"]))sleepCalc();
+ else if(has(q,["قسم الفاتوره","قسم على","تقسيم فاتوره"]))splitBill(text);
+ else if(has(q,["خصم"]))discount(text);
+ else if(has(q,["ضريبه","ضريبة"]))vat(text);
+ else if(has(q,["تغير من","نسبه التغير"]))pctChange(text);
+ else if(has(q,["ثنائي","ست عشري"]))bases(text);
+ else if(has(q,["روماني"]))roman(text);
+ else if(has(q,["حوّل","حول"])&&has(q,["كيلو","باوند","ميل","فهرنهايت","مئوي","متر","لتر","كم"]))convert(text);
+ else if(has(q,["هجري","التاريخ الهجري"]))hijri();
+ else if(has(q,["ساعات العالم","وقت العالم"]))worldClock();
+ else if(has(q,["معلومات جهازي","بطاريتي","جهازي"]))deviceInfo();
+ else if(has(q,["ساعه ايقاف","ساعة إيقاف"]))stopwatch();
+ else if(has(q,["ميترونوم","ايقاع"]))metronome();
+ else if(has(q,["حجر ورقه مقص","حجر ورقة مقص"]))rps(text);
+ else if(has(q,["خمن الرقم","تخمين رقم"]))guessGame();
+ else if(has(q,["لوحه الوان","لوحة ألوان","الوان عشوائيه"]))palette();
+ else if(has(q,["تدرج لوني","خلفيه ملونه"]))gradientCard();
+ else if(has(q,["طمس صوره","ضباب صوره"]))pickImg("blur","أطمس الصورة 🌫️");
+ else if(has(q,["فتح صوره","سطوع صوره"]))pickImg("bright","أفتّح الصورة ☀️");
+ else if(has(q,["اعكس الوان","عكس الوان"]))pickImg("invert","أعكس ألوان الصورة 🔄");
+ else if(has(q,["دوّر صوره","تدوير صوره"]))pickImg("rotate","أدوّر الصورة 🔃");
+ else if(has(q,["اقلب صوره","قلب صوره"]))pickImg("flip","أقلب الصورة ↔️");
+ else if(has(q,["هتاف"]))chant();
+ else if(has(q,["قائمه يوم المباراه","قائمة يوم المباراة"]))checklist();
+ else if(has(q,["اقتباس","حكمه اليوم","عباره"]))quote();
+ else if(has(q,["وجبه عشوائيه","وش اكل"]))randomPick("وجبة اليوم 🍽️",["كبسة","مندي","برجر","بيتزا","شاورما","مكرونة","سلطة وسمك"]);
+ else if(has(q,["تمرين عشوائي","وش اتمرن"]))randomPick("تمرين اليوم 💪",["20 ضغطة","30 سكوات","مشي 20 دقيقة","بلانك دقيقة","جري خفيف 15 دقيقة"]);
+ else if(has(q,["ماده عشوائيه","وش اذاكر"]))randomPick("ذاكر الحين 📚",["رياضيات","علوم","إنجليزي","عربي","اجتماعيات"]);
+ else if(has(q,["اهتزاز","هز الجوال"])){if(navigator.vibrate){navigator.vibrate([200,100,200]);bot("اهتز جوالك 📳")}else bot("جهازك ما يدعم الاهتزاز من المتصفح.")}
+ else if(has(q,["ملء الشاشه","شاشه كامله"])){try{document.documentElement.requestFullscreen();bot("ملء الشاشة 🖥️")}catch(e){bot("ما اشتغل ملء الشاشة بمتصفحك.")}}
+ else if(has(q,["كشاف","فلاش"])){bot("الكشاف يعتمد على دعم جوالك للمتصفح — جرّب زر الكاميرا 📷، وإن ما اشتغل استخدم كشاف الجوال نفسه.")}
+ else return false;
+ return true}
+document.addEventListener("submit",function(e){if(e.target!==form)return;var text=(input.value||"").trim();if(!text)return;
+ var q=norm(text);
+ var mine=(guessNum!=null&&/^\d+$/.test(text))||has(q,["لخص النص","اعكس النص","شيل التشكيل","كبر الحروف","صغر الحروف","زخرف","وقت القراءه","فك التشفير","شفر","مورس","مؤشر كتله","كم اشرب ماء","متى اصحى","قسم على","خصم","ضريبه","تغير من","ثنائي","روماني","هجري","ساعات العالم","معلومات جهازي","بطاريتي","ساعه ايقاف","ميترونوم","حجر ورقه مقص","خمن الرقم","لوحه الوان","تدرج لوني","طمس صوره","فتح صوره","اعكس الوان","دوّر صوره","اقلب صوره","هتاف","قائمه يوم المباراه","اقتباس","حكمه اليوم","وجبه عشوائيه","وش اكل","تمرين عشوائي","وش اذاكر","اهتزاز","ملء الشاشه","كشاف"])||(has(q,["حوّل","حول"])&&has(q,["كيلو","باوند","ميل","فهرنهايت","متر","لتر"]));
+ if(!mine)return;e.preventDefault();e.stopPropagation();
+ bubble(text,"me");input.value="";setTimeout(function(){handle(text)},140)},true);
+if(chips){[["📝 لخّص نصًا",function(){summarize("لخص النص:")}],["🔐 شفّر نصًا",function(){bot("اكتب: شفّر: هلا مدريد")}],
+ ["⚖️ مؤشر كتلة",function(){bot("اكتب: مؤشر كتلة 70 175")}],["💧 احتياج ماء",function(){bot("اكتب: كم أشرب ماء 70")}],
+ ["🌙 حاسبة نوم",sleepCalc],["🧾 قسّم فاتورة",function(){bot("اكتب: قسّم 240 على 4")}],
+ ["🏷️ خصم",function(){bot("اكتب: خصم 20% من 500")}],["📐 تحويل وحدات",function(){bot("اكتب: حوّل 5 كيلو لباوند")}],
+ ["🌙 التاريخ الهجري",hijri],["🕐 ساعات العالم",worldClock],["📱 معلومات جهازي",deviceInfo],
+ ["⏱️ ساعة إيقاف",stopwatch],["✊ حجر ورقة مقص",function(){rps("")}],["🎯 خمّن الرقم",guessGame],
+ ["🎨 لوحة ألوان",palette],["🌈 تدرج لوني",gradientCard],["📣 هتاف مدريديستا",chant],
+ ["✅ قائمة المباراة",checklist],["✨ اقتباس",quote],["🍽️ وش آكل؟",function(){handle("وش اكل")}],
+ ["💪 تمرين عشوائي",function(){handle("تمرين عشوائي")}],["📚 وش أذاكر؟",function(){handle("وش اذاكر")}]]
+ .forEach(function(t){var b=document.createElement("button");b.type="button";b.className="vxai-chip-task";b.textContent=t[0];
+  b.addEventListener("click",function(){bubble(t[0],"me");setTimeout(t[1],140)});chips.appendChild(b)})}
+})();
+</script>
+</body>
 </html>

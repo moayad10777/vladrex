@@ -2062,6 +2062,69 @@ html.vx-bigfont body{font-size:112.5%}
 </div>
 </section>
 <button id="lgFab" type="button" aria-label="افتح تجربة الأساطير">👑 تجربة الأساطير</button>
+<style>
+#inventions{padding:44px 18px;max-width:1180px;margin:auto}
+.iv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin-top:18px}
+.iv-tile{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.05));border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:16px;cursor:pointer;text-align:right;color:#fff;font:inherit;width:100%}
+.iv-tile:hover{transform:translateY(-4px);border-color:#f3d97b}.iv-tile b{font-size:19px;color:#f3d97b;display:block;margin-bottom:6px}.iv-tile span{color:#dbe6ff;line-height:1.8;font-size:14px}
+.iv-panel{display:none;margin-top:18px;background:rgba(3,8,24,.78);border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:20px;color:#eef3ff;line-height:2}
+.iv-panel.on{display:block}.iv-panel h3{color:#f3d97b}.iv-in{background:#0a1738;color:#fff;border:1px solid rgba(212,175,55,.5);border-radius:12px;padding:11px 14px;font:inherit;margin:6px 4px;max-width:94%}
+.iv-btn{background:linear-gradient(90deg,#d4af37,#f3d97b);color:#071233;border:none;border-radius:999px;padding:11px 22px;font-weight:900;cursor:pointer;font:inherit;margin:6px 4px}
+.iv-btn.ghost{background:transparent;color:#f3d97b;border:1px solid #d4af37}
+#vxGate{position:fixed;inset:0;z-index:9998;display:none;overflow:hidden}
+#vxGate.on{display:block}.vx-door{position:absolute;top:0;width:51%;height:100%;background:linear-gradient(180deg,#071233,#0d2150);border-inline-end:3px solid #d4af37;transition:transform 1.4s ease;display:flex;align-items:center;justify-content:center;color:#f3d97b;font-size:64px}
+.vx-door.r{right:0;border-inline-end:none;border-inline-start:3px solid #d4af37}#vxGate.open .vx-door.l{transform:translateX(-102%)}#vxGate.open .vx-door.r{transform:translateX(102%)}
+#vxGateMid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:2;text-align:center;padding:20px}
+#vxGate.open #vxGateMid{opacity:0;transition:opacity .5s}
+.vx-radar{width:190px;height:190px;margin:14px auto;border-radius:50%;border:2px solid #d4af37;position:relative;background:radial-gradient(circle,rgba(212,175,55,.25),transparent 65%)}
+.vx-radar:before,.vx-radar:after{content:"";position:absolute;inset:22%;border:1px solid rgba(212,175,55,.55);border-radius:50%}
+.vx-radar:after{inset:40%}.vx-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(243,217,123,.75),transparent 70deg);animation:vxSpin 3.2s linear infinite}
+@keyframes vxSpin{to{transform:rotate(360deg)}}
+.vx-pulse{animation:vxPulse 1.6s ease-in-out infinite}@keyframes vxPulse{50%{transform:scale(1.06)}}
+#vxTreasure{position:fixed;z-index:9990;background:linear-gradient(90deg,#d4af37,#f3d97b);color:#071233;border:none;border-radius:999px;padding:10px 16px;font-weight:900;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.vx-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.vx-wall div{background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.5);border-radius:14px;padding:14px;text-align:center}
+.vx-bar{height:16px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}.vx-bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#fff3b0)}
+.vx-era{display:flex;gap:12px;overflow-x:auto;padding:8px 2px}.vx-era div{min-width:190px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.4);border-radius:16px;padding:16px}
+#vx90{width:100%;min-height:150px;border-radius:18px;border:2px dashed #d4af37;background:#0a1738;color:#f3d97b;font:inherit;font-size:22px;font-weight:900;cursor:pointer}
+#vx90.go{background:#14532d;color:#fff}
+@media(max-width:640px){.vx-door{font-size:42px}}
+</style>
+<section id="inventions" aria-label="اختراعات الملكي في VLADREX">
+<p style="color:#f3d97b;font-weight:900;letter-spacing:2px;margin:0">VLADREX INVENTIONS</p>
+<h2>اختراعات الملكي 🗝️</h2>
+<p style="color:#dbe6ff;line-height:2">أشياء اخترعناها هنا في VLADREX، ما هي منسوخة من أي موقع: بوابة، تذكرة، رادار ألفية، كنز يومي، جدار أبطال وأكثر. كل شي مجاني وينحفظ على جهازك بس.</p>
+<div class="iv-grid">
+<button class="iv-tile" data-iv="gate"><b>🚪 بوابة البرنابيو</b><span>ادخل VLADREX من بوابة ملكية تنفتح لك سينمائيًا — تجربة دخول من اختراعنا.</span></button>
+<button class="iv-tile" data-iv="ticket"><b>🎟️ تذكرة ليلة الملكي</b><span>صمم تذكرتك الخيالية لمباراة خيتافي باسمك ومقعدك ونزّلها صورة.</span></button>
+<button class="iv-tile" data-iv="radar"><b>📡 رادار الألفية</b><span>نبض ذهبي يرصد قرب رونالدو من 1000: 992 وباقي 8.</span></button>
+<button class="iv-tile" data-iv="treasure"><b>💎 كنز المدريديستا</b><span>كنز مخفي يتغير مكانه كل يوم بالصفحة. لقيته؟ اجمعه وكمّل سلسلتك.</span></button>
+<button class="iv-tile" data-iv="whistle"><b>📣 صافرة الملكي</b><span>أصوات أصلية من عندنا: هدف، VAR، صافرة نهاية — بضغطتك بس، بلا موسيقى.</span></button>
+<button class="iv-tile" data-iv="wall"><b>🧱 جدار الأبطال</b><span>علّق بطاقتك على جدار المدريديستا المحلي على جهازك.</span></button>
+<button class="iv-tile" data-iv="hype"><b>🔥 مقياس حماس الملكي</b><span>قيّم حماسك اليوم وشوف منحنى حماسك عبر الأيام.</span></button>
+<button class="iv-tile" data-iv="shirt"><b>👕 رحلة القميص</b><span>امشِ على ألوان قميص الملكي عبر العصور، محطة محطة.</span></button>
+<button class="iv-tile" data-iv="min90"><b>⏱️ تحدي الدقيقة 90</b><span>هدف قاتل! اضغط لحظة ما تخضر الشاشة واكسر رقمك.</span></button>
+<button class="iv-tile" data-iv="letter"><b>💌 رسالة للملكي</b><span>اكتب رسالتك لريال مدريد وتطلع ببطاقة ذهبية تشاركها.</span></button>
+<button class="iv-tile" data-iv="oracle"><b>🔮 نبوءة الملكي</b><span>نبوءة يومية مرحة بهوية مدريد تتجدد كل يوم — للوناسة، مو خبر.</span></button>
+<button class="iv-tile" data-iv="dice"><b>🎲 نرد المدريديستا</b><span>ارمِ النرد الملكي وخذ مهمة مدريديستا لليوم.</span></button>
+<button class="iv-tile" data-iv="compass"><b>🧭 بوصلة الملكي</b><span>تايه بالموقع؟ البوصلة تدلك على أقسام VLADREX حسب مزاجك.</span></button>
+<button class="iv-tile" data-iv="vault"><b>🗝️ مفتاح الخزنة</b><span>اجمع مفاتيح من أختامك وكنزك وافتح خزنة الأساطير المحلية.</span></button>
+</div>
+<div class="iv-panel" id="iv-gate"><h3>🚪 بوابة البرنابيو</h3><p>جرّب دخول الملكي السينمائي. بأول زيارة تطلع لك البوابة وتقدر تتخطاها، وما ترجع تزعجك.</p><button class='iv-btn' id='ivGateBtn'>افتح البوابة</button></div>
+<div class="iv-panel" id="iv-ticket"><h3>🎟️ تذكرة ليلة الملكي — ريال مدريد × خيتافي</h3><p>الأحد 3 يناير 2027 · 6:15 مساءً الرياض · البرنابيو. <b>تذكرة خيالية للذكرى والمشاركة، مو تذكرة دخول حقيقية.</b></p><input class='iv-in' id='ivTName' maxlength='24' placeholder='اسمك'><input class='iv-in' id='ivTSeat' maxlength='18' placeholder='مقعدك الخيالي: مثلًا خلف المرمى'><br><button class='iv-btn' id='ivTicketBtn'>اصنع تذكرتي</button><div id='ivTicketOut'></div></div>
+<div class="iv-panel" id="iv-radar"><h3 style='text-align:center'>📡 رادار الألفية</h3><div class='vx-radar'><div class='vx-sweep'></div></div><p style='text-align:center' class='vx-pulse'><b style='font-size:34px;color:#f3d97b'>992 / 1000</b><br>باقي 8 أهداف عن رقم ما وصله أحد. آخر رصد: هدف جزائية نهائي السوبر 23 ديسمبر، وجائزة «الأعظم» 28 ديسمبر.</p><p style='text-align:center'><a class='iv-btn' style='text-decoration:none;display:inline-block' href='#legends'>امشِ رحلة الألفية</a></p></div>
+<div class="iv-panel" id="iv-treasure"><h3>💎 كنز المدريديستا اليومي</h3><p id='ivTreasureMeta'>فيه كنز ذهبي مخفي بمكان يتغير كل يوم بهذي الصفحة. دور عليه واضغطه إذا لقيته.</p><button class='iv-btn ghost' id='ivTreasureHint'>عطني تلميح</button> <span id='ivTreasureHintOut'></span></div>
+<div class="iv-panel" id="iv-whistle"><h3>📣 صافرة الملكي</h3><p>أصوات أصلية مولّدة هنا، تشتغل بضغطتك بس وبدون موسيقى.</p><button class='iv-btn' data-snd='goal'>⚽ صوت الهدف</button><button class='iv-btn ghost' data-snd='var'>📺 صوت VAR</button><button class='iv-btn ghost' data-snd='end'>🏁 صافرة النهاية</button></div>
+<div class="iv-panel" id="iv-wall"><h3>🧱 جدار الأبطال</h3><p>علّق اسمك ولاعبك المفضل على جدارك المحلي — يبقى على جهازك، مو منشور للعالم.</p><input class='iv-in' id='ivWName' maxlength='24' placeholder='اسمك'><select class='iv-in' id='ivWFav'><option>كريستيانو رونالدو</option><option>كيليان مبابي</option><option>جود بيلينغهام</option><option>فينيسيوس جونيور</option><option>فيديريكو فالفيردي</option><option>أردا غولر</option></select><button class='iv-btn' id='ivWallBtn'>علّق بطاقتي</button><div class='vx-wall' id='ivWallOut' style='margin-top:14px'></div></div>
+<div class="iv-panel" id="iv-hype"><h3>🔥 مقياس حماس الملكي</h3><p>كم حماسك اليوم للملكي؟ صوّت مرة باليوم وشوف منحنى أيامك.</p><input type='range' id='ivHype' min='0' max='100' value='90' style='width:min(520px,94%)'> <b id='ivHypeVal'>90%</b><br><button class='iv-btn' id='ivHypeBtn'>ثبّت حماسي اليوم</button><div id='ivHypeOut'></div></div>
+<div class="iv-panel" id="iv-shirt"><h3>👕 رحلة القميص الملكي</h3><div class='vx-era'><div><b>🤍 الأبيض الخالد</b><p>لون الملكي الأساسي وهويته اللي يعرفها العالم: «اللوس بلانكوس».</p></div><div><b>💜 البنفسجي العريق</b><p>لون تاريخي بشعار الملكي وحضوره عبر العصور.</p></div><div><b>👑 الذهبي الملكي</b><p>لون البطولات والتاج — وهو لون VLADREX مع الكحلي.</p></div><div><b>🌌 الكحلي الليلي</b><p>ليالي الأبطال الأوروبية تحت أضواء البرنابيو.</p></div><div><b>🔥 قميص اليوم</b><p>جيل مبابي وبيلينغهام وفالفيردي يكتب الفصل الجديد.</p></div></div></div>
+<div class="iv-panel" id="iv-min90"><h3>⏱️ تحدي الدقيقة 90</h3><p>اضغط «ابدأ» وانتظر تخضر الشاشة، وبعدها اضغط بأسرع ما عندك. لا تضغط بدري!</p><button id='vx90'>ابدأ التحدي ⚽</button><p id='iv90Out'></p></div>
+<div class="iv-panel" id="iv-letter"><h3>💌 رسالة للملكي</h3><textarea class='iv-in' id='ivLetter' maxlength='220' rows='3' style='width:min(560px,94%)' placeholder='اكتب رسالتك لريال مدريد…'></textarea><br><button class='iv-btn' id='ivLetterBtn'>اصنع بطاقة رسالتي</button><div id='ivLetterOut'></div></div>
+<div class="iv-panel" id="iv-oracle"><h3>🔮 نبوءة الملكي اليومية</h3><p id='ivOracleOut' style='font-size:20px;color:#f3d97b'></p><p>للوناسة بس — الأخبار الحقيقية بقسم آخر الأخبار بمصادرها.</p></div>
+<div class="iv-panel" id="iv-dice"><h3>🎲 نرد المدريديستا</h3><button class='iv-btn' id='ivDiceBtn'>ارمِ النرد الملكي</button><p id='ivDiceOut' style='font-size:19px'></p></div>
+<div class="iv-panel" id="iv-compass"><h3>🧭 بوصلة الملكي</h3><p>وش مزاجك الحين؟</p><button class='iv-btn' data-mood='news'>أبي آخر خبر</button><button class='iv-btn ghost' data-mood='fun'>أبي ألعب</button><button class='iv-btn ghost' data-mood='ronaldo'>أبي رونالدو</button><button class='iv-btn ghost' data-mood='match'>أبي المباراة</button><p id='ivCompassOut'></p></div>
+<div class="iv-panel" id="iv-vault"><h3>🗝️ مفتاح الخزنة</h3><p id='ivVaultOut'></p><p>المفاتيح تجيك من ختم الملكي وكنز المدريديستا وتحدي الدقيقة 90 — كلها على جهازك.</p></div>
+</section>
+<div id="vxGate" role="dialog" aria-label="بوابة البرنابيو"><div class="vx-door l">👑</div><div class="vx-door r">🤍</div><div id="vxGateMid"><div style="color:#f3d97b;font-weight:900;letter-spacing:3px">VLADREX</div><div style="color:#fff;font-size:30px;font-weight:900">أهلًا بك في بيت المدريديستا</div><button class="iv-btn" id="vxGateOpen">ادخل من بوابة البرنابيو 🚪</button><button class="iv-btn ghost" id="vxGateSkip">تخطي</button></div></div>
 <section id="accounts">
     <div class="sec-head reveal"><h2>حساباتي وقنواتي</h2><p>هذي قنوات وحسابات VLADREX الرسمية — تابعها عشان توصلك التغطية أول بأول</p><span class="line"></span></div>
     <div class="acct-brand reveal">
@@ -7295,6 +7358,56 @@ if(boom)boom.addEventListener("click",function(){var out=$("lgBoomOut");out.inne
   s.style.cssText="position:absolute;top:0;left:"+(Math.random()*100)+"%;width:"+sz+"px;height:"+sz+"px;border-radius:50%;background:"+(Math.random()>.5?"#d4af37":"#ffffff")+";transition:all 1.6s ease-out;opacity:1";
   out.appendChild(s);(function(el){requestAnimationFrame(function(){el.style.transform="translateY("+(120+Math.random()*220)+"px)";el.style.opacity="0"})})(s)}
  setTimeout(function(){out.innerHTML=""},2200)});
+})();
+</script>
+<script>
+(function(){
+function $(i){return document.getElementById(i)} function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}} function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+document.querySelectorAll("[data-iv]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".iv-panel").forEach(function(p){p.classList.remove("on")});var p=$("iv-"+b.getAttribute("data-iv"));if(p){p.classList.add("on");p.scrollIntoView({behavior:"smooth",block:"nearest"})}})});
+/* gate */
+var gate=$("vxGate");
+function showGate(){gate.classList.remove("open");gate.classList.add("on");document.body.style.overflow="hidden"}
+function closeGate(){gate.classList.add("open");setTimeout(function(){gate.classList.remove("on");document.body.style.overflow=""},1450);sv("vxGateSeen",1)}
+$("ivGateBtn").addEventListener("click",showGate);$("vxGateOpen").addEventListener("click",closeGate);$("vxGateSkip").addEventListener("click",function(){gate.classList.remove("on");document.body.style.overflow="";sv("vxGateSeen",1)});
+if(!ls("vxGateSeen",0)){setTimeout(showGate,900)}
+/* ticket + letter canvas */
+function card(lines,file){var c=document.createElement("canvas");c.width=1080;c.height=620;var x=c.getContext("2d");var g=x.createLinearGradient(0,0,1080,620);g.addColorStop(0,"#071233");g.addColorStop(1,"#12306e");x.fillStyle=g;x.fillRect(0,0,1080,620);x.strokeStyle="#d4af37";x.lineWidth=8;x.strokeRect(24,24,1032,572);x.textAlign="center";x.fillStyle="#f3d97b";x.font="900 54px Arial";x.fillText("VLADREX 👑",540,105);x.fillStyle="#fff";lines.forEach(function(L,i){x.font=(i==0?"900 46px":"700 36px")+" Arial";x.fillText(L,540,205+i*78)});var a=document.createElement("a");a.download=file;a.href=c.toDataURL("image/png");a.textContent="⬇️ نزّل الصورة";a.className="iv-btn";a.style.cssText="text-decoration:none;display:inline-block";return a}
+$("ivTicketBtn").addEventListener("click",function(){var n=$("ivTName").value.trim()||"مدريديستا",seat=$("ivTSeat").value.trim()||"مقعد الأساطير";var o=$("ivTicketOut");o.innerHTML="";o.appendChild(card(["🎟️ تذكرة ليلة الملكي (خيالية)","ريال مدريد × خيتافي","الأحد 3 يناير 2027 · 6:15 مساءً","الاسم: "+n+" · "+seat],"vladrex-ticket.png"))});
+$("ivLetterBtn").addEventListener("click",function(){var t=$("ivLetter").value.trim();if(!t){$("ivLetterOut").textContent="اكتب رسالتك أولًا 💌";return}var words=t.split(/\s+/),lines=["💌 رسالة للملكي"],cur="";words.forEach(function(w){if((cur+" "+w).length>34){lines.push(cur);cur=w}else cur=cur?cur+" "+w:w});if(cur)lines.push(cur);var o=$("ivLetterOut");o.innerHTML="";o.appendChild(card(lines.slice(0,5),"vladrex-letter.png"));var sh=document.createElement("a");sh.className="iv-btn ghost";sh.style.cssText="text-decoration:none;display:inline-block";sh.target="_blank";sh.rel="noopener";sh.href="https://wa.me/?text="+encodeURIComponent("💌 رسالتي للملكي: "+t+" — عبر VLADREX https://moayad10777.github.io/vladrex/");sh.textContent="شارك واتساب";o.appendChild(sh)});
+/* treasure */
+var spots=[["أسفل يمين الشاشة","right:14px;bottom:150px"],["أسفل يسار الشاشة","left:14px;bottom:150px"],["أعلى يسار الشاشة","left:14px;top:110px"],["أعلى يمين الشاشة","right:14px;top:110px"],["يمين الشاشة بالنص","right:14px;top:46%"],["يسار الشاشة بالنص","left:14px;top:46%"]];
+var seed=0;today().split("").forEach(function(ch){seed+=ch.charCodeAt(0)});var spot=spots[seed%spots.length];
+var tr=ls("vxTreasure",{day:"",count:0});
+function treasureMeta(){$("ivTreasureMeta").textContent=tr.day==today()?("لقيت كنز اليوم 💎 مجموع كنوزك: "+tr.count+" — ارجع بكرة لكنز جديد بمكان جديد."):("فيه كنز ذهبي مخفي اليوم بمكان يتغير كل يوم. مجموع كنوزك: "+tr.count)}
+treasureMeta();
+if(tr.day!=today()){var tb=document.createElement("button");tb.id="vxTreasure";tb.textContent="💎";tb.setAttribute("aria-label","كنز المدريديستا");tb.style.cssText=spot[1];tb.addEventListener("click",function(){tr={day:today(),count:(tr.count||0)+1};sv("vxTreasure",tr);tb.remove();treasureMeta();alert("لقيت كنز المدريديستا 💎 مجموعك: "+tr.count)});document.body.appendChild(tb)}
+$("ivTreasureHint").addEventListener("click",function(){$("ivTreasureHintOut").textContent=tr.day==today()?"كنز اليوم انأخذ، بكرة واحد جديد 💎":("تلميح: دور "+spot[0]+" 👀")});
+/* sounds */
+var AC=null;function tone(f,t0,d,type,g){var o=AC.createOscillator(),gn=AC.createGain();o.type=type||"sine";o.frequency.value=f;gn.gain.setValueAtTime(g||.18,AC.currentTime+t0);gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);o.connect(gn);gn.connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d)}
+document.querySelectorAll("[data-snd]").forEach(function(b){b.addEventListener("click",function(){AC=AC||new (window.AudioContext||window.webkitAudioContext)();var k=b.getAttribute("data-snd");if(k=="goal"){tone(523,0,.25,"triangle",.22);tone(659,.16,.25,"triangle",.22);tone(784,.32,.5,"triangle",.25)}else if(k=="var"){tone(880,0,.18,"square",.1);tone(880,.28,.18,"square",.1)}else{tone(2200,0,.35,"sawtooth",.06);tone(2200,.45,.35,"sawtooth",.06);tone(2200,.9,.8,"sawtooth",.07)}})});
+/* wall */
+function renderWall(){var w=ls("vxWall",[]);$("ivWallOut").innerHTML=w.length?w.map(function(c,i){return "<div>👑<br><b>"+c.n+"</b><br>"+c.f+"<br><button class='iv-btn ghost' data-del='"+i+"'>احذف</button></div>"}).join(""):"<p>جدارك فاضي للحين — علّق أول بطاقة 🧱</p>";document.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){var w2=ls("vxWall",[]);w2.splice(+b.getAttribute("data-del"),1);sv("vxWall",w2);renderWall()})})}
+renderWall();
+$("ivWallBtn").addEventListener("click",function(){var n=$("ivWName").value.trim();if(!n)return;var w=ls("vxWall",[]);w.unshift({n:n.replace(/[<>&"]/g,""),f:$("ivWFav").value});sv("vxWall",w.slice(0,24));renderWall()});
+/* hype */
+function renderHype(){var h=ls("vxHype",{}),keys=Object.keys(h).sort().slice(-7);$("ivHypeOut").innerHTML=keys.length?keys.map(function(k){return "<div>"+k+" — "+h[k]+"%<div class='vx-bar'><i style='width:"+h[k]+"%'></i></div></div>"}).join(""):"<p>ما صوّتت للحين.</p>"}
+renderHype();$("ivHype").addEventListener("input",function(){$("ivHypeVal").textContent=this.value+"%"});
+$("ivHypeBtn").addEventListener("click",function(){var h=ls("vxHype",{});h[today()]=+$("ivHype").value;sv("vxHype",h);renderHype()});
+/* minute 90 */
+var st=0,t0=0,timer=null,b90=$("vx90");
+b90.addEventListener("click",function(){if(st==0){st=1;b90.classList.remove("go");b90.textContent="استعد… لا تضغط بدري 👀";timer=setTimeout(function(){st=2;t0=performance.now();b90.classList.add("go");b90.textContent="اضغط! ⚽ هدف قاتل!"},900+Math.random()*2600)}else if(st==1){clearTimeout(timer);st=0;b90.textContent="تسلل! ضغطت بدري 🚩 ابدأ من جديد"}else{var ms=Math.round(performance.now()-t0);st=0;b90.classList.remove("go");b90.textContent="ابدأ التحدي ⚽";var best=ls("vx90best",0);if(!best||ms<best){best=ms;sv("vx90best",best)}$("iv90Out").textContent="رد فعلك: "+ms+" مللي ثانية ⏱️ أفضل رقم لك: "+best+(ms<300?" — سرعة مبابي! ⚡":ms<450?" — سرعة مدريديستا حقيقي 👑":" — جرّب مرة ثانية")}});
+$("iv90Out").textContent=ls("vx90best",0)?("أفضل رقم لك: "+ls("vx90best",0)+" مللي ثانية"):"";
+/* oracle + dice */
+var oracles=["الليلة ليلة الملكي… والذهب قريب 👑","هدف قاتل بالدقيقة 90 يلوح بالأفق ⏱️","رونالدو يقترب… الألفية تنادي 🐐","البرنابيو يبتسم لك اليوم 🤍","حماسك اليوم أعلى من المعتاد، استغله 🔥","خبر قوي بطريقه إليك… تابع VLADREX أول بأول 📰","ختمك الذهبي الجاي بيفتح لك محطة جديدة 👑"];
+$("ivOracleOut").textContent=oracles[seed%oracles.length];
+var missions=["اختم 3 أخبار بختم الملكي 👑","توقّع نتيجة خيتافي بمركز التوقعات 🎯","اصنع تشكيلتك وشاركها ⚽","العب تحدي المدريديستا اليومي ⚔️","دور على كنز اليوم 💎","صمم بطاقتك المدريديستا 💳"];
+$("ivDiceBtn").addEventListener("click",function(){var n=1+Math.floor(Math.random()*6);$("ivDiceOut").textContent="طلع لك "+n+" 🎲 مهمتك: "+missions[n-1]});
+/* compass */
+document.querySelectorAll("[data-mood]").forEach(function(b){b.addEventListener("click",function(){var m=b.getAttribute("data-mood"),map={news:["#news","روح لآخر الأخبار 📰"],fun:["#legends","روح لتجربة الأساطير 👑"],ronaldo:["#legends","رحلة الألفية بانتظارك 🐐"],match:["#legends","وضع ليلة المباراة 🌌"]};$("ivCompassOut").innerHTML="<a class='iv-btn' style='text-decoration:none;display:inline-block' href='"+map[m][0]+"'>"+map[m][1]+"</a>"})});
+/* vault */
+function vault(){var stamps=0;try{stamps=Object.keys(JSON.parse(localStorage.getItem("lgStamps")||"{}")).length}catch(e){}var keys=Math.floor(stamps/5)+(ls("vxTreasure",{count:0}).count||0)+(ls("vx90best",0)?1:0);$("ivVaultOut").innerHTML="مفاتيحك الحين: <b style='color:#f3d97b;font-size:24px'>"+keys+" 🗝️</b><br>"+(keys>=5?"الخزنة مفتوحة لك يا أسطورة 👑 لقبك: حارس خزنة الملكي":keys>=3?"قربت! باقي "+(5-keys)+" مفاتيح وتفتح الخزنة":"اجمع 5 مفاتيح لتفتح الخزنة — باقي "+(5-keys))}
+vault();setInterval(vault,4000);
 })();
 </script>
 </body>

@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0049" />
+<meta name="vladrex-version" content="2027-01-02-fix0050" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1779,7 +1779,7 @@ section .vx-chip{background:rgba(212,175,55,.16);color:#f3d97b;border-color:rgba
 .panel .vx-chip,.news-card .vx-chip,.orig-card .vx-chip,.daily-card .vx-chip{background:#fdf3cd!important;color:#5c4700!important}
 button:disabled{opacity:.75!important}
 ::selection{background:#eec33f;color:#171106}
-</style><meta name="vx-version" content="2027-01-02-fix0049"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0050"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -14108,6 +14108,18 @@ header .matchbar .mb-remind .ics-btn{display:inline-flex!important;flex-directio
 .cal-btn,.cal-btn.big{height:38px!important;min-height:38px!important;padding:6px 14px!important;font-size:13px!important;white-space:nowrap!important;background:#1a1608!important;color:#ffd94d!important;border:1.5px solid #d4af37!important}
 .ics-btn{white-space:nowrap!important}
 </style>
+<style id="vx-stadium-site-bg-fix0050">
+/* fix0050: خلفية الملعب للموقع كله مع تعتيم أسود خفيف */
+#vxStadiumBg{position:fixed;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.62;pointer-events:none}
+#vxStadiumShade{position:fixed;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(0,0,0,.52),rgba(0,0,0,.68) 55%,rgba(0,0,0,.82));pointer-events:none}
+html,body{background:#000!important}
+main,main section{background:transparent!important}
+.panel,.news-card,.nm-card,.trophy,.daily-card,.md-card,.cal-card,.orig-card,.arena-card,.missed-card,.dh-card,.vx2-card,.inj-card,.about-card,.mc,.live-card,.hl-card,.spot-card,.comp-card,.ucl-panel,.stat-grid div,.hstat,.acct-card,.acct-feature{background:rgba(11,11,14,.88)!important}
+.hero{background:transparent!important}
+</style>
+<script id="vx-stadium-site-bg-js-fix0050">
+(function(){function go(){var h=document.getElementById("heroBg");if(!h||!h.src)return false;if(document.getElementById("vxStadiumBg"))return true;var i=document.createElement("img");i.id="vxStadiumBg";i.alt="";i.setAttribute("aria-hidden","true");i.src=h.src;var d=document.createElement("div");d.id="vxStadiumShade";d.setAttribute("aria-hidden","true");document.body.prepend(d);document.body.prepend(i);return true}if(!go()){var n=0,t=setInterval(function(){if(go()||++n>40)clearInterval(t)},500)}})();
+</script>
 </body>
 
 </html>

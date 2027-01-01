@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-fix2352" />
+<meta name="vladrex-version" content="2027-01-01-fix2353" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-fix2352"></head>
+</style><meta name="vx-version" content="2027-01-01-fix2353"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -12339,6 +12339,49 @@ try{var imgs=document.getElementsByTagName("img"),i;
  for(i=0;i<imgs.length;i++){if(!imgs[i].getAttribute("loading"))imgs[i].setAttribute("loading","lazy");
   imgs[i].setAttribute("decoding","async")}}catch(e){}
 window.__vxFix2352={instant:instant,fallback:fallback,norm:norm,closePanel:closePanel};
+})();
+</script>
+
+<style id="vx-ai-fix2353-style">
+/* الشخصية ثابتة فوق مثل Muse: تحتها VLADREX بس، والكلام حسب الحالة فقط */
+#vxaiPanel .vxai-hero{flex:0 0 auto!important;position:relative!important;z-index:3!important;height:122px!important;min-height:122px!important;max-height:122px!important;overflow:hidden!important}
+#vxaiPanel .vxai-hero-text b::after{content:""!important}
+#vxaiPanel .vxai-hero-text b{letter-spacing:.14em!important}
+#vxaiPanel #vxaiStatus{display:none!important}
+#vxaiPanel #vxaiStatus.vx-show{display:inline-flex!important}
+#vxaiPanel #vxaiStatus::before{display:none!important}
+@media(max-width:640px){#vxaiPanel .vxai-hero{height:114px!important;min-height:114px!important;max-height:114px!important}}
+</style>
+<script id="vx-ai-fix2353-js">
+(function(){"use strict";
+var panel=document.getElementById("vxaiPanel"),
+    hero=document.querySelector(".vxai-hero"),
+    nameEl=document.querySelector(".vxai-hero-text b"),
+    status=document.getElementById("vxaiStatus");
+if(!panel||!hero)return;
+if(nameEl)nameEl.textContent="VLADREX";
+function desired(){
+ var hc=" "+hero.className+" ",pc=" "+panel.className+" ";
+ if(pc.indexOf(" vxai-speaking ")>-1)return "يتكلم…";
+ if(hc.indexOf(" vx-thinking ")>-1||pc.indexOf(" vxai-thinking ")>-1)return "يفكر…";
+ if(hc.indexOf(" vx-typing-user ")>-1||pc.indexOf(" vxai-typing-user ")>-1)return "يسمعك…";
+ return ""}
+function apply(){
+ if(nameEl&&nameEl.textContent!=="VLADREX")nameEl.textContent="VLADREX";
+ if(!status)return;
+ var d=desired();
+ if(d){if(status.textContent!==d)status.textContent=d;
+  if(status.className.indexOf("vx-show")<0)status.className+=" vx-show"}
+ else{status.className=status.className.replace(/\bvx-show\b/g,"").replace(/\s+/g," ");
+  if(status.textContent)status.textContent=""}
+}
+apply();
+if(window.MutationObserver){
+ new MutationObserver(apply).observe(hero,{attributes:true,attributeFilter:["class"]});
+ new MutationObserver(apply).observe(panel,{attributes:true,attributeFilter:["class"]});
+ if(status)new MutationObserver(apply).observe(status,{childList:true,characterData:true,subtree:true});
+}
+window.__vxFix2353={apply:apply,desired:desired};
 })();
 </script>
 </body>

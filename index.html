@@ -87,7 +87,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-rescue0021" />
+<meta name="vladrex-version" content="2027-01-02-social0024" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1672,7 +1672,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-02-rescue0021"></head>
+</style><meta name="vx-version" content="2027-01-02-social0024"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");function hide(){if(!sp)return;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,120)});else setTimeout(hide,120);setTimeout(hide,1200)})();</script>
@@ -7012,7 +7012,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=rescue0021-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=social0024-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -9728,7 +9728,7 @@ function kind(h){h=(h||'').toLowerCase();
 function apply(){
  document.querySelectorAll('a[href]').forEach(function(a){
   var k=kind(a.getAttribute('href')); if(!k)return;
-  if(a.classList.contains('hs-btn')){a.innerHTML=ICONS[k];a.setAttribute('data-vx-app',k);return;}
+  if(a.classList.contains('hs-btn')){a.setAttribute('data-vx-app',k);return;}
   if(a.querySelector('.vx-app-ico')||a.classList.contains('goal-poster'))return;
   var sp=document.createElement('span');sp.className='vx-app-ico';sp.setAttribute('aria-hidden','true');sp.innerHTML=ICONS[k];
   a.insertBefore(sp,a.firstChild);a.classList.add('vx-has-app-ico');
@@ -13044,7 +13044,7 @@ function vxPlayClip(key){
  if(window.__vxVoiceClips){play();return}
  if(cv.loading){setTimeout(function(){vxPlayClip(key)},300);return}
  cv.loading=true;setState("يجهز صوته...",0);
- var sc=document.createElement("script");sc.src="voice-clips.js?v=rescue0021";
+ var sc=document.createElement("script");sc.src="voice-clips.js?v=social0024";
  sc.onload=function(){cv.loading=false;cv.loaded=true;play()};
  sc.onerror=function(){cv.loading=false;speak(vxClipText,true,true)};
  (document.head||document.documentElement||document.body).appendChild(sc);
@@ -13480,13 +13480,28 @@ html body #vxaiPanel .vxai-hero.vx-typing-user .vx-persona-svg{animation:vxTypeL
 html body #vxaiPanel .vxai-hero.vx-happy .vx-persona-svg{animation:vxHappySoft .9s ease-in-out!important}
 @media(prefers-reduced-motion:reduce){html body #vxaiPanel .vx-persona-svg,html body #vxaiPanel .vx-persona-head,html body #vxaiPanel .vx-mouth{animation:none!important}}
 </style>
-<style id="vx-perf-rescue0021">
+<style id="vx-social-clean-social0024">
+/* أيقونات تواصل من الصفر: خمس خانات متساوية، شعار واضح بلا قص، بلا دوائر ضخمة ولا حدود ذهبية سميكة */
+html body .hero-social{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important;align-items:start!important;justify-items:center!important;width:100%!important;max-width:440px!important;margin:18px auto 0!important;padding:0 6px!important;box-sizing:border-box!important}
+html body .hero-social .hs-label{grid-column:1/-1!important;display:block!important;text-align:center!important;font-size:13px!important;font-weight:800!important;color:#ffe9a3!important;line-height:1.5!important;margin:0!important}
+html body .hero-social .hs-item{display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;width:100%!important;min-width:0!important}
+html body .hero-social .hs-btn{width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;min-height:48px!important;max-height:48px!important;padding:0!important;margin:0!important;border-radius:50%!important;overflow:hidden!important;display:grid!important;place-items:center!important;flex:none!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 4px 14px rgba(0,0,0,.28)!important;color:#fff!important;text-decoration:none!important}
+html body .hero-social .hs-btn.yt{background:#ff0000!important}
+html body .hero-social .hs-btn.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important}
+html body .hero-social .hs-btn.sc{background:#fffc00!important;color:#111!important;border-color:rgba(0,0,0,.14)!important}
+html body .hero-social .hs-btn.tt{background:#111!important}
+html body .hero-social .hs-btn.wa{background:#25d366!important}
+html body .hero-social .hs-btn svg{width:25px!important;height:25px!important;min-width:25px!important;display:block!important;border:0!important;border-radius:0!important;flex:none!important}
+html body .hero-social .hs-name{display:block!important;font-size:11.5px!important;line-height:1.35!important;font-weight:700!important;color:#eef1ff!important;text-align:center!important;white-space:nowrap!important}
+@media(max-width:380px){html body .hero-social{gap:6px!important}html body .hero-social .hs-btn{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;min-height:44px!important;max-height:44px!important}html body .hero-social .hs-btn svg{width:23px!important;height:23px!important}html body .hero-social .hs-name{font-size:10.5px!important}}
+</style>
+<style id="vx-perf-social0024">
 /* تخفيف: أقسام خارج الشاشة ما تُرسم، والحركات تقف والصفحة مخفية أو المساعد مسكّر */
 body.vx-page-hidden *,body.vx-page-hidden *::before,body.vx-page-hidden *::after{animation-play-state:paused!important}
 #vxaiPanel:not(.open) *,#vxaiPanel:not(.open) *::before,#vxaiPanel:not(.open) *::after{animation-play-state:paused!important}
 @media(max-width:640px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
-<script id="vx-perf-rescue0021-js">(function(){"use strict";
+<script id="vx-perf-social0024-js">(function(){"use strict";
 function vis(){document.body.classList.toggle("vx-page-hidden",!!document.hidden)}
 document.addEventListener("visibilitychange",vis);vis();
 /* صور كسولة وفك ترميز غير حاجب لأي صورة ناقصة الإعداد */

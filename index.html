@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-clearbtn1" />
+<meta name="vladrex-version" content="2027-01-01-techplus1" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-clearbtn1"></head>
+</style><meta name="vx-version" content="2027-01-01-techplus1"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -8925,5 +8925,158 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3d97b!important;outline
  button:not([role="switch"]):not([class*="seat"]):not([class*="Seat"]),
  .btn,.vx-chip,.vx2-btn,.lg-btn{font-size:14px!important;padding:10px 15px!important}}
 </style>
+<style id="vx-shotfix-tech-css">
+/* إصلاح لقطات 21:18-21:21 + تقنيات موسعة — 1 يناير 2027 */
+/* 1) بطاقات المباريات/النتيجة: ممنوع كسر الحروف عموديًا جذريًا */
+.live-board,.nm-card{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
+.live-board>*,.nm-card>*{min-width:0!important}
+.live-team,.nm-card .team,.match-teams,.archive-row .teams,.ln-teams,.team-line{overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+.live-team span,.nm-card .team span{display:block;line-height:1.5}
+.live-team small{line-height:1.7}
+.live-minute{white-space:normal!important;max-width:36vw;line-height:1.6}
+.live-score{white-space:nowrap}
+@media(max-width:640px){
+ .live-board{gap:6px!important}
+ .live-team{font-size:16px!important}
+ .live-team .crest-lg,.nm-card .crest-lg{width:52px!important;height:52px!important;max-width:52px!important;object-fit:contain}
+ .live-score{font-size:34px!important}
+ .live-minute{font-size:11px!important;padding:4px 8px!important}
+ .live-comp{font-size:12.5px!important;line-height:1.8}
+}
+/* 2) مقدمات الاختراعات/الكنوز/المدرجات/الأساطير: خلفية كحلية صلبة ونص مقروء */
+#inventions,#treasures,#royal4,#legends{background:linear-gradient(160deg,#0a1e46,#050f2e)!important;color:#fff!important;border:2px solid rgba(243,217,123,.55)!important;border-radius:22px}
+#inventions>p,#treasures>p,#royal4>p,#legends>p{color:#eef3ff!important;opacity:1!important;line-height:2}
+#inventions>h2,#treasures>h2,#royal4>h2,#legends>h2{color:#ffd95e!important}
+#inventions>p:first-of-type,#treasures>p:first-of-type,#royal4>p:first-of-type{color:#ffd95e!important}
+/* 3) روابط الحسابات أزرار واضحة أينما ظهرت */
+.foot-accts a,footer a[href*="tiktok.com"],footer a[href*="snapchat.com"],footer a[href*="whatsapp.com"],footer a[href*="instagram.com"],footer a[href*="youtube.com"],
+#accounts a[href*="tiktok.com"],#accounts a[href*="snapchat.com"],#accounts a[href*="whatsapp.com"]{
+ display:inline-flex!important;align-items:center;gap:7px;background:linear-gradient(180deg,#12315f,#0a1f44)!important;
+ color:#fff!important;border:2px solid #d4af37!important;border-radius:999px!important;
+ padding:10px 18px!important;min-height:44px!important;font-weight:900!important;text-decoration:none!important}
+.foot-accts a b{color:#ffd95e!important}
+/* تقنيات: خط/تباين/حركة/طباعة */
+html.vx-font110{font-size:110%}html.vx-font120{font-size:120%}
+body.vx-contrast{filter:contrast(1.18) saturate(1.05)}
+body.vx-calm *,body.vx-calm *::before,body.vx-calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+#vxTechStatus{margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(243,217,123,.5);border-radius:14px;padding:12px 16px;line-height:2;font-weight:800;color:#eef3ff}
+#vxTechStatus b{color:#ffd95e}
+@media print{.mnav,#vxaiFab,#lgFab,#toTop,.vx-toast{display:none!important}body{background:#fff!important}}
+</style>
+<script id="vx-tech-plus">
+(function(){"use strict";
+function $(s,r){return (r||document).querySelector(s)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function toast(m){var t=document.createElement("div");t.className="vx-toast";t.setAttribute("role","status");t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},5000)}
+function copy(txt,msg){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast(msg)}).catch(function(){toast("تعذر النسخ")});else toast("المتصفح ما يدعم النسخ")}
+function go(sel){var el=$(sel);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});return el}return null}
+/* تفضيلات محفوظة */
+var fs=ls("vxFontScale");if(fs==="110"||fs==="120")document.documentElement.classList.add("vx-font"+fs);
+if(ls("vxContrast")==="1")document.body.classList.add("vx-contrast");
+if(ls("vxCalm")==="1")document.body.classList.add("vx-calm");
+/* زيارات محلية حقيقية على الجهاز */
+var visits=parseInt(ls("vxVisits")||"0",10)+1;ls("vxVisits",String(visits));
+var t0=Date.now();
+function beep(freq,dur){try{var C=window.AudioContext||window.webkitAudioContext;if(!C){toast("جهازك ما يدعم الصوت هنا");return}
+ var ctx=beep._c||(beep._c=new C());if(ctx.state==="suspended")ctx.resume();
+ var o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=freq||880;
+ g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+(dur||.5));
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+(dur||.5))}catch(e){toast("تعذر تشغيل الصوت")}}
+function build(){
+ var panel=$("#vxTechPanel");if(!panel)return false;
+ var grid=panel.querySelector(".vx-tech-grid");if(!grid||grid.dataset.vxPlus)return true;
+ grid.dataset.vxPlus="1";
+ var p=panel.querySelector("p");if(p)p.textContent="كل تقنيات VLADREX المجانية على جهازك: بحث ومشاركة ونسخ وتثبيت وإشعارات داخل الموقع وحفظ محلي واختصارات ووصول وأداء ووضع ليلي وخط وإيماءات واهتزاز اختياري وإبقاء شاشة وملء شاشة ونسخة احتياطية وعدّادات وتنبيهات صوتية بضغطتك بس — بلا حسابات وبلا مفاتيح وبلا رفع بيانات، ولا ندّعي إشعارات والموقع مغلق.";
+ function btn(label,fn,pressed){var b=document.createElement("button");b.type="button";b.textContent=label;
+  if(pressed!==undefined)b.setAttribute("aria-pressed",pressed?"true":"false");
+  b.onclick=function(){fn(b)};grid.appendChild(b);return b}
+ btn("🧠 بحث ذكي",function(){var s=go("#royal4");var q=$("#vx4Q");
+   var tile=document.querySelector('[data-vx4="search"]');if(tile)tile.click();
+   setTimeout(function(){if(q)q.focus()},600);toast("اكتب بالعربي أو الخليجي، حتى لو غلطت بالإملاء")});
+ btn("🎙️ بحث صوتي",function(){var fab=$("#vxaiFab");if(fab)fab.click();
+   setTimeout(function(){var mic=$("#vxaiMic");if(mic)mic.click();else toast("افتح مساعد VLADREX واضغط الميكروفون")},700)});
+ btn("🔗 نسخ رابط الموقع",function(){copy(location.href.split("#")[0],"اننسخ رابط VLADREX 👑")});
+ btn("📋 نسخ عدّاد رونالدو",function(){copy("رونالدو 992/1000 — باقي 8 أهداف عن الألفية 👑 VLADREX","اننسخ العدّاد 👑")});
+ btn("📲 تثبيت التطبيق",function(){go("#installApp");setTimeout(function(){var b=$("#pwaInstallBtn");if(b)b.click()},600)});
+ btn("🔔 إشعارات داخل الموقع",function(){var b=null;
+   document.querySelectorAll("button").forEach(function(x){if(!b&&x.textContent.indexOf("إشعارات الموقع")>-1)b=x});
+   if(b)b.click();else toast("مركز الإشعارات داخل قائمة الأقسام")});
+ btn("🔔 إشعارات المتصفح",function(){
+   if(!("Notification" in window)){toast("متصفحك ما يدعم إشعارات المتصفح — إشعارات داخل الموقع شغالة");return}
+   Notification.requestPermission().then(function(p){
+     if(p==="granted"){new Notification("VLADREX 👑",{body:"إشعارات المتصفح مفعّلة أثناء فتح الموقع. ما ندّعي إشعارات والموقع مغلق."});toast("تفعّلت إشعارات المتصفح أثناء فتح الموقع")}
+     else toast("ما انسمح بالإشعارات — إشعارات داخل الموقع شغالة بدون إذن")})});
+ btn("⭐ احفظ موضعي",function(){ls("vxSavedY",String(Math.round(window.scrollY)));
+   ls("vxSavedAt",new Date().toISOString());toast("انحفظ موضعك على جهازك ⭐")});
+ btn("↩️ ارجع لموضعي المحفوظ",function(){var y=parseInt(ls("vxSavedY")||"0",10);
+   if(y>0)window.scrollTo({top:y,behavior:"smooth"});else toast("ما حفظت موضع بعد — اضغط احفظ موضعي")});
+ btn("🔠 خط أكبر",function(b){var cur=ls("vxFontScale")||"100";
+   var next=cur==="100"?"110":cur==="110"?"120":"100";ls("vxFontScale",next);
+   document.documentElement.classList.remove("vx-font110","vx-font120");
+   if(next!=="100")document.documentElement.classList.add("vx-font"+next);
+   b.setAttribute("aria-pressed",next!=="100"?"true":"false");toast("حجم الخط: "+next+"%")},!!fs&&fs!=="100");
+ btn("🌙 تباين أوضح",function(b){var on=document.body.classList.toggle("vx-contrast");
+   ls("vxContrast",on?"1":"0");b.setAttribute("aria-pressed",on?"true":"false");
+   toast(on?"التباين الأوضح مفعّل":"التباين الأوضح موقوف")},ls("vxContrast")==="1");
+ btn("🕊️ تقليل الحركة",function(b){var on=document.body.classList.toggle("vx-calm");
+   ls("vxCalm",on?"1":"0");b.setAttribute("aria-pressed",on?"true":"false");
+   toast(on?"الحركة مخففة لراحة عينك وبطاريتك":"الحركة رجعت طبيعية")},ls("vxCalm")==="1");
+ btn("🔊 اقرأ آخر خبر",function(){
+   if(!("speechSynthesis" in window)){toast("جهازك ما يدعم القراءة الصوتية");return}
+   var h=document.querySelector("#news .news-card h3, #news h3");
+   var txt=h?h.textContent.trim():"آخر الأخبار في VLADREX";
+   speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang="ar-SA";u.rate=.95;
+   var v=speechSynthesis.getVoices().filter(function(x){return /^ar/.test(x.lang)})[0];if(v)u.voice=v;
+   speechSynthesis.speak(u);toast("يقرأ لك آخر خبر 🔊")});
+ btn("🔇 أوقف النطق",function(){if("speechSynthesis" in window)speechSynthesis.cancel();toast("وقف النطق")});
+ btn("⚽ صوت هدف تجريبي",function(){beep(880,.5);setTimeout(function(){beep(1174,.6)},220)});
+ btn("📅 أضف خيتافي للتقويم",function(){
+   var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VLADREX//AR","BEGIN:VEVENT",
+   "UID:getafe-20270103@vladrex","DTSTAMP:20270101T180000Z","DTSTART:20270103T151500Z","DTEND:20270103T171500Z",
+   "SUMMARY:ريال مدريد × خيتافي — الليغا","LOCATION:سانتياغو برنابيو",
+   "DESCRIPTION:المباراة الجاية في VLADREX — الأحد 3 يناير 2027 18:15 بتوقيت الرياض",
+   "END:VEVENT","END:VCALENDAR"].join("\r\n");
+   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+   a.download="vladrex-getafe.ics";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+   toast("نزل ملف التقويم — افتحه وينضاف لمواعيدك 📅")});
+ btn("🏟️ وضع ليلة المباراة",function(){go("#live");toast("وضع المباراة: مركز المباراة قدامك — فعّل إبقاء الشاشة وملء الشاشة من هنا")});
+ btn("🖨️ طباعة / حفظ PDF",function(){window.print()});
+ btn("🧹 تحديث النسخة",function(){
+   if("serviceWorker" in navigator)navigator.serviceWorker.getRegistration().then(function(r){
+     if(r)r.update();toast("يفحص نسخة جديدة… حدّث الصفحة بعد ثواني")}).catch(function(){location.reload()});
+   else location.reload()});
+ btn("👆 الإيماءات",function(){toast("إيماءات: اسحب لتحت لإغلاق التنبيه، واضغط مرتين أعلى الشاشة للرجوع فوق")});
+ /* حالة حية: عدّاد وساعات واتصال وبطارية وأداء وزيارات */
+ var st=document.createElement("div");st.id="vxTechStatus";panel.appendChild(st);
+ var kick=new Date("2027-01-03T18:15:00+03:00").getTime();
+ function fmt(tz){try{return new Date().toLocaleTimeString("ar-SA",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:tz})}catch(e){return "--"}}
+ function tick(){
+   var diff=kick-Date.now(),cd="انطلقت المباراة";
+   if(diff>0){var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+     cd=d+" يوم و"+h+" ساعة و"+m+" دقيقة و"+s+" ثانية"}
+   var conn=navigator.connection||{},perf="";
+   try{var nav=performance.getEntriesByType("navigation")[0];
+     if(nav)perf=" · تحميل الصفحة "+Math.round(nav.duration/100)/10+" ثانية"}catch(e){}
+   var mins=Math.floor((Date.now()-t0)/60000);
+   st.innerHTML="⏳ <b>خيتافي بعد:</b> "+cd+"<br>🕰️ <b>الرياض:</b> "+fmt("Asia/Riyadh")+" · <b>مدريد:</b> "+fmt("Europe/Madrid")+
+    "<br>📶 <b>الاتصال:</b> "+(navigator.onLine?"متصل":"غير متصل")+(conn.effectiveType?" ("+conn.effectiveType+")":"")+
+    " · <b>زياراتك على جهازك:</b> "+visits+" · <b>جلستك:</b> "+mins+" دقيقة"+perf+
+    (st._bat?"<br>🔋 <b>البطارية:</b> "+st._bat:"");
+ }
+ tick();setInterval(tick,1000);
+ if(navigator.getBattery)navigator.getBattery().then(function(b){
+   function u(){st._bat=Math.round(b.level*100)+"%"+(b.charging?" ويشحن":"")}u();
+   b.addEventListener("levelchange",u);b.addEventListener("chargingchange",u)}).catch(function(){});
+ return true;
+}
+var tries=0,iv=setInterval(function(){tries++;if(build()||tries>40)clearInterval(iv)},500);
+/* اختصار بحث إضافي */
+document.addEventListener("keydown",function(e){
+ if((e.ctrlKey||e.metaKey)&&(e.key==="k"||e.key==="K")){e.preventDefault();
+  var tile=document.querySelector('[data-vx4="search"]');if(tile){tile.scrollIntoView({behavior:"smooth"});tile.click()}
+  setTimeout(function(){var q=$("#vx4Q");if(q)q.focus()},600)}
+});
+})();
+</script>
 </body>
 </html>

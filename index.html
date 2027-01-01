@@ -1938,7 +1938,131 @@ footer .hala{text-align:center;margin-inline:auto}
   </section>
 
   <!-- MY ACCOUNTS -->
-  <section id="accounts">
+  <!-- VLADREX LEGENDS EXPERIENCE 2027-01-01 -->
+<style>
+#legends{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% -10%,rgba(212,175,55,.22),transparent 60%),radial-gradient(700px 380px at 8% 110%,rgba(30,80,180,.35),transparent 60%),linear-gradient(160deg,#050d24,#0a1a3f 55%,#050d24);border:1px solid rgba(212,175,55,.45);border-radius:22px;padding:26px 18px;margin:18px auto;max-width:1180px;color:#fff}
+#legends h2{font-size:clamp(26px,5vw,44px);margin:4px 0;background:linear-gradient(90deg,#fff,#f3d97b,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent}
+#legends .lg-sub{color:#dbe6ff;max-width:760px;line-height:1.9}
+.lg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.lg-tile{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:16px;cursor:pointer;text-align:right;color:#fff;font:inherit;transition:transform .25s,border-color .25s;width:100%}
+.lg-tile:hover,.lg-tile:focus{transform:translateY(-4px);border-color:#d4af37;outline:none}
+.lg-tile b{font-size:19px;color:#f3d97b;display:block;margin-bottom:6px}
+.lg-tile span{color:#dbe6ff;line-height:1.8;font-size:14px}
+.lg-panel{display:none;margin-top:18px;background:rgba(3,8,24,.72);border:1px solid rgba(212,175,55,.4);border-radius:18px;padding:18px}
+.lg-panel.on{display:block;animation:lgIn .35s ease}
+@keyframes lgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lg-count{font-size:clamp(34px,8vw,72px);font-weight:900;color:#f3d97b;text-align:center;letter-spacing:2px}
+.lg-ring{width:190px;height:190px;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#d4af37 0 99.2%,rgba(255,255,255,.14) 99.2% 100%)}
+.lg-ring>div{width:150px;height:150px;border-radius:50%;background:#071233;display:grid;place-items:center;text-align:center}
+.lg-ring b{font-size:40px;color:#f3d97b}.lg-ring small{color:#dbe6ff}
+.lg-steps{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;scrollbar-width:thin}
+.lg-step{flex:0 0 auto;min-width:128px;background:rgba(255,255,255,.07);border:1px solid rgba(212,175,55,.35);color:#fff;border-radius:14px;padding:12px;cursor:pointer;font:inherit}
+.lg-step b{color:#f3d97b;font-size:22px;display:block}
+.lg-step.on{border-color:#f3d97b;background:rgba(212,175,55,.18)}
+.lg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;perspective:900px}
+.lg-flip{height:250px;cursor:pointer;background:none;border:none;padding:0;font:inherit}
+.lg-flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.lg-flip.flipped .lg-flip-in{transform:rotateY(180deg)}
+.lg-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;overflow:hidden;border:1px solid rgba(212,175,55,.55);background:#0a1a3f;color:#fff}
+.lg-face img{width:100%;height:175px;object-fit:cover;object-position:center 18%}
+.lg-face .nm{padding:10px;font-weight:800;color:#f3d97b}
+.lg-back{transform:rotateY(180deg);padding:16px;line-height:2;background:linear-gradient(160deg,#0a1a3f,#132c66)}
+.lg-back b{color:#f3d97b;font-size:20px}
+.lg-btn{background:linear-gradient(90deg,#d4af37,#f3d97b);color:#071233;border:none;border-radius:999px;padding:11px 22px;font-weight:900;cursor:pointer;font:inherit;margin:6px 4px}
+.lg-btn.ghost{background:transparent;color:#f3d97b;border:1px solid #d4af37}
+.lg-input,.lg-select{background:rgba(255,255,255,.09);border:1px solid rgba(212,175,55,.5);color:#fff;border-radius:12px;padding:11px 14px;font:inherit;margin:5px;width:min(320px,92%)}
+.lg-select option{color:#071233}
+.lg-q{font-size:19px;font-weight:800;margin:10px 0}
+.lg-opt{display:block;width:100%;text-align:right;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:12px;margin:7px 0;cursor:pointer;font:inherit}
+.lg-opt.right{border-color:#2ecc71;background:rgba(46,204,113,.18)}
+.lg-opt.wrong{border-color:#e74c3c;background:rgba(231,76,60,.18)}
+#lgFab{position:fixed;bottom:86px;inset-inline-start:14px;z-index:9990;background:linear-gradient(135deg,#d4af37,#f3d97b);color:#071233;border:2px solid #fff3c4;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);font:inherit}
+#lgFab:hover{transform:translateY(-2px)}
+html.vx-gold body{filter:sepia(.28) saturate(1.15) hue-rotate(-8deg)}
+html.vx-bigfont body{font-size:112.5%}
+.lg-search-res a{display:block;color:#f3d97b;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.12);text-decoration:none;line-height:1.7}
+.lg-badge{display:inline-block;border:1px solid #d4af37;color:#f3d97b;border-radius:999px;padding:4px 12px;margin:4px;font-size:13px}
+@media(max-width:640px){#lgFab{bottom:76px;padding:10px 14px;font-size:14px}.lg-flip{height:230px}}
+</style>
+<section id="legends" aria-label="تجربة الأساطير في VLADREX">
+<p style="color:#f3d97b;font-weight:900;letter-spacing:2px;margin:0">VLADREX LEGENDS</p>
+<h2>تجربة الأساطير 👑</h2>
+<p class="lg-sub">مو بس أخبار. هنا تعيش المباراة قبل ما تبدأ، وتمشي مع رونالدو خطوة خطوة نحو الألفية، وتتحدى نفسك كل يوم، وتصمم بطاقتك المدريديستا. كل شي حقيقي، مجاني، وينحفظ على جهازك بس.</p>
+<div class="lg-grid">
+<button class="lg-tile" data-lg="night"><b>🌌 وضع ليلة المباراة</b><span>واجهة سينمائية بعدّاد ضخم وإضاءة ملعب قبل مباريات الملكي ورونالدو.</span></button>
+<button class="lg-tile" data-lg="millennium"><b>🐐 رحلة الألفية</b><span>992 من 1000. امشِ على محطات رونالدو الأخيرة وافتح كل محطة.</span></button>
+<button class="lg-tile" data-lg="cards"><b>🃏 غرفة الأساطير</b><span>بطاقات تنقلب بلمسة: أرقام النجوم الحقيقية من محتوى VLADREX.</span></button>
+<button class="lg-tile" data-lg="challenge"><b>⚔️ تحدي المدريديستا</b><span>خمسة أسئلة كل يوم، نقاط وسلسلة وشارات على جهازك.</span></button>
+<button class="lg-tile" data-lg="mycard"><b>💳 بطاقتك المدريديستا</b><span>صمم بطاقة عضويتك باسمك ولاعبك المفضل واحفظها صورة.</span></button>
+<button class="lg-tile" data-lg="away"><b>👀 وش صار وأنا غايب؟</b><span>ملخصك الشخصي: جديد الأخبار منذ آخر زيارة لك.</span></button>
+<button class="lg-tile" data-lg="search"><b>🔎 بحث فوري</b><span>اكتب اسم لاعب أو خبر وتطلع لك النتائج بنفس اللحظة.</span></button>
+<button class="lg-tile" data-lg="comfort"><b>🌙 راحة عينك</b><span>وضع ذهبي ليلي وخط أكبر، وصوت الإشعارات وVAR بيدك.</span></button>
+</div>
+
+<div class="lg-panel" id="lg-night">
+<h3 style="color:#f3d97b">🌌 ليلة المباراة الجاية — ريال مدريد × خيتافي</h3>
+<p>الأحد 3 يناير 2027 · 6:15 مساءً بتوقيت الرياض · البرنابيو. لونين متوقع بدل كورتوا المصاب، والتشكيلة المتوقعة بصور اللاعبين جاهزة بالموقع.</p>
+<div class="lg-count" id="lgCount">--:--:--</div>
+<p style="text-align:center;color:#dbe6ff">باقي على صافرة البداية</p>
+<p style="text-align:center"><a class="lg-btn" href="#xi" style="text-decoration:none;display:inline-block">التشكيلة المتوقعة</a><a class="lg-btn ghost" href="#predictions" style="text-decoration:none;display:inline-block">سجّل توقعك</a><a class="lg-btn ghost" href="#builder" style="text-decoration:none;display:inline-block">اصنع تشكيلتك</a></p>
+</div>
+
+<div class="lg-panel" id="lg-millennium">
+<h3 style="color:#f3d97b;text-align:center">🐐 رحلة كريستيانو رونالدو نحو 1000 هدف</h3>
+<div class="lg-ring"><div><span><b>992</b><br><small>من 1000 · باقي 8</small></span></div></div>
+<div class="lg-steps" id="lgSteps"></div>
+<p id="lgStepText" style="line-height:2;color:#dbe6ff">اضغط أي محطة لتعرف قصتها.</p>
+</div>
+
+<div class="lg-panel" id="lg-cards">
+<h3 style="color:#f3d97b">🃏 غرفة الأساطير — اضغط البطاقة لتنقلب</h3>
+<div class="lg-cards">
+<button class="lg-flip"><span class="lg-flip-in"><span class="lg-face"><img data-vx="i50" alt="كريستيانو رونالدو"><span class="nm">كريستيانو رونالدو 🐐</span></span><span class="lg-face lg-back"><b>992 هدفًا</b><br>باقي 8 عن الألفية<br>جائزة «الأعظم» غلوب سوكر 2026<br>آخر هدف: جزائية نهائي السوبر 23 ديسمبر</span></span></button>
+<button class="lg-flip"><span class="lg-flip-in"><span class="lg-face"><img data-vx="i135" alt="كيليان مبابي"><span class="nm">كيليان مبابي ⚡</span></span><span class="lg-face lg-back"><b>25 هدفًا</b><br>بكل البطولات هذا الموسم<br>17 بالليغا — البيتشيتشي<br>أفضل لاعب ومهاجم بالعالم غلوب سوكر</span></span></button>
+<button class="lg-flip"><span class="lg-flip-in"><span class="lg-face"><img data-vx="i20" alt="جود بيلينغهام"><span class="nm">جود بيلينغهام 🎩</span></span><span class="lg-face lg-back"><b>هدف ضد ديبورتيفو</b><br>78' بصناعة مبابي<br>مرشح أفضل لاعب غلوب سوكر<br>قلب وسط الملكي</span></span></button>
+<button class="lg-flip"><span class="lg-flip-in"><span class="lg-face"><img data-vx="i16" alt="فيديريكو فالفيردي"><span class="nm">فيديريكو فالفيردي 🦅</span></span><span class="lg-face lg-back"><b>قائد الملكي</b><br>أفضل لاعب بمدريد في ديسمبر<br>محرك الفريق الذي لا يهدأ</span></span></button>
+<button class="lg-flip"><span class="lg-flip-in"><span class="lg-face"><img data-vx="i40" alt="فينيسيوس جونيور"><span class="nm">فينيسيوس جونيور 🔥</span></span><span class="lg-face lg-back"><b>عقده حتى 2032</b><br>يجهّز نفسه لشهر الحسم<br>هدفه ضد أفيلا بالكأس محفوظ بالموقع</span></span></button>
+<button class="lg-flip"><span class="lg-flip-in"><span class="lg-face"><img data-vx="i43" alt="أردا غولر"><span class="nm">أردا غولر 💎</span></span><span class="lg-face lg-back"><b>صنع هدف مبابي</b><br>ضد ديبورتيفو 65'<br>جائزة أجمل هدف بالليغا<br>جوهرة الملكي الصاعدة</span></span></button>
+</div>
+</div>
+
+<div class="lg-panel" id="lg-challenge">
+<h3 style="color:#f3d97b">⚔️ تحدي المدريديستا اليومي</h3>
+<p id="lgChMeta" style="color:#dbe6ff"></p>
+<div id="lgChBody"></div>
+</div>
+
+<div class="lg-panel" id="lg-mycard">
+<h3 style="color:#f3d97b">💳 بطاقتك المدريديستا</h3>
+<p style="color:#dbe6ff">اسمك ولاعبك المفضل ورقمك — تنرسم على جهازك بس، ما يرتفع أي شي لأي مكان.</p>
+<input class="lg-input" id="lgName" maxlength="24" placeholder="اسمك على البطاقة">
+<select class="lg-select" id="lgFav"><option>كريستيانو رونالدو</option><option>كيليان مبابي</option><option>جود بيلينغهام</option><option>فينيسيوس جونيور</option><option>فيديريكو فالفيردي</option><option>أردا غولر</option><option>تيبو كورتوا</option></select>
+<input class="lg-input" id="lgNum" maxlength="2" inputmode="numeric" placeholder="رقمك المفضل">
+<br><button class="lg-btn" id="lgMakeCard">اصنع بطاقتي</button>
+<div id="lgCardOut" style="margin-top:12px"></div>
+</div>
+
+<div class="lg-panel" id="lg-away">
+<h3 style="color:#f3d97b">👀 وش صار وأنا غايب؟</h3>
+<div id="lgAwayBody" style="line-height:2;color:#dbe6ff"></div>
+</div>
+
+<div class="lg-panel" id="lg-search">
+<h3 style="color:#f3d97b">🔎 بحث فوري في VLADREX</h3>
+<input class="lg-input" id="lgSearchIn" placeholder="جرّب: رونالدو، كورتوا، خيتافي، إندريك…" style="width:min(520px,94%)">
+<div class="lg-search-res" id="lgSearchRes"></div>
+</div>
+
+<div class="lg-panel" id="lg-comfort">
+<h3 style="color:#f3d97b">🌙 راحة عينك وصوتك بيدك</h3>
+<button class="lg-btn" id="lgGold">الوضع الذهبي الليلي</button>
+<button class="lg-btn ghost" id="lgFont">خط أكبر</button>
+<button class="lg-btn ghost" id="lgSound">🔔 جرّب صوت تنبيه VLADREX</button>
+<p style="color:#dbe6ff;line-height:2">الصوت ما يشتغل إلا بضغطتك، وبدون موسيقى. أصوات الإشعارات وVAR الكاملة وإيقافها من مركز الإشعارات بقائمة الأقسام.</p>
+</div>
+</section>
+<button id="lgFab" type="button" aria-label="افتح تجربة الأساطير">👑 تجربة الأساطير</button>
+<section id="accounts">
     <div class="sec-head reveal"><h2>حساباتي وقنواتي</h2><p>هذي قنوات وحسابات VLADREX الرسمية — تابعها عشان توصلك التغطية أول بأول</p><span class="line"></span></div>
     <div class="acct-brand reveal">
       <img decoding="async" src="" data-vx="i74" alt="شعار VLADREX — التاج الذهبي والدرع وحرف V" width="1084" height="1056" loading="lazy" />
@@ -7020,5 +7144,103 @@ document.querySelectorAll("#newsGrid .news-card").forEach(function(c){
  d.appendChild(a);d.appendChild(b);c.appendChild(d);
 });
 })();</script>
+<script>
+(function(){
+"use strict";
+function $(i){return document.getElementById(i)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var fab=$("lgFab");if(fab)fab.addEventListener("click",function(){var s=$("legends");if(s)s.scrollIntoView({behavior:"smooth"})});
+document.querySelectorAll("#legends .lg-tile").forEach(function(t){t.addEventListener("click",function(){
+ document.querySelectorAll("#legends .lg-panel").forEach(function(p){p.classList.remove("on")});
+ var p=$("lg-"+t.getAttribute("data-lg"));if(p){p.classList.add("on");p.scrollIntoView({behavior:"smooth",block:"nearest"})}
+})});
+/* countdown to Getafe Sun 3 Jan 2027 18:15 Riyadh = 15:15 UTC */
+var target=Date.UTC(2027,0,3,15,15,0);
+function tick(){var el=$("lgCount");if(!el)return;var d=target-Date.now();
+ if(d<=0){el.textContent="بدأت المباراة 🔥";return}
+ var days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
+ el.textContent=(days?days+" يوم و ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}
+tick();setInterval(tick,1000);
+/* millennium steps */
+var steps=[
+["989","ضد الشباب 12 ديسمبر: هدف وصناعة ورجل المباراة."],
+["990","أول هدفيه ضد الفيحاء 16 ديسمبر."],
+["991","ثاني هدفيه ضد الفيحاء 16 ديسمبر — باقي 9 وقتها."],
+["992","جزائية نهائي السوبر ضد الأهلي 23 ديسمبر، وبطل السوبر. باقي 8."],
+["993","المحطة الجاية… كل هدف يقصّر المسافة نحو رقم لم يصله أي لاعب."],
+["1000","الألفية. كرة جائزة «الأعظم» فيها 8 مواضع فاضية تنتظرها."]];
+var sw=$("lgSteps");
+if(sw){steps.forEach(function(st,i){var b=document.createElement("button");b.className="lg-step";b.innerHTML="<b>"+st[0]+"</b>هدف";
+ b.addEventListener("click",function(){sw.querySelectorAll(".lg-step").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$("lgStepText").textContent=st[1]});
+ sw.appendChild(b)});}
+/* flip cards */
+document.querySelectorAll(".lg-flip").forEach(function(c){c.addEventListener("click",function(){c.classList.toggle("flipped")})});
+/* daily challenge */
+var qs=[
+["كم هدف باقي لرونالدو عن 1000 بعد 992؟",["9","8","7"],1],
+["من متوقع يحرس مدريد ضد خيتافي؟",["كورتوا","لونين","أي حارس"],1],
+["كم هدف سجل مبابي بكل البطولات هذا الموسم؟",["22","17","25"],2],
+["وش نتيجة آخر مباراة للملكي ضد ديبورتيفو؟",["0-3 للملكي","3-0 لديبورتيفو","1-1"],0],
+["متى مباراة خيتافي؟",["السبت 2 يناير","الأحد 3 يناير 6:15 مساءً","الاثنين 4 يناير"],1]];
+var today=new Date().toISOString().slice(0,10),done=ls("vx-lg-challenge-"+today);
+var meta=$("lgChMeta"),body=$("lgChBody"),streak=parseInt(ls("vx-lg-streak")||"0",10),pts=parseInt(ls("vx-lg-points")||"0",10);
+function chMeta(){$("lgChMeta").innerHTML="نقاطك بالتحدي: <b style='color:#f3d97b'>"+pts+"</b> · سلسلة أيامك: 🔥 "+streak+(pts>=50?" <span class='lg-badge'>شارة: مدريديستا ذهبي 👑</span>":pts>=25?" <span class='lg-badge'>شارة: مدريديستا صاعد ⭐</span>":"")}
+if(body){chMeta();
+ if(done!==null&&done!==undefined){body.innerHTML="<p>خلصت تحدي اليوم بنتيجة "+done+" من 5 ✅ ارجع بكرة لتحدي جديد وسلسلتك تكبر.</p>"}
+ else{var qi=0,score=0;
+  function showQ(){if(qi>=qs.length){body.innerHTML="<p style='font-size:20px'>نتيجتك: <b style='color:#f3d97b'>"+score+" من 5</b> "+(score===5?"🏆 علامة كاملة يا أسطورة!":"")+"</p><p>ارجع بكرة، التحدي يتجدد وسلسلتك 🔥 تكبر.</p>";
+    ls("vx-lg-challenge-"+today,String(score));pts+=score*5;ls("vx-lg-points",String(pts));
+    var last=ls("vx-lg-lastday"),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+    streak=(last===y)?streak+1:1;ls("vx-lg-streak",String(streak));ls("vx-lg-lastday",today);chMeta();return}
+   var q=qs[qi];body.innerHTML="<p class='lg-q'>السؤال "+(qi+1)+" من 5: "+q[0]+"</p>";
+   q[1].forEach(function(op,oi){var b=document.createElement("button");b.className="lg-opt";b.textContent=op;
+    b.addEventListener("click",function(){body.querySelectorAll(".lg-opt").forEach(function(x){x.disabled=true});
+     if(oi===q[2]){b.classList.add("right");score++}else{b.classList.add("wrong");body.querySelectorAll(".lg-opt")[q[2]].classList.add("right")}
+     setTimeout(function(){qi++;showQ()},1100)});body.appendChild(b)});}
+  var start=document.createElement("button");start.className="lg-btn";start.textContent="ابدأ تحدي اليوم ⚔️";
+  start.addEventListener("click",showQ);body.appendChild(start);}}
+/* madridista card */
+var mk=$("lgMakeCard");
+if(mk)mk.addEventListener("click",function(){
+ var name=($("lgName").value||"مدريديستا").slice(0,24),fav=$("lgFav").value,num=($("lgNum").value||"7").replace(/[^0-9]/g,"").slice(0,2)||"7";
+ var c=document.createElement("canvas");c.width=1080;c.height=640;var x=c.getContext("2d");
+ var g=x.createLinearGradient(0,0,1080,640);g.addColorStop(0,"#050d24");g.addColorStop(.55,"#0a1a3f");g.addColorStop(1,"#132c66");
+ x.fillStyle=g;x.fillRect(0,0,1080,640);x.strokeStyle="#d4af37";x.lineWidth=8;x.strokeRect(24,24,1032,592);
+ x.fillStyle="#f3d97b";x.font="900 64px Arial";x.textAlign="center";x.fillText("VLADREX",540,130);
+ x.fillStyle="#fff";x.font="700 40px Arial";x.fillText("بطاقة مدريديستا رسمية من بيت المدريديستا",540,200);
+ x.font="900 84px Arial";x.fillStyle="#f3d97b";x.fillText(name,540,340);
+ x.fillStyle="#fff";x.font="700 44px Arial";x.fillText("لاعبي المفضل: "+fav,540,440);
+ x.font="900 120px Arial";x.fillStyle="rgba(212,175,55,.9)";x.fillText(num,540,590);
+ var url=c.toDataURL("image/png");
+ $("lgCardOut").innerHTML="<img src='"+url+"' alt='بطاقتك المدريديستا' style='max-width:100%;border-radius:16px'><br><a class='lg-btn' style='display:inline-block;text-decoration:none' download='vladrex-card.png' href='"+url+"'>نزّل بطاقتي صورة</a>";
+});
+/* away summary from news DOM + last visit */
+var away=$("lgAwayBody");
+if(away){var last=parseInt(ls("vx-lg-lastvisit")||"0",10),now=Date.now();
+ var heads=[];document.querySelectorAll("#newsGrid .news-card h3").forEach(function(h){heads.push(h.textContent.replace(/…$/,"").trim())});
+ if(!last){away.innerHTML="هذي أول زيارة لك من هذا الجهاز 👑 عندنا <b style='color:#f3d97b'>"+heads.length+" خبر</b> بانتظارك، وآخرها:<br>• "+heads.slice(0,3).join("<br>• ")}
+ else{var hrs=Math.max(1,Math.round((now-last)/36e5));
+  away.innerHTML="رجعت بعد حوالي <b style='color:#f3d97b'>"+hrs+" ساعة</b> 🤍 أحدث ما عندنا الحين:<br>• "+heads.slice(0,5).join("<br>• ")+"<br>وعدّاد رونالدو عند 992، والمباراة الجاية خيتافي الأحد 6:15 مساءً."}
+ ls("vx-lg-lastvisit",String(now));}
+/* instant search over news headlines */
+var si=$("lgSearchIn"),sr=$("lgSearchRes");
+if(si)si.addEventListener("input",function(){var q=si.value.trim();sr.innerHTML="";if(q.length<2)return;
+ var n=0;document.querySelectorAll("#newsGrid .news-card h3").forEach(function(h){if(n>=8)return;
+  var t=h.textContent.trim();if(t.indexOf(q)>-1){var a=document.createElement("a");a.href="#news";a.textContent="📰 "+t.replace(/…$/,"");sr.appendChild(a);n++}});
+ if(!n)sr.innerHTML="<p style='color:#dbe6ff'>ما لقينا شي عن «"+q+"» بالأخبار — جرّب اسم لاعب ثاني.</p>"});
+/* comfort */
+if(ls("vx-lg-gold")==="1")document.documentElement.classList.add("vx-gold");
+if(ls("vx-lg-bigfont")==="1")document.documentElement.classList.add("vx-bigfont");
+var gb=$("lgGold");if(gb)gb.addEventListener("click",function(){var on=document.documentElement.classList.toggle("vx-gold");ls("vx-lg-gold",on?"1":"0")});
+var fb=$("lgFont");if(fb)fb.addEventListener("click",function(){var on=document.documentElement.classList.toggle("vx-bigfont");ls("vx-lg-bigfont",on?"1":"0")});
+var sb=$("lgSound");if(sb)sb.addEventListener("click",function(){try{
+ var AC=window.AudioContext||window.webkitAudioContext;var ctx=new AC();
+ [880,1174.66,1567.98].forEach(function(f,i){var o=ctx.createOscillator(),gn=ctx.createGain();
+  o.type="sine";o.frequency.value=f;gn.gain.setValueAtTime(.0001,ctx.currentTime+i*.16);
+  gn.gain.exponentialRampToValueAtTime(.22,ctx.currentTime+i*.16+.03);
+  gn.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.16+.55);
+  o.connect(gn);gn.connect(ctx.destination);o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.6)});}catch(e){}});
+})();
+</script>
 </body>
 </html>

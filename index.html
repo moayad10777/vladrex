@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-ai2301" />
+<meta name="vladrex-version" content="2027-01-01-ai2302" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-ai2301"></head>
+</style><meta name="vx-version" content="2027-01-01-ai2302"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -8858,7 +8858,8 @@ function speak(text,retried){
    chunks.forEach(function(c){c=c.trim();if(!c)return;
     var u=new SpeechSynthesisUtterance(c);u.lang="ar-SA";u.rate=0.98;u.pitch=1;u.volume=1;
     if(ar)u.voice=ar;
-    u.onstart=function(){voiceErrShown=false};
+    u.onstart=function(){voiceErrShown=false;panel.classList.add("vxai-speaking")};
+    u.onend=function(){panel.classList.remove("vxai-speaking")};
     u.onerror=function(ev){var code=ev&&ev.error;
      if(code==="interrupted"||code==="canceled"||voiceErrShown)return;
      voiceErrShown=true;suppressSpeak++;
@@ -9801,5 +9802,99 @@ document.querySelectorAll(".mb-remind,.vx-remind-btn").forEach(function(el){el.s
  .vxai-hero-text small{font-size:12.5px}
 }
 </style>
+<style id="vx-ai-like-muse-20270101">
+/* مساعد VLADREX بأقصى حد محلي: شخصية حية ومحادثة مرتبة */
+@keyframes vxaiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes vxaiRing{0%{box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 0 rgba(212,175,55,.45)}100%{box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 18px rgba(212,175,55,0)}}
+.vxai-character{animation:vxaiFloat 3.2s ease-in-out infinite}
+#vxaiPanel.vxai-speaking .vxai-character{animation:vxaiFloat 1s ease-in-out infinite,vxaiRing 1.1s ease-out infinite}
+.vxai-typing{display:flex;gap:5px;align-items:center;align-self:flex-start;background:rgba(255,255,255,.09);
+ border:1px solid rgba(212,175,55,.4);border-radius:18px;border-bottom-left-radius:6px;padding:13px 16px}
+.vxai-typing i{width:8px;height:8px;border-radius:50%;background:#f3d97b;animation:vxaiDot 1s infinite}
+.vxai-typing i:nth-child(2){animation-delay:.15s}.vxai-typing i:nth-child(3){animation-delay:.3s}
+@keyframes vxaiDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.vxai-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.vxai-actions button{background:rgba(10,23,66,.85)!important;color:#f3d97b!important;border:1.5px solid rgba(212,175,55,.7)!important;
+ border-radius:999px!important;min-height:34px!important;padding:5px 12px!important;font-size:12.5px!important;font-weight:900!important;cursor:pointer}
+.vxai-time{display:block;margin-top:7px;font-size:11px;opacity:.65;font-weight:700}
+#vxaiNew{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1.5px solid rgba(212,175,55,.7)!important;
+ border-radius:999px!important;min-height:42px!important;padding:8px 14px!important;font-weight:900!important;white-space:nowrap!important;cursor:pointer}
+@media(max-width:640px){#vxaiNew{padding:8px 10px!important;font-size:12.5px!important}.vxai-head small{display:none!important}}
+@media(prefers-reduced-motion:reduce){.vxai-character,#vxaiPanel.vxai-speaking .vxai-character{animation:none}}
+</style>
+<script id="vx-ai-like-muse-js">
+(function(){"use strict";
+var panel=document.getElementById("vxaiPanel"),msgs=document.getElementById("vxaiMsgs"),
+    form=document.getElementById("vxaiForm"),voiceBtn=document.getElementById("vxaiVoice");
+if(!panel||!msgs)return;
+function speakText(text){
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return;
+ try{
+  var clean=String(text||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}•]/gu," ").replace(/\s+/g," ").trim();
+  if(!clean)return;
+  var vs=speechSynthesis.getVoices()||[],ar=null;
+  for(var i=0;i<vs.length;i++){if(/^ar/i.test(vs[i].lang)){ar=vs[i];break}}
+  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+  setTimeout(function(){
+   try{speechSynthesis.resume()}catch(e){}
+   clean.match(/[^.؟!،]+[.؟!،]?/g).forEach(function(c){c=c.trim();if(!c)return;
+    var u=new SpeechSynthesisUtterance(c);u.lang="ar-SA";u.rate=0.98;u.volume=1;if(ar)u.voice=ar;
+    u.onstart=function(){panel.classList.add("vxai-speaking")};
+    u.onend=function(){panel.classList.remove("vxai-speaking")};
+    speechSynthesis.speak(u)});
+  },90);
+ }catch(e){}
+}
+function stamp(){try{return new Date().toLocaleTimeString("ar-SA-u-nu-latn",{hour:"numeric",minute:"2-digit"})}catch(e){return ""}}
+function decorate(node){
+ if(!node||node.nodeType!==1||!node.classList.contains("vxai-msg")||node.dataset.vxDecorated)return;
+ node.dataset.vxDecorated="1";
+ var t=document.createElement("span");t.className="vxai-time";t.textContent=stamp();node.appendChild(t);
+ if(node.classList.contains("vxai-bot")){
+  var row=document.createElement("div");row.className="vxai-actions";
+  var listen=document.createElement("button");listen.type="button";listen.textContent="🔊 اسمع الرد";
+  listen.addEventListener("click",function(){speakText(node.getAttribute("data-text")||node.textContent)});
+  var copy=document.createElement("button");copy.type="button";copy.textContent="نسخ";
+  copy.addEventListener("click",function(){
+   var txt=node.getAttribute("data-text")||node.textContent;
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt);
+   copy.textContent="اننسخ ✓";setTimeout(function(){copy.textContent="نسخ"},1600)});
+  row.appendChild(listen);row.appendChild(copy);node.appendChild(row);
+ }
+}
+Array.prototype.forEach.call(msgs.children,decorate);
+var typing=null;
+function showTyping(){
+ hideTyping();
+ typing=document.createElement("div");typing.className="vxai-typing";typing.setAttribute("aria-label","مساعد VLADREX يكتب");
+ typing.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(typing);msgs.scrollTop=msgs.scrollHeight;
+ setTimeout(hideTyping,6000);
+}
+function hideTyping(){if(typing&&typing.parentNode)typing.parentNode.removeChild(typing);typing=null}
+if(form)form.addEventListener("submit",function(){setTimeout(showTyping,30)},true);
+var chips=document.getElementById("vxaiChips");
+if(chips)chips.addEventListener("click",function(e){if(e.target.closest("button"))setTimeout(showTyping,30)},true);
+new MutationObserver(function(muts){
+ muts.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){
+  if(n.nodeType===1&&n.classList.contains("vxai-bot"))hideTyping();
+  decorate(n);
+ })});
+}).observe(msgs,{childList:true});
+/* محادثة جديدة */
+var head=panel.querySelector(".vxai-head");
+if(head&&voiceBtn){
+ var nb=document.createElement("button");nb.id="vxaiNew";nb.type="button";nb.textContent="محادثة جديدة";
+ nb.addEventListener("click",function(){
+  msgs.innerHTML="";try{localStorage.removeItem("vxaiChat")}catch(e){}
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  panel.classList.remove("vxai-speaking");
+  var d=document.createElement("div");d.className="vxai-msg vxai-bot";
+  var txt="محادثة جديدة 🤖 أنا مساعد VLADREX، ذكاء اصطناعي محلي من بيانات الموقع. اسألني كتابة أو بالميكروفون، وأبحث لك بالأخبار والأقسام وكل شي.";
+  d.setAttribute("data-text",txt);d.textContent=txt;msgs.appendChild(d);
+ });
+ head.insertBefore(nb,voiceBtn);
+}
+})();
+</script>
 </body>
 </html>

@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-persona2340" />
+<meta name="vladrex-version" content="2027-01-01-saudi2343" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-persona2340"></head>
+</style><meta name="vx-version" content="2027-01-01-saudi2343"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -11689,7 +11689,7 @@ function reply(text,q){
  for(var i=0;i<KNOW.length;i++){if(q.indexOf(norm(KNOW[i][0]))>-1)return KNOW[i][1]}
  var isQ=/^(وش|ما|من|متى|كم|ليه|ليش|كيف|وين|هل|اين|ماذا|لماذا|ايش|عطني|قول لي)/.test(q)||/[؟?]\s*$/.test(text);
  if(isQ)return "سؤالك عام، وما عندي جواب أكيد عنه بمعرفتي المحلية، وما أخترع لك جواب 🤍 جرّب تصيغه بكلمات أبسط، أو اسألني عن الوقت والحساب والترجمة والمذاكرة، وإن قصدك الموقع أو الكورة اكتب كلمتها صريحة مثل «مباراة» أو «رونالدو» وأجاوبك عليها على طول.";
- var acks=["فهمت عليك 🤍 احكِ لي أكثر، أنا أسمعك.","كلامك وصل 🤍 وش صار بعدها؟","تمام، معك خطوة خطوة 🤍 كمّل لي السالفة.","حلو، علّمني أكثر عن ذا 🤍"];
+ var acks=["فهمت عليك يا وحش 🤍 احكِ لي أكثر، أنا أسمعك 👂","كلامك وصل 😄 وش صار بعدها؟ كمّل كمّل 👀","تمام التمام 👌 معك خطوة خطوة، كمّل لي السالفة 🤍","حلووو 🔥 علّمني أكثر عن ذا، شدّني الموضوع 😄"];
  return acks[text.length%acks.length];
 }
 document.addEventListener("submit",function(e){
@@ -11703,7 +11703,10 @@ document.addEventListener("submit",function(e){
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  bubble(text,"me");input.value="";
  var ans=reply(text,q);
- setTimeout(function(){bubble(ans,"bot");happy()},160);
+ setTimeout(function(){bubble(ans,"bot");happy();
+  try{var vb=document.getElementById("vxaiVoice");
+   if((!vb||vb.getAttribute("aria-pressed")==="true")&&"speechSynthesis" in window)
+    speechSynthesis.speak(new SpeechSynthesisUtterance(ans))}catch(e){}},160);
 },true);
 })();
 </script>
@@ -11766,10 +11769,12 @@ synth.speak=function(u){
  if(!text)return;
  var voice=bestVoice();
  if(!voice){
-   /* الأصوات قد تتأخر بالتحميل: ننتظر لحظة، وإن ما جاء صوت عربي نقولها بصراحة */
+   /* الأصوات قد تتأخر: ننتظرها، وإن ما ظهر صوت عربي بالقائمة نحاول النطق
+      بلغة عربية سعودية — محرك نطق الجهاز قد يتعامل معها ولو ما أدرج صوتًا.
+      ما نمنع الصوت أبدًا؛ البديل الواضح يظهر فقط إن فشل النطق فعليًا. */
    var waited=0;
    (function retry(){if(my!==token)return;voice=bestVoice();
-     if(voice)return play();if(waited++<6)return setTimeout(retry,250);notice();})();
+     if(voice||waited++>=8)return play();setTimeout(retry,250)})();
    return;
  }
  play();
@@ -11779,20 +11784,21 @@ synth.speak=function(u){
    if(my!==token||i>=cs.length){if(panel)panel.classList.remove("vxai-speaking");
      if(u&&u.onend)try{u.onend()}catch(e){}return}
    var c=cs[i++],nu=new SpeechSynthesisUtterance(c);
-   nu.voice=voice;nu.lang=voice.lang||"ar-SA";
+   if(voice)nu.voice=voice;nu.lang=(voice&&voice.lang)||"ar-SA";try{synth.resume&&synth.resume()}catch(e){}
    nu.rate=0.92+((i%3)*0.015);nu.pitch=1.0+((i%2)*0.03);nu.volume=1;
    nu.onstart=function(){if(panel)panel.classList.add("vxai-speaking");
      if(i===1&&u&&u.onstart)try{u.onstart()}catch(e){}};
    nu.onend=function(){setTimeout(next,/[.؟!]$/.test(c)?260:140)};
-   nu.onerror=function(){if(panel)panel.classList.remove("vxai-speaking");
+   nu.onerror=function(ev){if(panel)panel.classList.remove("vxai-speaking");
+     var err=ev&&ev.error;if(err==="interrupted"||err==="canceled")return;
      if(i<=1)notice();else setTimeout(next,120)};
    origSpeak(nu);
   })();
  }
 };
 try{synth.getVoices();if(synth.addEventListener)synth.addEventListener("voiceschanged",function(){
- var btn=document.getElementById("vxaiVoice");
- if(btn&&!bestVoice())btn.textContent="🔇 ما فيه صوت عربي بمتصفحك — جرّب كروم";
+ var btn=document.getElementById("vxaiVoice");if(!btn)return;
+ if(bestVoice()&&btn.getAttribute("aria-pressed")==="true")btn.textContent="🔊 الصوت يعمل";
 })}catch(e){}
 window.__vxSpoken=spoken;window.__vxBestVoice=bestVoice;
 })();
@@ -11939,6 +11945,34 @@ if(window.MutationObserver){
   else if(!hero.classList.contains("vx-thinking"))setStatus("متاح")})
  .observe(panel,{attributes:true,attributeFilter:["class"]})}
 window.__vxPersona={thinking:thinking,happy:happy,idle:idle};
+})();
+</script>
+<style id="vx-ai-saudi2343-style">
+/* مالك أخير للترتيب: لا تداخل نصوص أبدًا بصفحة المساعد */
+#vxaiPanel{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#vxaiPanel .vxai-head,#vxaiPanel .vxai-hero,#vxaiPanel .vxai-chips,#vxaiPanel .vxai-quick,#vxaiPanel #vxaiForm{flex:0 0 auto!important;position:static!important}
+#vxaiMsgs{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+#vxaiMsgs>*{flex:0 0 auto!important;position:static!important;transform:none!important}
+#vxaiMsgs .vxai-msg{position:static!important;width:fit-content!important;max-width:min(88%,620px)!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;line-height:1.8!important;margin:0!important}
+#vxaiMsgs .vxai-bot{align-self:flex-start!important}
+#vxaiMsgs .vxai-me{align-self:flex-end!important}
+#vxaiMsgs .vxai-msg .vxai-actions,#vxaiMsgs .vxai-msg .vxai-nav,#vxaiMsgs .vxai-msg .vxai-taskrow{position:static!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:10px!important;clear:both!important}
+#vxaiMsgs .vxai-msg .vxai-time{position:static!important;display:block!important;margin-top:8px!important}
+#vxaiPanel .vxai-chips,#vxaiPanel .vxai-quick{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;padding:8px 12px!important;gap:8px!important;scrollbar-width:none}
+#vxaiPanel .vxai-chips>*,#vxaiPanel .vxai-quick>*{flex:0 0 auto!important;position:static!important}
+#vxaiPanel .vxai-hero{padding:6px 12px 2px!important}
+#vxaiPanel .vxai-character{width:96px!important;height:96px!important;margin-inline:auto!important;position:relative!important}
+</style>
+<script id="vx-ai-saudi2343-js">
+(function(){"use strict";
+/* تفاعل حي: الشخصية تقفز وتلوّح مع كل رد، والحالة سعودية قصيرة */
+var msgs=document.getElementById("vxaiMsgs"),hero=document.querySelector(".vxai-hero");
+if(msgs&&hero&&window.MutationObserver){
+ new MutationObserver(function(muts){muts.forEach(function(m){
+  Array.prototype.forEach.call(m.addedNodes,function(n){
+   if(n&&n.nodeType===1&&n.classList.contains("vxai-bot")){
+    hero.classList.remove("vx-happy");void hero.offsetWidth;hero.classList.add("vx-happy");
+    msgs.scrollTop=msgs.scrollHeight;}})})}).observe(msgs,{childList:true});}
 })();
 </script>
 </body>

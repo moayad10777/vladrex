@@ -1556,7 +1556,36 @@ nav.main{padding-block:6px}
 #breakingText{flex:1 1 auto;text-wrap:balance}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none}}
 </style>
-</head>
+<style id="vx-visitor-fix-20270101">
+.vx-nowrap{white-space:nowrap}
+.dh-photo{object-position:center 10%!important;height:240px!important}
+.breaking-in,.team-today-in{justify-content:center!important;text-align:center!important}
+.breaking-in p{flex:1 1 320px;text-align:center;margin:0}
+.team-today-in>*{text-align:center}
+.hero-in{text-align:center!important;display:flex;flex-direction:column;align-items:center}
+.hero::before{opacity:.16!important}
+.hero .sub{max-width:760px;margin-inline:auto}
+.hero-cta,.hero-social,.hero-stats{justify-content:center!important}
+.nav-menu{max-height:min(72dvh,560px)!important;overflow-y:auto!important;scrollbar-width:thin;overscroll-behavior:contain}
+.nav-menu::after{content:"مرّر للأسفل لبقية الأقسام ↓";display:block;text-align:center;font-size:12px;opacity:.75;padding:8px}
+#vxNotifySheet,#vxVarSheet{top:12px!important;bottom:auto!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important}
+.vx-sheet{bottom:12px!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;scrollbar-width:thin}
+.mnav-sheet{max-height:min(72dvh,560px)!important;overflow-y:auto!important}
+.news-grid{align-items:stretch}
+.news-card{height:100%}
+.news-card>img{height:170px;object-position:center 20%}
+.news-card:not(:has(>img)) .news-body{padding-top:22px}
+#matches .two-col{align-items:start}
+#matches .panel{min-height:0}
+.trophy-hero img{object-position:center 18%!important;filter:saturate(1.05) contrast(1.05)}
+.royal-band{overflow:hidden}
+.royal-band-track{padding-inline:24px}
+footer .wrap{text-align:center}
+footer .foot-accts{justify-content:center}
+footer .hala{text-align:center;margin-inline:auto}
+.vx-jump{display:none!important}
+@media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
+</style></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -1596,7 +1625,7 @@ nav.main{padding-block:6px}
           <a href="#squad">اللاعبون</a>
           <a href="#fun">ركن المدريديستا</a>
           <a href="#goals">بطاقات الأهداف</a>
-          <a href="#missed">كل ما فاتك</a> <a href="#matchday">رحلة المباراة</a> <a href="#original">محتوى VLADREX الأصلي</a> <a href="#arena">تحديات ARENA</a> <a href="#about">عن VLADREX</a>
+            <a href="#original">محتوى VLADREX الأصلي</a> <a href="#arena">تحديات ARENA</a> <a href="#about">عن VLADREX</a>
           <a class="nav-menu-ig" href="https://www.instagram.com/moayad.10777" target="_blank" rel="noopener">إنستغرام VLADREX</a>
         </span>
       </span>
@@ -1620,7 +1649,7 @@ nav.main{padding-block:6px}
 <div class="breaking">
   <div class="wrap breaking-in">
     <span class="tag-b">عاجل</span>
-    <p id="breakingText">عاجل: إندريك كسر في القدم وعملية قريبة، وجي جي غابرييل مدريدي رسميًا، وكورتوا يطمّن: أرجع خلال أسبوعين (14 يومًا) — ورونالدو الليلة ضد الهلال 7:30 مساءً بعدّاد 992/1000 <a href="#news">الأخبار كاملة ↓</a></p>
+    <p id="breakingText">عاجل: إندريك كسر في القدم وعملية قريبة، وجي جي غابرييل مدريدي رسميًا، وكورتوا يطمّن: أرجع خلال أسبوعين (14 يومًا) — ورونالدو الليلة ضد الهلال 7:30 مساءً بعدّاد <span class="vx-nowrap" dir="ltr">992/1000</span> <a href="#news">الأخبار كاملة ↓</a></p>
   </div>
 </div>
 
@@ -1660,7 +1689,7 @@ nav.main{padding-block:6px}
       <div class="hstat"><b><span class="count" data-to="15">15</span></b><small><img loading="lazy" decoding="async" src="" data-vx="i78" alt="">لقب دوري أبطال أوروبا</small></div>
       <div class="hstat"><b>الثاني</b><small><img loading="lazy" decoding="async" src="" data-vx="i79" alt="">ترتيب الليغا — 43 نقطة</small></div>
       <div class="hstat"><b><span class="count" data-to="18">18</span> / 18</b><small><img loading="lazy" decoding="async" src="" data-vx="i78" alt="">نقاط الأبطال — صدارة كاملة</small></div>
-      <div class="hstat"><b><span class="count" data-to="22">22</span></b><small>هدفاً لمبابي هذا الموسم</small></div>
+      <div class="hstat"><b><span class="count" data-to="25">25</span></b><small>هدفًا لمبابي بكل البطولات هذا الموسم</small></div>
     </div>
   </div>
 </div>
@@ -1668,8 +1697,8 @@ nav.main{padding-block:6px}
 <div class="royal-band" aria-hidden="true">
   <div class="stripe"></div>
   <div class="royal-band-track">
-    <span>VLAD<b>REX</b></span><i>◆</i><span>¡HALA MADRID!</span><i>◆</i><span>بيت المدريديستا</span><i>◆</i><span><b>15</b> لقب أبطال</span><i>◆</i><span>VLAD<b>REX</b></span><i>◆</i><span>¡HALA MADRID!</span><i>◆</i><span>بيت المدريديستا</span><i>◆</i><span><b>15</b> لقب أبطال</span><i>◆</i>
-    <span>VLAD<b>REX</b></span><i>◆</i><span>¡HALA MADRID!</span><i>◆</i><span>بيت المدريديستا</span><i>◆</i><span><b>15</b> لقب أبطال</span><i>◆</i><span>VLAD<b>REX</b></span><i>◆</i><span>¡HALA MADRID!</span><i>◆</i><span>بيت المدريديستا</span><i>◆</i><span><b>15</b> لقب أبطال</span><i>◆</i>
+    <span>VLAD<b>REX</b></span><i>◆</i><span dir="ltr">¡HALA MADRID!</span><i>◆</i><span>بيت المدريديستا</span><i>◆</i><span><b>15</b> لقب أبطال</span><i>◆</i><span>VLAD<b>REX</b></span><i>◆</i><span dir="ltr">¡HALA MADRID!</span><i>◆</i><span>بيت المدريديستا</span><i>◆</i><span><b>15</b> لقب أبطال</span><i>◆</i>
+    <span>VLAD<b>REX</b></span><i>◆</i><span dir="ltr">¡HALA MADRID!</span><i>◆</i><span>بيت المدريديستا</span><i>◆</i><span><b>15</b> لقب أبطال</span><i>◆</i><span>VLAD<b>REX</b></span><i>◆</i><span dir="ltr">¡HALA MADRID!</span><i>◆</i><span>بيت المدريديستا</span><i>◆</i><span><b>15</b> لقب أبطال</span><i>◆</i>
   </div>
   <div class="stripe"></div>
 </div>
@@ -1849,7 +1878,7 @@ nav.main{padding-block:6px}
       <div class="cr-grid">
         <div><b>72'</b><small>آخر هدف — الهدف رقم 992 في مسيرة رونالدو، جزائية نهائي السوبر ضد الأهلي 23 ديسمبر 2026</small></div>
         <div><b class="cr-next">993</b><small>الهدف القادم — رقم واحد يفصل الدون عن <span class="cr-next">993</span>، و<span class="cr-remaining">8</span> أهداف عن الألفية</small></div>
-        <div><b>9.3</b><small>تقييم رونالدو في آخر مباراة — رجل المباراة بثنائية في الفوز 4-2 على الفيحاء</small></div>
+        <div><b>9.3</b><small>تقييم رونالدو ضد الفيحاء 16 ديسمبر — رجل المباراة بثنائية في الفوز 4-2 (أرشيف)</small></div>
       </div>
       <div class="cr-goals" id="ronaldo-goals">
         <a class="goal-poster" href="https://www.tiktok.com/@moayad.10777/video/7720249757892988168" target="_blank" rel="noopener" aria-label="شاهد أهداف كريستيانو رونالدو 990 و991 من داخل الملعب على تيك توك VLADREX">
@@ -2117,7 +2146,7 @@ nav.main{padding-block:6px}
 <article class="news-card reveal" data-category="madrid" data-cat="madrid" data-date="2026-12-29"><div class="news-body"><span class="badge">ريال مدريد — مؤكد</span><h3>آس: يوفنتوس يحاول يوقف صغار الملكي الأكثر تسجيلًا في لاليغا فيوتشرز بنصف النهائي اليوم الثلاثاء 2 ظهرًا بتوقيت الرياض…</h3><p>آس: يوفنتوس يحاول يوقف صغار الملكي الأكثر تسجيلًا في لاليغا فيوتشرز بنصف النهائي اليوم الثلاثاء 2 ظهرًا بتوقيت الرياض، التوأم هوغو وخويل ماتيو أبرز أسلحة الملكي، وبيتيس ضد باريس بالنصف الثاني والنهائي الليلة 10 مساءً</p><div class="news-meta"><span>29 ديسمبر 2026</span><span>المصادر: آس، ريال مدريد الرسمي، <bdi dir="ltr">VLADREX | @moayad.10777</bdi></span></div></div></article>
 <article class="news-card reveal" data-category="transfers" data-cat="transfers" data-date="2026-12-29"><div class="news-body"><span class="badge">انتقالات — غير مؤكد</span><h3>غير مؤكد: فينيسيوس ما بيرحل في يناير وبيقبل دور البديل بهدوء لين نهاية الموسم بدون ما يكرر خلافه مع ألونسو، بس مستنزف…</h3><p>غير مؤكد: فينيسيوس ما بيرحل في يناير وبيقبل دور البديل بهدوء لين نهاية الموسم بدون ما يكرر خلافه مع ألونسو، بس مستنزف نفسيًا من صافرات البرنابيو والانتقادات الأسبوعية ويفكر جديًا يفتح ملف مستقبله بالصيف رغم عقده لين 2032، وسجل 3 أهداف وصنع 3 في 14 مباراة بالليغا</p><div class="news-meta"><span>29 ديسمبر 2026</span><span>المصدر: <bdi dir="ltr">@moayad.10777</bdi></span></div></div></article>
 <article class="news-card reveal" data-category="madrid" data-cat="madrid" data-date="2026-12-29"><div class="news-body"><span class="badge">ريال مدريد — مؤكد</span><h3>دزانان موسى يرجع الليلة لأول مرة لموفيستار أرينا مع دبي باسكتبول ضد سلة الملكي 11 مساءً بتوقيت الرياض، ويعترف إنه رفض…</h3><p>دزانان موسى يرجع الليلة لأول مرة لموفيستار أرينا مع دبي باسكتبول ضد سلة الملكي 11 مساءً بتوقيت الرياض، ويعترف إنه رفض عرض البقاء 5 سنوات في ريال مدريد واختار مشروع دبي وهدفه التأهل لأول فاينل فور باليوروليغ في مايو بالإمارات</p><div class="news-meta"><span>29 ديسمبر 2026</span><span>المصادر: إيفي، <bdi dir="ltr">VLADREX | @moayad.10777</bdi></span></div></div></article>
-<article class="news-card reveal" data-category="madrid" data-cat="madrid" data-date="2026-12-29"><div class="news-body"><span class="badge">ريال مدريد — مؤكد</span><h3>الملكي الأكثر تنفيذًا للركلات الركنية في الليغا هالموسم بـ128 ركنية في 18 مباراة، بمعدل 7.1 ركنية بالمباراة، وأردا غو…</h3><p>الملكي الأكثر تنفيذًا للركلات الركنية في الليغا هالموسم بـ128 ركنية في 18 مباراة، بمعدل 7.1 ركنية بالمباراة، وأردا غولر نفذ 77 منها وهو الأكثر تنفيذًا للركنيات بالدوري</p><div class="news-meta"><span>29 ديسمبر 2026</span><span>المصادر: فوت موب، ستات ميوز، <bdi dir="ltr">VLADREX | @moayad.10777</bdi></span></div></div></article>
+
 <article class="news-card reveal" data-category="ronaldo" data-cat="ronaldo" data-date="2026-12-29"><div class="news-body"><span class="badge">رونالدو — مؤكد</span><h3>غلاف ماركا لعدد الثلاثاء يجمع رونالدو ومبابي من ليلة غلوب سوكر بعنوان «صورة المليون هدف»، بعد ما سلّم رونالدو مبابي ج…</h3><p>غلاف ماركا لعدد الثلاثاء يجمع رونالدو ومبابي من ليلة غلوب سوكر بعنوان «صورة المليون هدف»، بعد ما سلّم رونالدو مبابي جائزتي أفضل لاعب وأفضل مهاجم بالعالم ونال هو جائزة الأعظم وعدّاده 992/1000</p><div class="news-meta"><span>29 ديسمبر 2026</span><span>المصادر: ماركا، <bdi dir="ltr">VLADREX | @moayad.10777</bdi></span></div></div></article>
 <article class="news-card reveal" data-category="madrid" data-cat="madrid" data-date="2026-12-29"><div class="news-body"><span class="badge">ريال مدريد — مؤكد</span><h3>حصاد 2026: ريال مدريد الأكثر تنفيذًا للركنيات في الليغا بـ128 ركنية في 18 جولة بمعدل 7.1 بالمباراة (8.1 بالبرنابيو و6…</h3><p>حصاد 2026: ريال مدريد الأكثر تنفيذًا للركنيات في الليغا بـ128 ركنية في 18 جولة بمعدل 7.1 بالمباراة (8.1 بالبرنابيو و6.3 برا)، وأعلى حصيلة له بمباراة وحدة 13 ركنية ضد ألافيس، وريال سوسيداد ثانيًا بمعدل 6.7 وفياريال 6.6 وبرشلونة رابعًا 6.3</p><div class="news-meta"><span>29 ديسمبر 2026</span><span>المصادر: اليوم السابع، FotMob، <bdi dir="ltr">VLADREX | @moayad.10777</bdi></span></div></div></article>
 <article class="news-card reveal" data-category="madrid" data-cat="madrid" data-date="2026-12-29"><div class="news-body"><span class="badge">ريال مدريد — مؤكد</span><h3>التدريب المفتوح للملكي الخميس 31 ديسمبر 12:30 ظهرًا بتوقيت الرياض في فالديبيباس: 9622 طلب من الأعضاء و4000 تذكرة بس ل…</h3><p>التدريب المفتوح للملكي الخميس 31 ديسمبر 12:30 ظهرًا بتوقيت الرياض في فالديبيباس: 9622 طلب من الأعضاء و4000 تذكرة بس للفائزين بالقرعة، والعودة للتدريبات الأربعاء 30 ديسمبر 7 مساءً بتوقيت الرياض بجلسة مغلقة قبل خيتافي 3 يناير</p><div class="news-meta"><span>29 ديسمبر 2026</span><span>المصادر: ريال مدريد الرسمي، <bdi dir="ltr">VLADREX | @moayad.10777</bdi></span></div></div></article>
@@ -3109,11 +3138,11 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
       <div class="panel reveal">
         <h3>المباريات الجاية</h3>
         <div class="match-row"><span class="date">الأحد 3 يناير</span><span class="match-teams"><img class="crest" src="" data-vx="i76" alt="شعار ريال مدريد" loading="lazy" decoding="async" /> ريال مدريد × <img class="crest" src="" data-vx="i150" alt="شعار خيتافي" loading="lazy" decoding="async" /> خيتافي</span><span class="comp comp-line comp-laliga-chip"><img class="crest crest-sm" src="" data-vx="i79" alt="شعار الدوري الإسباني" loading="lazy" decoding="async" /> الليغا — الجولة 18 · البرنابيو · 18:15 بتوقيت الرياض</span></div>
-        <div class="match-row"><span class="date">الأحد 10 يناير</span><span class="match-teams"><img class="crest" src="" data-vx="i76" alt="شعار ريال مدريد" loading="lazy" decoding="async" /> ريال مدريد × <img class="crest" src="" data-vx="i151" alt="شعار ليفانتي" loading="lazy" decoding="async" /> ليفانتي</span><span class="comp comp-line comp-laliga-chip"><img class="crest crest-sm" src="" data-vx="i79" alt="شعار الدوري الإسباني" loading="lazy" decoding="async" /> الليغا — البرنابيو · التوقيت يُعلن لاحقاً</span></div>
+        <div class="match-row"><span class="date">الأربعاء 6 يناير</span><span class="match-teams">سي إي يوروبا × <img class="crest" src="" data-vx="i76" alt="شعار ريال مدريد" loading="lazy" decoding="async" /> ريال مدريد</span><span class="comp comp-line comp-copa-chip"><img class="crest crest-sm" src="" data-vx="i80" alt="شعار كأس ملك إسبانيا" loading="lazy" decoding="async" /> كأس الملك — ثمن النهائي · نو ساردينيا · التوقيت يُعلن لاحقاً</span></div><div class="match-row"><span class="date">الأحد 10 يناير</span><span class="match-teams"><img class="crest" src="" data-vx="i76" alt="شعار ريال مدريد" loading="lazy" decoding="async" /> ريال مدريد × <img class="crest" src="" data-vx="i151" alt="شعار ليفانتي" loading="lazy" decoding="async" /> ليفانتي</span><span class="comp comp-line comp-laliga-chip"><img class="crest crest-sm" src="" data-vx="i79" alt="شعار الدوري الإسباني" loading="lazy" decoding="async" /> الليغا — البرنابيو · التوقيت يُعلن لاحقاً</span></div>
       </div>
       <div class="panel reveal">
         <h3>آخر النتائج</h3>
-        <div class="match-row"><span class="date">20 ديس — <span class="comp-tag laliga"><img class="crest crest-sm" src="" data-vx="i79" alt="شعار الدوري الإسباني" loading="lazy" decoding="async" />ليغا</span></span><span class="match-teams"><img class="crest" src="" data-vx="i75" alt="شعار ديبورتيفو لا كورونيا" loading="lazy" decoding="async" /> ديبورتيفو لا كورونيا × <img class="crest" src="" data-vx="i76" alt="شعار ريال مدريد" loading="lazy" decoding="async" /> ريال مدريد</span><span class="score">0 - 3</span><span class="res w">فوز</span></div>
+        <div class="match-row"><span class="date">20 ديس — <span class="comp-tag laliga"><img class="crest crest-sm" src="" data-vx="i79" alt="شعار الدوري الإسباني" loading="lazy" decoding="async" />ليغا</span></span><span class="match-teams"><img class="crest" src="" data-vx="i75" alt="شعار ديبورتيفو لا كورونيا" loading="lazy" decoding="async" /> ديبورتيفو لا كورونيا × <img class="crest" src="" data-vx="i76" alt="شعار ريال مدريد" loading="lazy" decoding="async" /> ريال مدريد</span><span class="score" dir="ltr" title="ديبورتيفو 0 - 3 ريال مدريد">0 - 3</span><span class="res w">فوز</span></div>
         <p style="color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.9;margin:2px 0 6px">مسجلو الأهداف: مبابي جزائية 20' و65' بصناعة غولر، بيلينغهام 78' بصناعة مبابي. رجل المباراة: مبابي.</p>
         <div class="match-row"><span class="date">17 ديس — <span class="comp-tag copa"><img class="crest crest-sm" src="" data-vx="i80" alt="شعار كأس ملك إسبانيا" loading="lazy" decoding="async" />كأس الملك</span></span><span class="match-teams"><img class="crest" src="" data-vx="i81" alt="شعار ريال أفيلا" loading="lazy" decoding="async" /> ريال أفيلا × <img class="crest" src="" data-vx="i76" alt="شعار ريال مدريد" loading="lazy" decoding="async" /> ريال مدريد</span><span class="score">1 - 3</span><span class="res w">فوز — تأهل لدور الستة عشر</span></div>
         <p style="color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.9;margin:2px 0 6px">مسجلو الأهداف: دومفريس 5'، إسبي 63' بصناعة إندريك، فينيسيوس 74' — وهدف أفيلا الوحيد هدف عكسي من لونين 90+1' بعد ركلة جزاء داريوس فوستوس. رجل المباراة: دومفريس 9.5.</p>
@@ -3262,8 +3291,8 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
       <span class="xi-kind best">رأي وليست رسمية</span> زرقاء = أفضل تشكيلة برأي VLADREX
       — واضغط على أي لاعب في الملعب أو القائمة عشان تطلع بطاقته</p>
     <div class="xi-alert reveal" role="note">
-      <b id="xiAlertTitle">التشكيلة المتوقعة — توقع وليست رسمية</b>
-      <span id="xiAlertText">تشكيلة ريال مدريد المتوقعة ضد خيتافي الأحد 3 يناير 18:15 بتوقيت الرياض في البرنابيو بصور اللاعبين — توقع وليست رسمية، والرسمية تنزل هنا أول ما تُعلن. كورتوا خارج ولونين البديل المتوقع، وإندريك غائب للكسر والعملية.</span>
+      <b id="xiAlertTitle">التشكيلة المتوقعة ضد خيتافي</b>
+      <span id="xiAlertText">تشكيلة ريال مدريد المتوقعة ضد خيتافي الأحد 3 يناير 18:15 بتوقيت الرياض في البرنابيو بصور اللاعبين، والرسمية تنزل هنا أول ما تُعلن. كورتوا خارج ولونين البديل المتوقع، وإندريك غائب للكسر والعملية.</span>
     </div>
     <div class="pitch-wrap reveal" aria-label="تشكيلة ريال مدريد المتوقعة ضد خيتافي على أرض الملعب بصور اللاعبين — توقع وليست رسمية">
       <div id="xiRows">
@@ -3648,7 +3677,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
 
 <section id="predictions">
   <div class="sec-head"><h2>مركز التوقعات</h2><p>أول مسجل ورجل المباراة وعدد الأهداف — ترفيه بدون مراهنات</p><span class="line"></span></div>
-  <p class="vx2-scope">توقعك لمباراة ديبورتيفو لا كورونيا × ريال مدريد، الأحد 20 ديسمبر 2026 الساعة 23:00 بتوقيت الرياض. يقفل التوقع عند انطلاق المباراة، وينحفظ على جهازك فقط.</p>
+  <p class="vx2-scope">توقعك لمباراة ريال مدريد × خيتافي، الأحد 3 يناير 2027 الساعة 18:15 بتوقيت الرياض. يقفل التوقع عند انطلاق المباراة، وينحفظ على جهازك فقط.</p>
   <div class="vx2-card">
     <div class="vx2-grid">
       <label class="vx2-field">أول مسجل<select id="vxPredScorer"></select></label>
@@ -3873,7 +3902,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
       rows:[['mbappe'],['diomande','bellingham','guler'],['bernardo','camavinga'],['cucurella','rudiger','konate','valverde'],['lunin']],
       label:'أفضل تشكيلة لريال مدريد ضد خيتافي برأي VLADREX — رأي وليست رسمية'},
     predicted:{title:'التشكيلة المتوقعة — توقع وليست رسمية',
-      text:'تشكيلة ريال مدريد المتوقعة ضد خيتافي الأحد 3 يناير 18:15 في البرنابيو بصور اللاعبين — توقع وليست رسمية، والرسمية تنزل هنا أول ما تُعلن. كورتوا خارج ولونين البديل المتوقع، وإندريك غائب للكسر والعملية.',
+      text:'تشكيلة ريال مدريد المتوقعة ضد خيتافي الأحد 3 يناير 18:15 في البرنابيو بصور اللاعبين، والرسمية تنزل هنا أول ما تُعلن. كورتوا خارج ولونين البديل المتوقع، وإندريك غائب للكسر والعملية.',
       note:'تنبيه: تشكيلة متوقعة وليست رسمية — خطة 4-2-3-1: لونين؛ فالفيردي، كوناتي، روديغر، كوكوريلا؛ تشواميني، كامافينغا؛ غولر، بيلينغهام، ديوماندي؛ مبابي. كورتوا وإندريك غائبان، وهويسن أقرب للغياب، ورودريغو جاهز بعد تدربه كاملًا.',
       rows:[['mbappe'],['diomande','bellingham','guler'],['camavinga','tchouameni'],['cucurella','rudiger','konate','valverde'],['lunin']],
       label:'تشكيلة ريال مدريد المتوقعة ضد خيتافي على أرض الملعب بصور اللاعبين — توقع وليست رسمية'},
@@ -4919,7 +4948,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   });
 
   /* ---- 7) Matchday mode: prediction locks at kickoff; live/finished score area (no fake score) ---- */
-  var CR_KEY='vladrex-pred-ronaldo-20261220', DP_KEY='vladrex-pred-deportivo-20261220';
+  var CR_KEY='vladrex-pred-ronaldo-20261220', DP_KEY='vx-pred-getafe';
   function tickMatchday(){
     var now=Date.now();
     document.querySelectorAll('#doubleheader .dh-card[data-kickoff]').forEach(function(card){
@@ -4967,12 +4996,12 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   if(dpSaved && predHome && predAway){
     var parts=dpSaved.split('-');
     if(parts.length===2){ predHome.value=parts[0]; predAway.value=parts[1]; }
-    var dn=document.querySelector('[data-pred="deportivo"] [data-pred-note]');
-    if(dn) dn.textContent='توقعك المحفوظ: ديبورتيفو '+parts[0]+' × '+parts[1]+' ريال مدريد — تقدر تعدّله قبل صافرة البداية 23:00.';
+    var dn=document.querySelector('[data-pred="getafe"] [data-pred-note]');
+    if(dn) dn.textContent='توقعك المحفوظ: ريال مدريد '+parts[0]+' × '+parts[1]+' خيتافي — تقدر تعدّله قبل صافرة البداية 18:15.';
   }
   if(predSave) predSave.addEventListener('click',function(){
     var hv=predHome.value, av=predAway.value;
-    var n=document.querySelector('[data-pred="deportivo"] [data-pred-note]');
+    var n=document.querySelector('[data-pred="getafe"] [data-pred-note]');
     if(hv===''||av===''||isNaN(hv)||isNaN(av)){ if(n) n.textContent='حط رقم أهداف كل فريق أولاً، بعدين احفظ توقعك.'; return; }
     lsSet(DP_KEY,hv+'-'+av);
     if(n) n.textContent='انحفظ توقعك: ديبورتيفو '+hv+' × '+av+' ريال مدريد — يقفل مع صافرة البداية. هلا مدريد!';
@@ -5002,7 +5031,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
     'براهيم':{name:'إبراهيم دياز',pos:'صانع لعب / جناح — رقم 21',status:'أساسي رسمياً ضد ريال أفيلا',extra:'صنع هدف دومفريس الأول في الدقيقة 5\u2032.',img:window.__VX.i3},
     'فينيسيوس':{name:'فينيسيوس جونيور',pos:'جناح أيسر — رقم 7',status:'أساسي رسمياً ضد ريال أفيلا',extra:'سجّل الهدف الثالث في الدقيقة 74\u2032 بصناعة كاريراس، وسجّل أيضاً ضد أوساسونا 77\u2032.',img:window.__VX.i13},
     'إسبي':{name:'كارلوس إسبي',pos:'مهاجم صريح',status:'أساسي رسمياً ضد ريال أفيلا',extra:'سجّل الهدف الثاني ضد أفيلا 63\u2032 بصناعة إندريك، وهدفاً ضد أوساسونا 87\u2032.',img:window.__VX.i0},
-    'مبابي':{name:'كيليان مبابي',pos:'مهاجم — رقم 10',status:'نجم الموسم في VLADREX',extra:'22 هدفاً هذا الموسم حسب بيانات الموقع، وهدّاف دوري الأبطال بـ8 أهداف، وسجّل ضد أوساسونا 23\u2032 من ركلة جزاء.',img:window.__VX.i29},
+    'مبابي':{name:'كيليان مبابي',pos:'مهاجم — رقم 10',status:'نجم الموسم في VLADREX',extra:'25 هدفًا بكل البطولات هذا الموسم (17 بالليغا) حسب أخبار الموقع، وهدّاف دوري الأبطال بـ8 أهداف، وسجّل ضد أوساسونا 23\u2032 من ركلة جزاء.',img:window.__VX.i29},
     'رودريغو':{name:'رودريغو',pos:'جناح — رقم 11',status:'كمّل التدريب كاملاً قبل ديبورتيفو (السبت 19 ديسمبر 2026)',extra:'المصادر: ريال مدريد الرسمي، وكالة الأنباء الإسبانية.',img:window.__VX.i37},
     'هاوسن':{name:'دين هاوسن (هويسن)',pos:'قلب دفاع — رقم 4',status:'غائب للتعافي حالياً',extra:'المصادر: ريال مدريد الرسمي، وكالة الأنباء الإسبانية (19 ديسمبر 2026).',img:window.__VX.i23},
     'هويسن':{name:'دين هاوسن (هويسن)',pos:'قلب دفاع — رقم 4',status:'غائب للتعافي حالياً',extra:'المصادر: ريال مدريد الرسمي، وكالة الأنباء الإسبانية (19 ديسمبر 2026).',img:window.__VX.i23},
@@ -5210,13 +5239,13 @@ document.addEventListener("click",function(e){
 });
 /* data centre — documented scope only */
 var SCORERS=[["فينيسيوس جونيور",2,"أفيلا 74'، أوساسونا 77'"],["كارلوس إسبي",2,"أفيلا 63'، أوساسونا 87'"],["دينزل دومفريس",1,"أفيلا 5'"],["كيليان مبابي",1,"أوساسونا 23'"],["برناردو سيلفا",1,"أوساسونا 51'"],["أردا غولر",1,"أوساسونا 69'"]];
-var ASSISTS=[["إبراهيم دياز",1,"هدف دومفريس ضد أفيلا 5'"],["إندريك",1,"هدف إسبي ضد أفيلا 63'"],["ألفارو كاريراس",1,"هدف فينيسيوس ضد أفيلا 74'"]];
+var ASSISTS=[["أردا غولر",1,"هدف مبابي الثاني ضد ديبورتيفو 65'"],["كيليان مبابي",1,"هدف بيلينغهام ضد ديبورتيفو 78'"],["إبراهيم دياز",1,"هدف دومفريس ضد أفيلا 5'"],["إندريك",1,"هدف إسبي ضد أفيلا 63'"],["ألفارو كاريراس",1,"هدف فينيسيوس ضد أفيلا 74'"]];
 function table(rows,head){return '<table class="vx-table"><thead><tr>'+head.map(function(h){return "<th>"+h+"</th>";}).join("")+"</tr></thead><tbody>"+rows+"</tbody></table>";}
 var DATA={
- scorers:'<p class="vx-note">النطاق: بطاقات الأهداف الثماني في VLADREX فقط — ريال أفيلا 1-3 ريال مدريد (17 ديسمبر 2026) وريال مدريد 5-0 أوساسونا (13 ديسمبر 2026). ليست إحصائية موسم كاملة.</p>'+table(SCORERS.map(function(r){var p=byAlias(r[0]);return "<tr><td>"+(p?'<a href="#player-'+p.id+'">'+r[0]+"</a>":r[0])+"</td><td><b>"+r[1]+"</b></td><td>"+r[2]+"</td></tr>";}).join(""),["اللاعب","الأهداف","التفاصيل"]),
- assists:'<p class="vx-note">النطاق: الصناعات الموثقة في بطاقات أهداف أفيلا الثلاثة فقط — صناعات أهداف أوساسونا غير مذكورة في بطاقات الموقع، فلا نخترعها.</p>'+table(ASSISTS.map(function(r){var p=byAlias(r[0]);return "<tr><td>"+(p?'<a href="#player-'+p.id+'">'+r[0]+"</a>":r[0])+"</td><td><b>"+r[1]+"</b></td><td>"+r[2]+"</td></tr>";}).join(""),["اللاعب","الصناعات","التفاصيل"]),
- results:'<p class="vx-note">آخر النتائج الموثقة في أرشيف VLADREX (28 نوفمبر – 17 ديسمبر 2026).</p>'+table([["17 ديسمبر 2026","كأس الملك","ريال أفيلا 1-3 ريال مدريد"],["13 ديسمبر 2026","الليغا","ريال مدريد 5-0 أوساسونا"],["9 ديسمبر 2026","دوري الأبطال","أرسنال 2-4 ريال مدريد"],["6 ديسمبر 2026","الليغا","أتلتيك بلباو 1-1 ريال مدريد"],["2 ديسمبر 2026","الليغا","ريال سوسيداد 0-4 ريال مدريد"],["28 نوفمبر 2026","الليغا","ريال مدريد 1-2 ديبورتيفو ألافيس"]].map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td><b>"+r[2]+"</b></td></tr>";}).join(""),["التاريخ","البطولة","النتيجة"])+'<p><a class="vx-chip" href="#archive">الأرشيف الكامل</a></p>',
- tables:'<p class="vx-note">من جدولي الموقع (آخر تحديث للترتيب السبت 19 ديسمبر 2026): ريال مدريد ثاني الليغا بـ40 نقطة من 17 مباراة، خلف برشلونة 51 نقطة.</p><p><a class="vx-chip" href="#table">افتح جدولي الليغا ودوري الأبطال</a></p>'
+ scorers:'<p class="vx-note">آخر تحديث 1 يناير 2027 — النطاق: أهداف آخر ثلاث مباريات موثقة في VLADREX: ديبورتيفو 0-3 ريال مدريد (20 ديسمبر)، أفيلا 1-3 (17 ديسمبر)، أوساسونا 5-0 (13 ديسمبر). ليست إحصائية موسم كاملة؛ مبابي بكل البطولات هذا الموسم 25 هدفًا.</p>'+table(SCORERS.map(function(r){var p=byAlias(r[0]);return "<tr><td>"+(p?'<a href="#player-'+p.id+'">'+r[0]+"</a>":r[0])+"</td><td><b>"+r[1]+"</b></td><td>"+r[2]+"</td></tr>";}).join(""),["اللاعب","الأهداف","التفاصيل"]),
+ assists:'<p class="vx-note">آخر تحديث 1 يناير 2027 — الصناعات الموثقة في آخر ثلاث مباريات بالموقع؛ ما لم يُذكر في بطاقات الموقع لا نخترعه.</p>'+table(ASSISTS.map(function(r){var p=byAlias(r[0]);return "<tr><td>"+(p?'<a href="#player-'+p.id+'">'+r[0]+"</a>":r[0])+"</td><td><b>"+r[1]+"</b></td><td>"+r[2]+"</td></tr>";}).join(""),["اللاعب","الصناعات","التفاصيل"]),
+ results:'<p class="vx-note">آخر النتائج الموثقة في أرشيف VLADREX حتى 20 ديسمبر 2026 — آخر تحديث 1 يناير 2027.</p>'+table([["20 ديسمبر 2026","الليغا","ديبورتيفو لا كورونيا 0-3 ريال مدريد"],["17 ديسمبر 2026","كأس الملك","ريال أفيلا 1-3 ريال مدريد"],["13 ديسمبر 2026","الليغا","ريال مدريد 5-0 أوساسونا"],["9 ديسمبر 2026","دوري الأبطال","أرسنال 2-4 ريال مدريد"],["6 ديسمبر 2026","الليغا","أتلتيك بلباو 1-1 ريال مدريد"],["2 ديسمبر 2026","الليغا","ريال سوسيداد 0-4 ريال مدريد"],["28 نوفمبر 2026","الليغا","ريال مدريد 1-2 ديبورتيفو ألافيس"]].map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td><b>"+r[2]+"</b></td></tr>";}).join(""),["التاريخ","البطولة","النتيجة"])+'<p><a class="vx-chip" href="#archive">الأرشيف الكامل</a></p>',
+ tables:'<p class="vx-note">من جدولي الموقع (آخر تحديث للترتيب الاثنين 21 ديسمبر 2026 بعد الجولة 17): ريال مدريد ثاني الليغا بـ43 نقطة من 18 مباراة، خلف برشلونة 51 نقطة.</p><p><a class="vx-chip" href="#table">افتح جدولي الليغا ودوري الأبطال</a></p>'
 };
 var dataBody=document.getElementById("dataBody");
 function showData(k){if(dataBody)dataBody.innerHTML=DATA[k]||"";document.querySelectorAll("#dataTabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===k);});track("data_tab",{tab:k});}
@@ -6624,8 +6653,8 @@ window.VladrexVAR={play:play,show:show,enabled:function(){return VX_VAR_ENABLED;
 </style>
 <div id="vxNotifyStack" aria-live="polite"></div>
 <button id="vxNotifyBtn" type="button" aria-label="مركز إشعارات VLADREX">الإشعارات<span id="vxNotifyBadge"></span></button>
-<div id="vxNotifySheet" role="dialog" aria-label="VLADREX NOTIFICATION CENTER">
-<h3>VLADREX NOTIFICATION CENTER</h3>
+<div id="vxNotifySheet" role="dialog" aria-label="مركز الإشعارات">
+<h3>مركز الإشعارات <small dir="ltr">VLADREX</small></h3>
 <div>إشعارات داخل الموقع لأحداث موثقة فقط — تفعيلها بيدك، وكل نوع تقدر تطفيه لحاله.</div>
 <div class="row"><label for="vxNotifyToggle">تفعيل الإشعارات والأصوات</label><input id="vxNotifyToggle" type="checkbox"></div>
 <div class="row"><label for="vxNotifySilent">وضع صامت</label><input id="vxNotifySilent" type="checkbox"></div>
@@ -6858,5 +6887,16 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){['vxNotifyS
 })();
 </script>
 <script>(function(){try{var bar=document.querySelector(".matchbar");if(!bar)return;if(sessionStorage.getItem("vxMbHidden")==="1")bar.classList.add("mb-hidden");var b=document.getElementById("mbClose");if(b)b.addEventListener("click",function(){bar.classList.add("mb-hidden");try{sessionStorage.setItem("vxMbHidden","1")}catch(e){}})}catch(e){}})();</script>
-</body>
+<script id="vx-visitor-fix-js">(function(){"use strict";
+/* news: remove body repeating truncated title */
+document.querySelectorAll('.news-card').forEach(function(c){var h=c.querySelector('h3'),p=c.querySelector('.news-body p');if(!h||!p)return;var ht=h.textContent.replace(/…$/,'').trim(),pt=p.textContent.trim();if(pt.indexOf(ht)===0){var rest=pt.slice(ht.length).replace(/^[\s،.:؛-]+/,'');p.textContent=rest?('التفاصيل: '+rest):'';if(!rest)p.remove();}
+/* badge/trust contradiction: unconfirmed wins */
+var b=c.querySelector('.badge');if(b&&/غير مؤكد/.test(b.textContent)){c.querySelectorAll('.trust-badge').forEach(function(t){if(/رسمي|مؤكد/.test(t.textContent)&&!/غير/.test(t.textContent)){t.textContent='شائعة';t.className='trust-badge trust-rumor';}});}});
+/* prev/next jump bars that point to own section: hide */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){var sec=a.closest('section[id]');if(sec&&a.getAttribute('href')==='#'+sec.id&&/السابق|التالي|قسم/.test(a.textContent)){var bar=a.parentElement;if(bar)bar.style.display='none';}});
+/* prediction default empty unless visitor saved for Getafe */
+var ph=document.getElementById('predHome'),pa=document.getElementById('predAway');
+try{if(ph&&pa&&!localStorage.getItem('vx-pred-getafe')){ph.value='';pa.value='';}}catch(e){}
+var ps=document.getElementById('predSave');if(ps)ps.addEventListener('click',function(){try{if(ph.value!==''&&pa.value!=='')localStorage.setItem('vx-pred-getafe',ph.value+'-'+pa.value);}catch(e){}});
+})();</script></body>
 </html>

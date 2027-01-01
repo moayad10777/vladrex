@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-ai2318" />
+<meta name="vladrex-version" content="2027-01-01-fix2329" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-ai2318"></head>
+</style><meta name="vx-version" content="2027-01-01-fix2329"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -6993,8 +6993,43 @@ sections.forEach(function(s,i){
   "use strict";
   /* Register service worker (same folder). Silent where unsupported/preview. */
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    var vxReloaded=false;
+    function vxShowUpdateBar(){
+      if(document.getElementById("vxUpdateBar"))return;
+      var bar=document.createElement("button");
+      bar.id="vxUpdateBar";bar.type="button";
+      bar.textContent="🔄 نسخة جديدة جاهزة — حدّث الحين";
+      bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
+      bar.addEventListener("click",function(){
+        bar.textContent="جارٍ التحديث…";
+        var done=function(){location.replace(location.pathname+"?v=fix2329-"+Date.now())};
+        if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
+        else done();
+      });
+      document.body.appendChild(bar);
+    }
+    navigator.serviceWorker.addEventListener("controllerchange",function(){
+      if(vxReloaded)return;
+      try{if(sessionStorage.getItem("vxReloadedFor")==="fix2329")return;sessionStorage.setItem("vxReloadedFor","fix2329")}catch(e){}
+      vxReloaded=true;location.reload();
+    });
+    navigator.serviceWorker.addEventListener("message",function(ev){
+      if(ev.data&&ev.data.type==="vx-updated")vxShowUpdateBar();
+    });
     window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js", {scope: "./"}).catch(function(){});
+      navigator.serviceWorker.register("sw.js", {scope: "./", updateViaCache: "none"}).then(function(reg){
+        var check=function(){reg.update().catch(function(){})};
+        check();
+        setInterval(check,5*60*1000);
+        document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+        if(reg.waiting&&navigator.serviceWorker.controller)vxShowUpdateBar();
+        reg.addEventListener("updatefound",function(){
+          var nw=reg.installing;if(!nw)return;
+          nw.addEventListener("statechange",function(){
+            if(nw.state==="installed"&&navigator.serviceWorker.controller)vxShowUpdateBar();
+          });
+        });
+      }).catch(function(){});
     });
   }
   var btn = document.getElementById("pwaInstallBtn");
@@ -8371,18 +8406,7 @@ document.addEventListener("visibilitychange",function(){
 /* online / offline feedback */
 window.addEventListener("offline",function(){toast("انقطع الاتصال — تعرض آخر نسخة محفوظة")});
 window.addEventListener("online",function(){toast("رجع الاتصال 👑")});
-/* service worker update: tell the visitor a new version is ready */
-if("serviceWorker" in navigator&&location.protocol==="https:"){
- navigator.serviceWorker.getRegistration().then(function(reg){
-  if(!reg)return;
-  reg.addEventListener("updatefound",function(){
-   var nw=reg.installing;if(!nw)return;
-   nw.addEventListener("statechange",function(){
-    if(nw.state==="installed"&&navigator.serviceWorker.controller)
-     (function(){try{var v=document.querySelector("meta[name=vx-version]");v=v?v.content:"";if(localStorage.getItem("vxSeenVersion")===v)return;localStorage.setItem("vxSeenVersion",v)}catch(e){}toast("نسخة جديدة من VLADREX جاهزة","حدّث الحين",function(){location.reload()})})()})});
-  setInterval(function(){reg.update().catch(function(){})},60*60*1000);
- }).catch(function(){});
-}
+/* service worker update handled at registration (fix2329) */
 })();
 </script>
 

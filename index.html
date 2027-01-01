@@ -1600,8 +1600,7 @@ nav.main{padding-block:6px}
           <a class="nav-menu-ig" href="https://www.instagram.com/moayad.10777" target="_blank" rel="noopener">إنستغرام VLADREX</a>
         </span>
       </span>
-      <a class="ig-btn" href="https://www.instagram.com/moayad.10777" target="_blank" rel="noopener">إنستغرام VLADREX</a>
-    </nav>
+      </nav>
   </div>
   <div class="matchbar" aria-label="شريط المباراة الجاية والعد التنازلي لانطلاقها">
     <div class="wrap matchbar-in">
@@ -3761,7 +3760,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
 
   <!-- ABOUT VLADREX -->
   <section id="about">
-    <div class="sec-head reveal"><h2>عن VLADREX</h2><p>بيت المدريديستا بالعربي — ريال مدريد أول بأول، وتغطية كريستيانو رونالدو نحو الهدف 1000</p><span class="line"></span></div>
+    <div class="sec-head reveal"><h2>عن VLADREX</h2><p>بيت المدريديستا بالعربي — ريال مدريد أول بأول، وتغطية كريستيانو رونالدو <span style="white-space:nowrap">نحو الهدف 1000</span></p><span class="line"></span></div>
     <div class="about-grid">
       <div class="about-card reveal"><h3>موقع جماهيري غير رسمي</h3>VLADREX موقع جماهيري مستقل من مشجع مدريدي، وليس الموقع الرسمي لنادي ريال مدريد ولا تابعاً له. التغطية عن ريال مدريد، ومعها تغطية كريستيانو رونالدو فقط حباً فيه ورحلته نحو 1000 هدف (حالياً 992/1000).</div>
       <div class="about-card reveal"><h3>مصادر الأخبار</h3>الأخبار من مصادر موثوقة فقط — ريال مدريد الرسمي، UEFA، beIN Sports، الجزيرة رياضة، Marca، AS، BBC Sport، TNT Sports، وكالة الأنباء الإسبانية — وتُتحقق قبل النشر، والمصدر والتاريخ ظاهرين على كل بطاقة خبر.</div>
@@ -6839,6 +6838,11 @@ document.querySelectorAll('a[target="_blank"]').forEach(function(a){var rel=(a.g
 #vxNotifySheet .vx-sheet-close,#vxVarSheet .vx-sheet-close{position:sticky;top:0;float:inline-end;z-index:2;width:auto;height:auto;min-width:104px;white-space:nowrap;background:#f5c518;color:#111;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer}
 #vxVarSheet .vx-sheet-close{background:#c8102e;color:#fff}
 @media(max-width:640px){#vxNotifySheet,#vxVarSheet{inset-inline:8px;bottom:8px;max-height:calc(100dvh - 24px)!important}}
+
+/* 2027-01-01 visual polish: breaking balance, footer watermark */
+.breaking-in{width:100%}
+#breakingText{flex:1 1 auto;min-width:0;width:auto;text-wrap:pretty}
+footer::before{font-size:clamp(42px,6.5vw,80px)!important;bottom:4px!important;opacity:.28!important}
 </style>
 <script id="vx-sheet-fix-js">
 (function(){

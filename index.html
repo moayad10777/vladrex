@@ -1549,7 +1549,14 @@ nav.main{padding-block:6px}
  .matchbar .mb-remind .ics-btn{flex:1 1 0!important;min-width:0;min-height:48px!important;padding:6px 4px!important;font-size:12px!important}
 }
 </style>
-<script src="vx-data-0.js"></script><script src="vx-data-1.js"></script><script src="vx-data-2.js"></script><script src="vx-data-3.js"></script><script src="vx-data-4.js"></script><script>function vxApply(){document.querySelectorAll('[data-vx]:not(.nm-home-crest):not(.nm-away-crest):not(.ln-home-crest):not(.ln-away-crest):not(.nm-comp-logo):not(.ln-comp-logo)').forEach(function(e){var u=window.__VX&&window.__VX[e.getAttribute('data-vx')];if(u){if(e.tagName==='IMG'||e.tagName==='AUDIO'||e.tagName==='SOURCE'||e.tagName==='VIDEO')e.src=u;else e.setAttribute('href',u);}});}document.addEventListener('DOMContentLoaded',vxApply);</script></head>
+<script src="vx-data-0.js"></script><script src="vx-data-1.js"></script><script src="vx-data-2.js"></script><script src="vx-data-3.js"></script><script src="vx-data-4.js"></script><script>function vxApply(){document.querySelectorAll('[data-vx]:not(.nm-home-crest):not(.nm-away-crest):not(.ln-home-crest):not(.ln-away-crest):not(.nm-comp-logo):not(.ln-comp-logo)').forEach(function(e){var u=window.__VX&&window.__VX[e.getAttribute('data-vx')];if(u){if(e.tagName==='IMG'||e.tagName==='AUDIO'||e.tagName==='SOURCE'||e.tagName==='VIDEO')e.src=u;else e.setAttribute('href',u);}});}document.addEventListener('DOMContentLoaded',vxApply);</script><style>/* 2027-01-01 visual balance: remind one line + breaking layout */
+.matchbar .mb-remind .ics-btn{flex-direction:row!important;gap:8px!important;white-space:nowrap!important}
+.matchbar .mb-remind .ics-btn small{white-space:nowrap}
+.breaking-in{align-items:flex-start}
+#breakingText{flex:1 1 auto;text-wrap:balance}
+@media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none}}
+</style>
+</head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -3395,13 +3402,13 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
     </div>
       <div class="panel reveal qotd">
       <h3>سؤال اليوم — من اللاعب؟</h3>
-      <p class="quiz-q">من سجّل أول هدف لريال مدريد ضد ريال أفيلا في كأس الملك؟</p>
+      <p class="quiz-q">كم هدف باقي لكريستيانو رونالدو عن الهدف 1000 بعد وصوله 992؟</p>
       <div id="qotd">
-        <button type="button" class="quiz-opt" data-qotd="0">كارلوس إسبي</button>
-        <button type="button" class="quiz-opt" data-qotd="1">دينزل دومفريس</button>
-        <button type="button" class="quiz-opt" data-qotd="2">فينيسيوس جونيور</button>
+        <button type="button" class="quiz-opt" data-qotd="0">9 أهداف</button>
+        <button type="button" class="quiz-opt" data-qotd="1">8 أهداف</button>
+        <button type="button" class="quiz-opt" data-qotd="2">7 أهداف</button>
       </div>
-      <p class="quiz-note" id="qotdNote">سؤال من مباراة أفيلا 1-3 ريال مدريد (الخميس 17 ديسمبر 2026) — إجابتك تنحفظ في متصفحك.</p>
+      <p class="quiz-note" id="qotdNote">عدّاد رونالدو 992/1000 حتى الجمعة 1 يناير 2027 — إجابتك تنحفظ في متصفحك.</p>
     </div>
   </section>
 
@@ -4001,7 +4008,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   var QS=[
     {q:'من سجّل هدفين لمدريد في أول 19 دقيقة ضد أرسنال؟',opts:['بيلينغهام','مبابي','ديوماند'],a:1},
     {q:'كم نقطة جمعها مدريد في مرحلة الدوري بدوري الأبطال؟',opts:['15 نقطة','16 نقطة','18 نقطة — العلامة الكاملة'],a:2},
-    {q:'كم هدفاً باقي لرونالدو عن الهدف 1000 بعد ثنائيته في الفيحاء؟',opts:['11 هدفاً','9 أهداف','7 أهداف'],a:1}
+    {q:'كم هدفاً باقي لرونالدو عن الهدف 1000 وهو عند 992؟',opts:['9 أهداف','8 أهداف','7 أهداف'],a:1}
   ];
   var quizBox=document.getElementById('quiz'), scoreEl=document.getElementById('quizScore'), score=0, answered=0;
   QS.forEach(function(item,qi){
@@ -5118,7 +5125,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   });
 
   /* ---- 10) Question of the day (local) ---- */
-  var Q_KEY='vladrex-qotd-20261219', qSaved=lsGet(Q_KEY), qNote=document.getElementById('qotdNote');
+  var Q_KEY='vladrex-qotd-20270101', qSaved=lsGet(Q_KEY), qNote=document.getElementById('qotdNote');
   document.querySelectorAll('[data-qotd]').forEach(function(b){
     var v=b.getAttribute('data-qotd');
     if(qSaved!==null){
@@ -5133,12 +5140,12 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
       });
       if(v!=='1') b.classList.add('wrong');
       if(qNote) qNote.textContent=(v==='1'
-        ?'صح! دومفريس سجّل أول هدف في الدقيقة 5\u2032 بصناعة براهيم دياز، وكان رجل المباراة بتقييم 9.5 — أفيلا 1-3 ريال مدريد.'
-        :'لا، الجواب دومفريس — سجّل أول هدف في الدقيقة 5\u2032 بصناعة براهيم دياز، وكان رجل المباراة 9.5.');
+        ?'صح! رونالدو عند 992 هدفًا، وباقي له 8 أهداف عن الألفية.'
+        :'لا، الجواب 8 أهداف — رونالدو عند 992 وباقي له 8 عن الألفية.');
     });
   });
   if(qSaved!==null && qNote){
-    qNote.textContent='جاوبت سؤال اليوم — الجواب: دومفريس، أول هدف في الدقيقة 5\u2032 بصناعة براهيم دياز (أفيلا 1-3 ريال مدريد، رجل المباراة 9.5).';
+    qNote.textContent='جاوبت سؤال اليوم — الجواب: 8 أهداف، رونالدو عند 992/1000.';
   }
 })();
 </script>
@@ -5852,8 +5859,8 @@ if(comm)comm.addEventListener("click",function(e){
 /* daily question + stats challenge, documented only */
 var DAILY=[
  ["من نجم مباراة أوساسونا بتقييم 10؟",["مبابي","غولر","فينيسيوس"],1],
- ["كم هدفاً باقي لرونالدو عن الألفية؟",["9","11","7"],0],
- ["من سجل أول هدف ضد أفيلا؟",["إسبي","دومفريس","فينيسيوس"],1],
+ ["كم هدفاً باقي لرونالدو عن الألفية وهو عند 992؟",["8","9","7"],0],
+ ["من الحارس المتوقع لمدريد ضد خيتافي الأحد؟",["كورتوا","لونين","إندريك"],1],
  ["كم فوزاً وصل مورينيو في الليغا بعد أوساسونا؟",["90","100","110"],1],
  ["من خصم الملكي في دور الستة عشر من كأس الملك؟",["CE Europa","برشلونة","أتلتيكو"],0]];
 var today=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Riyadh"}));

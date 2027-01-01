@@ -1,13 +1,6 @@
-/* VLADREX service worker — tab0018: تحديث فوري وشبكة أولًا */
+/* VLADREX service worker — rescue0021 */
+var VX_VERSION="rescue0021";
 self.addEventListener("install",function(event){self.skipWaiting();});
 self.addEventListener("activate",function(event){
-  event.waitUntil(
-    caches.keys().then(function(keys){
-      return Promise.all(keys.map(function(k){return caches.delete(k);}));
-    }).then(function(){return self.clients.claim();}).then(function(){
-      return self.clients.matchAll({type:"window"}).then(function(clients){
-        clients.forEach(function(c){c.postMessage({type:"vx-updated",version:"tab0018"});});
-      });
-    })
-  );
+  event.waitUntil(self.clients.claim());
 });

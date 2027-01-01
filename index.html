@@ -4397,7 +4397,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   <a href="#live"><span class="mnav-ico mnav-live-ico" aria-hidden="true"></span><span class="mnav-lbl">المباشرة</span></a>
   <a href="#news"><span class="mnav-ico" aria-hidden="true">📰</span><span class="mnav-lbl">الأخبار</span></a>
   <button class="mnav-more-btn mnav-sections-btn" id="mnavSectionsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="vxSectionSheet"><span class="mnav-ico" aria-hidden="true">☰</span><span class="mnav-lbl">الأقسام</span></button>
-  <button class="mnav-more-btn mnav-ai-btn" id="mnavAiBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="vxaiPanel" aria-label="مساعد VLADREX"><span class="mnav-lbl">👑 مساعد</span><span class="mnav-lbl mnav-latin" dir="ltr">VLADREX</span></button>
+  <button class="mnav-more-btn mnav-ai-btn" id="mnavAiBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="vxaiPanel" aria-label="مساعد VLADREX"><span class="mnav-ico" aria-hidden="true">👑</span><span class="mnav-lbl">مساعد</span></button>
   <button class="mnav-more-btn" id="mnavMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mnavSheet"><span class="mnav-ico" aria-hidden="true">•••</span><span class="mnav-lbl">المزيد</span></button>
 </nav>
 
@@ -8754,7 +8754,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Es
 /* --- Matchbar mobile: ONE slim line, no countdown, no crests, no ellipsis --- */
 @media(max-width:760px){
  .matchbar-in{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;padding:5px 12px!important;overflow:hidden!important;box-sizing:border-box!important;max-width:100%!important}
- .mb-tag,.mb-when,.mb-cd,.matchbar .mb-remind,.matchbar .mb-links,.mb-teams .crest{display:none!important}
+ .mb-tag,.mb-when,.mb-cd,.matchbar .mb-remind,.matchbar .mb-links{display:none!important}
  .mb-teams{order:1;flex:1 1 auto!important;min-width:0!important;max-width:none!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.5!important;font-size:clamp(11px,3.4vw,13px)!important;font-weight:900!important;color:#fff!important}
  .mb-close{order:2;flex:0 0 auto!important;width:28px!important;height:28px!important;min-height:28px!important;margin:0!important;padding:0!important}
 }
@@ -8798,7 +8798,7 @@ if(teams){var orig=teams.innerHTML;
  var crest=function(key,alt){var src=(window.__VX&&window.__VX[key])||"";
   return '<img class="crest crest-sm mb-crest" src="'+src+'" alt="'+alt+'" loading="lazy" decoding="async"> '};
  var applyMb=function(){if(window.matchMedia("(max-width:760px)").matches){
-   teams.innerHTML=crest("i31","شعار ريال مدريد")+"ريال مدريد × "+crest("i35","شعار خيتافي")+'خيتافي — الأحد <span dir="ltr">18:15</span>'}
+   teams.innerHTML=crest("i76","شعار ريال مدريد")+"ريال مدريد × "+crest("i150","شعار خيتافي")+'خيتافي — الأحد <span dir="ltr">18:15</span>'}
   else{teams.innerHTML=orig}};
  applyMb();window.addEventListener("resize",applyMb);}
 /* Assistant voice controller: owns mic + voice toggle in capture phase */
@@ -9535,6 +9535,28 @@ window.VXDigits={fix:fixText,run:run};
  padding:12px 22px!important;font-size:15.5px!important;font-weight:900!important;
  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px;
  box-shadow:0 4px 14px rgba(212,175,55,.45)!important;cursor:pointer;visibility:visible!important;opacity:1!important}
+</style>
+<style id="vx-bottombar-like-news-20270101">
+/* Owner 21:29: bottom bar all five like الأخبار/المباشرة — icon over text, no circles/pills.
+   Generic clear-button rule out-specified earlier mnav rules; IDs here win at root. */
+@media(max-width:760px){
+ nav.mnav{display:flex!important;align-items:stretch!important;gap:0!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important}
+ nav.mnav>a,nav.mnav>#mnavSectionsBtn,nav.mnav>#mnavAiBtn,nav.mnav>#mnavMoreBtn{
+  flex:1 1 0!important;min-width:0!important;width:auto!important;height:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+  background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:5px 1px!important;min-height:52px!important;font-size:12px!important;font-weight:800!important;line-height:1.3!important;
+  color:#fff!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-decoration:none!important;transform:none!important}
+ nav.mnav>#mnavSectionsBtn,nav.mnav>#mnavAiBtn{color:#f3d97b!important}
+ nav.mnav .mnav-ico{display:flex!important;align-items:center!important;justify-content:center!important;height:20px!important;font-size:16px!important;line-height:1!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ nav.mnav .mnav-lbl{display:block!important;font-size:12px!important;line-height:1.3!important;white-space:nowrap!important}
+ /* Matchbar crests: visible small beside names, never hidden by any layer */
+ header .matchbar .mb-teams img.crest,header .matchbar .mb-teams img.mb-crest{
+  display:inline-block!important;visibility:visible!important;opacity:1!important;
+  width:19px!important;height:19px!important;max-width:19px!important;object-fit:contain!important;
+  background:transparent!important;border:0!important;flex:none!important;vertical-align:middle!important}
+}
+@media(max-width:380px){header .matchbar .mb-teams img.crest{width:16px!important;height:16px!important}}
 </style>
 </body>
 </html>

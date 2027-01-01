@@ -7410,5 +7410,222 @@ function vault(){var stamps=0;try{stamps=Object.keys(JSON.parse(localStorage.get
 vault();setInterval(vault,4000);
 })();
 </script>
+<!-- VLADREX local assistant: answers from site data only, no server, no keys -->
+<style id="vxai-style">
+#vxaiFab{position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:99991;background:linear-gradient(135deg,#0a1742,#132a6e);color:#f3d97b;border:2px solid #d4af37;border-radius:999px;padding:12px 18px;font-weight:900;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.5);font:inherit;font-size:15px}
+#vxaiFab:hover{filter:brightness(1.15)}
+#vxaiPanel{position:fixed;left:12px;bottom:calc(146px + env(safe-area-inset-bottom,0px));z-index:99992;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100dvh - 170px));display:none;flex-direction:column;background:linear-gradient(165deg,#101d4d,#050b26);color:#fff;border:2px solid #d4af37;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.65);overflow:hidden;font:inherit}
+#vxaiPanel.open{display:flex}
+.vxai-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.08)}
+.vxai-head b{font-size:17px;color:#f3d97b}
+.vxai-head small{display:block;color:#cdd8ff;font-weight:600}
+.vxai-head .sp{flex:1}
+.vxai-hbtn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:800}
+#vxaiMsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.vxai-msg{max-width:88%;padding:10px 13px;border-radius:16px;line-height:1.75;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.vxai-bot{align-self:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(212,175,55,.35);border-bottom-left-radius:4px}
+.vxai-me{align-self:flex-end;background:linear-gradient(135deg,#d4af37,#f3d97b);color:#071233;font-weight:700;border-bottom-right-radius:4px}
+.vxai-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vxai-nav button{background:#0a1742;color:#f3d97b;border:1.5px solid #d4af37;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:900}
+#vxaiChips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid rgba(212,175,55,.3);scrollbar-width:none}
+#vxaiChips button{flex:0 0 auto;background:rgba(212,175,55,.14);color:#f3d97b;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13px;font-weight:800}
+.vxai-form{display:flex;gap:7px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(212,175,55,.45)}
+#vxaiIn{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1.5px solid rgba(212,175,55,.55);border-radius:999px;color:#fff;padding:11px 15px;font:inherit;font-size:15px;outline:none}
+#vxaiIn::placeholder{color:#9fb0e8}
+.vxai-send,.vxai-mic{flex:0 0 auto;border-radius:999px;border:2px solid #d4af37;cursor:pointer;font:inherit;font-weight:900;padding:10px 15px}
+.vxai-send{background:linear-gradient(135deg,#d4af37,#f3d97b);color:#071233}
+.vxai-mic{background:#0a1742;color:#f3d97b;font-size:17px;padding:10px 13px}
+.vxai-mic.listening{background:#c8102e;color:#fff;border-color:#fff;animation:vxaiPulse 1s infinite}
+@keyframes vxaiPulse{50%{transform:scale(1.1)}}
+.vxai-note{padding:0 14px 8px;color:#9fb0e8;font-size:12px;line-height:1.6}
+@media(max-width:560px){#vxaiPanel{left:8px;width:calc(100vw - 16px);height:min(640px,calc(100dvh - 160px))}#vxaiFab{left:10px;padding:11px 15px}}
+</style>
+<button id="vxaiFab" type="button" aria-haspopup="dialog" aria-expanded="false">👑 مساعد VLADREX</button>
+<div id="vxaiPanel" role="dialog" aria-label="مساعد VLADREX" aria-hidden="true">
+  <div class="vxai-head">
+    <div><b>👑 مساعد VLADREX</b><small>يجاوبك من بيانات الموقع نفسه — كتابة وصوت</small></div>
+    <div class="sp"></div>
+    <button class="vxai-hbtn" id="vxaiVoice" type="button" title="تشغيل أو إيقاف قراءة الردود بصوت عربي">🔇 الصوت</button>
+    <button class="vxai-hbtn" id="vxaiClose" type="button" aria-label="إغلاق المساعد">× إغلاق</button>
+  </div>
+  <div id="vxaiMsgs" aria-live="polite"></div>
+  <div id="vxaiChips"></div>
+  <form class="vxai-form" id="vxaiForm">
+    <button class="vxai-mic" id="vxaiMic" type="button" title="اسأل بصوتك" aria-label="اسأل بصوتك">🎙️</button>
+    <input id="vxaiIn" type="text" autocomplete="off" placeholder="اسألني… متى المباراة؟ كم عدّاد رونالدو؟">
+    <button class="vxai-send" type="submit">إرسال</button>
+  </form>
+  <div class="vxai-note">التعرف على صوتك يتم من متصفحك نفسه، وما نسجّل ولا نرفع صوتك لأي خادم من عندنا. محادثتك تنحفظ على جهازك بس.</div>
+</div>
+<script id="vxai-script">
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fab=$("vxaiFab"),panel=$("vxaiPanel"),msgs=$("vxaiMsgs"),input=$("vxaiIn"),mic=$("vxaiMic"),voiceBtn=$("vxaiVoice");
+if(!fab||!panel)return;
+var voiceOn=false;try{voiceOn=localStorage.getItem("vxaiVoice")==="1"}catch(e){}
+function syncVoiceBtn(){voiceBtn.textContent=voiceOn?"🔊 الصوت يعمل":"🔇 الصوت"}
+syncVoiceBtn();
+function speak(text){
+  if(!voiceOn||!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    var clean=text.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\s+/g," ").trim();
+    var u=new SpeechSynthesisUtterance(clean);u.lang="ar-SA";u.rate=0.98;u.pitch=1;
+    var vs=speechSynthesis.getVoices()||[],ar=null;
+    for(var i=0;i<vs.length;i++){if(/^ar/i.test(vs[i].lang)){ar=vs[i];break}}
+    if(ar)u.voice=ar;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+voiceBtn.addEventListener("click",function(){
+  voiceOn=!voiceOn;try{localStorage.setItem("vxaiVoice",voiceOn?"1":"0")}catch(e){}
+  syncVoiceBtn();
+  if(voiceOn){addBot("الصوت اشتغل 🔊 من الحين أقرأ لك ردودي بصوت عربي، وتقدر توقفه من نفس الزر.");}
+  else{if("speechSynthesis" in window)speechSynthesis.cancel();addBot("وقفنا الصوت 🔇 ردودي بتوصلك كتابة بس.",true);}
+});
+function save(){try{var arr=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){arr.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});localStorage.setItem("vxaiChat",JSON.stringify(arr.slice(-40)))}catch(e){}}
+function bubble(text,who,nav){
+  var d=document.createElement("div");d.className="vxai-msg "+(who==="me"?"vxai-me":"vxai-bot");
+  d.setAttribute("data-text",text);d.textContent=text;
+  if(nav&&nav.length){var row=document.createElement("div");row.className="vxai-nav";
+    nav.forEach(function(n){var b=document.createElement("button");b.type="button";b.textContent=n[0];
+      b.addEventListener("click",function(){goTo(n[1])});row.appendChild(b)});
+    d.appendChild(row);}
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;save();return d;
+}
+function addBot(text,silent,nav){bubble(text,"bot",nav);if(!silent)speak(text)}
+function goTo(hash){
+  closePanel();
+  var el=document.querySelector(hash);
+  if(el){setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+}
+function openPanel(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");fab.setAttribute("aria-expanded","true");setTimeout(function(){input.focus()},80)}
+function closePanel(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");fab.setAttribute("aria-expanded","false");if("speechSynthesis" in window)speechSynthesis.cancel()}
+fab.addEventListener("click",function(){panel.classList.contains("open")?closePanel():openPanel()});
+$("vxaiClose").addEventListener("click",closePanel);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("open"))closePanel()});
+/* restore chat */
+var restored=false;
+try{var old=JSON.parse(localStorage.getItem("vxaiChat")||"[]");
+  if(old.length){old.forEach(function(m){bubble(m.x,m.t)});restored=true}}catch(e){}
+if(!restored)bubble("هلا بك في VLADREX 👑 أنا مساعد الموقع، أجاوبك من بياناتنا نفسها: المباراة الجاية، عدّاد رونالدو نحو الألفية، الإصابات، التشكيلة، آخر الأخبار، وأدلك على أقسام الموقع. اسألني كتابة أو اضغط الميكروفون 🎙️ واسأل بصوتك.","bot");
+var chips=["متى المباراة الجاية؟","كم عدّاد رونالدو؟","من المصاب؟","التشكيلة المتوقعة","وش آخر الأخبار؟","وين ختم الملكي؟","وين الكنز؟","حسابات VLADREX"];
+chips.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;
+  b.addEventListener("click",function(){ask(c)});$("vxaiChips").appendChild(b)});
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ").replace(/\s+/g," ").trim()}
+function has(q,words){return words.some(function(w){return q.indexOf(norm(w))>-1})}
+function countdown(){
+  var t=new Date("2027-01-03T18:15:00+03:00").getTime()-Date.now();
+  if(t<=0)return "موعدها وصل أو عدّى — شيّك قسم المباراة الجاية بالموقع لآخر تحديث.";
+  var d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4);
+  return "باقي عليها "+(d?d+" يوم و":"")+h+" ساعة و"+m+" دقيقة.";
+}
+function newsCards(){
+  return Array.prototype.slice.call(document.querySelectorAll(".news-card")).map(function(c){
+    var p=c.querySelector("p"),h=c.querySelector("h3"),meta=c.querySelector(".news-meta");
+    return {el:c,text:((p?p.textContent:"")||(h?h.textContent:"")).trim(),date:meta?meta.textContent.trim():""};
+  }).filter(function(x){return x.text});
+}
+function showCard(card){
+  closePanel();
+  card.el.style.display="";card.el.style.outline="3px solid #d4af37";card.el.style.outlineOffset="3px";
+  setTimeout(function(){card.el.scrollIntoView({behavior:"smooth",block:"center"});
+    setTimeout(function(){card.el.style.outline=""},3500)},60);
+}
+function searchNews(q){
+  var stop=["وش","شنو","ايش","اخبار","خبر","عن","في","من","الى","على","هل","متى","كم","وين","ابي","ابغى","عطني","قول","لي"];
+  var words=norm(q).split(" ").filter(function(w){return w.length>2&&stop.indexOf(w)<0});
+  if(!words.length)return null;
+  var scored=newsCards().map(function(c){var t=norm(c.text),sc=0;
+    words.forEach(function(w){if(t.indexOf(w)>-1)sc++});return{c:c,sc:sc}})
+    .filter(function(x){return x.sc>0}).sort(function(a,b){return b.sc-a.sc}).slice(0,3);
+  return scored.length?scored:null;
+}
+function answer(raw){
+  var q=norm(raw);
+  if(has(q,["سلام","هلا","مرحبا","هاي","صباح","مساء"])&&q.length<25)
+    return addBot("هلا وغلا يا مدريديستا 🤍 اسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، أو آخر الأخبار.");
+  if(has(q,["من انت","وش انت","ذكاء","روبوت"]))
+    return addBot("أنا مساعد VLADREX المحلي 👑 أجاوب من بيانات الموقع نفسه داخل متصفحك، بلا خادم ولا مفاتيح. معرفتي بحدود محتوى الموقع، وإذا ما عرفت شي بقولك بصراحة وأدلك على أقرب قسم.");
+  if(has(q,["شكرا","يعطيك العافيه","كفو"]))
+    return addBot("العفو يا وحش 🤍 هلا مدريد! أي سؤال ثاني أنا جاهز.");
+  if(has(q,["هلا مدريد"]))return addBot("¡Hala Madrid y nada más! 🤍👑");
+  if(has(q,["خيتافي","المباراه الجايه","المباراة الجاية","متى يلعب","متى المباراه","الموعد","عد تنازلي","العداد التنازلي"]))
+    return addBot("المباراة الجاية: ريال مدريد × خيتافي، الأحد 3 يناير 2027، الساعة 6:15 مساءً بتوقيت الرياض، في البرنابيو، بالليغا. "+countdown(),false,[["قسم المباراة الجاية","#next"],["التشكيلة المتوقعة","#xi"]]);
+  if(has(q,["يوروبا","الكاس","كاس الملك"]))
+    return addBot("بالكأس: سي إي يوروبا × ريال مدريد، الأربعاء 6 يناير 2027، ثمن نهائي كأس الملك، والتوقيت يُعلن لاحقًا.",false,[["المباريات والنتائج","#matches"],["التقويم","#calendar"]]);
+  if(has(q,["رونالدو","الالفيه","الألفية","992","993","1000","الدون","كريستيانو"]))
+    return addBot("عدّاد رونالدو عند 992 من 1000 🐐 باقي له 8 أهداف عن الألفية. آخر هدف: جزائية بالدقيقة 72 في نهائي السوبر ضد الأهلي يوم 23 ديسمبر، وصار بطلًا. محطاته الأخيرة: 989، ثم ثنائية 990 و991، ثم 992 — والجاي 993.",false,[["رحلة الألفية","#legends"],["قسم رونالدو","#ronaldo"]]);
+  if(has(q,["كورتوا"]))
+    return addBot("كورتوا: التواء بالكاحل الأيمن تأكد رسميًا 31 ديسمبر، وقال بنفسه إنها مجرد خوفة ويرجع خلال أسبوعين. لونين هو المتوقع ضد خيتافي.",false,[["الإصابات والغيابات","#injuries"]]);
+  if(has(q,["اندريك","إندريك"]))
+    return addBot("إندريك: كسر بقاعدة مشط القدم اليسرى الأولى، وبيسوي عملية بالأيام الجاية. التقارير تقدّر غيابه 3 إلى 5 شهور، والنادي ما حدد مدة رسمية للحين.",false,[["الإصابات والغيابات","#injuries"]]);
+  if(has(q,["رودريغو"]))
+    return addBot("رودريغو تدرب تدريبًا كاملًا يوم 30 ديسمبر وحالته ممتازة، واحتمال يدخل القائمة قريبًا.",false,[["الإصابات والغيابات","#injuries"]]);
+  if(has(q,["هويسن","هاوسن"]))
+    return addBot("هويسن أقرب للغياب ضد خيتافي حسب آخر تحديث بالموقع.",false,[["الإصابات والغيابات","#injuries"]]);
+  if(has(q,["مصاب","اصابات","إصابات","غيابات","من غايب"]))
+    return addBot("حالة الفريق قبل خيتافي: كورتوا خارج ويرجع خلال أسبوعين ولونين متوقع، إندريك كسر وعملية وغياب طويل متوقع، هويسن أقرب للغياب، ورودريغو تدرب كاملًا وجاهز يقرب من القائمة.",false,[["الإصابات والغيابات","#injuries"]]);
+  if(has(q,["تشكيله","تشكيلة","من يلعب","الاساسيين"]))
+    return addBot("التشكيلة المعروضة بالموقع متوقعة وليست رسمية — توقع VLADREX، ولونين متوقع بالحراسة بدل كورتوا. الرسمية تنزل بالموقع أول ما تُعلن، وبصور اللاعبين على الملعب.",false,[["التشكيلة بصور اللاعبين","#xi"],["اصنع تشكيلتك","#builder"]]);
+  if(has(q,["ترتيب","نقاط","مركز مدريد","الليغا"]))
+    return addBot("ريال مدريد ثانيًا بالليغا بـ43 نقطة من 18 مباراة، خلف برشلونة المتصدر بـ51.",false,[["جدول الترتيب","#table"]]);
+  if(has(q,["اخر نتيجه","آخر نتيجة","ديبورتيفو","اخر مباراه","آخر مباراة"]))
+    return addBot("آخر نتيجة: ديبورتيفو لا كورونيا 0-3 ريال مدريد، الأحد 20 ديسمبر. مبابي سجل جزائية بالدقيقة 20 وهدفًا بالدقيقة 65، وبيلينغهام بالدقيقة 78، ومبابي رجل المباراة.",false,[["مركز المباراة","#live"],["المباريات والنتائج","#matches"]]);
+  if(has(q,["مبابي"]))
+    return addBot("مبابي عند 25 هدفًا بكل البطولات هالموسم، منها 17 بالليغا، وكان رجل مباراة ديبورتيفو الأخيرة.",false,[["نجم الموسم","#spotlight"],["مركز البيانات","#data"]]);
+  if(has(q,["ختم الملكي","اختم","الختم"]))
+    return addBot("ختم الملكي 👑 كل بطاقة خبر فيها زر «اختمه» — اجمع أختام ذهبية وتفتح محطات: 5 محطة البرنابيو، 10 محطة الألفية، 20 محطة الأسطورة.",false,[["آخر الأخبار","#news"],["تجربة الأساطير","#legends"]]);
+  if(has(q,["كنز"]))
+    return addBot("كنز المدريديستا 💎 مخفي بالصفحة ويتغير مكانه كل يوم. روح لاختراعات الملكي وخذ تلميحًا إن احتجت.",false,[["اختراعات الملكي","#inventions"]]);
+  if(has(q,["تذكره","تذكرة"]))
+    return addBot("تذكرة ليلة الملكي 🎟️ تصمم تذكرتك الخيالية لمباراة خيتافي باسمك ومقعدك وتنزّلها صورة.",false,[["اختراعات الملكي","#inventions"]]);
+  if(has(q,["تجربه الاساطير","تجربة الأساطير","الاساطير","الأساطير"]))
+    return addBot("تجربة الأساطير 👑 وضع ليلة المباراة، رحلة الألفية، غرفة الأساطير، تحدي المدريديستا، بطاقتك، وختم الملكي وذاكرة البرنابيو.",false,[["تجربة الأساطير","#legends"],["اختراعات الملكي","#inventions"]]);
+  if(has(q,["حسابات","انستا","تيك توك","سناب","واتساب","يوتيوب","قنوات"]))
+    return addBot("حسابات VLADREX: إنستغرام وتيك توك وسناب شات @moayad.10777، يوتيوب @VLADREX-o5c، وقناة واتساب VLADREX. كل روابطها بقسم حساباتي وقنواتي.",false,[["حساباتي وقنواتي","#accounts"]]);
+  if(has(q,["اشعارات","إشعارات","ذكرني","تنبيه"]))
+    return addBot("إشعارات الموقع الداخلية تشتغل وأنت داخل الموقع، وتقدر تتحكم بأنواعها من مركز الإشعارات بقائمة الأقسام. وزر «ذكرني» ببطاقة المباراة يضيفها لتقويمك.",false,[["المباراة الجاية","#next"]]);
+  if(has(q,["اخر الاخبار","آخر الأخبار","جديد","وش صار","اخبار اليوم"]))
+    {var cards=newsCards().slice(0,3);
+     if(cards.length)return addBot("أحدث ما بالموقع:\n• "+cards.map(function(c){return c.text}).join("\n• "),false,[["كل آخر الأخبار","#news"]]);}
+  var found=searchNews(raw);
+  if(found){
+    var top=found[0].c;
+    var d=bubble("لقيت لك بالموقع:\n• "+found.map(function(x){return x.c.text}).join("\n• "),"bot");
+    var row=document.createElement("div");row.className="vxai-nav";
+    var b=document.createElement("button");b.type="button";b.textContent="ورّني الخبر بالموقع";
+    b.addEventListener("click",function(){showCard(top)});row.appendChild(b);d.appendChild(row);
+    speak("لقيت لك خبرًا بالموقع عن سؤالك.");save();return;
+  }
+  addBot("ما لقيت جوابًا أكيدًا بسؤالك ببيانات الموقع، وما أخترع أخبار. جرّب تسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، التشكيلة، أو اكتب كلمة من الخبر وأبحث لك ببطاقات الأخبار.",false,[["آخر الأخبار","#news"],["تجربة الأساطير","#legends"],["حساباتي وقنواتي","#accounts"]]);
+}
+function ask(text){
+  text=(text||"").trim();if(!text)return;
+  bubble(text,"me");input.value="";
+  setTimeout(function(){answer(text)},180);
+}
+$("vxaiForm").addEventListener("submit",function(e){e.preventDefault();ask(input.value)});
+/* voice input: browser speech recognition only, nothing recorded or uploaded by us */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false;
+mic.addEventListener("click",function(){
+  if(!SR){addBot("جهازك أو متصفحك ما يدعم السؤال بالصوت 🎙️ الكتابة شغالة عادي، اكتب سؤالك وأجاوبك على طول.",true);return}
+  if(listening&&rec){rec.stop();return}
+  try{
+    rec=new SR();rec.lang="ar-SA";rec.interimResults=true;rec.continuous=false;
+    rec.onstart=function(){listening=true;mic.classList.add("listening");mic.textContent="⏹️";input.placeholder="أسمعك… تكلم"};
+    rec.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+      input.value=t;
+      if(e.results[e.results.length-1].isFinal){ask(t)}};
+    rec.onerror=function(e){listening=false;mic.classList.remove("listening");mic.textContent="🎙️";input.placeholder="اسألني… متى المباراة؟ كم عدّاد رونالدو؟";
+      if(e.error==="not-allowed"||e.error==="service-not-allowed")addBot("المتصفح منع الميكروفون 🎙️ اسمح له من إعدادات المتصفح، أو اكتب سؤالك والكتابة شغالة.",true);
+      else if(e.error!=="aborted")addBot("ما سمعتك زين 🎙️ جرّب مرة ثانية أو اكتب سؤالك.",true);};
+    rec.onend=function(){listening=false;mic.classList.remove("listening");mic.textContent="🎙️";input.placeholder="اسألني… متى المباراة؟ كم عدّاد رونالدو؟"};
+    rec.start();
+  }catch(e){addBot("ما اشتغل الميكروفون بجهازك 🎙️ الكتابة شغالة، اكتب سؤالك.",true)}
+});
+})();
+</script>
 </body>
 </html>

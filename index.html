@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-fix2329" />
+<meta name="vladrex-version" content="2027-01-01-ai2332" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-fix2329"></head>
+</style><meta name="vx-version" content="2027-01-01-ai2332"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -7002,7 +7002,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=fix2329-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=ai2332-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -7010,7 +7010,7 @@ sections.forEach(function(s,i){
     }
     navigator.serviceWorker.addEventListener("controllerchange",function(){
       if(vxReloaded)return;
-      try{if(sessionStorage.getItem("vxReloadedFor")==="fix2329")return;sessionStorage.setItem("vxReloadedFor","fix2329")}catch(e){}
+      try{if(sessionStorage.getItem("vxReloadedFor")==="ai2332")return;sessionStorage.setItem("vxReloadedFor","ai2332")}catch(e){}
       vxReloaded=true;location.reload();
     });
     navigator.serviceWorker.addEventListener("message",function(ev){
@@ -7939,7 +7939,9 @@ function searchNews(q){
 }
 function answer(raw){
   var q=norm(raw);
-  if(has(q,["سلام","هلا","مرحبا","هاي","صباح","مساء"])&&q.length<25)
+  if(has(q,["السلام عليكم","سلام عليكم"])&&q.length<60)
+    return addBot("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا يا مدريديستا، أنا مساعد VLADREX 🤖 اسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، أو آخر الأخبار.");
+  if(has(q,["سلام","هلا","مرحبا","هاي","صباح الخير","مساء الخير"])&&q.length<25)
     return addBot("هلا وغلا يا مدريديستا 🤍 اسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، أو آخر الأخبار.");
   if(has(q,["من انت","وش انت","ذكاء","روبوت"]))
     return addBot("أنا مساعد VLADREX 🤖 ذكاء اصطناعي محلي أجاوب من بيانات الموقع نفسه داخل متصفحك، بلا خادم ولا مفاتيح. معرفتي بحدود محتوى الموقع، وإذا ما عرفت شي بقولك بصراحة وأدلك على أقرب قسم.");
@@ -8406,7 +8408,7 @@ document.addEventListener("visibilitychange",function(){
 /* online / offline feedback */
 window.addEventListener("offline",function(){toast("انقطع الاتصال — تعرض آخر نسخة محفوظة")});
 window.addEventListener("online",function(){toast("رجع الاتصال 👑")});
-/* service worker update handled at registration (fix2329) */
+/* service worker update handled at registration (ai2332) */
 })();
 </script>
 
@@ -11494,5 +11496,115 @@ if(chips){[["👑 كل مميزاتك",allFeatures],["🎬 إطارات فيدي
 })();
 </script>
 
+
+<style id="vx-ai-final-tidy-ai2332">
+/* إصلاح جذري 23:32: فقاعات بلا تداخل، أزرار تحت الرسالة، شرائح داخل الشاشة — مثل Muse بهوية VLADREX */
+#vxaiPanel{width:100%!important;max-width:100vw!important;overflow:hidden!important;box-sizing:border-box!important}
+#vxaiPanel *{box-sizing:border-box!important}
+#vxaiMsgs{display:flex!important;flex-direction:column!important;gap:12px!important;overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;padding:16px 14px 10px!important;scroll-padding-bottom:12px!important}
+#vxaiMsgs>*{flex:0 0 auto!important}
+.vxai-msg{position:static!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;max-width:min(88%,620px)!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important;line-height:1.8!important;padding:12px 15px!important;margin:0!important}
+.vxai-bot{align-self:flex-start!important}
+.vxai-me{align-self:flex-end!important}
+.vxai-msg .vxai-actions,.vxai-msg .vxai-nav,.vxai-msg .vxai-taskrow{position:static!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:10px!important;clear:both!important}
+.vxai-msg .vxai-actions button,.vxai-msg .vxai-nav button,.vxai-msg .vxai-taskrow button{position:static!important;flex:0 1 auto!important;width:auto!important;max-width:100%!important;min-height:36px!important;height:auto!important;padding:6px 13px!important;font-size:12.5px!important;line-height:1.4!important;white-space:normal!important}
+.vxai-msg .vxai-time{position:static!important;display:block!important;margin-top:8px!important}
+#vxaiChips{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;max-width:100%!important;width:100%!important;padding:8px 12px!important;gap:7px!important;max-height:96px!important;overflow-y:auto!important}
+#vxaiChips button{flex:0 1 auto!important;width:auto!important;max-width:100%!important;height:auto!important;min-height:36px!important;padding:6px 13px!important;font-size:12.5px!important;white-space:normal!important;line-height:1.4!important}
+.vxai-head{flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;padding:10px 12px!important}
+.vxai-head button{width:auto!important;max-width:46vw!important;min-height:38px!important;height:38px!important;padding:0 14px!important;font-size:13px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.vxai-form{flex-wrap:nowrap!important;gap:8px!important;align-items:center!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))!important}
+#vxaiIn{flex:1 1 auto!important;min-width:0!important}
+@media(max-width:640px){.vxai-msg{max-width:92%!important;font-size:15px!important}}
+</style>
+<script id="vx-ai-greeting-final-ai2332">
+(function(){"use strict";
+var form=document.getElementById("vxaiForm"),input=document.getElementById("vxaiIn"),msgs=document.getElementById("vxaiMsgs");
+if(!form||!input||!msgs)return;
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ").replace(/\s+/g," ").trim()}
+function bubble(text,who){var d=document.createElement("div");d.className="vxai-msg "+(who==="me"?"vxai-me":"vxai-bot");d.setAttribute("data-text",text);d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+ try{var a=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){a.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});localStorage.setItem("vxaiChat",JSON.stringify(a.slice(-40)))}catch(e){}
+ return d}
+form.addEventListener("submit",function(e){
+ var text=(input.value||"").trim();if(!text)return;
+ var q=norm(text);
+ var greeting=/^(السلام عليكم|سلام عليكم|وعليكم السلام)/.test(q)||q==="السلام عليكم ورحمه الله وبركاته";
+ if(!greeting)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ bubble(text,"me");input.value="";
+ setTimeout(function(){bubble("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا يا مدريديستا، أنا مساعد VLADREX 🤖 اسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، أو آخر الأخبار.","bot")},140);
+},true);
+})();
+</script>
+
+<script id="vx-ai-voice-final-ai2332">
+(function(){"use strict";
+var btn=document.getElementById("vxaiVoice"),msgs=document.getElementById("vxaiMsgs"),panel=document.getElementById("vxaiPanel");
+if(!btn||!msgs)return;
+var supported=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+var on=false,tested=false,fallbackShown=false;
+function label(){btn.textContent=!supported?"🔇 الصوت غير مدعوم — جرّب كروم":(on?"🔊 الصوت يعمل":"🔇 الصوت متوقف");
+ btn.setAttribute("aria-pressed",on?"true":"false")}
+function arabicVoice(){try{var vs=speechSynthesis.getVoices()||[];
+ for(var i=0;i<vs.length;i++)if(/^ar([-_]|$)/i.test(vs[i].lang))return vs[i];
+ for(var j=0;j<vs.length;j++)if(/arab|عرب/i.test(vs[j].name))return vs[j];}catch(e){}return null}
+function bubble(text){var d=document.createElement("div");d.className="vxai-msg vxai-bot";
+ d.setAttribute("data-text",text);d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function fallback(){if(fallbackShown)return;fallbackShown=true;on=false;label();
+ bubble("الصوت غير مدعوم بمتصفحك 🔇 متصفح هواوي غالبًا ما فيه نطق عربي أصلًا، فما أقدر أخترع صوتًا من الموقع. جرّب تفتح الموقع بكروم عشان تسمعني، أو كمّل كتابة هنا وردودي توصلك كاملة.")}
+function speakNow(text){
+ if(!supported){fallback();return}
+ try{
+  var clean=String(text||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}•]/gu," ").replace(/\s+/g," ").trim();
+  if(!clean)return;
+  speechSynthesis.resume();
+  var chunks=clean.match(/[^.؟!،]+[.؟!،]?/g)||[clean],started=false;
+  chunks.forEach(function(c){c=c.trim();if(!c)return;
+   var u=new SpeechSynthesisUtterance(c);u.lang="ar-SA";u.rate=0.98;u.volume=1;
+   var v=arabicVoice();if(v)u.voice=v;
+   u.onstart=function(){started=true;tested=true;if(panel)panel.classList.add("vxai-speaking")};
+   u.onend=function(){if(panel)panel.classList.remove("vxai-speaking")};
+   u.onerror=function(){if(panel)panel.classList.remove("vxai-speaking");if(!started)fallback()};
+   speechSynthesis.speak(u)});
+  setTimeout(function(){if(!started&&!speechSynthesis.speaking&&!speechSynthesis.pending)fallback()},1800);
+ }catch(e){fallback()}
+}
+if(supported){try{speechSynthesis.getVoices();
+ if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){arabicVoice()})}catch(e){}}
+label();
+/* مالك واحد لزر الصوت: المعالجات القديمة كانت تقلب الحالة مرتين بالضغطة الوحدة */
+btn.addEventListener("click",function(e){
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ if(!supported){fallback();return}
+ on=!on;label();
+ if(on){fallbackShown=false;
+  /* فتح قناة الصوت بضغطة المستخدم نفسها ونطق تجريبي فوري */
+  try{speechSynthesis.cancel()}catch(err){}
+  setTimeout(function(){speakNow("هلا، أنا مساعد فلادركس. الصوت اشتغل، وأقرأ لك ردودي بصوت عربي.")},60);
+ }else{try{speechSynthesis.cancel()}catch(err){}
+  if(panel)panel.classList.remove("vxai-speaking")}
+},true);
+/* أزرار «اسمع الرد» بنفس الملكية والبديل الواضح */
+msgs.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest(".vxai-actions button"):null;
+ if(!b||b.textContent.indexOf("اسمع الرد")<0)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var node=b.closest(".vxai-msg");
+ if(!supported){fallback();return}
+ on=true;label();fallbackShown=false;
+ try{speechSynthesis.cancel()}catch(err){}
+ setTimeout(function(){speakNow(node?(node.getAttribute("data-text")||node.textContent):"")},60);
+},true);
+/* قراءة الردود الجديدة صوتًا ما دام الصوت يعمل */
+new MutationObserver(function(muts){
+ if(!on||!supported)return;
+ muts.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){
+  if(n.nodeType===1&&n.classList.contains("vxai-bot")){
+   var t=n.getAttribute("data-text")||"";
+   if(t&&t.indexOf("الصوت غير مدعوم")<0)setTimeout(function(){if(on)speakNow(t)},120);
+  }})});
+}).observe(msgs,{childList:true});
+})();
+</script>
 </body>
 </html>

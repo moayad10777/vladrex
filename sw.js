@@ -1,15 +1,12 @@
-/* VLADREX service worker — app shell only.
-   The main page is a single ~21MB file, so it is NEVER precached
-   (neither './' nor './index.html' is in the install list — precaching
-   either would download the whole page during install and can stall
-   or fail activation). Navigations are network-first (always fresh
-   when online) and a copy is cached on fetch for offline use.
-   Only small shell files are precached, each independently, so one
-   missing/failed shell file can never block activation. */
+/* VLADREX service worker — offline last version, fresh online.
+   Navigations: network-first, cached copy offline, offline page last.
+   Static same-origin assets: stale-while-revalidate.
+   Owner panel, video and cross-origin requests are never cached. */
 'use strict';
-var VERSION = 'vladrex-pwa-2026-12-19-v2';
+var VERSION = 'vladrex-pwa-2027-01-01-tech1';
 var SHELL_CACHE = VERSION + '-shell';
 var PAGE_CACHE = VERSION + '-pages';
+var ASSET_CACHE = VERSION + '-assets';
 var SHELL = [
   './offline.html',
   './manifest.json',
@@ -25,9 +22,6 @@ self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(SHELL_CACHE)
       .then(function (cache) {
-        /* Per-file precache with individual failure tolerance:
-           cache.addAll() is atomic — a single 404/network error
-           rejects the whole install and the worker never activates. */
         return Promise.all(SHELL.map(function (url) {
           return cache.add(url).catch(function () { return null; });
         }));
@@ -41,7 +35,9 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        if (key !== SHELL_CACHE && key !== PAGE_CACHE) return caches.delete(key);
+        if (key !== SHELL_CACHE && key !== PAGE_CACHE && key !== ASSET_CACHE) {
+          return caches.delete(key);
+        }
         return null;
       }));
     }).catch(function () { return null; })
@@ -59,15 +55,12 @@ self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;      /* analytics etc: network only */
-  if (req.headers.get('range')) return;                  /* video streaming: untouched */
-  if (/\.(mp4|webm|mov)$/i.test(url.pathname)) return;   /* large media: never cached */
-  if (isPanel(url)) return;                              /* owner panel: never cached */
+  if (url.origin !== self.location.origin) return;
+  if (req.headers.get('range')) return;
+  if (/\.(mp4|webm|mov)$/i.test(url.pathname)) return;
+  if (isPanel(url)) return;
 
   if (req.mode === 'navigate') {
-    /* Network-first: fresh page online; cached copy offline; else offline page.
-       The page copy is written via waitUntil so the worker is not
-       terminated mid-write, without delaying the response. */
     event.respondWith(
       fetch(req).then(function (res) {
         if (res && res.ok) {
@@ -88,17 +81,15 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  /* Shell assets: cache-first, refresh in background. */
+  /* Static assets and data scripts: serve cache instantly, refresh behind. */
   event.respondWith(
     caches.match(req).then(function (cached) {
       var network = fetch(req).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
-          event.waitUntil(
-            caches.open(SHELL_CACHE)
-              .then(function (cache) { return cache.put(req, copy); })
-              .catch(function () { return null; })
-          );
+          caches.open(ASSET_CACHE)
+            .then(function (cache) { return cache.put(req, copy); })
+            .catch(function () { return null; });
         }
         return res;
       }).catch(function () { return cached; });

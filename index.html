@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-fix1738" />
+<meta name="vladrex-version" content="2027-01-01-tech1" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 <meta name="theme-color" content="#03081d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -8200,5 +8204,203 @@ $("vx4T1000Card").addEventListener("click",function(){card("بطاقة دخول 
 })();
 </script>
 
+
+<style id="vx-tech-layer-css">
+:focus-visible{outline:3px solid #d4af37!important;outline-offset:3px;border-radius:8px}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+img{max-width:100%}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (max-width:700px){button{min-height:40px}}
+.vx-skip{position:fixed;top:-80px;right:12px;z-index:99999;background:#d4af37;color:#141003;font-weight:900;padding:12px 18px;border-radius:0 0 14px 14px;transition:top .2s}
+.vx-skip:focus{top:0}
+.vx-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:99998;background:#0a1230;color:#f4f6ff;border:1px solid #d4af37;border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:0 18px 50px rgba(0,0,0,.45);display:flex;gap:10px;align-items:center;max-width:min(92vw,520px)}
+.vx-toast button{background:#d4af37;color:#141003;border:0;border-radius:10px;padding:8px 14px;font-weight:900;cursor:pointer}
+body.vx-page-hidden *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<script id="vx-tech-layer">
+(function(){"use strict";
+function toast(msg,btn,fn){var old=document.querySelector(".vx-toast");if(old)old.remove();
+ var t=document.createElement("div");t.className="vx-toast";t.setAttribute("role","status");
+ var sp=document.createElement("span");sp.textContent=msg;t.appendChild(sp);
+ if(btn){var b=document.createElement("button");b.type="button";b.textContent=btn;
+  b.onclick=function(){t.remove();if(fn)fn()};t.appendChild(b)}
+ var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","إغلاق");
+ x.onclick=function(){t.remove()};t.appendChild(x);document.body.appendChild(t);
+ setTimeout(function(){if(t.parentNode&&!btn)t.remove()},6000)}
+function idle(fn){if("requestIdleCallback" in window)requestIdleCallback(fn,{timeout:2500});else setTimeout(fn,600)}
+function enhance(){
+ /* skip link for keyboard users */
+ if(!document.querySelector(".vx-skip")){var a=document.createElement("a");
+  a.className="vx-skip";a.href="#news";a.textContent="تخطَّ إلى آخر الأخبار";
+  document.body.insertBefore(a,document.body.firstChild)}
+ /* images: async decode + lazy below the fold */
+ var vh=window.innerHeight||800;
+ document.querySelectorAll("img").forEach(function(im){
+  if(!im.getAttribute("decoding"))im.setAttribute("decoding","async");
+  if(!im.getAttribute("loading")){var r=im.getBoundingClientRect();
+   im.setAttribute("loading",r.top>vh*1.5?"lazy":"eager")}
+  if(!im.getAttribute("alt"))im.setAttribute("alt","")});
+ /* external links: safe rel */
+ document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+  var rel=(a.getAttribute("rel")||"").split(/\s+/);
+  ["noopener","noreferrer"].forEach(function(v){if(rel.indexOf(v)<0)rel.push(v)});
+  a.setAttribute("rel",rel.join(" ").trim())});
+ /* icon-only buttons get a label from title/text fallback */
+ document.querySelectorAll("button").forEach(function(b){
+  if(!b.getAttribute("aria-label")&&!(b.textContent||"").trim())
+   b.setAttribute("aria-label",b.getAttribute("title")||"زر")});
+ /* share buttons: native share sheet, clipboard fallback */
+ document.querySelectorAll("[data-vx-share]").forEach(function(b){
+  if(b.dataset.vxShareReady)return;b.dataset.vxShareReady="1";
+  b.addEventListener("click",function(){
+   var url=location.href.split("#")[0]+(b.getAttribute("data-vx-share")||"");
+   var data={title:document.title,text:"فلادركس VLADREX — بيت المدريديستا",url:url};
+   if(navigator.share)navigator.share(data).catch(function(){});
+   else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){toast("اننسخ الرابط 👑")});
+  })});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){idle(enhance)});
+else idle(enhance);
+/* keyboard: / focuses smart search, Esc closes open panels */
+document.addEventListener("keydown",function(e){
+ var tag=(e.target&&e.target.tagName)||"";
+ if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(tag)){
+  var inp=document.getElementById("vx4-search")||document.getElementById("globalsearch")||document.getElementById("lg-search");
+  if(inp){e.preventDefault();inp.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){inp.focus()},350)}}
+ if(e.key==="Escape"){document.querySelectorAll(".vx-toast").forEach(function(t){t.remove()})}
+});
+/* pause animations when tab hidden: battery + smoothness */
+document.addEventListener("visibilitychange",function(){
+ document.body.classList.toggle("vx-page-hidden",document.hidden)});
+/* online / offline feedback */
+window.addEventListener("offline",function(){toast("انقطع الاتصال — تعرض آخر نسخة محفوظة")});
+window.addEventListener("online",function(){toast("رجع الاتصال 👑")});
+/* service worker update: tell the visitor a new version is ready */
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+ navigator.serviceWorker.getRegistration().then(function(reg){
+  if(!reg)return;
+  reg.addEventListener("updatefound",function(){
+   var nw=reg.installing;if(!nw)return;
+   nw.addEventListener("statechange",function(){
+    if(nw.state==="installed"&&navigator.serviceWorker.controller)
+     toast("نسخة جديدة من VLADREX جاهزة","حدّث الحين",function(){location.reload()})})});
+  setInterval(function(){reg.update().catch(function(){})},60*60*1000);
+ }).catch(function(){});
+}
+})();
+</script>
+
+<style id="vx-tech-layer-2-css">
+.vx-tech-panel{max-width:980px;margin:28px auto;padding:20px;border:1px solid rgba(212,175,55,.55);border-radius:22px;background:linear-gradient(160deg,#0a1230,#050b24);color:#f4f6ff}
+.vx-tech-panel h2{margin:0 0 6px;color:#f0d27a}.vx-tech-panel p{opacity:.88;line-height:1.9}
+.vx-tech-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.vx-tech-grid button,.vx-tech-grid label{background:#101b45;color:#f4f6ff;border:1px solid rgba(212,175,55,.6);border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;min-height:48px}
+.vx-tech-grid button[aria-pressed="true"]{background:#d4af37;color:#141003}
+body.vx-data-saver *,body.vx-battery-saver *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+body.vx-data-saver img{filter:saturate(.85)}
+.vx-gpu{transform:translateZ(0);backface-visibility:hidden}
+@media (hover:hover){.vx-gpu:hover{will-change:transform}}
+</style>
+<script id="vx-tech-layer-2">
+(function(){"use strict";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function toast(m){var t=document.createElement("div");t.className="vx-toast";t.setAttribute("role","status");
+ t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},4500)}
+/* GPU-smooth: promote main cards only */
+document.querySelectorAll("section").forEach(function(sec){sec.classList.add("vx-gpu")});
+/* Slow connection / data saver detection */
+var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+function applyConn(){var slow=conn&&(conn.saveData||/2g/.test(conn.effectiveType||""));
+ var forced=ls("vxDataSaver")==="1";
+ document.body.classList.toggle("vx-data-saver",!!(slow||forced));
+ if(slow)toast("اتصال بطيء — خففنا الحركة والوسائط لتوفير بياناتك")}
+if(conn){applyConn();if(conn.addEventListener)conn.addEventListener("change",applyConn)}
+/* Battery saver */
+if(navigator.getBattery)navigator.getBattery().then(function(b){
+ function chk(){document.body.classList.toggle("vx-battery-saver",!b.charging&&b.level<.2)}
+ chk();b.addEventListener("levelchange",chk);b.addEventListener("chargingchange",chk)}).catch(function(){});
+/* Optional vibration, only if the visitor turned it on */
+document.addEventListener("click",function(e){
+ if(ls("vxVibrate")==="1"&&navigator.vibrate&&e.target.closest("button"))navigator.vibrate(12)},true);
+/* Save reading state, offer resume */
+var saveT;window.addEventListener("scroll",function(){clearTimeout(saveT);
+ saveT=setTimeout(function(){ls("vxScrollY",String(Math.round(window.scrollY)))},400)},{passive:true});
+/* Gestures: swipe down on open panels closes them; double-tap top returns up */
+var ty=null;
+document.addEventListener("touchstart",function(e){ty=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",function(e){
+ if(ty===null)return;var dy=e.changedTouches[0].clientY-ty;ty=null;
+ if(dy>90){document.querySelectorAll(".vx-toast").forEach(function(t){t.remove()})}
+},{passive:true});
+var lastTap=0;document.addEventListener("touchend",function(e){
+ var now=Date.now();if(now-lastTap<320&&e.changedTouches[0].clientY<90)
+  window.scrollTo({top:0,behavior:"smooth"});lastTap=now},{passive:true});
+/* Keyboard shortcuts */
+var gPending=false;
+document.addEventListener("keydown",function(e){
+ var tag=(e.target&&e.target.tagName)||"";if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+ if(e.key==="?"){toast("اختصارات: / بحث · g ثم n أخبار · g ثم m مباراة · t الأعلى · Esc إغلاق");return}
+ if(e.key==="t"||e.key==="T"){window.scrollTo({top:0,behavior:"smooth"});return}
+ if(e.key==="g"||e.key==="G"){gPending=true;setTimeout(function(){gPending=false},900);return}
+ if(gPending){gPending=false;
+  if(e.key==="n"||e.key==="N")location.hash="#news";
+  if(e.key==="m"||e.key==="M")location.hash="#next"}
+});
+/* Settings panel: vibration, data saver, wake lock, backup/restore, share, fullscreen */
+function buildPanel(){
+ if(document.getElementById("vxTechPanel"))return;
+ var sec=document.createElement("section");sec.className="vx-tech-panel";sec.id="vxTechPanel";
+ sec.innerHTML='<h2>⚙️ تقنيات VLADREX</h2><p>تحكم بتجربتك: اهتزاز اختياري، توفير بيانات وبطارية، إبقاء الشاشة أثناء المباراة، ونسخة احتياطية من إعداداتك على جهازك فقط — بلا حسابات وبلا رفع أي بيانات.</p><div class="vx-tech-grid"></div>';
+ var grid=sec.querySelector(".vx-tech-grid");
+ function btn(label,fn,pressed){var b=document.createElement("button");b.type="button";b.textContent=label;
+  if(pressed!==undefined)b.setAttribute("aria-pressed",pressed?"true":"false");
+  b.onclick=function(){fn(b)};grid.appendChild(b);return b}
+ btn("📳 الاهتزاز",function(b){var on=ls("vxVibrate")!=="1";ls("vxVibrate",on?"1":"0");
+  b.setAttribute("aria-pressed",on);if(on&&navigator.vibrate)navigator.vibrate(30);
+  toast(on?"الاهتزاز مفعّل":"الاهتزاز موقوف")},ls("vxVibrate")==="1");
+ btn("🌐 توفير البيانات",function(b){var on=ls("vxDataSaver")!=="1";ls("vxDataSaver",on?"1":"0");
+  b.setAttribute("aria-pressed",on);applyConn();toast(on?"توفير البيانات مفعّل":"توفير البيانات موقوف")},ls("vxDataSaver")==="1");
+ var wake=null;
+ btn("🔆 إبقاء الشاشة",function(b){
+  if(wake){wake.release();wake=null;b.setAttribute("aria-pressed","false");toast("إبقاء الشاشة موقوف");return}
+  if(!navigator.wakeLock){toast("جهازك ما يدعم إبقاء الشاشة");return}
+  navigator.wakeLock.request("screen").then(function(w){wake=w;
+   b.setAttribute("aria-pressed","true");toast("الشاشة تبقى شغالة أثناء المباراة 👑");
+   w.addEventListener("release",function(){wake=null;b.setAttribute("aria-pressed","false")})})
+  .catch(function(){toast("تعذر إبقاء الشاشة")})},false);
+ btn("⛶ ملء الشاشة",function(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){})});
+ btn("📤 مشاركة الموقع",function(){
+  var data={title:document.title,text:"فلادركس VLADREX — بيت المدريديستا",url:location.href.split("#")[0]};
+  if(navigator.share)navigator.share(data).catch(function(){});
+  else if(navigator.clipboard)navigator.clipboard.writeText(data.url).then(function(){toast("اننسخ رابط الموقع 👑")})});
+ btn("💾 نسخة احتياطية",function(){
+  var out={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+   if(k&&k.indexOf("vx")===0)out[k]=localStorage.getItem(k)}}catch(e){}
+  var blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="vladrex-settings.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast("نزلت نسخة إعداداتك على جهازك")});
+ var lab=document.createElement("label");lab.textContent="♻️ استعادة الإعدادات";
+ var inp=document.createElement("input");inp.type="file";inp.accept="application/json";inp.style.display="none";
+ inp.onchange=function(){var f=inp.files[0];if(!f)return;f.text().then(function(txt){
+  try{var obj=JSON.parse(txt);Object.keys(obj).forEach(function(k){
+   if(k.indexOf("vx")===0)localStorage.setItem(k,String(obj[k]))});
+   toast("استعدنا إعداداتك 👑 حدّث الصفحة");}catch(e){toast("الملف غير صالح")}}) };
+ lab.appendChild(inp);grid.appendChild(lab);
+ btn("⌨️ الاختصارات",function(){toast("اختصارات: / بحث · g ثم n أخبار · g ثم m مباراة · t الأعلى · Esc إغلاق")});
+ var resume=parseInt(ls("vxScrollY")||"0",10);
+ if(resume>1200)btn("↩️ أكمل قراءتك",function(){window.scrollTo({top:resume,behavior:"smooth"})});
+ var footer=document.querySelector("footer");
+ if(footer&&footer.parentNode)footer.parentNode.insertBefore(sec,footer);
+ else document.body.appendChild(sec);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",buildPanel);
+else buildPanel();
+})();
+</script>
 </body>
 </html>

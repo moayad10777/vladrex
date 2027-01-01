@@ -8746,5 +8746,148 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Es
  .mnav{display:none!important}
 }
 </style>
+<style id="vx-assistant-matchbar-20270101">
+/* Owner 21:15: assistant panel was huge/clipped, voice did not reply;
+   matchbar still broken. Final clean layer owns both. */
+/* --- Matchbar mobile: ONE slim line, no countdown, no crests, no ellipsis --- */
+@media(max-width:760px){
+ .matchbar-in{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;padding:5px 12px!important;overflow:hidden!important;box-sizing:border-box!important;max-width:100%!important}
+ .mb-tag,.mb-when,.mb-cd,.matchbar .mb-remind,.matchbar .mb-links,.mb-teams .crest{display:none!important}
+ .mb-teams{order:1;flex:1 1 auto!important;min-width:0!important;max-width:none!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.5!important;font-size:clamp(11px,3.4vw,13px)!important;font-weight:900!important;color:#fff!important}
+ .mb-close{order:2;flex:0 0 auto!important;width:28px!important;height:28px!important;min-height:28px!important;margin:0!important;padding:0!important}
+}
+/* --- Assistant: clean chat panel --- */
+#vxaiPanel{box-sizing:border-box!important}
+#vxaiPanel *{box-sizing:border-box!important}
+.vxai-head{flex:0 0 auto!important;flex-wrap:nowrap!important;gap:6px!important;padding:9px 12px!important;min-height:0!important}
+.vxai-head>div:first-child{min-width:0!important;flex:1 1 auto!important}
+.vxai-head b{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:15px!important;line-height:1.4!important}
+.vxai-head small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:11.5px!important;line-height:1.4!important}
+.vxai-head .sp{display:none!important}
+.vxai-hbtn{flex:0 0 auto!important;width:auto!important;height:36px!important;min-height:36px!important;padding:0 12px!important;border-radius:999px!important;font-size:12.5px!important;line-height:1!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#vxaiMsgs{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;padding:12px!important}
+.vxai-msg{font-size:14.5px!important;line-height:1.7!important}
+#vxaiChips{flex:0 0 auto!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;padding:7px 10px!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch}
+#vxaiChips::-webkit-scrollbar{display:none}
+#vxaiChips button{flex:0 0 auto!important;white-space:nowrap!important;width:auto!important;height:34px!important;min-height:34px!important;padding:0 12px!important;font-size:12.5px!important;line-height:1!important;display:inline-flex!important;align-items:center!important}
+#vx4Follow{flex:0 0 auto!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;align-items:center!important;gap:6px!important;padding:7px 10px!important;scrollbar-width:none!important;border-top:1px solid rgba(212,175,55,.25)}
+#vx4Follow::-webkit-scrollbar{display:none}
+#vx4Follow span{flex:0 0 auto!important;white-space:nowrap!important}
+#vx4Follow button{flex:0 0 auto!important;white-space:nowrap!important;width:auto!important;height:34px!important;min-height:34px!important;padding:0 12px!important;font-size:12.5px!important;line-height:1!important;display:inline-flex!important;align-items:center!important}
+.vxai-form{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:6px!important;padding:9px 10px!important}
+#vxaiIn{flex:1 1 auto!important;min-width:0!important;height:44px!important;padding:0 14px!important;font-size:14.5px!important}
+.vxai-send{flex:0 0 auto!important;width:auto!important;height:44px!important;min-height:44px!important;padding:0 16px!important;font-size:14px!important;line-height:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.vxai-mic{flex:0 0 auto!important;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;font-size:18px!important;line-height:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.vxai-note{flex:0 0 auto!important;padding:0 12px 9px!important;font-size:11px!important;line-height:1.55!important}
+@media(max-width:760px){
+ #vxaiPanel{left:8px!important;right:8px!important;width:auto!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;height:min(72dvh,600px)!important;max-height:calc(100dvh - 92px)!important;border-radius:18px!important}
+ .vxai-head small{display:none!important}
+ .vxai-note{display:none!important}
+}
+@media(min-width:761px){
+ #vxaiPanel{height:min(600px,calc(100dvh - 120px))!important}
+}
+</style>
+<script id="vx-assistant-matchbar-js">
+(function(){"use strict";
+/* Matchbar mobile text: one slim line */
+var teams=document.getElementById("mbTeams");
+if(teams){var orig=teams.innerHTML;
+ var applyMb=function(){if(window.matchMedia("(max-width:760px)").matches){teams.textContent="المباراة الجاية: ريال مدريد × خيتافي — الأحد 18:15"}else{teams.innerHTML=orig}};
+ applyMb();window.addEventListener("resize",applyMb);}
+/* Assistant voice controller: owns mic + voice toggle in capture phase */
+var panel=document.getElementById("vxaiPanel"),msgs=document.getElementById("vxaiMsgs"),
+    input=document.getElementById("vxaiIn"),mic=document.getElementById("vxaiMic"),
+    voiceBtn=document.getElementById("vxaiVoice"),form=document.getElementById("vxaiForm");
+if(!panel||!msgs||!mic||!voiceBtn)return;
+/* follow-up bar belongs above the form, never clipped at panel bottom */
+var follow=document.getElementById("vx4Follow");
+if(follow&&form&&follow.nextElementSibling!==form)panel.insertBefore(follow,form);
+var voiceOn=false,suppressSpeak=0,rec=null,listening=false;
+function syncBtn(){voiceBtn.textContent=voiceOn?"🔊 الصوت يعمل":"🔇 الصوت متوقف";
+ voiceBtn.setAttribute("aria-pressed",voiceOn?"true":"false")}
+syncBtn();
+function bubble(text){var d=document.createElement("div");d.className="vxai-msg vxai-bot";
+ d.setAttribute("data-text",text);d.textContent=text;msgs.appendChild(d);
+ msgs.scrollTop=msgs.scrollHeight;return d}
+function speak(text){
+ if(!voiceOn)return;
+ if(!("speechSynthesis" in window)){bubble("متصفحك ما يدعم قراءة الردود بالصوت 🔊 الردود بتوصلك كتابة، والكتابة شغالة عادي.");voiceOn=false;syncBtn();return}
+ try{
+  speechSynthesis.cancel();
+  var clean=String(text||"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}•]/gu," ").replace(/\s+/g," ").trim();
+  if(!clean)return;
+  var chunks=clean.match(/[^.؟!،]+[.؟!،]?/g)||[clean];
+  var vs=speechSynthesis.getVoices()||[],ar=null;
+  for(var i=0;i<vs.length;i++){if(/^ar/i.test(vs[i].lang)){ar=vs[i];break}}
+  chunks.forEach(function(c){c=c.trim();if(!c)return;
+   var u=new SpeechSynthesisUtterance(c);u.lang="ar-SA";u.rate=0.98;u.pitch=1;
+   if(ar)u.voice=ar;speechSynthesis.speak(u)});
+ }catch(e){}
+}
+if("speechSynthesis" in window&&speechSynthesis.onvoiceschanged!==undefined){
+ speechSynthesis.onvoiceschanged=function(){};}
+/* speak every new bot reply while voice is on */
+new MutationObserver(function(muts){
+ muts.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){
+  if(n.nodeType!==1||!n.classList||!n.classList.contains("vxai-bot"))return;
+  if(suppressSpeak>0){suppressSpeak--;return}
+  if(voiceOn)speak(n.getAttribute("data-text")||n.textContent);
+ })});
+}).observe(msgs,{childList:true});
+voiceBtn.addEventListener("click",function(e){
+ e.preventDefault();e.stopImmediatePropagation();
+ voiceOn=!voiceOn;syncBtn();
+ if(voiceOn){suppressSpeak++;bubble("الصوت اشتغل 🔊 من الحين أقرأ لك ردودي بصوت عربي، وتقدر توقفه من نفس الزر.");
+  speak("الصوت اشتغل. من الحين أقرأ لك ردودي بصوت عربي.")}
+ else{if("speechSynthesis" in window)speechSynthesis.cancel();
+  suppressSpeak++;bubble("وقفنا الصوت 🔇 ردودي بتوصلك كتابة بس.")}
+},true);
+function micReset(){listening=false;mic.classList.remove("listening");mic.textContent="🎙️";
+ input.placeholder="اسألني… متى المباراة؟ كم عدّاد رونالدو؟"}
+function micFail(msg){micReset();suppressSpeak++;bubble(msg)}
+mic.addEventListener("click",function(e){
+ e.preventDefault();e.stopImmediatePropagation();
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){micFail("متصفحك ما يدعم السؤال بالصوت 🎙️ جرّب متصفح كروم، أو اكتب سؤالك والكتابة شغالة عادي وأجاوبك على طول.");return}
+ if(listening&&rec){try{rec.stop()}catch(err){}return}
+ /* talking to the assistant means a spoken reply: turn voice on */
+ if(!voiceOn){voiceOn=true;syncBtn()}
+ function startRec(){
+  try{
+   rec=new SR();rec.lang="ar-SA";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+   rec.onstart=function(){listening=true;mic.classList.add("listening");mic.textContent="⏹️";
+    input.placeholder="أسمعك… تكلم الحين"};
+   rec.onresult=function(ev){var t="",fin=false;
+    for(var i=0;i<ev.results.length;i++){t+=ev.results[i][0].transcript;
+     if(ev.results[i].isFinal)fin=true}
+    input.value=t;
+    if(fin&&t.trim()){micReset();
+     form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))}};
+   rec.onerror=function(ev){var code=ev&&ev.error;
+    if(code==="not-allowed"||code==="service-not-allowed")
+     micFail("المتصفح منع الميكروفون 🎙️ اسمح له من إعدادات المتصفح للموقع، أو اكتب سؤالك والكتابة شغالة.");
+    else if(code==="no-speech")
+     micFail("ما سمعت صوت 🎙️ اضغط الميكروفون وتكلم على طول، أو اكتب سؤالك.");
+    else if(code==="network")
+     micFail("خدمة التعرف على الصوت ما ردت من متصفحك 🎙️ جرّب متصفح كروم، أو اكتب سؤالك والكتابة شغالة عادي.");
+    else if(code==="audio-capture")
+     micFail("ما لقيت ميكروفون شغال بجهازك 🎙️ اكتب سؤالك والكتابة شغالة عادي.");
+    else if(code!=="aborted")
+     micFail("ما اشتغل التعرف على الصوت بجهازك 🎙️ جرّب متصفح كروم، أو اكتب سؤالك والكتابة شغالة عادي.");};
+   rec.onend=function(){if(listening)micReset()};
+   rec.start();
+  }catch(err){micFail("ما اشتغل الميكروفون بجهازك 🎙️ اكتب سؤالك والكتابة شغالة عادي.")}
+ }
+ /* ask for mic permission explicitly first so the prompt actually appears */
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   stream.getTracks().forEach(function(t){t.stop()});startRec();
+  }).catch(function(){
+   micFail("المتصفح منع الميكروفون 🎙️ اسمح له من إعدادات المتصفح للموقع، أو اكتب سؤالك والكتابة شغالة.");});
+ }else{startRec()}
+},true);
+})();
+</script>
 </body>
 </html>

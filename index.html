@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0041" />
+<meta name="vladrex-version" content="2027-01-02-fix0042" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,32 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0041"></head>
+</style><style id="vx-spacing-colors-fix0042">
+/* fix0042: فراغات وألوان موحدة — كحلي وذهبي ثابت، بلا فراغات بيضاء */
+html{background:#03081d!important;color-scheme:dark}
+body{background-color:#071233!important;background-image:radial-gradient(rgba(238,195,63,.07) 1px,transparent 1.4px),linear-gradient(180deg,#0a1742 0,#071233 420px,#050d28 100%)!important;background-size:26px 26px,100% 100%!important;color:#eef2ff!important}
+main{background:transparent!important}
+section{padding:22px 0 6px!important;margin:0!important}
+section:empty{display:none!important}
+.wrap{padding-inline:14px!important}
+.sec-head{margin-bottom:12px!important;row-gap:4px!important}
+.sec-head h2{color:#fff!important}
+.sec-head p{color:#c9d4f5!important}
+.sec-head .line{background:linear-gradient(to left,#eec33f,rgba(238,195,63,.08))!important}
+.panel,.news-card{background:#fff!important;color:#060d28!important;border:1px solid rgba(212,175,55,.45)!important;box-shadow:0 10px 28px rgba(0,0,0,.35)!important}
+.news-grid{gap:14px!important}
+.news-body{padding:14px 16px 16px!important}
+.news-meta{color:#46536f!important}
+.btn-gold{background:linear-gradient(135deg,#f3d97b,#eec33f 55%,#d4af37)!important;color:#171106!important}
+footer{padding-bottom:28px!important;background:linear-gradient(180deg,#071233,#03081d)!important;color:#dbe6ff!important}
+@media(max-width:640px){
+ section{padding:18px 0 4px!important}
+ .wrap{padding-inline:12px!important}
+ .sec-head{margin-bottom:10px!important}
+ .news-grid{gap:12px!important}
+ .hero-in{padding:18px 12px 24px!important}
+}
+</style><meta name="vx-version" content="2027-01-02-fix0042"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -7032,7 +7057,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=fix0041-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=fix0042-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });

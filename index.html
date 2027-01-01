@@ -1314,7 +1314,7 @@ section{scroll-margin-top:calc(var(--vx-header-h) + 14px)}
 .topbar-in{min-height:58px;align-items:center}
 @media(max-width:1280px) and (min-width:641px){
  .topbar-in{flex-wrap:nowrap!important}
- nav.main{order:initial!important;flex:1 1 auto!important;flex-basis:auto!important;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;padding:4px 2px}
+ nav.main{order:initial!important;flex:1 1 auto!important;flex-basis:auto!important;justify-content:flex-start!important;flex-wrap:wrap!important;overflow:visible!important;padding:4px 2px}
  nav.main::-webkit-scrollbar{display:none}
 }
 @media(max-width:760px){
@@ -1590,6 +1590,7 @@ nav.main{padding-block:6px}
           <a href="#fun">ركن المدريديستا</a>
           <a href="#goals">بطاقات الأهداف</a>
           <a href="#missed">كل ما فاتك</a> <a href="#matchday">رحلة المباراة</a> <a href="#original">محتوى VLADREX الأصلي</a> <a href="#arena">تحديات ARENA</a> <a href="#about">عن VLADREX</a>
+          <a class="nav-menu-ig" href="https://www.instagram.com/moayad.10777" target="_blank" rel="noopener">إنستغرام VLADREX</a>
         </span>
       </span>
       <a class="ig-btn" href="https://www.instagram.com/moayad.10777" target="_blank" rel="noopener">إنستغرام VLADREX</a>
@@ -1613,7 +1614,7 @@ nav.main{padding-block:6px}
 <div class="breaking">
   <div class="wrap breaking-in">
     <span class="tag-b">عاجل</span>
-    <p id="breakingText">عاجل: إندريك كسر في القدم وعملية قريبة، وجي جي غابرييل مدريدي رسميًا، وكورتوا يطمّن: أرجع خلال أسبوعين — ورونالدو الليلة ضد الهلال 7:30 مساءً بعدّاد 992/1000 <a href="#news">الأخبار كاملة ↓</a></p>
+    <p id="breakingText">عاجل: إندريك كسر في القدم وعملية قريبة، وجي جي غابرييل مدريدي رسميًا، وكورتوا يطمّن: أرجع خلال أسبوعين (14 يومًا) — ورونالدو الليلة ضد الهلال 7:30 مساءً بعدّاد 992/1000 <a href="#news">الأخبار كاملة ↓</a></p>
   </div>
 </div>
 
@@ -1638,7 +1639,7 @@ nav.main{padding-block:6px}
     <p class="sub">أخبار الملكي أول بأول من مصادر موثوقة، مركز مباريات كامل، مواعيد ونتائج، ترتيب الليغا والأبطال، التشكيلة الرسمية، أرقام اللاعبين وخزنة البطولات — بالعربي وبلهجتنا.</p>
     <div class="hero-cta">
       <a class="btn btn-gold" href="#next" id="heroNextBtn">المباراة الجاية ضد خيتافي ↓</a>
-      <a class="btn btn-ghost" href="#xi">التشكيلة الرسمية بصور اللاعبين</a>
+      <a class="btn btn-ghost" href="#xi">التشكيلة المتوقعة بصور اللاعبين</a>
       <a class="btn btn-ghost" href="#news">آخر الأخبار</a>
     </div>
     <div class="hero-social" aria-label="حسابات VLADREX في كل مكان">
@@ -3278,7 +3279,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
 
   <!-- INJURIES & SUSPENSIONS -->
   <section id="injuries">
-    <div class="sec-head reveal"><h2>الإصابات والغيابات</h2><p>حالة الفريق قبل ديبورتيفو لا كورونيا — محدّثة حتى <span data-updated="2027-01-01">الجمعة 1 يناير 2027</span> من القائمة الرسمية والتدريبات</p><span class="line"></span></div>
+    <div class="sec-head reveal"><h2>الإصابات والغيابات</h2><p>حالة الفريق قبل خيتافي — محدّثة حتى <span data-updated="2027-01-01">الجمعة 1 يناير 2027</span> من القائمة الرسمية والتدريبات</p><span class="line"></span></div>
     <div class="inj-grid">
       <div class="inj-card st-out reveal"><h3>رودريغو</h3><span class="inj-chip out">خارج قائمة ديبورتيفو</span><dl><div><dt>الحالة</dt><dd>كمّل آخر تدريب قبل ديبورتيفو كاملاً السبت 19 ديسمبر، لكنه خارج قائمة المباراة الرسمية</dd></div><div><dt>المصادر</dt><dd>ريال مدريد الرسمي، وكالة الأنباء الإسبانية</dd></div></dl></div>
       <div class="inj-card st-out reveal"><h3>راؤول أسينسيو</h3><span class="inj-chip out">عملية — عودة فبراير</span><dl><div><dt>الحالة</dt><dd>خضع لعملية في الساق، والعودة المتوقعة في فبراير 2027</dd></div><div><dt>المصادر</dt><dd>أخبار VLADREX الموثقة 18 ديسمبر 2026</dd></div></dl></div>
@@ -4608,7 +4609,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
     var opp = f.home === 'ريال مدريد' ? f.away : f.home;
     setTxt(nmEls.heroBtn, (live ? 'جارية الآن ضد ' : 'المباراة الجاية ضد ') + opp + ' ↓');
     if(Date.now() >= fixtureEnd(FIXTURES[0])){
-      setTxt(nmEls.liveSub, 'انتهت مباراة كأس الملك — ريال أفيلا 1-3 ريال مدريد، والملكي تأهل لدور الستة عشر · ' +
+      setTxt(nmEls.liveSub, 'آخر مباراة — ديبورتيفو لا كورونيا 0-3 ريال مدريد، الأحد 20 ديسمبر 2026 · ' +
         (live ? 'جارية الآن: ' : 'المباراة الجاية: ') + f.home + ' × ' + f.away + '، ' + f.dateLabel +
         (f.kickoff ? ' ' + f.timeLabel : ' — التوقيت يُعلن لاحقاً'));
     }
@@ -6773,7 +6774,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .mb-close:hover{background:rgba(238,195,63,.18)}
 .matchbar.mb-hidden{display:none!important}
 /* More menu internal scroll 2027-01-01 */
-.nav-menu{max-height:min(70dvh,560px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.nav-menu{max-height:min(78dvh,640px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:18px;scroll-padding-bottom:18px;box-sizing:border-box}.nav-menu a:last-child{margin-bottom:6px}nav.main .nav-menu a.nav-menu-ig{background:linear-gradient(135deg,#f2c94c,#d9a92e);color:#171106;font-weight:900;text-align:center}.mnav-sheet{max-height:min(78dvh,640px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:18px;scroll-padding-bottom:18px;box-sizing:border-box}
 .nav-menu a{flex:0 0 auto}
 @media(max-width:760px){
  .matchbar-in{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px!important;padding:4px 10px!important;font-size:11.5px!important;overflow:hidden}

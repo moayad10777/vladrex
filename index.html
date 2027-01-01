@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-techplus1" />
+<meta name="vladrex-version" content="2027-01-01-techmax1" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-techplus1"></head>
+</style><meta name="vx-version" content="2027-01-01-techmax1"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -2297,8 +2297,8 @@ $("vx3-lens").scrollIntoView({behavior:"smooth",block:"nearest"});});
 
 /* 2 ساعة البرنابيو */
 function tick(){var now=new Date();
-try{$("vx3Riyadh").textContent=now.toLocaleTimeString("ar-SA",{timeZone:"Asia/Riyadh",hour12:false})}catch(e){$("vx3Riyadh").textContent=now.toLocaleTimeString()}
-try{$("vx3Madrid").textContent=now.toLocaleTimeString("ar-SA",{timeZone:"Europe/Madrid",hour12:false})}catch(e){}
+try{$("vx3Riyadh").textContent=now.toLocaleTimeString("ar-SA-u-nu-latn",{timeZone:"Asia/Riyadh",hour12:false})}catch(e){$("vx3Riyadh").textContent=now.toLocaleTimeString()}
+try{$("vx3Madrid").textContent=now.toLocaleTimeString("ar-SA-u-nu-latn",{timeZone:"Europe/Madrid",hour12:false})}catch(e){}
 var target=new Date("2027-01-03T18:15:00+03:00"),diff=target-now,el=$("vx3Count");
 if(diff<=0){el.textContent="ليلة المباراة 👑"}else{var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;el.textContent=d+" يوم "+h+" ساعة "+m+" دقيقة "+s+" ثانية"}}
 tick();setInterval(tick,1000);
@@ -6691,7 +6691,7 @@ $$("#newsGrid .news-card").forEach(function(card){card.addEventListener("click",
  if(e.target.closest("a,button"))return;
  var h=$("h3",card);if(!h)return;var title=h.textContent.trim();
  var rows=lsGet(READ_KEY,[]).filter(function(r){return r.title!==title;});
- rows.unshift({title:title,date:card.getAttribute("data-date")||"",at:new Date().toLocaleString("ar-SA",{timeZone:"Asia/Riyadh"})});
+ rows.unshift({title:title,date:card.getAttribute("data-date")||"",at:new Date().toLocaleString("ar-SA-u-nu-latn",{timeZone:"Asia/Riyadh"})});
  lsSet(READ_KEY,rows.slice(0,30));renderReading();renderRecommend();renderBadges();
 });});
 var clearBtn=$("#vxClearReading");if(clearBtn)clearBtn.addEventListener("click",function(){lsSet(READ_KEY,[]);renderReading();renderRecommend();renderBadges();});
@@ -8793,7 +8793,11 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Es
 /* Matchbar mobile text: one slim line */
 var teams=document.getElementById("mbTeams");
 if(teams){var orig=teams.innerHTML;
- var applyMb=function(){if(window.matchMedia("(max-width:760px)").matches){teams.textContent="المباراة الجاية: ريال مدريد × خيتافي — الأحد 18:15"}else{teams.innerHTML=orig}};
+ var crest=function(key,alt){var src=(window.__VX&&window.__VX[key])||"";
+  return '<img class="crest crest-sm mb-crest" src="'+src+'" alt="'+alt+'" loading="lazy" decoding="async"> '};
+ var applyMb=function(){if(window.matchMedia("(max-width:760px)").matches){
+   teams.innerHTML=crest("i31","شعار ريال مدريد")+"ريال مدريد × "+crest("i35","شعار خيتافي")+'خيتافي — الأحد <span dir="ltr">18:15</span>'}
+  else{teams.innerHTML=orig}};
  applyMb();window.addEventListener("resize",applyMb);}
 /* Assistant voice controller: owns mic + voice toggle in capture phase */
 var panel=document.getElementById("vxaiPanel"),msgs=document.getElementById("vxaiMsgs"),
@@ -9049,7 +9053,7 @@ function build(){
  /* حالة حية: عدّاد وساعات واتصال وبطارية وأداء وزيارات */
  var st=document.createElement("div");st.id="vxTechStatus";panel.appendChild(st);
  var kick=new Date("2027-01-03T18:15:00+03:00").getTime();
- function fmt(tz){try{return new Date().toLocaleTimeString("ar-SA",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:tz})}catch(e){return "--"}}
+ function fmt(tz){try{return '<bdi dir="ltr">'+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23",timeZone:tz})+'</bdi>'}catch(e){return "--"}}
  function tick(){
    var diff=kick-Date.now(),cd="انطلقت المباراة";
    if(diff>0){var d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
@@ -9058,7 +9062,7 @@ function build(){
    try{var nav=performance.getEntriesByType("navigation")[0];
      if(nav)perf=" · تحميل الصفحة "+Math.round(nav.duration/100)/10+" ثانية"}catch(e){}
    var mins=Math.floor((Date.now()-t0)/60000);
-   st.innerHTML="⏳ <b>خيتافي بعد:</b> "+cd+"<br>🕰️ <b>الرياض:</b> "+fmt("Asia/Riyadh")+" · <b>مدريد:</b> "+fmt("Europe/Madrid")+
+   st.innerHTML="⏳ <b>خيتافي بعد:</b> <bdi dir=\"ltr\">"+cd+"</bdi>"+"<br>🕰️ <b>الرياض:</b> "+fmt("Asia/Riyadh")+" · <b>مدريد:</b> "+fmt("Europe/Madrid")+
     "<br>📶 <b>الاتصال:</b> "+(navigator.onLine?"متصل":"غير متصل")+(conn.effectiveType?" ("+conn.effectiveType+")":"")+
     " · <b>زياراتك على جهازك:</b> "+visits+" · <b>جلستك:</b> "+mins+" دقيقة"+perf+
     (st._bat?"<br>🔋 <b>البطارية:</b> "+st._bat:"");
@@ -9076,6 +9080,451 @@ document.addEventListener("keydown",function(e){
   var tile=document.querySelector('[data-vx4="search"]');if(tile){tile.scrollIntoView({behavior:"smooth"});tile.click()}
   setTimeout(function(){var q=$("#vx4Q");if(q)q.focus()},600)}
 });
+})();
+</script>
+<style id="vx-tech-max-css">
+/* تقنيات قصوى — 1 يناير 2027 */
+.vx-max-head{margin:22px 0 4px;color:#ffd95e;font-size:20px}
+.vx-max-sub{opacity:.92;line-height:1.9;margin:0 0 6px}
+#vxQrBox{display:none;margin-top:14px;background:#fff;color:#071633;border:2px solid #d4af37;border-radius:18px;padding:16px;text-align:center}
+#vxQrBox.on{display:block}
+#vxQrBox canvas{width:min(260px,78vw);height:auto;image-rendering:pixelated}
+#vxQrBox .vx-qr-label{font-weight:900;margin:8px 0 2px;word-break:break-all}
+#vxQrBox .vx-qr-url{font-size:13px;opacity:.8;word-break:break-all;direction:ltr}
+#vxMaxStatus{margin-top:14px;background:rgba(255,255,255,.07);border:1px solid rgba(243,217,123,.5);border-radius:14px;padding:12px 16px;line-height:2;font-weight:800;color:#eef3ff;display:none}
+#vxMaxStatus.on{display:block}
+#vxMaxStatus b{color:#ffd95e}
+body.vx-focus .mnav,body.vx-focus #vxaiFab,body.vx-focus #lgFab,body.vx-focus #toTop,body.vx-focus .vx-float{display:none!important}
+body.vx-eye{filter:sepia(.32) saturate(.88) brightness(.97)}
+body.vx-big-touch button,body.vx-big-touch a{min-height:56px!important}
+@media (forced-colors:active){.vx-tech-panel,.vx-tech-grid button{border:2px solid CanvasText}}
+@media (prefers-reduced-data:reduce){img{filter:saturate(.85)}}
+@media print{#vxTechPanel,.vx-toast{display:none!important}body{filter:none!important}}
+</style>
+<script id="vx-tech-max">
+(function(){"use strict";
+/* ===== QR محلي كامل (Byte mode, ECC M, إصدارات 1-10) — بلا مكتبة ولا خادم ===== */
+var GF_EXP=[],GF_LOG=[];(function(){var x=1;for(var i=0;i<255;i++){GF_EXP[i]=x;GF_LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d}for(var j=255;j<512;j++)GF_EXP[j]=GF_EXP[j-255]})();
+function gfMul(a,b){return a&&b?GF_EXP[GF_LOG[a]+GF_LOG[b]]:0}
+function rsDivisor(deg){var r=[];for(var i=0;i<deg-1;i++)r.push(0);r.push(1);var root=1;
+ for(var i=0;i<deg;i++){for(var j=0;j<r.length;j++){r[j]=gfMul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}root=gfMul(root,2)}return r}
+function rsRemainder(data,div){var r=div.map(function(){return 0});
+ data.forEach(function(b){var f=b^r.shift();r.push(0);div.forEach(function(c,i){r[i]^=gfMul(c,f)})});return r}
+var QR_M={1:[10,[[1,16]]],2:[16,[[1,28]]],3:[26,[[1,44]]],4:[18,[[2,32]]],5:[24,[[2,43]]],
+ 6:[16,[[4,27]]],7:[18,[[4,31]]],8:[22,[[2,38],[2,39]]],9:[22,[[3,36],[2,37]]],10:[26,[[4,43],[1,44]]]};
+var QR_ALIGN={1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+var QR_REM={1:0,2:7,3:7,4:7,5:7,6:7,7:0,8:0,9:0,10:0};
+var QR_VERINFO={7:0x07C94,8:0x085BC,9:0x09A99,10:0x0A4D3};
+function utf8(s){if(window.TextEncoder)return Array.prototype.slice.call(new TextEncoder().encode(s));
+ var u=unescape(encodeURIComponent(s)),a=[];for(var i=0;i<u.length;i++)a.push(u.charCodeAt(i));return a}
+function qrEncode(text){
+ var bytes=utf8(text),ver=0,dataCw=0,ecLen=0,groups=null;
+ for(var v=1;v<=10;v++){var g=QR_M[v][1],dc=0;g.forEach(function(x){dc+=x[0]*x[1]});
+  if(4+(v<10?8:16)+bytes.length*8<=dc*8){ver=v;dataCw=dc;ecLen=QR_M[v][0];groups=g;break}}
+ if(!ver)throw new Error("النص أطول من سعة QR المحلي");
+ var bits=[];function push(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+ push(4,4);push(bytes.length,ver<10?8:16);bytes.forEach(function(b){push(b,8)});
+ var cap=dataCw*8;for(var i=0;i<4&&bits.length<cap;i++)bits.push(0);
+ while(bits.length%8)bits.push(0);
+ var data=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+ for(var pad=0;data.length<dataCw;pad++)data.push(pad%2?0x11:0xEC);
+ var blocks=[],k=0,div=rsDivisor(ecLen);
+ groups.forEach(function(g){for(var n=0;n<g[0];n++){var d=data.slice(k,k+g[1]);k+=g[1];
+  blocks.push({d:d,e:rsRemainder(d,div)})}});
+ var out=[];var maxD=Math.max.apply(null,blocks.map(function(b){return b.d.length}));
+ for(var i=0;i<maxD;i++)blocks.forEach(function(b){if(i<b.d.length)out.push(b.d[i])});
+ for(var i=0;i<ecLen;i++)blocks.forEach(function(b){out.push(b.e[i])});
+ var dbits=[];out.forEach(function(b){for(var i=7;i>=0;i--)dbits.push((b>>>i)&1)});
+ for(var i=0;i<QR_REM[ver];i++)dbits.push(0);
+ var size=ver*4+17,mod=[],fn=[];
+ for(var y=0;y<size;y++){mod.push(new Array(size).fill(null));fn.push(new Array(size).fill(false))}
+ function set(x,y,val,isFn){if(x>=0&&x<size&&y>=0&&y<size){mod[y][x]=val;if(isFn)fn[y][x]=true}}
+ function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+   var d=Math.max(Math.abs(dx),Math.abs(dy));
+   set(cx+dx,cy+dy,(d!==2&&d!==4)?1:0,true)}}
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ for(var i=0;i<size;i++){if(mod[6][i]===null)set(i,6,i%2===0?1:0,true);
+  if(mod[i][6]===null)set(6,i,i%2===0?1:0,true)}
+ var centers=QR_ALIGN[ver];
+ centers.forEach(function(cy){centers.forEach(function(cx){
+  if((cx===centers[0]&&cy===centers[0])||(cx===centers[0]&&cy===centers[centers.length-1])||
+     (cx===centers[centers.length-1]&&cy===centers[0]))return;
+  for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
+   set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1?1:0,true)})});
+ /* reserve format + dark module */
+ for(var i=0;i<9;i++){if(mod[8][i]===null)set(i,8,0,true);if(mod[i][8]===null)set(8,i,0,true)}
+ for(var i=0;i<8;i++){set(size-1-i,8,0,true);set(8,size-1-i,0,true)}
+ set(8,size-8,1,true);
+ if(ver>=7){var vb=QR_VERINFO[ver];
+  for(var i=0;i<18;i++){var bit=(vb>>>i)&1;set(size-11+i%3,Math.floor(i/3),bit,true);
+   set(Math.floor(i/3),size-11+i%3,bit,true)}}
+ var idx=0;
+ for(var right=size-1;right>=1;right-=2){if(right===6)right=5;
+  for(var vert=0;vert<size;vert++)for(var j=0;j<2;j++){
+   var x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+   if(mod[y][x]===null){set(x,y,idx<dbits.length?dbits[idx]:0,false);idx++}}}
+ function maskBit(m,x,y){switch(m){
+  case 0:return (x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;
+  case 3:return (x+y)%3===0;case 4:return (Math.floor(y/2)+Math.floor(x/3))%2===0;
+  case 5:return (x*y)%2+(x*y)%3===0;case 6:return ((x*y)%2+(x*y)%3)%2===0;
+  default:return ((x+y)%2+(x*y)%3)%2===0}}
+ function formatBits(mask){var data=mask,rem=data;
+  for(var i=0;i<10;i++)rem=(rem<<1)^(((rem>>>9)&1)?0x537:0);
+  return ((data<<10)|(rem&0x3FF))^0x5412}
+ function drawFormat(m,grid){var bits=formatBits(m);
+  function gb(i){return (bits>>>i)&1}
+  for(var i=0;i<=5;i++)grid[i][8]=gb(i);
+  grid[7][8]=gb(6);grid[8][8]=gb(7);grid[8][7]=gb(8);
+  for(var i=9;i<15;i++)grid[8][14-i]=gb(i);
+  for(var i=0;i<8;i++)grid[8][size-1-i]=gb(i);
+  for(var i=8;i<15;i++)grid[size-15+i][8]=gb(i);
+  grid[size-8][8]=1}
+ function penalty(g){var p=0,dark=0;
+  for(var y=0;y<size;y++){var run=1;for(var x=1;x<=size;x++){
+    if(x<size&&g[y][x]===g[y][x-1])run++;else{if(run>=5)p+=run-2;run=1}}}
+  for(var x=0;x<size;x++){var run=1;for(var y=1;y<=size;y++){
+    if(y<size&&g[y][x]===g[y-1][x])run++;else{if(run>=5)p+=run-2;run=1}}}
+  for(var y=0;y<size-1;y++)for(var x=0;x<size-1;x++)
+   if(g[y][x]===g[y][x+1]&&g[y][x]===g[y+1][x]&&g[y][x]===g[y+1][x+1])p+=3;
+  g.forEach(function(r){r.forEach(function(c){dark+=c})});
+  var pct=dark*100/(size*size);p+=Math.floor(Math.abs(pct-50)/5)*10;return p}
+ var best=null,bestP=1e18;
+ for(var m=0;m<8;m++){var g=mod.map(function(r){return r.slice()});
+  for(var y=0;y<size;y++)for(var x=0;x<size;x++)
+   if(!fn[y][x]&&maskBit(m,x,y))g[y][x]^=1;
+  drawFormat(m,g);var p=penalty(g);
+  if(p<bestP){bestP=p;best=g}}
+ return{version:ver,size:size,modules:best};
+}
+window.VXQR={encode:qrEncode};
+
+/* ===== طبقة التقنيات القصوى ===== */
+function $(s,r){return (r||document).querySelector(s)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function toast(m){var t=document.createElement("div");t.className="vx-toast";t.setAttribute("role","status");
+ t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},5200)}
+function copy(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(txt).then(function(){toast(msg)}).catch(function(){fallbackCopy(txt,msg)});
+ else fallbackCopy(txt,msg)}
+function fallbackCopy(txt,msg){try{var ta=document.createElement("textarea");ta.value=txt;
+ ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+ document.execCommand("copy");ta.remove();toast(msg)}catch(e){toast("تعذر النسخ — انسخه يدويًا: "+txt)}}
+function download(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2500)}
+var SITE="https://moayad10777.github.io/vladrex/";
+var ACCOUNTS=[["📷 QR إنستغرام","إنستغرام VLADREX","https://www.instagram.com/moayad.10777"],
+ ["🎵 QR تيك توك","تيك توك VLADREX","https://www.tiktok.com/@moayad.10777"],
+ ["▶️ QR يوتيوب","يوتيوب VLADREX","https://www.youtube.com/@VLADREX-o5c"],
+ ["👻 QR سناب شات","سناب شات VLADREX","https://www.snapchat.com/add/moayad.10777"],
+ ["💬 QR واتساب","قناة واتساب VLADREX","https://whatsapp.com/channel/0029Vb9LWejJuyA87pmzzl47"]];
+function lastNews(){var h=document.querySelector("#news .news-card h3, #news h3");
+ return h?h.textContent.trim():"آخر الأخبار في VLADREX — بيت المدريديستا"}
+function build(){
+ var panel=$("#vxTechPanel");if(!panel)return false;
+ if(panel.dataset.vxMax)return true;panel.dataset.vxMax="1";
+ var head=document.createElement("h3");head.className="vx-max-head";
+ head.textContent="🚀 تقنيات رقمية حديثة إضافية";panel.appendChild(head);
+ var sub=document.createElement("p");sub.className="vx-max-sub";
+ sub.textContent="QR يترسم على جهازك، مشاركة منصات، بطاقة صورة، تذكير، قفل اتجاه، معلومات جهاز، مسح كاش، أوضاع تركيز وراحة عين ولمس أكبر، مؤقّت مباراة، ومسح QR وNFC عند دعم جهازك — كلها مجانية وبلا مفاتيح، ولا ندّعي إشعارات والموقع مغلق ولا ذكاءً حرًا.";
+ panel.appendChild(sub);
+ var grid=document.createElement("div");grid.className="vx-tech-grid";panel.appendChild(grid);
+ var qrBox=document.createElement("div");qrBox.id="vxQrBox";
+ qrBox.innerHTML='<canvas id="vxQrCanvas" width="296" height="296" role="img" aria-label="رمز QR"></canvas>'+
+  '<div class="vx-qr-label"></div><div class="vx-qr-url"></div>';
+ panel.appendChild(qrBox);
+ var status=document.createElement("div");status.id="vxMaxStatus";
+ status.setAttribute("aria-live","polite");panel.appendChild(status);
+ function showStatus(html){status.innerHTML=html;status.classList.add("on");
+  status.scrollIntoView({behavior:"smooth",block:"nearest"})}
+ function btn(label,fn,pressed){var b=document.createElement("button");b.type="button";
+  b.textContent=label;b.setAttribute("data-vx-max","1");
+  if(pressed!==undefined)b.setAttribute("aria-pressed",pressed?"true":"false");
+  b.onclick=function(){try{fn(b)}catch(e){toast("تعذرت التقنية على جهازك — جرّب متصفحًا أحدث")}};grid.appendChild(b);return b}
+ var qrCurrent={label:"",url:""};
+ function showQr(label,url){var qr=qrEncode(url),cv=$("#vxQrCanvas",qrBox),ctx=cv.getContext("2d");
+  var quiet=4,total=qr.size+quiet*2,scale=Math.floor(296/total),px=total*scale;
+  cv.width=px;cv.height=px;ctx.fillStyle="#ffffff";ctx.fillRect(0,0,px,px);
+  ctx.fillStyle="#071633";
+  for(var y=0;y<qr.size;y++)for(var x=0;x<qr.size;x++)
+   if(qr.modules[y][x])ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
+  $(".vx-qr-label",qrBox).textContent=label+" 👑 امسحه بكاميرا جوالك";
+  $(".vx-qr-url",qrBox).textContent=url;qrCurrent={label:label,url:url};
+  qrBox.classList.add("on");qrBox.scrollIntoView({behavior:"smooth",block:"center"});
+  toast("انرسم QR على جهازك بلا أي خادم 📷")}
+ btn("📷 QR الموقع",function(){showQr("موقع VLADREX",SITE)});
+ ACCOUNTS.forEach(function(a){btn(a[0],function(){showQr(a[1],a[2])})});
+ btn("⬇️ تنزيل QR صورة",function(){if(!qrCurrent.url){showQr("موقع VLADREX",SITE)}
+  var cv=$("#vxQrCanvas",qrBox);
+  if(cv.toBlob)cv.toBlob(function(b){if(b){download(b,"vladrex-qr.png");toast("نزلت صورة QR ⬇️")}});
+  else toast("جهازك ما يدعم تنزيل الصورة")});
+ btn("📋 نسخ حساباتي كلها",function(){copy("VLADREX 👑 بيت المدريديستا\nالموقع: "+SITE+
+  "\nإنستغرام وتيك توك وسناب: @moayad.10777\nيوتيوب: @VLADREX-o5c\nواتساب: https://whatsapp.com/channel/0029Vb9LWejJuyA87pmzzl47",
+  "اننسخت حساباتك كلها 👑")});
+ function shareIntent(name,url){btn(name,function(){window.open(url,"_blank","noopener,noreferrer")})}
+ var shareText=encodeURIComponent("فلادركس VLADREX 👑 بيت المدريديستا — أخبار ريال مدريد ورونالدو أول بأول");
+ var shareUrl=encodeURIComponent(SITE);
+ shareIntent("💬 مشاركة واتساب","https://wa.me/?text="+shareText+"%20"+shareUrl);
+ shareIntent("✈️ مشاركة تيليغرام","https://t.me/share/url?url="+shareUrl+"&text="+shareText);
+ shareIntent("𝕏 مشاركة X","https://twitter.com/intent/tweet?text="+shareText+"&url="+shareUrl);
+ shareIntent("📘 مشاركة فيسبوك","https://www.facebook.com/sharer/sharer.php?u="+shareUrl);
+ btn("🖼️ بطاقة عدّاد رونالدو صورة",function(){
+  var cv=document.createElement("canvas");cv.width=1080;cv.height=1350;var c=cv.getContext("2d");
+  var g=c.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#0a1e46");g.addColorStop(1,"#050f2e");
+  c.fillStyle=g;c.fillRect(0,0,1080,1350);c.strokeStyle="#d4af37";c.lineWidth=10;
+  c.strokeRect(36,36,1008,1278);c.textAlign="center";
+  c.fillStyle="#ffffff";c.font="900 92px Arial";c.fillText("VLAD",430,210);
+  c.fillStyle="#d4af37";c.fillText("REX",700,210);
+  c.fillStyle="#eef3ff";c.font="800 54px Arial";c.fillText("عدّاد كريستيانو رونالدو",540,380);
+  c.fillStyle="#ffd95e";c.font="900 230px Arial";c.fillText("992",540,650);
+  c.fillStyle="#ffffff";c.font="900 72px Arial";c.fillText("/ 1000",540,760);
+  c.font="800 56px Arial";c.fillText("باقي 8 أهداف عن الألفية 👑",540,920);
+  c.fillStyle="#dbe6ff";c.font="700 44px Arial";
+  c.fillText("بيت المدريديستا — @moayad.10777",540,1120);
+  c.fillText("moayad10777.github.io/vladrex",540,1200);
+  cv.toBlob(function(b){if(!b){toast("تعذر رسم البطاقة");return}
+   var file=null;try{file=new File([b],"vladrex-ronaldo-992.png",{type:"image/png"})}catch(e){}
+   if(file&&navigator.canShare&&navigator.canShare({files:[file]}))
+    navigator.share({files:[file],title:"عدّاد رونالدو 992/1000"}).catch(function(){download(b,"vladrex-ronaldo-992.png")});
+   else{download(b,"vladrex-ronaldo-992.png");toast("نزلت بطاقة العدّاد صورة 🖼️")}})});
+ btn("📰 نسخ آخر خبر",function(){copy(lastNews()+"\n"+SITE,"اننسخ آخر خبر 📰")});
+ btn("📤 مشاركة آخر خبر",function(){var data={title:"VLADREX",text:lastNews(),url:SITE};
+  if(navigator.share)navigator.share(data).catch(function(){});
+  else copy(data.text+"\n"+SITE,"اننسخ آخر خبر للمشاركة 📤")});
+ btn("⏰ تذكير قبل خيتافي بساعة",function(b){
+  var kick=new Date("2027-01-03T18:15:00+03:00").getTime(),at=kick-3600000,now=Date.now();
+  if(now>=kick){toast("مباراة خيتافي بدأت أو انتهت — التذكير ما عاد ينفع");return}
+  ls("vxReminderGetafe","1");
+  function fire(){toast("⏰ بعد ساعة: ريال مدريد × خيتافي 18:15 بتوقيت الرياض 👑");
+   if("Notification" in window&&Notification.permission==="granted")
+    try{new Notification("VLADREX ⏰",{body:"بعد ساعة: ريال مدريد × خيتافي — جهّز نفسك 👑"})}catch(e){}}
+  if(now>=at)fire();
+  else{setTimeout(fire,Math.min(at-now,2147483647));
+   if("Notification" in window&&Notification.permission==="default")
+    Notification.requestPermission().catch(function(){});
+   toast("انضبط التذكير ⏰ يشتغل والموقع مفتوح، وللتذكير والموقع مغلق أضفها للتقويم")}});
+ btn("📅 تقويم خيتافي بتنبيه",function(){
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VLADREX//AR","BEGIN:VEVENT",
+   "UID:getafe-alarm-20270103@vladrex","DTSTAMP:20270101T180000Z",
+   "DTSTART:20270103T151500Z","DTEND:20270103T171500Z",
+   "SUMMARY:ريال مدريد × خيتافي — الليغا","LOCATION:سانتياغو برنابيو",
+   "DESCRIPTION:المباراة الجاية في VLADREX — الأحد 3 يناير 2027 18:15 بتوقيت الرياض",
+   "BEGIN:VALARM","TRIGGER:-PT60M","ACTION:DISPLAY","DESCRIPTION:بعد ساعة مباراة ريال مدريد × خيتافي",
+   "END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  download(new Blob([ics],{type:"text/calendar"}),"vladrex-getafe-alarm.ics");
+  toast("نزل تقويم بتنبيه قبل المباراة بساعة 📅")});
+ btn("🌍 خيتافي بتوقيتك",function(){
+  var d=new Date("2027-01-03T18:15:00+03:00"),tz="جهازك";
+  try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
+  var local=d.toLocaleString("ar-SA-u-nu-latn",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+  showStatus("🌍 <b>ريال مدريد × خيتافي عندك:</b> "+local+"<br>منطقتك الزمنية: <b>"+tz+"</b> · الرياض 18:15")});
+ btn("📱 قفل الاتجاه عمودي",function(){
+  if(!screen.orientation||!screen.orientation.lock){toast("جهازك ما يدعم قفل الاتجاه من المتصفح");return}
+  screen.orientation.lock("portrait").then(function(){toast("انقفل الاتجاه عمودي 📱")})
+   .catch(function(){toast("قفل الاتجاه يحتاج ملء الشاشة أولًا — فعّله ثم جرّب")})});
+ btn("🔓 فك قفل الاتجاه",function(){
+  if(screen.orientation&&screen.orientation.unlock){screen.orientation.unlock();toast("انفك قفل الاتجاه 🔓")}
+  else toast("ما فيه قفل اتجاه عندك")});
+ btn("🧭 معلومات جهازي وتخزيني",function(){
+  var lines=["📱 <b>الشاشة:</b> "+screen.width+"×"+screen.height+" · كثافة "+(window.devicePixelRatio||1),
+   "🧠 <b>أنوية المعالج:</b> "+(navigator.hardwareConcurrency||"غير معلنة")+
+   (navigator.deviceMemory?" · ذاكرة تقريبية "+navigator.deviceMemory+"GB":""),
+   "🌐 <b>اللغة:</b> "+(navigator.language||"-")+" · <b>المنطقة:</b> "+
+   ((Intl.DateTimeFormat().resolvedOptions()||{}).timeZone||"-"),
+   "📶 <b>الاتصال:</b> "+(navigator.onLine?"متصل":"غير متصل")];
+  showStatus(lines.join("<br>")+"<br>💾 <b>التخزين:</b> يفحص…");
+  if(navigator.storage&&navigator.storage.estimate)
+   navigator.storage.estimate().then(function(e){
+    var used=e.usage?Math.round(e.usage/104857.6)/10:0,
+        quota=e.quota?Math.round(e.quota/107374182.4)/10:0;
+    showStatus(lines.join("<br>")+"<br>💾 <b>تخزين الموقع على جهازك:</b> "+used+"MB من حصة تقريبية "+quota+"GB")})
+   .catch(function(){showStatus(lines.join("<br>"))});
+  else showStatus(lines.join("<br>"))});
+ btn("🧹 مسح كاش الموقع",function(){
+  var done=function(){toast("انمسح الكاش — تحديث الصفحة الحين");setTimeout(function(){location.reload()},900)};
+  if(window.caches&&caches.keys)caches.keys().then(function(keys){
+   return Promise.all(keys.map(function(k){return caches.delete(k)}))}).then(done).catch(done);
+  else done()});
+ btn("♻️ إعادة ضبط إعداداتي",function(){
+  if(!window.confirm("نعيد ضبط إعدادات VLADREX على جهازك؟ تنمسح تفضيلاتك المحلية بس."))return;
+  try{var keys=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+    if(k&&k.indexOf("vx")===0)keys.push(k)}
+   keys.forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+  toast("انضبطت إعداداتك من جديد ♻️ حدّث الصفحة")});
+ btn("⭐ تصدير محفوظاتي",function(){
+  var out={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+   if(k&&/fav|save|bookmark|stamp|treasure|point|badge|passport|title/i.test(k))
+    out[k]=localStorage.getItem(k)}}catch(e){}
+  if(!Object.keys(out).length){toast("ما عندك محفوظات بعد على جهازك ⭐");return}
+  download(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}),"vladrex-saved.json");
+  toast("نزلت محفوظاتك ملفًا ⭐")});
+ var rate=parseFloat(ls("vxReadRate")||"0.95");
+ btn("🎚️ سرعة القراءة الصوتية",function(b){
+  rate=rate<0.9?0.95:rate<1.05?1.15:0.8;ls("vxReadRate",String(rate));
+  b.textContent="🎚️ سرعة القراءة: "+rate+"×";toast("سرعة القراءة "+rate+"× 🎚️")});
+ btn("🔊 اقرأ آخر خبر بسرعتي",function(){
+  if(!("speechSynthesis" in window)){toast("جهازك ما يدعم القراءة الصوتية");return}
+  speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(lastNews());
+  u.lang="ar-SA";u.rate=rate;
+  var v=speechSynthesis.getVoices().filter(function(x){return /^ar/.test(x.lang)})[0];
+  if(v)u.voice=v;speechSynthesis.speak(u);toast("يقرأ لك آخر خبر 🔊")});
+ function toggleBtn(label,key,cls,msgOn,msgOff){
+  if(ls(key)==="1")document.body.classList.add(cls);
+  return btn(label,function(b){var on=document.body.classList.toggle(cls);
+   ls(key,on?"1":"0");b.setAttribute("aria-pressed",on?"true":"false");
+   toast(on?msgOn:msgOff)},ls(key)==="1")}
+ toggleBtn("🎯 وضع التركيز","vxFocus","vx-focus","وضع التركيز: الشاشة خالية 🎯","انتهى وضع التركيز");
+ toggleBtn("👁️ راحة العين","vxEye","vx-eye","راحة العين مفعّلة 👁️","راحة العين موقوفة");
+ toggleBtn("🖐️ أزرار لمس أكبر","vxBigTouch","vx-big-touch","أزرار اللمس صارت أكبر 🖐️","رجعت أزرار اللمس عادية");
+ var matchT=null,matchStart=0,matchElapsed=0;
+ var matchBtn=btn("⏱️ مؤقّت المباراة: ابدأ",function(){
+  if(matchT){clearInterval(matchT);matchT=null;matchElapsed+=Date.now()-matchStart;
+   matchBtn.textContent="⏱️ مؤقّت المباراة: أكمل ("+Math.floor(matchElapsed/60000)+"′)";
+   toast("وقف مؤقّت المباراة عند "+Math.floor(matchElapsed/60000)+" دقيقة");return}
+  matchStart=Date.now();
+  matchT=setInterval(function(){var ms=matchElapsed+(Date.now()-matchStart);
+   var m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;
+   matchBtn.textContent="⏱️ المباراة "+m+"′"+(s<10?"0":"")+s+" — اضغط للإيقاف"},500);
+  toast("بدأ مؤقّت المباراة ⏱️")});
+ btn("⏱️ صفّر مؤقّت المباراة",function(){if(matchT)clearInterval(matchT);
+  matchT=null;matchElapsed=0;matchBtn.textContent="⏱️ مؤقّت المباراة: ابدأ";toast("تصفّر المؤقّت ⏱️")});
+ btn("📋 الصق وابحث",function(){
+  if(!navigator.clipboard||!navigator.clipboard.readText){
+   toast("متصفحك ما يسمح باللصق المباشر — الصق بنفسك في البحث الذكي");return}
+  navigator.clipboard.readText().then(function(t){t=(t||"").trim();
+   if(!t){toast("الحافظة فاضية 📋");return}
+   var tile=document.querySelector('[data-vx4="search"]');if(tile)tile.click();
+   setTimeout(function(){var q=$("#vx4Q");if(q){q.value=t.slice(0,80);
+    q.dispatchEvent(new Event("input",{bubbles:true}));q.focus()}},650);
+   toast("لصقنا وبحثنا لك 📋")})
+  .catch(function(){toast("ما انسمح باللصق — الصق بنفسك في البحث الذكي")})});
+ btn("🖼️ صورة داخل صورة للفيديو",function(){
+  var v=document.querySelector("video");
+  if(!v){toast("ما فيه فيديو ظاهر الحين بالموقع");return}
+  if(document.pictureInPictureElement)document.exitPictureInPicture().catch(function(){});
+  else if(v.requestPictureInPicture)v.requestPictureInPicture()
+   .then(function(){toast("الفيديو صار عائمًا 🖼️")})
+   .catch(function(){toast("شغّل الفيديو أولًا ثم جرّب")});
+  else toast("جهازك ما يدعم صورة داخل صورة")});
+ btn("🔴 شارة التطبيق",function(b){
+  if(!navigator.setAppBadge){toast("شارة التطبيق تظهر بعد تثبيت VLADREX على جهازك");return}
+  var on=b.getAttribute("aria-pressed")!=="true";
+  var p=on?navigator.setAppBadge(1):(navigator.clearAppBadge?navigator.clearAppBadge():Promise.resolve());
+  Promise.resolve(p).then(function(){b.setAttribute("aria-pressed",on?"true":"false");
+   toast(on?"ظهرت شارة VLADREX على أيقونة التطبيق 🔴":"انمسحت الشارة")})
+  .catch(function(){toast("ثبّت VLADREX أولًا عشان تظهر الشارة")})},false);
+ btn("🔔 إشعار تجريبي حقيقي",function(){
+  if(!("Notification" in window)){toast("متصفحك ما يدعم إشعارات المتصفح");return}
+  Notification.requestPermission().then(function(p){
+   if(p!=="granted"){toast("ما انسمح بالإشعارات — إشعارات داخل الموقع شغالة");return}
+   var opts={body:"إشعار VLADREX يشتغل والموقع مفتوح — ما ندّعي إشعارات والموقع مغلق 👑",
+    icon:"icon-192.png",badge:"icon-192.png",tag:"vladrex-test"};
+   if(navigator.serviceWorker&&navigator.serviceWorker.ready)
+    navigator.serviceWorker.ready.then(function(r){return r.showNotification("VLADREX 👑",opts)})
+     .then(function(){toast("انرسل إشعار تجريبي 🔔")})
+     .catch(function(){try{new Notification("VLADREX 👑",opts)}catch(e){}});
+   else try{new Notification("VLADREX 👑",opts);toast("انرسل إشعار تجريبي 🔔")}catch(e){toast("تعذر الإشعار")}})});
+ btn("📷 مسح QR بالكاميرا",function(){
+  if(!("BarcodeDetector" in window)||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   toast("مسح QR بالكاميرا ما يدعمه متصفحك — جرّب كروم على أندرويد");return}
+  var det;try{det=new BarcodeDetector({formats:["qr_code"]})}catch(e){
+   toast("مسح QR ما يدعمه جهازك");return}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(stream){
+   var v=document.createElement("video");v.setAttribute("playsinline","");v.muted=true;
+   v.srcObject=stream;v.style.cssText="width:min(320px,86vw);border-radius:16px;border:2px solid #d4af37";
+   status.innerHTML="📷 وجّه الكاميرا على QR… <b>اضغط الإيقاف متى ما بغيت</b><br>";
+   status.appendChild(v);status.classList.add("on");
+   var stop=document.createElement("button");stop.type="button";stop.textContent="⏹️ إيقاف الكاميرا";
+   status.appendChild(document.createElement("br"));status.appendChild(stop);
+   var alive=true;
+   function end(msg){if(!alive)return;alive=false;
+    stream.getTracks().forEach(function(t){t.stop()});v.remove();stop.remove();
+    if(msg)showStatus(msg)}
+   stop.onclick=function(){end("وقفنا الكاميرا 📷 ما انحفظ أي شي")};
+   v.play().catch(function(){});
+   var started=Date.now();
+   (function scan(){if(!alive)return;
+    if(Date.now()-started>60000){end("انتهى وقت المسح بلا نتيجة — جرّب مرة ثانية 📷");return}
+    det.detect(v).then(function(codes){
+     if(codes&&codes.length){var val=codes[0].rawValue||"";
+      end("📷 <b>انمسح QR:</b> "+val.replace(/</g,"&lt;")+
+       "<br>انسخه أو افتحه بنفسك إذا تثق فيه — ما فتحناه تلقائيًا حمايةً لك.");return}
+     setTimeout(scan,350)}).catch(function(){setTimeout(scan,600)})})();
+  }).catch(function(){toast("ما انسمح بالكاميرا — المسح يحتاج إذنك بس")})});
+ btn("📶 مشاركة NFC",function(){
+  if(!("NDEFReader" in window)){toast("NFC ما يدعمه متصفحك — يشتغل بكروم أندرويد مع NFC مفعّل");return}
+  try{var ndef=new NDEFReader();
+   ndef.write({records:[{recordType:"url",data:SITE}]})
+    .then(function(){toast("قرّب جوالك من جهاز NFC ثاني وينتقل رابط VLADREX 📶")})
+    .catch(function(){toast("تعذرت كتابة NFC — فعّل NFC وقرّب الجهاز")});
+   toast("جاهز NFC: قرّب جوالك الحين 📶")}catch(e){toast("NFC ما يدعمه جهازك")}});
+ return true;
+}
+var tries=0,iv=setInterval(function(){tries++;if(build()||tries>60)clearInterval(iv)},500);
+/* هدف مشاركة PWA: استقبال نص/رابط مشارك من تطبيقات الجهاز */
+try{var qs=new URLSearchParams(location.search);
+ if(qs.get("source")==="share"&&(qs.get("text")||qs.get("url")||qs.get("title"))){
+  var shared=(qs.get("title")||"")+" "+(qs.get("text")||"")+" "+(qs.get("url")||"");
+  setTimeout(function(){toast("وصلتنا مشاركتك 👑 "+shared.trim().slice(0,90))},1200);
+  history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}
+})();
+</script>
+<style id="vx-bars-digits-final">
+/* شريط المباراة: شعارات صغيرة، سطر نحيف واحد، بلا قص ولا نقاط حذف */
+.matchbar-in{flex-wrap:nowrap!important;overflow:visible!important}
+.mb-teams{display:inline-flex!important;align-items:center;gap:5px;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important}
+.mb-teams .mb-crest,.mb-teams img.crest{width:19px!important;height:19px!important;max-width:19px!important;object-fit:contain!important;background:transparent!important;flex:none;vertical-align:middle}
+@media(max-width:760px){
+ .matchbar-in{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px!important;padding:4px 10px!important;font-size:12px!important;overflow:visible!important}
+ .mb-tag{flex:none;padding:2px 7px!important;font-size:10.5px!important}
+ .mb-teams{flex:1 1 auto;min-width:0;justify-content:center;font-size:12.5px}
+ .mb-when,.matchbar .mb-remind,.matchbar .mb-links,.mb-cd{display:none!important}
+ .mb-close{flex:none;width:26px!important;height:26px!important;min-height:26px!important}
+}
+@media(max-width:380px){.mb-teams{font-size:11.5px;gap:4px}.mb-teams .mb-crest{width:16px!important;height:16px!important}}
+/* الشريط السفلي: خمس خانات متساوية بلا دوائر ضخمة */
+.mnav{display:flex!important;align-items:stretch!important;gap:0!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important}
+.mnav>a,.mnav>button.mnav-more-btn,.mnav>button.mnav-sections-btn,.mnav>button.mnav-ai-btn{
+ flex:1 1 0!important;min-width:0!important;width:auto!important;height:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ padding:6px 1px!important;min-height:54px!important;font-size:12px!important;font-weight:800!important;line-height:1.3!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;overflow:hidden!important}
+.mnav>button.mnav-ai-btn,.mnav>button.mnav-sections-btn{color:#f3d97b!important}
+.mnav .mnav-ico{display:flex!important;align-items:center!important;justify-content:center!important;height:20px!important;font-size:16px!important;line-height:1!important;background:transparent!important;border:0!important;border-radius:0!important}
+.mnav .mnav-lbl{display:block!important;font-size:12px!important;line-height:1.3!important;white-space:nowrap!important}
+.mnav .mnav-latin{font-size:10.5px!important;letter-spacing:.04em!important;color:#f3d97b!important}
+/* أرقام إنجليزية واضحة الاتجاه */
+body{font-variant-numeric:tabular-nums}
+#vxTechStatus bdi,#vxMaxStatus bdi{unicode-bidi:isolate;direction:ltr}
+</style>
+<script id="vx-digits-guard">
+(function(){"use strict";
+/* أرقام إنجليزية 0-9 بكل الموقع + لا حرف g شاذ بعد الأرقام */
+var map={"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9",
+"۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};
+function fixText(t){if(!t)return t;var out=t.replace(/[٠-٩۰-۹]/g,function(c){return map[c]});
+ out=out.replace(/([0-9])g(?=[\s،.:؛]|$)/g,"$1");
+ out=out.replace(/([0-9])\s+g(?=[\s،.:؛]|$)/g,"$1");return out}
+function walk(root){if(!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+  var tag=p.tagName;if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT")
+   return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});
+ var nodes=[],n;while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(function(node){var f=fixText(node.nodeValue);
+  if(f!==node.nodeValue)node.nodeValue=f})}
+function run(){walk(document.body)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+var pending=false;
+if(window.MutationObserver){new MutationObserver(function(muts){
+ if(pending)return;pending=true;
+ setTimeout(function(){pending=false;muts.forEach(function(m){
+  if(m.type==="characterData")walk(m.target.parentNode||document.body);
+  else m.addedNodes.forEach(function(n){if(n.nodeType===3)walk(n.parentNode);
+   else if(n.nodeType===1)walk(n)})})},350);
+}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}
+window.VXDigits={fix:fixText,run:run};
 })();
 </script>
 </body>

@@ -3,7 +3,7 @@
    Static same-origin assets: stale-while-revalidate.
    Owner panel, video and cross-origin requests are never cached. */
 'use strict';
-var VERSION = 'vladrex-pwa-2027-01-01-finalfix1';
+var VERSION = 'vladrex-pwa-2027-01-01-techmax1';
 var SHELL_CACHE = VERSION + '-shell';
 var PAGE_CACHE = VERSION + '-pages';
 var ASSET_CACHE = VERSION + '-assets';

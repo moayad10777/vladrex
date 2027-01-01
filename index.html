@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-icons2141" />
+<meta name="vladrex-version" content="2027-01-01-cal2256" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1323,7 +1323,7 @@ footer{overflow:hidden}
  .brand-logo{width:42px;height:42px}
  .brand-name{font-size:19px}
  .matchbar-in{gap:6px;font-size:12px}
- .mb-remind,.matchbar .mb-link{display:none}
+ .matchbar .mb-link{display:none}
  .mb-teams{max-width:52vw}
  .mb-cd{font-size:11.5px;white-space:nowrap}
  .mb-tag{padding:2px 8px;font-size:11px}
@@ -1405,7 +1405,7 @@ section{scroll-margin-top:calc(var(--vx-header-h) + 14px)}
  .mb-teams{grid-column:1;min-width:0;line-height:1.45}
  .mb-cd{grid-column:2;grid-row:1 / span 2;text-align:center;line-height:1.45}
  .mb-when{grid-column:1;min-width:0;line-height:1.45}
- .mb-links,.mb-remind{display:none!important}
+ .mb-links{display:none!important}
  body{padding-bottom:calc(72px + var(--vx-safe-bottom))}
 }
 /* Hero / cards / grids: no negative overlap, no narrow-screen overflow */
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-icons2141"></head>
+</style><meta name="vx-version" content="2027-01-01-cal2256"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -5427,7 +5427,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   var ICS={
     getafe:{file:'vladrex-real-madrid-getafe.ics',uid:'getafe-rm-20270103@vladrex',
       start:'20270103T151500Z',end:'20270103T171500Z',
-      summary:'ريال مدريد × خيتافي — الليغا، الجولة 18',
+      summary:'ريال مدريد × خيتافي — الليغا، الجولة 18',loc:'ملعب سانتياغو برنابيو',
       desc:'الليغا الجولة 18 في ملعب سانتياغو برنابيو، الأحد 3 يناير 2027 الساعة 18:15 بتوقيت الرياض. التشكيلة الرسمية والأهداف أول بأول على VLADREX: https://moayad10777.github.io/vladrex/#live'}
   };
   function downloadIcs(key){
@@ -5437,7 +5437,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
     var stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z';
     var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//VLADREX//Match Reminder//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH',
       'BEGIN:VEVENT','UID:'+e.uid,'DTSTAMP:'+stamp,'DTSTART:'+e.start,'DTEND:'+e.end,
-      'SUMMARY:'+esc(e.summary),'DESCRIPTION:'+esc(e.desc),
+      'SUMMARY:'+esc(e.summary),'LOCATION:'+esc(e.loc||''),'DESCRIPTION:'+esc(e.desc),
       'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:'+esc(e.summary+' — يبدأ بعد ساعة'),
       'END:VALARM','END:VEVENT','END:VCALENDAR'];
     var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
@@ -7358,7 +7358,7 @@ button,a{-webkit-tap-highlight-color:transparent}
  .matchbar-in{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px!important;padding:4px 10px!important;font-size:11.5px!important;overflow:hidden}
  .mb-tag{padding:2px 7px!important;font-size:10px!important;flex:none}
  .mb-teams{flex:1 1 auto;min-width:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
- .mb-when,.matchbar .mb-remind,.matchbar .mb-links{display:none!important}
+ .mb-when,.matchbar .mb-links{display:none!important}
  .mb-cd{flex:none;white-space:nowrap!important;font-size:11px!important}
  .mb-close{display:inline-flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;min-height:28px;border:1px solid rgba(238,195,63,.6);border-radius:50%;background:transparent;color:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
  .matchbar.mb-hidden{display:none!important}
@@ -7430,7 +7430,7 @@ addClose('vxVarSheet','vxVarBtn','إغلاق لوحة VAR');
 document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Esc'){closeSheet('vxNotifySheet','vxNotifyBtn');closeSheet('vxVarSheet','vxVarBtn');}},true);
 })();
 </script>
-<script>(function(){try{var bar=document.querySelector(".matchbar");if(!bar)return;if(sessionStorage.getItem("vxMbHidden")==="1")bar.classList.add("mb-hidden");var b=document.getElementById("mbClose");if(b)b.addEventListener("click",function(){bar.classList.add("mb-hidden");try{sessionStorage.setItem("vxMbHidden","1")}catch(e){}})}catch(e){}})();</script>
+<script>(function(){try{var bar=document.querySelector(".matchbar");if(!bar)return;try{sessionStorage.removeItem("vxMbHidden")}catch(e){}var b=document.getElementById("mbClose");if(b)b.addEventListener("click",function(){bar.classList.add("mb-hidden");try{sessionStorage.setItem("vxMbHidden","1")}catch(e){}})}catch(e){}})();</script>
 <script id="vx-visitor-fix-js">(function(){"use strict";
 /* news: remove body repeating truncated title */
 document.querySelectorAll('.news-card').forEach(function(c){var h=c.querySelector('h3'),p=c.querySelector('.news-body p');if(!h||!p)return;var ht=h.textContent.replace(/…$/,'').trim(),pt=p.textContent.trim();if(pt.indexOf(ht)===0){var rest=pt.slice(ht.length).replace(/^[\s،.:؛-]+/,'');p.textContent=rest?('التفاصيل: '+rest):'';if(!rest)p.remove();}
@@ -8637,7 +8637,7 @@ ready(function(){
  .mb-close{grid-area:close!important;justify-self:end!important;margin:0!important}
  .mb-when{display:block!important;grid-area:when!important;white-space:nowrap!important;font-size:11.5px!important;color:#c6cdea!important;line-height:1.5!important}
  .mb-cd{grid-area:cd!important;justify-self:end!important;white-space:nowrap!important;font-size:11.5px!important;line-height:1.5!important}
- .matchbar .mb-remind,.matchbar .mb-links{display:none!important}
+ .matchbar .mb-links{display:none!important}
  /* 2) Bottom bar: five equal clear cells, icon over full label, nothing clipped */
  .mnav{display:flex!important;align-items:stretch!important;gap:0!important;padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))!important}
  .mnav>a,.mnav>button{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:6px 1px!important;min-height:54px!important;font-size:12.5px!important;font-weight:800!important;line-height:1.35!important;text-align:center!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
@@ -8681,7 +8681,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Es
  .mb-close{order:3;flex:0 0 auto!important;width:27px!important;height:27px!important;min-height:27px!important;margin:0!important}
  .mb-when{display:block!important;order:4;flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important;font-size:clamp(10px,2.9vw,11.5px)!important;line-height:1.55!important;color:#c6cdea!important}
  .mb-cd{order:5;flex:0 0 auto!important;white-space:nowrap!important;overflow:visible!important;overflow-wrap:normal!important;word-break:normal!important;font-size:clamp(10px,2.9vw,11.5px)!important;line-height:1.55!important}
- .matchbar .mb-remind,.matchbar .mb-links{display:none!important}
+ .matchbar .mb-links{display:none!important}
  /* --- Bottom bar: five equal cells, one icon row, one label size --- */
  .mnav{display:flex!important;align-items:stretch!important;gap:0!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important}
  .mnav>a,.mnav>button{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:5px 1px!important;min-height:52px!important;font-size:12px!important;font-weight:800!important;line-height:1.3!important;text-align:center!important;white-space:normal!important;overflow:hidden!important;text-overflow:clip!important}
@@ -8754,7 +8754,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Es
 /* --- Matchbar mobile: ONE slim line, no countdown, no crests, no ellipsis --- */
 @media(max-width:760px){
  .matchbar-in{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;padding:5px 12px!important;overflow:hidden!important;box-sizing:border-box!important;max-width:100%!important}
- .mb-tag,.mb-when,.mb-cd,.matchbar .mb-remind,.matchbar .mb-links{display:none!important}
+ .mb-tag,.mb-when,.mb-cd,.matchbar .mb-links{display:none!important}
  .mb-teams{order:1;flex:1 1 auto!important;min-width:0!important;max-width:none!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.5!important;font-size:clamp(11px,3.4vw,13px)!important;font-weight:900!important;color:#fff!important}
  .mb-close{order:2;flex:0 0 auto!important;width:28px!important;height:28px!important;min-height:28px!important;margin:0!important;padding:0!important}
 }
@@ -9480,7 +9480,7 @@ try{var qs=new URLSearchParams(location.search);
  .matchbar-in{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px!important;padding:4px 10px!important;font-size:12px!important;overflow:visible!important}
  .mb-tag{flex:none;padding:2px 7px!important;font-size:10.5px!important}
  .mb-teams{flex:1 1 auto;min-width:0;justify-content:center;font-size:12.5px}
- .mb-when,.matchbar .mb-remind,.matchbar .mb-links,.mb-cd{display:none!important}
+ .mb-when,.matchbar .mb-links,.mb-cd{display:none!important}
  .mb-close{flex:none;width:26px!important;height:26px!important;min-height:26px!important}
 }
 @media(max-width:380px){.mb-teams{font-size:11.5px;gap:4px}.mb-teams .mb-crest{width:16px!important;height:16px!important}}
@@ -9534,7 +9534,7 @@ window.VXDigits={fix:fixText,run:run};
  border:2px solid #0a1f44!important;border-radius:999px!important;min-height:50px!important;
  padding:12px 22px!important;font-size:15.5px!important;font-weight:900!important;
  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px;
- box-shadow:0 4px 14px rgba(212,175,55,.45)!important;cursor:pointer;visibility:visible!important;opacity:1!important}
+ box-shadow:0 4px 14px rgba(212,175,55,.45)!important;cursor:pointer;visibility:visible!important;opacity:1!important;flex:0 1 auto!important;max-width:100%!important;white-space:normal!important;text-align:center!important;line-height:1.4!important}
 </style>
 <style id="vx-bottombar-like-news-20270101">
 /* Owner 21:29: bottom bar all five like الأخبار/المباشرة — icon over text, no circles/pills.
@@ -9641,5 +9641,25 @@ apply();
 var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(apply,250);}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+<style id="vx-cal-visible-final-20270101">
+/* Owner 22:56: calendar button must actually show — final layer owns it.
+   Root cause was later mobile layers hiding .mb-remind with display:none!important. */
+header .matchbar .mb-remind{display:flex!important;visibility:visible!important;opacity:1!important}
+header .matchbar .mb-remind .ics-btn{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;gap:6px!important;background:linear-gradient(180deg,#f3d97b,#d4af37)!important;color:#0a1f44!important;border:2px solid #0a1f44!important;border-radius:999px!important;font-weight:900!important;cursor:pointer!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-align:center!important;line-height:1.4!important}
+#next .vx-remind-btn,#calendar .vx-remind-btn{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+html.jsr #next .reveal,html.jsr #calendar .reveal{opacity:1!important;transform:none!important}
+@media(max-width:760px){
+ header .matchbar .matchbar-in{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 6px!important;padding:5px 10px 7px!important;overflow:visible!important}
+ header .matchbar .mb-teams{order:1!important;flex:1 1 auto!important;min-width:0!important}
+ header .matchbar .mb-close{order:2!important;flex:none!important}
+ header .matchbar .mb-remind{order:3!important;flex:1 1 100%!important;width:100%!important;padding:2px 0 0!important}
+ header .matchbar .mb-remind .ics-btn{flex:1 1 100%!important;width:100%!important;min-height:44px!important;padding:8px 12px!important;font-size:14px!important}
+ header .matchbar .mb-remind .ics-btn small{display:inline!important;font-size:11.5px!important;font-weight:800!important}
+}
+</style>
+<script id="vx-cal-visible-guard">(function(){try{sessionStorage.removeItem("vxMbHidden")}catch(e){}
+var bar=document.querySelector(".matchbar");if(bar)bar.classList.remove("mb-hidden");
+document.querySelectorAll(".mb-remind,.vx-remind-btn").forEach(function(el){el.style.removeProperty("display");el.hidden=false;});
+})();</script>
 </body>
 </html>

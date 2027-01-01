@@ -8706,5 +8706,45 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Es
  h1,h2,h3,h4{overflow-wrap:break-word!important;word-break:normal!important}
 }
 </style>
+<style id="vx-widths-audit-20270101">
+/* Owner 20:56: try every phone width 320-480 + desktop 1280/1920, fix all defects.
+   Simulation findings: seat buttons were 19-39px tap targets on phones (10 cols),
+   unguarded minmax(235/240px) grids could overflow nested panels at 320,
+   standings table squeezed, bottom-bar latin label borderline at 320. */
+@media(max-width:760px){
+ .about-grid,.lg-grid,.iv-grid,.vx3-grid,.vx4-grid,.orig-grid,.arena-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important}
+ .lg-panel,.iv-panel,.vx3-panel,.vx4-panel{padding:14px!important}
+ .vx4-seats{grid-template-columns:repeat(8,1fr)!important;gap:7px!important}
+ .vx4-seat{min-height:40px!important;font-size:12px!important}
+ .vx4-mem{gap:8px!important}
+ .vx4-pitch{height:300px!important}
+ .vx4-dot{width:40px!important;height:40px!important}
+ input,select,textarea{max-width:100%!important;box-sizing:border-box!important}
+ .btn{white-space:normal!important;text-align:center!important}
+ .cd{min-width:60px!important;padding:8px 4px!important}
+ table.stand{font-size:11.5px!important}
+ table.stand th,table.stand td{padding:6px 1px!important}
+ table.stand .form i{width:13px!important;height:13px!important;font-size:8.5px!important}
+ table.stand .pos{width:20px!important;height:20px!important}
+}
+@media(max-width:430px){
+ .vx4-seats{grid-template-columns:repeat(5,1fr)!important;gap:8px!important}
+}
+@media(min-width:431px) and (max-width:640px){
+ .squad-grid,.trophy-grid,.acct-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:380px){
+ .mnav .mnav-lbl{font-size:11.5px!important}
+ .mnav .mnav-latin{font-size:9.5px!important;letter-spacing:.02em!important}
+ .mb-tag{font-size:10.5px!important;padding:2px 7px!important}
+ .mb-teams{font-size:11.5px!important}
+ .mb-teams .crest{width:15px!important;height:15px!important}
+ .hero h1{font-size:clamp(40px,14vw,64px)!important}
+ .hero .kicker{font-size:12px!important;padding-inline:10px!important}
+}
+@media(min-width:761px){
+ .mnav{display:none!important}
+}
+</style>
 </body>
 </html>

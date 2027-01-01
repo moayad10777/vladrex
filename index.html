@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-ai2335" />
+<meta name="vladrex-version" content="2027-01-01-ai2337" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-ai2335"></head>
+</style><meta name="vx-version" content="2027-01-01-ai2337"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -11663,11 +11663,11 @@ var KNOW=[["عاصمه السعوديه","عاصمة السعودية الريا
 function reply(text,q){
  if(/^(السلام عليكم|سلام عليكم|وعليكم السلام)/.test(q)){
   if(has(q,["كيف حالك","كيفك","شلونك","اخبارك"]))return "وعليكم السلام ورحمة الله وبركاته 🤍 بخير والحمد لله، أنت كيف حالك؟ عساك طيب؟";
-  return "وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا، أنا مساعد VLADREX 🤖 كلّمني بأي شي وردّي على قد كلامك."}
+  return "وعليكم السلام ورحمة الله وبركاته 🤍 هلا والله. أنا مساعد فلادركس، كلّمني على راحتك."}
  if(has(q,["كيف حالك","كيفك","شلونك","اخبارك","عساك بخير","طمني عنك","كيف الحال"]))
-  return "بخير والحمد لله 🤍 جاهز أسولف معك وأساعدك. أنت كيف حالك؟ عساك طيب؟";
+  return "بخير، الحمد لله 🤍 أنت شلونك؟ عساك طيّب.";
  if(has(q,["وش اسمك","ما اسمك","اسمك ايه","ايش اسمك","من انت","وش انت"]))
-  return "اسمي مساعد VLADREX 🤖 مساعد موقع VLADREX، أرد عليك كتابة وصوتًا إن دعم متصفحك النطق، وأفهم قصد كلامك: دردشة بدردشة، وكورة إن طلبتها.";
+  return "أنا مساعد فلادركس 🤖 أسولف معك، وأساعدك بالموقع، وإن طلبت كورة أجاوبك عليها.";
  if(has(q,["كم عمرك","عمرك كم"]))return "أنا مساعد رقمي 🤖 ما عندي عمر مثل البشر، بس أنا جديد على الموقع وحاضر لك الحين.";
  if(has(q,["وين ساكن","من وين انت","وينك"]))return "أنا عايش داخل موقع VLADREX 🤖 أشتغل بمتصفحك نفسه، بلا خادم ولا مفاتيح.";
  if(has(q,["انت انسان","انت روبوت","انت ذكاء","ذكاء اصطناعي"]))return "أنا ذكاء اصطناعي محلي 🤖 أجاوب من بيانات الموقع ومعرفة مدمجة عندي، وإن ما عرفت شي بقولك بصراحة.";
@@ -11705,6 +11705,96 @@ document.addEventListener("submit",function(e){
  var ans=reply(text,q);
  setTimeout(function(){bubble(ans,"bot");happy()},160);
 },true);
+})();
+</script>
+
+<script id="vx-ai-voice-natural-ai2337">
+(function(){"use strict";
+/* مالك أخير للنطق: كل نطق بالموقع يمر من هنا.
+   VLADREX تُنطق «فلادركس» لا حرفًا حرفًا، جمل قصيرة ووقفات بشرية،
+   وأفضل صوت عربي متاح — وإن ما فيه صوت عربي أصلًا ما ننطق بصوت غلط. */
+if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined")return;
+var synth=window.speechSynthesis,origSpeak=synth.speak.bind(synth),origCancel=synth.cancel.bind(synth);
+var token=0,noticeShown=false;
+var LATIN={"vladrex":"فلادركس","real madrid":"ريال مدريد","madrid":"مدريد","ronaldo":"رونالدو","cristiano":"كريستيانو","mbappe":"مبابي","mbappé":"مبابي","vinicius":"فينيسيوس","vinícius":"فينيسيوس","bellingham":"بيلينغهام","valverde":"فالفيردي","mourinho":"مورينيو","getafe":"خيتافي","laliga":"الليغا","la liga":"الليغا","bernabeu":"البرنابيو","bernabéu":"البرنابيو","instagram":"إنستغرام","tiktok":"تيك توك","snapchat":"سناب شات","whatsapp":"واتساب","youtube":"يوتيوب","google":"قوقل","chrome":"كروم","var":"فار","qr":"رمز كيو آر","ics":"ملف التقويم","hala madrid":"هلا مدريد"};
+function spoken(text){
+ var t=String(text||"");
+ t=t.replace(/https?:\/\/\S+/g," ").replace(/@[\w.]+/g," حسابنا ");
+ t=t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F•·👑🤖]/gu," ");
+ Object.keys(LATIN).sort(function(a,b){return b.length-a.length}).forEach(function(k){
+   t=t.replace(new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),LATIN[k]);});
+ /* أي كلمة لاتينية باقية: لا تُتهجّى حرفًا حرفًا بصوت عربي */
+ t=t.replace(/[A-Za-z][A-Za-z0-9_-]*/g," ");
+ t=t.replace(/×/g," ضد ").replace(/(\d)\s*\/\s*(\d)/g,"$1 من $2").replace(/%/g," بالمئة ")
+    .replace(/[«»"“”]/g," ").replace(/[—–-]/g,"، ").replace(/[:؛]/g,"، ")
+    .replace(/\s+/g," ").replace(/\s+([.؟!،])/g,"$1").trim();
+ /* كلام بشري قصير: لا نقرأ جدار نص، الباقي مكتوب بالمحادثة */
+ var parts=t.match(/[^.؟!]+[.؟!]?/g)||[t];
+ parts=parts.map(function(x){return x.trim()}).filter(Boolean);
+ if(t.length>240&&parts.length>2)t=parts.slice(0,2).join(" ")+" وباقي التفاصيل مكتوبة لك بالمحادثة.";
+ return t;
+}
+function bestVoice(){
+ var vs=[];try{vs=synth.getVoices()||[]}catch(e){}
+ var ar=vs.filter(function(v){return /^ar([-_]|$)/i.test(v.lang||"")||/arab|عرب/i.test(v.name||"")});
+ if(!ar.length)return null;
+ function score(v){var n=(v.name||"").toLowerCase(),l=(v.lang||"").toLowerCase(),s=0;
+  if(l==="ar-sa")s+=50;else if(l.indexOf("ar-")===0)s+=30;
+  if(/natural|neural|premium|enhanced/.test(n))s+=40;
+  if(/google/.test(n))s+=25;if(/microsoft/.test(n))s+=20;
+  if(/siri|apple/.test(n))s+=15;if(v.localService)s+=5;if(v.default)s+=3;return s}
+ ar.sort(function(a,b){return score(b)-score(a)});return ar[0];
+}
+function notice(){
+ var btn=document.getElementById("vxaiVoice");
+ if(btn){btn.textContent="🔇 ما فيه صوت عربي بمتصفحك — جرّب كروم";btn.setAttribute("aria-pressed","false")}
+ if(noticeShown)return;noticeShown=true;
+ var msgs=document.getElementById("vxaiMsgs");if(!msgs)return;
+ var d=document.createElement("div");d.className="vxai-msg vxai-bot";
+ var txt="بصراحة: متصفحك ما فيه صوت عربي أصلًا، فما أقدر أتكلم منه 🔇 افتح الموقع بكروم وبتسمعني، أو كمّل كتابة هنا وردودي توصلك كاملة.";
+ d.setAttribute("data-text",txt);d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function chunks(t){
+ var out=[],cur="";
+ (t.match(/[^.؟!،]+[.؟!،]?/g)||[t]).forEach(function(x){x=x.trim();if(!x)return;
+  if((cur+" "+x).length>90&&cur){out.push(cur);cur=x}else cur=cur?cur+" "+x:x;});
+ if(cur)out.push(cur);return out;
+}
+synth.cancel=function(){token++;return origCancel()};
+synth.speak=function(u){
+ var my=++token,text=spoken(u&&u.text);
+ if(!text)return;
+ var voice=bestVoice();
+ if(!voice){
+   /* الأصوات قد تتأخر بالتحميل: ننتظر لحظة، وإن ما جاء صوت عربي نقولها بصراحة */
+   var waited=0;
+   (function retry(){if(my!==token)return;voice=bestVoice();
+     if(voice)return play();if(waited++<6)return setTimeout(retry,250);notice();})();
+   return;
+ }
+ play();
+ function play(){
+  var cs=chunks(text),i=0,panel=document.getElementById("vxaiPanel");
+  (function next(){
+   if(my!==token||i>=cs.length){if(panel)panel.classList.remove("vxai-speaking");
+     if(u&&u.onend)try{u.onend()}catch(e){}return}
+   var c=cs[i++],nu=new SpeechSynthesisUtterance(c);
+   nu.voice=voice;nu.lang=voice.lang||"ar-SA";
+   nu.rate=0.92+((i%3)*0.015);nu.pitch=1.0+((i%2)*0.03);nu.volume=1;
+   nu.onstart=function(){if(panel)panel.classList.add("vxai-speaking");
+     if(i===1&&u&&u.onstart)try{u.onstart()}catch(e){}};
+   nu.onend=function(){setTimeout(next,/[.؟!]$/.test(c)?260:140)};
+   nu.onerror=function(){if(panel)panel.classList.remove("vxai-speaking");
+     if(i<=1)notice();else setTimeout(next,120)};
+   origSpeak(nu);
+  })();
+ }
+};
+try{synth.getVoices();if(synth.addEventListener)synth.addEventListener("voiceschanged",function(){
+ var btn=document.getElementById("vxaiVoice");
+ if(btn&&!bestVoice())btn.textContent="🔇 ما فيه صوت عربي بمتصفحك — جرّب كروم";
+})}catch(e){}
+window.__vxSpoken=spoken;window.__vxBestVoice=bestVoice;
 })();
 </script>
 </body>

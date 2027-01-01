@@ -1,7 +1,7 @@
-/* VLADREX service worker — ai2332
+/* VLADREX service worker — ai2335
    Root fix for stale phones: network-first with no-store for the page,
    old caches wiped on activate, clients told to refresh once. */
-var CACHE = "vladrex-ai2332";
+var CACHE = "vladrex-ai2335";
 var CORE = ["./", "./index.html", "./manifest.json", "./vx-data-0.js", "./vx-data-1.js", "./vx-data-2.js", "./vx-data-3.js", "./vx-data-4.js"];
 
 self.addEventListener("install", function (e) {
@@ -29,7 +29,7 @@ self.addEventListener("activate", function (e) {
       .then(function () { return self.clients.matchAll({ type: "window" }); })
       .then(function (clients) {
         clients.forEach(function (cl) {
-          try { cl.postMessage({ type: "vx-updated", version: "ai2332" }); } catch (err) {}
+          try { cl.postMessage({ type: "vx-updated", version: "ai2335" }); } catch (err) {}
         });
       })
   );

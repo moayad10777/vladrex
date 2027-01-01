@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-ai2332" />
+<meta name="vladrex-version" content="2027-01-01-ai2335" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-ai2332"></head>
+</style><meta name="vx-version" content="2027-01-01-ai2335"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -7002,7 +7002,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=ai2332-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=ai2335-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -7010,7 +7010,7 @@ sections.forEach(function(s,i){
     }
     navigator.serviceWorker.addEventListener("controllerchange",function(){
       if(vxReloaded)return;
-      try{if(sessionStorage.getItem("vxReloadedFor")==="ai2332")return;sessionStorage.setItem("vxReloadedFor","ai2332")}catch(e){}
+      try{if(sessionStorage.getItem("vxReloadedFor")==="ai2335")return;sessionStorage.setItem("vxReloadedFor","ai2335")}catch(e){}
       vxReloaded=true;location.reload();
     });
     navigator.serviceWorker.addEventListener("message",function(ev){
@@ -7940,9 +7940,13 @@ function searchNews(q){
 function answer(raw){
   var q=norm(raw);
   if(has(q,["السلام عليكم","سلام عليكم"])&&q.length<60)
-    return addBot("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا يا مدريديستا، أنا مساعد VLADREX 🤖 اسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، أو آخر الأخبار.");
+    return addBot("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا، أنا مساعد VLADREX 🤖 كلّمني بأي شي: دردشة، سؤال عام، مهمة داخل الموقع، أو كورة إن طلبتها.");
   if(has(q,["سلام","هلا","مرحبا","هاي","صباح الخير","مساء الخير"])&&q.length<25)
-    return addBot("هلا وغلا يا مدريديستا 🤍 اسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، أو آخر الأخبار.");
+    return addBot("هلا وغلا 🤍 أنا مساعد VLADREX، كلّمني بأي شي وردّي على قد كلامك.");
+  if(has(q,["كيف حالك","كيفك","شلونك","اخبارك","عساك بخير","طمني عنك"]))
+    return addBot("بخير والحمد لله 🤍 جاهز أسولف معك وأساعدك. أنت كيف حالك؟ عساك طيب؟");
+  if(has(q,["وش اسمك","ما اسمك","اسمك ايه","ايش اسمك"]))
+    return addBot("اسمي مساعد VLADREX 🤖 مساعد موقع VLADREX، أرد عليك كتابة وصوتًا إن دعم متصفحك النطق.");
   if(has(q,["من انت","وش انت","ذكاء","روبوت"]))
     return addBot("أنا مساعد VLADREX 🤖 ذكاء اصطناعي محلي أجاوب من بيانات الموقع نفسه داخل متصفحك، بلا خادم ولا مفاتيح. معرفتي بحدود محتوى الموقع، وإذا ما عرفت شي بقولك بصراحة وأدلك على أقرب قسم.");
   if(has(q,["شكرا","يعطيك العافيه","كفو"]))
@@ -7987,7 +7991,8 @@ function answer(raw){
   if(has(q,["اخر الاخبار","آخر الأخبار","جديد","وش صار","اخبار اليوم"]))
     {var cards=newsCards().slice(0,3);
      if(cards.length)return addBot("أحدث ما بالموقع:\n• "+cards.map(function(c){return c.text}).join("\n• "),false,[["كل آخر الأخبار","#news"]]);}
-  var found=searchNews(raw);
+  var footballQ=has(q,["مباراه","مباريات","خيتافي","رونالدو","كريستيانو","الدون","ريال مدريد","الملكي","تشكيله","اصابات","مبابي","فينيسيوس","بيلينغهام","مورينيو","بيريز","برنابيو","الليغا","كاس الملك","يوروبا","ديربي","الهلال","اخر الاخبار","انتقالات","كوره","لاعب","مدرب مدريد","اخبار مدريد","اخبار الملكي","اخبار رونالدو","حسابات","انستا","تيك توك","سناب","واتساب","يوتيوب"]);
+  var found=footballQ?searchNews(raw):null;
   if(found){
     var top=found[0].c;
     var d=bubble("لقيت لك بالموقع:\n• "+found.map(function(x){return x.c.text}).join("\n• "),"bot");
@@ -8002,14 +8007,14 @@ function answer(raw){
     var h=el.querySelector("h1,h2,h3");
     return {id:el.id,title:h?h.textContent.trim():""};
   }).filter(function(x){return x.id&&x.title&&x.title.length<80});
-  var secHit=secs.map(function(x){var t=norm(x.title),sc=0;
+  var secHit=(footballQ?secs:[]).map(function(x){var t=norm(x.title),sc=0;
     secWords.forEach(function(w){if(t.indexOf(w)>-1)sc++});return{x:x,sc:sc}})
     .filter(function(x){return x.sc>0}).sort(function(a,b){return b.sc-a.sc}).slice(0,3);
   if(secHit.length){
     return addBot("بحثت لك بالموقع ولقيت أقرب قسم لسؤالك: "+secHit.map(function(x){return "«"+x.x.title+"»"}).join("، ")+". اضغط الزر وأوديك له على طول.",false,
       secHit.map(function(x){return [x.x.title,"#"+x.x.id]}));
   }
-  addBot("ما لقيت جوابًا أكيدًا بسؤالك ببيانات الموقع، وما أخترع أخبار. جرّب تسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، التشكيلة، أو اكتب كلمة من الخبر وأبحث لك ببطاقات الأخبار.",false,[["آخر الأخبار","#news"],["تجربة الأساطير","#legends"],["حساباتي وقنواتي","#accounts"]]);
+  addBot("ما عندي جواب أكيد عن ذا بمعرفتي المحلية، وما أخترع لك جواب 🤍 جرّب تصيغه بكلمات أبسط، أو اسألني عن الوقت والحساب والترجمة والمذاكرة، وإن قصدك الموقع أو الكورة اكتب كلمتها صريحة وأنا أجاوبك عليها.");
 }
 function ask(text){
   text=(text||"").trim();if(!text)return;
@@ -8408,7 +8413,7 @@ document.addEventListener("visibilitychange",function(){
 /* online / offline feedback */
 window.addEventListener("offline",function(){toast("انقطع الاتصال — تعرض آخر نسخة محفوظة")});
 window.addEventListener("online",function(){toast("رجع الاتصال 👑")});
-/* service worker update handled at registration (ai2332) */
+/* service worker update handled at registration (ai2335) */
 })();
 </script>
 
@@ -11497,7 +11502,7 @@ if(chips){[["👑 كل مميزاتك",allFeatures],["🎬 إطارات فيدي
 </script>
 
 
-<style id="vx-ai-final-tidy-ai2332">
+<style id="vx-ai-final-tidy-ai2335">
 /* إصلاح جذري 23:32: فقاعات بلا تداخل، أزرار تحت الرسالة، شرائح داخل الشاشة — مثل Muse بهوية VLADREX */
 #vxaiPanel{width:100%!important;max-width:100vw!important;overflow:hidden!important;box-sizing:border-box!important}
 #vxaiPanel *{box-sizing:border-box!important}
@@ -11517,7 +11522,7 @@ if(chips){[["👑 كل مميزاتك",allFeatures],["🎬 إطارات فيدي
 #vxaiIn{flex:1 1 auto!important;min-width:0!important}
 @media(max-width:640px){.vxai-msg{max-width:92%!important;font-size:15px!important}}
 </style>
-<script id="vx-ai-greeting-final-ai2332">
+<script id="vx-ai-greeting-final-ai2335">
 (function(){"use strict";
 var form=document.getElementById("vxaiForm"),input=document.getElementById("vxaiIn"),msgs=document.getElementById("vxaiMsgs");
 if(!form||!input||!msgs)return;
@@ -11532,12 +11537,12 @@ form.addEventListener("submit",function(e){
  if(!greeting)return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  bubble(text,"me");input.value="";
- setTimeout(function(){bubble("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا يا مدريديستا، أنا مساعد VLADREX 🤖 اسألني عن المباراة الجاية، عدّاد رونالدو، الإصابات، أو آخر الأخبار.","bot")},140);
+ setTimeout(function(){bubble("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا، أنا مساعد VLADREX 🤖 كلّمني بأي شي: دردشة، سؤال عام، مهمة داخل الموقع، أو كورة إن طلبتها.","bot")},140);
 },true);
 })();
 </script>
 
-<script id="vx-ai-voice-final-ai2332">
+<script id="vx-ai-voice-final-ai2335">
 (function(){"use strict";
 var btn=document.getElementById("vxaiVoice"),msgs=document.getElementById("vxaiMsgs"),panel=document.getElementById("vxaiPanel");
 if(!btn||!msgs)return;
@@ -11604,6 +11609,102 @@ new MutationObserver(function(muts){
    if(t&&t.indexOf("الصوت غير مدعوم")<0)setTimeout(function(){if(on)speakNow(t)},120);
   }})});
 }).observe(msgs,{childList:true});
+})();
+</script>
+
+<style id="vx-ai-persona-live-ai2335">
+/* شخصية حية مثل Muse بهوية VLADREX: تطفو وتنبض وتتفاعل، داخل ترويستها بلا تغطية للرسائل */
+.vxai-character{position:relative!important;overflow:visible!important;animation:vxFloat 3.2s ease-in-out infinite!important;will-change:transform}
+.vxai-character-face{display:inline-block!important;animation:vxBob 3.2s ease-in-out infinite!important;transform-origin:50% 80%}
+.vxai-character::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(212,175,55,.55);animation:vxRing 2.6s ease-out infinite;pointer-events:none}
+.vxai-online{animation:vxPulse 1.8s ease-in-out infinite!important}
+#vxaiPanel.vxai-typing-user .vxai-character{animation-duration:1.1s!important}
+#vxaiPanel.vxai-typing-user .vxai-character-face{transform:rotate(-6deg) scale(1.06)}
+#vxaiPanel.vxai-thinking .vxai-character-face{animation:vxThink .7s ease-in-out infinite!important}
+#vxaiPanel.vxai-speaking .vxai-character{animation:vxTalk .42s ease-in-out infinite!important}
+#vxaiPanel.vxai-speaking .vxai-character-face{animation:vxTalkFace .42s ease-in-out infinite!important}
+#vxaiPanel.vxai-happy .vxai-character-face{animation:vxHappy .55s ease-in-out 3!important}
+.vxai-avatar{animation:vxBob 3.2s ease-in-out infinite!important}
+@keyframes vxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes vxBob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+@keyframes vxRing{0%{transform:scale(.92);opacity:.8}70%{transform:scale(1.14);opacity:0}100%{opacity:0}}
+@keyframes vxPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
+@keyframes vxThink{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-2px)}}
+@keyframes vxTalk{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.045)}}
+@keyframes vxTalkFace{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.93) scaleX(1.04)}}
+@keyframes vxHappy{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-7px) rotate(-5deg)}70%{transform:translateY(-2px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.vxai-character,.vxai-character-face,.vxai-avatar,.vxai-online{animation:none!important}.vxai-character::after{display:none!important}}
+</style>
+<script id="vx-ai-intent-final-ai2335">
+(function(){"use strict";
+var form=document.getElementById("vxaiForm"),input=document.getElementById("vxaiIn"),msgs=document.getElementById("vxaiMsgs"),panel=document.getElementById("vxaiPanel");
+if(!form||!input||!msgs)return;
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ").replace(/\s+/g," ").trim()}
+function has(q,ws){return ws.some(function(w){return q.indexOf(norm(w))>-1})}
+function save(){try{var a=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){a.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});localStorage.setItem("vxaiChat",JSON.stringify(a.slice(-40)))}catch(e){}}
+function bubble(text,who){var d=document.createElement("div");d.className="vxai-msg "+(who==="me"?"vxai-me":"vxai-bot");
+ d.setAttribute("data-text",text);d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;save();return d}
+function happy(){if(!panel)return;panel.classList.remove("vxai-happy");void panel.offsetWidth;panel.classList.add("vxai-happy");
+ setTimeout(function(){panel.classList.remove("vxai-happy")},1800)}
+/* تفاعل الشخصية مع الكتابة والتفكير والنطق */
+if(panel){
+ input.addEventListener("input",function(){panel.classList.toggle("vxai-typing-user",!!input.value.trim())});
+ form.addEventListener("submit",function(){panel.classList.remove("vxai-typing-user");panel.classList.add("vxai-thinking");
+  setTimeout(function(){panel.classList.remove("vxai-thinking")},1500)},true);
+ new MutationObserver(function(muts){muts.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){
+   if(n.nodeType===1&&n.classList.contains("vxai-bot"))panel.classList.remove("vxai-thinking")})})}).observe(msgs,{childList:true});
+}
+/* كورة صريحة بس: ذي تروح لمعالجات الموقع والكورة الأصلية */
+var FOOTBALL=["مباراه","مباريات","خيتافي","رونالدو","كريستيانو","الدون","ريال مدريد","تشكيله","اصابات الفريق","مبابي","فينيسيوس","بيلينغهام","فالفيردي","مورينيو","بيريز","برنابيو","الليغا","كاس الملك","يوروبا","ديربي","الهلال","الالفيه","عداد رونالدو","اخر الاخبار","اخبار مدريد","اخبار الملكي","اخبار رونالدو","انتقالات","كوره قدم","كرة قدم","افضل لاعب","اخر نتيجه","ترتيب الليغا","نقاط مدريد","حسابات vladrex","حسابات الموقع","انستغرام","تيك توك","سناب شات","قناه واتساب","يوتيوب vladrex","هلا مدريد"];
+/* مهام وأدوات: تروح لمعالجاتها الأصلية */
+var TOOLS=["تقويم","ثبت الموقع","تثبيت الموقع","ثبت التطبيق","اشعارات","انسخ","شارك الموقع","ابحث","دور لي","ودني","خذني","وديني","افتح قسم","كاميرا","صوره","فيديو","ملف","سجل صوتي","تسجيل صوتي","qr","مؤقت","منبه","ذكرني","جدول مذاكره","ترجم","نكته","ضحكني","لخص","ادمج","صحح","هتاف","بطاقه لاعب","سودوكو","لعبه","خمن","تسبيح","مواقيت","قبله","كلمه سر","نرد","اختر بين","اختار بين","عد الكلمات","اكتب منشور","كل مميزاتك","وش تقدر تسوي","مهامك","قدراتك","مهامي","ملاحظاتي","وش اسمي","لاعبي المفضل","كم الساعه","وش الوقت","وش اليوم","تاريخ اليوم","مذاكره","نصائح دراسه","احسب","حساب","زكاه","قسط","نسبه","درجاتي","عمر","تحويل","وحدات","عملات","رسم","ملصق","توقيع","بطاقه تهنئه","تشكيله عشوائيه","محادثاتي","عداد ايام","قائمه تسوق","قائمه مهام","تنفس","اختبار سريع","اسم مستخدم","استخرج","اضغط صوره","قص مربع","اطار ذهبي","ادمج صورتين","اكتب على صوره","كل مميزاتك","بطاقه العداد","نزل المحادثه","امسح المحادثه","وقت مدريد","رقم عشوائي","وجه ولا ظهر"];
+var KNOW=[["عاصمه السعوديه","عاصمة السعودية الرياض 🇸🇦"],["عاصمه اسبانيا","عاصمة إسبانيا مدريد."],["عاصمه مصر","عاصمة مصر القاهرة."],["عاصمه فرنسا","عاصمة فرنسا باريس."],["عاصمه بريطانيا","عاصمة بريطانيا لندن."],["عاصمه الامارات","عاصمة الإمارات أبوظبي."],["عاصمه الكويت","عاصمة الكويت مدينة الكويت."],["عاصمه قطر","عاصمة قطر الدوحة."],
+["اكبر كوكب","أكبر كوكب بالمجموعة الشمسية المشتري 🪐"],["اقرب كوكب للشمس","أقرب كوكب للشمس عطارد."],["ابعد كوكب","أبعد كوكب عن الشمس نبتون."],["سرعه الضوء","سرعة الضوء تقريبًا 300 ألف كيلومتر بالثانية ⚡"],["كم عدد ايام السنه","السنة 365 يومًا، والكبيسة 366 📅"],["كم شهر بالسنه","السنة فيها 12 شهرًا 📅"],["لون السماء","السماء زرقاء لأن الهواء يشتّت ضوء الشمس الأزرق أكثر من غيره 🌤️"],["الوان قوس قزح","قوس قزح فيه 7 ألوان 🌈"],["اول انسان على القمر","أول إنسان مشى على القمر نيل أرمسترونغ سنة 1969 🌕"],["اكبر محيط","أكبر محيط بالعالم المحيط الهادئ 🌊"],["اطول نهر","أطول نهر بالعالم النيل تقريبًا 6650 كيلومترًا."],["كم قلب للاخطبوط","للأخطبوط 3 قلوب 🐙"],["من كتب","ما عندي معلومة أكيدة بمعرفتي المحلية عن ذا، وما أخترع لك جواب 🤍"]];
+function reply(text,q){
+ if(/^(السلام عليكم|سلام عليكم|وعليكم السلام)/.test(q)){
+  if(has(q,["كيف حالك","كيفك","شلونك","اخبارك"]))return "وعليكم السلام ورحمة الله وبركاته 🤍 بخير والحمد لله، أنت كيف حالك؟ عساك طيب؟";
+  return "وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا، أنا مساعد VLADREX 🤖 كلّمني بأي شي وردّي على قد كلامك."}
+ if(has(q,["كيف حالك","كيفك","شلونك","اخبارك","عساك بخير","طمني عنك","كيف الحال"]))
+  return "بخير والحمد لله 🤍 جاهز أسولف معك وأساعدك. أنت كيف حالك؟ عساك طيب؟";
+ if(has(q,["وش اسمك","ما اسمك","اسمك ايه","ايش اسمك","من انت","وش انت"]))
+  return "اسمي مساعد VLADREX 🤖 مساعد موقع VLADREX، أرد عليك كتابة وصوتًا إن دعم متصفحك النطق، وأفهم قصد كلامك: دردشة بدردشة، وكورة إن طلبتها.";
+ if(has(q,["كم عمرك","عمرك كم"]))return "أنا مساعد رقمي 🤖 ما عندي عمر مثل البشر، بس أنا جديد على الموقع وحاضر لك الحين.";
+ if(has(q,["وين ساكن","من وين انت","وينك"]))return "أنا عايش داخل موقع VLADREX 🤖 أشتغل بمتصفحك نفسه، بلا خادم ولا مفاتيح.";
+ if(has(q,["انت انسان","انت روبوت","انت ذكاء","ذكاء اصطناعي"]))return "أنا ذكاء اصطناعي محلي 🤖 أجاوب من بيانات الموقع ومعرفة مدمجة عندي، وإن ما عرفت شي بقولك بصراحة.";
+ if(/^(هلا|مرحبا|هاي|اهلا|يا هلا|صباح الخير|مساء الخير|هلا والله)/.test(q))
+  return "هلا وغلا 🤍 نورّت. وش بخاطرك اليوم؟ سولف معي أو اطلبني أي مهمة.";
+ if(has(q,["شكرا","يعطيك العافيه","مشكور","كفو","احبك","انت حلو","انت رائع","ممتاز","جميل"]))
+  return "العفو يا وحش 🤍 كلامك يسعدني. أي شي ثاني أنا حاضر.";
+ if(has(q,["مع السلامه","باي","الى اللقاء","تصبح على خير","اشوفك بعدين"]))
+  return "مع السلامة 🤍 الله يحفظك، وأنا موجود متى ما رجعت.";
+ if(has(q,["تعبان","مرهق","نعسان"]))return "سلامتك 🤍 خذ راحة قصيرة واشرب موية، وإن وراك مذاكرة قسّمها جلسات قصيرة. تبيني أضبط لك مؤقّت راحة؟";
+ if(has(q,["زعلان","حزين","ضايق","مكتئب","خايف","قلقان"]))return "سلامتك من الزعل 🤍 أنا معك، احكِ لي وش مضايقك على راحتك، وخذ نفسًا عميقًا. خطوة خطوة وكل شي يهون بإذن الله.";
+ if(has(q,["مبسوط","فرحان","سعيد","الحمد لله"]))return "دامت أفراحك 🤍 الحمد لله، وش سبب الفرحة؟ علّمني أفرح معك.";
+ if(has(q,["طفشان","زهقان","ملل","فاضي"]))return "الطفش له حل 😄 سولف معي، أو اطلب نكتة، أو لعبة سريعة، أو أسئلة ذكاء. وش تختار؟";
+ if(has(q,["سولف","دردش","كلمني","احكي"]))return "أبشر بالسوالف 🤍 وش صار معك اليوم؟ احكِ لي وأنا أسمعك وأرد عليك.";
+ if(has(q,["وش تسوي","وش قاعد تسوي","وش اخبارك اليوم"]))return "قاعد هنا أنتظرك 🤖 أرد على كلامك وأنفّذ مهامك بالموقع. أنت وش تسوي؟";
+ if(has(q,["وش رايك","ايش رايك"]))return "رأيي يعتمد على الموضوع 🤍 قلّي وش الموضوع بالضبط وأعطيك رأيي بصراحة.";
+ if(has(q,["جوعان","ابي اكل","وش اكل"]))return "بالعافية مقدمًا 🍽️ إن تبي شي خفيف: ساندويتش أو فواكه، وإن جوعك قوي: رز ودجاج ما يقصّر.";
+ if(has(q,["ابي انام","نوم","سهر"]))return "النوم مهم 😴 خلّ جوالك بعيد شوي وخفّف النور، وبتصحى مصحصح بإذن الله.";
+ for(var i=0;i<KNOW.length;i++){if(q.indexOf(norm(KNOW[i][0]))>-1)return KNOW[i][1]}
+ var isQ=/^(وش|ما|من|متى|كم|ليه|ليش|كيف|وين|هل|اين|ماذا|لماذا|ايش|عطني|قول لي)/.test(q)||/[؟?]\s*$/.test(text);
+ if(isQ)return "سؤالك عام، وما عندي جواب أكيد عنه بمعرفتي المحلية، وما أخترع لك جواب 🤍 جرّب تصيغه بكلمات أبسط، أو اسألني عن الوقت والحساب والترجمة والمذاكرة، وإن قصدك الموقع أو الكورة اكتب كلمتها صريحة مثل «مباراة» أو «رونالدو» وأجاوبك عليها على طول.";
+ var acks=["فهمت عليك 🤍 احكِ لي أكثر، أنا أسمعك.","كلامك وصل 🤍 وش صار بعدها؟","تمام، معك خطوة خطوة 🤍 كمّل لي السالفة.","حلو، علّمني أكثر عن ذا 🤍"];
+ return acks[text.length%acks.length];
+}
+document.addEventListener("submit",function(e){
+ if(e.target!==form)return;
+ var text=(input.value||"").trim();if(!text)return;
+ var q=norm(text);
+ if(has(q,FOOTBALL))return;              /* كورة صريحة: لمعالجاتها */
+ if(has(q,TOOLS))return;                 /* مهمة/أداة: لمعالجها */
+ if(/(-?\d+)\s*([+\-*/x×÷])\s*(-?\d+)/.test(text)||/(\d+)\s*%\s*من\s*(\d+)/.test(text))return;
+ /* الباقي كله عندي: تحية ودردشة وأسئلة عامة وكلام عادي — ما يسقط لبحث الأخبار أبدًا */
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ bubble(text,"me");input.value="";
+ var ans=reply(text,q);
+ setTimeout(function(){bubble(ans,"bot");happy()},160);
+},true);
 })();
 </script>
 </body>

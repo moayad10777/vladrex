@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-tech1" />
+<meta name="vladrex-version" content="2027-01-01-nogate1" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -2113,7 +2113,7 @@ html.vx-bigfont body{font-size:112.5%}
 <button class="iv-tile" data-iv="compass"><b>🧭 بوصلة الملكي</b><span>تايه بالموقع؟ البوصلة تدلك على أقسام VLADREX حسب مزاجك.</span></button>
 <button class="iv-tile" data-iv="vault"><b>🗝️ مفتاح الخزنة</b><span>اجمع مفاتيح من أختامك وكنزك وافتح خزنة الأساطير المحلية.</span></button>
 </div>
-<div class="iv-panel" id="iv-gate"><h3>🚪 بوابة البرنابيو</h3><p>جرّب دخول الملكي السينمائي. بأول زيارة تطلع لك البوابة وتقدر تتخطاها، وما ترجع تزعجك.</p><button class='iv-btn' id='ivGateBtn'>افتح البوابة</button></div>
+<div class="iv-panel" id="iv-gate"><h3>🚪 بوابة البرنابيو</h3><p>جرّب دخول الملكي السينمائي متى ما بغيت — البوابة بزرها بس، وما تطلع لك تلقائيًا عند دخول الموقع.</p><button class='iv-btn' id='ivGateBtn'>افتح البوابة</button></div>
 <div class="iv-panel" id="iv-ticket"><h3>🎟️ تذكرة ليلة الملكي — ريال مدريد × خيتافي</h3><p>الأحد 3 يناير 2027 · 6:15 مساءً الرياض · البرنابيو. <b>تذكرة خيالية للذكرى والمشاركة، مو تذكرة دخول حقيقية.</b></p><input class='iv-in' id='ivTName' maxlength='24' placeholder='اسمك'><input class='iv-in' id='ivTSeat' maxlength='18' placeholder='مقعدك الخيالي: مثلًا خلف المرمى'><br><button class='iv-btn' id='ivTicketBtn'>اصنع تذكرتي</button><div id='ivTicketOut'></div></div>
 <div class="iv-panel" id="iv-radar"><h3 style='text-align:center'>📡 رادار الألفية</h3><div class='vx-radar'><div class='vx-sweep'></div></div><p style='text-align:center' class='vx-pulse'><b style='font-size:34px;color:#f3d97b'>992 / 1000</b><br>باقي 8 أهداف عن رقم ما وصله أحد. آخر رصد: هدف جزائية نهائي السوبر 23 ديسمبر، وجائزة «الأعظم» 28 ديسمبر.</p><p style='text-align:center'><a class='iv-btn' style='text-decoration:none;display:inline-block' href='#legends'>امشِ رحلة الألفية</a></p></div>
 <div class="iv-panel" id="iv-treasure"><h3>💎 كنز المدريديستا اليومي</h3><p id='ivTreasureMeta'>فيه كنز ذهبي مخفي بمكان يتغير كل يوم بهذي الصفحة. دور عليه واضغطه إذا لقيته.</p><button class='iv-btn ghost' id='ivTreasureHint'>عطني تلميح</button> <span id='ivTreasureHintOut'></span></div>
@@ -4323,7 +4323,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   <button class="mnav-more-btn" id="mnavMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mnavSheet">المزيد</button>
 </nav>
 
-<div id="updateBar" hidden role="status"><p>نزل تحديث جديد في VLADREX — هدف أو تشكيلة رسمية أو خبر. الصفحة بتتحدث تلقائياً خلال <b id="updateCount">10</b> ثواني.</p><button class="btn btn-gold" id="updateNow" type="button">حدّث الآن</button><button class="btn btn-ghost" id="updateLater" type="button">بعدين</button></div>
+<div id="updateBar" hidden role="status"><p>نزل تحديث جديد في VLADREX — هدف أو تشكيلة رسمية أو خبر. حدّث متى ما بغيت، وتصفحك ما ينقطع.</p><button class="btn btn-gold" id="updateNow" type="button">حدّث الآن</button><button class="btn btn-ghost" id="updateLater" type="button">بعدين</button></div>
 <button id="toTop" aria-label="العودة للأعلى">↑</button>
 
 <script>
@@ -5231,16 +5231,7 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
   var updateTimer = null;
   function showUpdate(){
     if(notified || !bar) return;
-    notified = true; bar.hidden = false;
-    var left = 10, count = $('updateCount');
-    updateTimer = setInterval(function(){
-      var playing = Array.prototype.some.call(document.querySelectorAll('video'), function(v){ return !v.paused && !v.ended; });
-      var typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName || '');
-      if(playing || typing) return; /* never interrupt a playing video or a form */
-      left--;
-      if(count) count.textContent = Math.max(0, left);
-      if(left <= 0){ clearInterval(updateTimer); window.location.reload(); }
-    }, 1000);
+    notified = true; bar.hidden = false; /* notice only: never auto-reload or block browsing */
   }
   var nowBtn = $('updateNow'), laterBtn = $('updateLater');
   if(nowBtn) nowBtn.addEventListener('click', function(){ window.location.reload(); });
@@ -7475,7 +7466,7 @@ if(!standalone&&ls("vx-install-dismissed")!=="1"){
   var x=document.createElement("button");x.type="button";x.className="vx-install-x";x.textContent="لاحقًا";
   x.addEventListener("click",function(){ls("vx-install-dismissed","1");bar.remove();document.body.classList.remove("vx-install-open");});
   bar.appendChild(go);bar.appendChild(x);document.body.appendChild(bar);document.body.classList.add("vx-install-open");
- },6000);
+ },45000);
 }
 /* share buttons on every news card that lacks them */
 document.querySelectorAll("#newsGrid .news-card").forEach(function(c){
@@ -7657,7 +7648,7 @@ var gate=$("vxGate");
 function showGate(){gate.classList.remove("open");gate.classList.add("on");document.body.style.overflow="hidden"}
 function closeGate(){gate.classList.add("open");setTimeout(function(){gate.classList.remove("on");document.body.style.overflow=""},1450);sv("vxGateSeen",1)}
 $("ivGateBtn").addEventListener("click",showGate);$("vxGateOpen").addEventListener("click",closeGate);$("vxGateSkip").addEventListener("click",function(){gate.classList.remove("on");document.body.style.overflow="";sv("vxGateSeen",1)});
-if(!ls("vxGateSeen",0)){setTimeout(showGate,900)}
+/* Gate is manual-only: visitors enter the site directly, no auto screen. */
 /* ticket + letter canvas */
 function card(lines,file){var c=document.createElement("canvas");c.width=1080;c.height=620;var x=c.getContext("2d");var g=x.createLinearGradient(0,0,1080,620);g.addColorStop(0,"#071233");g.addColorStop(1,"#12306e");x.fillStyle=g;x.fillRect(0,0,1080,620);x.strokeStyle="#d4af37";x.lineWidth=8;x.strokeRect(24,24,1032,572);x.textAlign="center";x.fillStyle="#f3d97b";x.font="900 54px Arial";x.fillText("VLADREX 👑",540,105);x.fillStyle="#fff";lines.forEach(function(L,i){x.font=(i==0?"900 46px":"700 36px")+" Arial";x.fillText(L,540,205+i*78)});var a=document.createElement("a");a.download=file;a.href=c.toDataURL("image/png");a.textContent="⬇️ نزّل الصورة";a.className="iv-btn";a.style.cssText="text-decoration:none;display:inline-block";return a}
 $("ivTicketBtn").addEventListener("click",function(){var n=$("ivTName").value.trim()||"مدريديستا",seat=$("ivTSeat").value.trim()||"مقعد الأساطير";var o=$("ivTicketOut");o.innerHTML="";o.appendChild(card(["🎟️ تذكرة ليلة الملكي (خيالية)","ريال مدريد × خيتافي","الأحد 3 يناير 2027 · 6:15 مساءً","الاسم: "+n+" · "+seat],"vladrex-ticket.png"))});
@@ -7968,7 +7959,7 @@ function clampTreasure(){var t=document.getElementById("vxTreasure");if(!t)retur
   t.style.bottom="calc(210px + env(safe-area-inset-bottom,0px))";}
 clampTreasure();setInterval(clampTreasure,1500);
 /* Gate: only on explicit try, never auto-cover first screen */
-try{localStorage.setItem("vx-gate-seen","1")}catch(e){}
+try{localStorage.setItem("vx-gate-seen","1");localStorage.setItem("vxGateSeen","1")}catch(e){}
 var gate=document.getElementById("vxGate");
 if(gate&&gate.classList.contains("on")&&!window.__vxGateManual){gate.classList.remove("on");gate.style.display="none";}
 var gateBtn=document.getElementById("ivGateBtn");

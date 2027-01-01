@@ -1605,7 +1605,7 @@ nav.main{padding-block:6px}
         <a class="mb-link" href="#live">المباراة ↓</a>
         <a class="mb-link" href="#xi">التشكيلة ↓</a>
       </span>
-      <span class="mb-remind" aria-label="تذكير وإضافة المباريات للتقويم"><button type="button" class="ics-btn" data-ics="getafe"><span>🔔 ذكرني · إضافة للتقويم</span><small>خيتافي — الأحد 3 يناير 18:15</small></button></span>
+      <span class="mb-remind" aria-label="تذكير وإضافة المباريات للتقويم"><button type="button" class="ics-btn" data-ics="getafe"><span>🔔 ذكرني · إضافة للتقويم</span><small>خيتافي — الأحد 3 يناير 18:15</small></button></span><button type="button" class="mb-close" id="mbClose" aria-label="إخفاء شريط المباراة الجاية">×</button>
     </div>
   </div>
 </header>
@@ -6768,6 +6768,17 @@ button,a{-webkit-tap-highlight-color:transparent}
  .mnav-sheet{inset-inline:10px!important;box-sizing:border-box;max-height:min(72dvh,620px)!important}
  #mnavSheet .vx-notify-entry{margin:4px 0!important}
 }
+/* Slim sticky matchbar on mobile 2027-01-01 */
+.mb-close{display:none}
+@media(max-width:760px){
+ .matchbar-in{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:6px!important;padding:4px 10px!important;font-size:11.5px!important;overflow:hidden}
+ .mb-tag{padding:2px 7px!important;font-size:10px!important;flex:none}
+ .mb-teams{flex:1 1 auto;min-width:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+ .mb-when,.matchbar .mb-remind,.matchbar .mb-links{display:none!important}
+ .mb-cd{flex:none;white-space:nowrap!important;font-size:11px!important}
+ .mb-close{display:inline-flex;flex:none;align-items:center;justify-content:center;width:28px;height:28px;min-height:28px;border:1px solid rgba(238,195,63,.6);border-radius:50%;background:transparent;color:#fff;font-size:15px;line-height:1;cursor:pointer;padding:0}
+ .matchbar.mb-hidden{display:none!important}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <script id="vx-polish-script">
@@ -6820,5 +6831,6 @@ addClose('vxVarSheet','vxVarBtn','إغلاق لوحة VAR');
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){['vxNotifySheet','vxVarSheet'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('on');});}});
 })();
 </script>
+<script>(function(){try{var bar=document.querySelector(".matchbar");if(!bar)return;if(sessionStorage.getItem("vxMbHidden")==="1")bar.classList.add("mb-hidden");var b=document.getElementById("mbClose");if(b)b.addEventListener("click",function(){bar.classList.add("mb-hidden");try{sessionStorage.setItem("vxMbHidden","1")}catch(e){}})}catch(e){}})();</script>
 </body>
 </html>

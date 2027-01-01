@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0043" />
+<meta name="vladrex-version" content="2027-01-02-fix0044" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1773,7 +1773,13 @@ footer h3,footer h4{color:#fff!important}
 #vxaiPanel #vxPermPanel :where(p,small,span,b){color:#2c3a5c!important}
 .panel :where(span,div):not(.badge):not(.chip):not(.trust-badge):not([class*="tag"]):not([class*="btn"]),.news-card :where(span,div):not(.badge):not(.chip):not(.trust-badge):not([class*="tag"]):not([class*="btn"]){color:#2c3a5c!important}
 .panel .mc :where(span,div,p,small),.panel .breaking :where(span,div,p,small),.panel .team-today :where(span,div,p,small){color:#eef2ff!important}
-</style><meta name="vx-version" content="2027-01-02-fix0043"></head>
+.panel .vx-chip,.news-card .vx-chip{background:#fdf3cd!important;color:#5c4700!important;border-color:#b98a1c!important}
+.vx-chip{color:#f3d97b}
+section .vx-chip{background:rgba(212,175,55,.16);color:#f3d97b;border-color:rgba(212,175,55,.65)}
+.panel .vx-chip,.news-card .vx-chip,.orig-card .vx-chip,.daily-card .vx-chip{background:#fdf3cd!important;color:#5c4700!important}
+button:disabled{opacity:.75!important}
+::selection{background:#eec33f;color:#171106}
+</style><meta name="vx-version" content="2027-01-02-fix0044"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -7106,7 +7112,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=fix0043-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=fix0044-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -12550,7 +12556,7 @@ window.__vxBack2355={close:closeNow};
 #vxaiPanel #vxaiStatus.vx-show{display:block!important}
 #vxaiPanel #vxaiStatus::before{display:none!important}
 /* حركة حية متعددة: تنفس وتمايل يمينًا ويسارًا وطلوع ونزول وميلان، لا قدام ووراء بس */
-@keyframes vxAlive2357{0%,100%{transform:translate(0,0) rotate(0deg) scale(1,1)}18%{transform:translate(-2.5px,-3px) rotate(-2.2deg) scale(1.015,.99)}38%{transform:translate(1px,-5px) rotate(.8deg) scale(.995,1.02)}58%{transform:translate(2.5px,-2.5px) rotate(2.2deg) scale(1.015,.99)}78%{transform:translate(-1px,-4px) rotate(-.8deg) scale(1,1.015)}}
+@keyframes vxAlive2357{0%,100%{transform:translate(0,0) rotate(0deg)}18%{transform:translate(-2.5px,-3px) rotate(-2.2deg)}38%{transform:translate(1px,-5px) rotate(.8deg)}58%{transform:translate(2.5px,-2.5px) rotate(2.2deg)}78%{transform:translate(-1px,-4px) rotate(-.8deg)}}
 #vxaiPanel .vx-persona-head{transform-box:fill-box!important;transform-origin:50% 82%!important;animation:vxHead2357 5.2s ease-in-out infinite!important}
 @keyframes vxHead2357{0%,100%{transform:rotate(0deg) translate(0,0)}25%{transform:rotate(-3.5deg) translate(-1.5px,.5px)}55%{transform:rotate(2.5deg) translate(1.5px,-1px)}80%{transform:rotate(-1.2deg) translate(0,.8px)}}
 #vxaiPanel .vx-eyes{transform-box:fill-box!important;transform-origin:center!important;animation:vxBlink2357 4.4s ease-in-out infinite!important}
@@ -12571,7 +12577,7 @@ window.__vxBack2355={close:closeNow};
 @keyframes vxMouth2357{0%,100%{transform:scale(1,.55)}50%{transform:scale(1.18,1.5)}}
 #vxaiPanel.vxai-speaking .vx-persona-head{animation:vxHead2357 1.5s ease-in-out infinite!important}
 #vxaiPanel .vxai-hero.vx-happy .vx-persona-svg{animation:vxHappy2357 .8s ease!important}
-@keyframes vxHappy2357{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-11px) rotate(-3deg) scale(1.06)}65%{transform:translateY(0) scale(.96,1.04)}100%{transform:translateY(0) scale(1)}}
+@keyframes vxHappy2357{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-11px) rotate(-3deg))}65%{transform:translateY(0) scale(.96,1.04)}100%{transform:translateY(0) scale(1)}}
 #vxaiPanel .vxai-character{cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 /* فقاعات نظيفة مثل Muse */
 #vxaiMsgs{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;display:flex!important;flex-direction:column!important;gap:14px!important;padding:18px 16px 12px!important;background:transparent!important;scrollbar-width:none!important}
@@ -13121,7 +13127,7 @@ function vxPlayClip(key,onFail){
  if(window.__vxVoiceClips){play();return}
  if(cv.loading){setTimeout(function(){vxPlayClip(key,onFail)},300);return}
  cv.loading=true;setState("يجهز صوته...",0);
- var sc=document.createElement("script");sc.src="voice-clips.js?v=ai0036";
+ var sc=document.createElement("script");sc.src="voice-clips.js?v=fix0044";
  sc.onload=function(){cv.loading=false;cv.loaded=true;play()};
  sc.onerror=function(){cv.loading=false;speechActive=false;if(onFail)onFail();else setState("يتحدث...",500)};
  (document.head||document.documentElement||document.body).appendChild(sc);

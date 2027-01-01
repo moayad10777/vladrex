@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0012" />
+<meta name="vladrex-version" content="2027-01-02-fix0013" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0012"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0013"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -7002,7 +7002,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=fix0012-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=fix0013-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -7010,7 +7010,7 @@ sections.forEach(function(s,i){
     }
     navigator.serviceWorker.addEventListener("controllerchange",function(){
       if(vxReloaded)return;
-      try{if(sessionStorage.getItem("vxReloadedFor")==="fix0012")return;sessionStorage.setItem("vxReloadedFor","fix0012")}catch(e){}
+      try{if(sessionStorage.getItem("vxReloadedFor")==="fix0013")return;sessionStorage.setItem("vxReloadedFor","fix0013")}catch(e){}
       vxReloaded=true;location.reload();
     });
     navigator.serviceWorker.addEventListener("message",function(ev){
@@ -12751,7 +12751,7 @@ nav.mnav>#mnavAiBtn .mnav-persona-gem{animation:vxMnavPersonaGem 2.8s ease-in-ou
 @keyframes vxMnavPersonaGem{0%,100%{opacity:.65}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){nav.mnav>#mnavAiBtn .mnav-persona,nav.mnav>#mnavAiBtn .mnav-persona-eyes,nav.mnav>#mnavAiBtn .mnav-persona-gem{animation:none!important}}
 </style>
-<script id="vx-ai-status-voice-owner-fix0012">
+<script id="vx-ai-status-voice-owner-fix0013">
 (function(){"use strict";
 /* مالك أخير واحد لحالة الشخصية والصوت:
    كل فعل يسويه المساعد يبان تحت VLADREX، ثم يختفي بانتهائه.
@@ -13002,14 +13002,57 @@ function chunksOf(t){
   if(cur&&(cur+" "+x).length>70){out.push(cur);cur=x}else cur=cur?cur+" "+x:x;}
  if(cur)out.push(cur);return out;
 }
+/* بنية صوت VLADREX المخصص: معطّلة لين يوافق صاحب الموقع بعد سماع العينة.
+   إن فعّلها لاحقًا: مقاطع جاهزة للعبارات الثابتة فقط، والردود الجديدة بصوت الجهاز
+   حسب لغة الهاتف والمتصفح. لا توليد فوري لكل جملة، لا خدمة خارجية، لا مفاتيح. */
+window.__vxCustomVoice={enabled:true,loaded:false,loading:false};
+function vxClipKey(t){
+ if(/^وعليكم السلام/.test(t))return "salam";
+ if(/^اسمي مساعد فلادركس/.test(t))return "name";
+ if(/^بخير،? الحمد لله/.test(t))return "how";
+ if(/^العفو يا وحش/.test(t))return "thanks";
+ if(/^مع السلامة/.test(t))return "bye";
+ if(/^اسمعني زين يا بطل/.test(t))return "motivate";
+ if(/^سؤالك وصلني/.test(t))return "unknown";
+ if(/^هلا بالمدريديستا، أنا مساعد فلادركس/.test(t))return "hala";
+ if(/^أنا معك دايمًا يا مدريديستا/.test(t))return "always";
+ return "";
+}
+function vxPlayClip(key){
+ var cv=window.__vxCustomVoice;
+ function play(){
+  var src=window.__vxVoiceClips&&window.__vxVoiceClips[key];
+  if(!src){setState("يتحدث...",450);return}
+  setState("يتحدث...",0);speechActive=true;paint();
+  try{
+   var au=new Audio(src);
+   au.onended=function(){speechActive=false;setState("يتحدث...",450)};
+   au.onerror=function(){speechActive=false;setState("يتحدث...",450)};
+   var pr=au.play();if(pr&&pr.catch)pr.catch(function(){speechActive=false;setState("يتحدث...",450)});
+  }catch(e){speechActive=false;setState("يتحدث...",450)}
+ }
+ if(window.__vxVoiceClips){play();return}
+ if(cv.loading){setTimeout(function(){vxPlayClip(key)},300);return}
+ cv.loading=true;setState("يجهز صوته...",0);
+ var sc=document.createElement("script");sc.src="voice-clips.js?v=fix0013";
+ sc.onload=function(){cv.loading=false;cv.loaded=true;play()};
+ sc.onerror=function(){cv.loading=false;setState("يتحدث...",450);fallbackNotice()};
+ (document.head||document.documentElement||document.body).appendChild(sc);
+}
 function speak(text,explicit){
  var arabicContent=contentIsArabic(text);
- var clean=signatureSpoken(cleanSpoken(text,arabicContent),arabicContent);
+ var baseClean=cleanSpoken(text,arabicContent);
+ var clipKey=arabicContent?vxClipKey(baseClean):"";
+ var clean=clipKey?baseClean:signatureSpoken(baseClean,arabicContent);
  if(!clean)return false;
  var key=keyOf(clean),now=Date.now();
  if(!explicit&&key===lastKey&&now-lastAt<3000)return true;
  if(!voiceOn&&!explicit)return false;
  lastKey=key;lastAt=now;
+ var cv=window.__vxCustomVoice;
+ if(cv&&cv.enabled&&clipKey&&voiceOn||cv&&cv.enabled&&clipKey&&explicit){
+  vxPlayClip(clipKey);return true;
+ }
  setState(supported?"يجهز صوته...":"يتحدث...",0);
  if(!supported){
   /* الحالة تبان حتى لو الصوت غير مدعوم، ثم تختفي */
@@ -13353,7 +13396,7 @@ window.__vxStatusOwner={setState:setState,clear:clearState,speak:speak,
  deviceLocales:deviceLocales,bestVoice:bestVoice,cleanSpoken:cleanSpoken};
 })();
 </script>
-<style id="vx-social-elegant-fix0012">
+<style id="vx-social-elegant-fix0013">
 /* صف تطبيقات أنيق: أيقونات حقيقية أصغر وموحدة، اسم تحت كل وحدة، بلا زحمة */
 html body .hero-social{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;align-items:start!important;justify-items:center!important;width:100%!important;max-width:430px!important;margin:18px auto 0!important;padding:0 4px!important;box-sizing:border-box!important}
 html body .hero-social .hs-label{grid-column:1/-1!important;display:block!important;text-align:center!important;font-size:13px!important;font-weight:800!important;color:#ffe9a3!important;line-height:1.5!important;margin:0 0 2px!important}
@@ -13367,7 +13410,7 @@ html body .hero-social .hs-name{display:block!important;font-size:11px!important
  html body .hero-social .hs-name{font-size:10.5px!important}
 }
 </style>
-<script id="vx-social-elegant-fix0012-js">
+<script id="vx-social-elegant-fix0013-js">
 (function(){"use strict";
 var NAMES={yt:"يوتيوب",ig:"إنستغرام",sc:"سناب شات",tt:"تيك توك",wa:"واتساب"};
 function nameFor(a){
@@ -13398,7 +13441,7 @@ if(window.MutationObserver){
 }
 })();
 </script>
-<style id="vx-final-fix0012">
+<style id="vx-final-fix0013">
 html body #vxaiPanel .vxai-hero{height:126px!important;min-height:126px!important;max-height:126px!important}
 html body #vxaiPanel #vxaiStatus{font-size:13px!important;line-height:1.6!important;white-space:nowrap!important}
 html body #vxaiPanel{position:relative!important}
@@ -13407,7 +13450,7 @@ html body #vxaiPanel .vx-voice-toast.vx-toast-show{opacity:1!important;transform
 html body #vxaiMsgs .vxai-typing-dots{display:inline-flex!important;align-self:flex-start!important;flex:0 0 auto!important}
 html body #vxaiMsgs .vx-held-reply{display:none!important}
 </style>
-<style id="vx-persona-motion-fix0012">
+<style id="vx-persona-motion-fix0013">
 /* حركة ناعمة مثل Muse: تنفس وتمايل ورمش ويدين تكتب، بلا قدام ووراء ولا اهتزاز */
 @keyframes vxSpeakBody{0%,100%{transform:translate(0,0) rotate(0deg) scale(1,1)}25%{transform:translate(-2px,-3px) rotate(-1.8deg) scale(1.012,.992)}50%{transform:translate(0,-4.5px) rotate(0deg) scale(.996,1.018)}75%{transform:translate(2px,-3px) rotate(1.8deg) scale(1.012,.992)}}
 @keyframes vxSpeakHead{0%,100%{transform:rotate(0deg) translate(0,0)}30%{transform:rotate(-2.6deg) translate(-1px,.6px)}65%{transform:rotate(2.2deg) translate(1px,-.6px)}}

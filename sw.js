@@ -1,4 +1,4 @@
-/* VLADREX service worker — fix0012: تحديث فوري وشبكة أولًا */
+/* VLADREX service worker — fix0013: تحديث فوري وشبكة أولًا */
 self.addEventListener("install",function(event){self.skipWaiting();});
 self.addEventListener("activate",function(event){
   event.waitUntil(
@@ -6,7 +6,7 @@ self.addEventListener("activate",function(event){
       return Promise.all(keys.map(function(k){return caches.delete(k);}));
     }).then(function(){return self.clients.claim();}).then(function(){
       return self.clients.matchAll({type:"window"}).then(function(clients){
-        clients.forEach(function(c){c.postMessage({type:"vx-updated",version:"fix0012"});});
+        clients.forEach(function(c){c.postMessage({type:"vx-updated",version:"fix0013"});});
       });
     })
   );

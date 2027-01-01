@@ -8591,5 +8591,68 @@ document.addEventListener("click",function(e){
 },true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Esc"){close("vxNotifySheet","vxNotifyBtn");close("vxVarSheet","vxVarBtn");}},true);
 })();</script>
+<script id="vx-notify-controller-20270101">
+/* Single authoritative notifications-centre controller (2027-01-01).
+   Root cause of the dead button: several competing click handlers toggled the
+   sheet open/closed in sequence, then a document bubble handler treated the
+   opener click as an outside click and closed it again, leaving only the
+   "opening..." label. This controller intercepts opener/close clicks in the
+   capture phase, before any of those handlers, and owns open/close outright.
+   No browser notification permission is involved: this is the in-site centre. */
+(function(){"use strict";
+function sheet(){return document.getElementById("vxNotifySheet");}
+function isOpen(){var sh=sheet();return !!(sh&&sh.classList.contains("on"));}
+function setExpanded(v){document.querySelectorAll("#vxNotifyBtn,.vx-notify-entry:not(.vx-var-entry)").forEach(function(b){b.setAttribute("aria-expanded",v?"true":"false");});}
+function openCentre(){
+  var sh=sheet();if(!sh)return;
+  var v=document.getElementById("vxVarSheet");if(v){v.classList.remove("on","open");v.setAttribute("aria-hidden","true");}
+  var sec=document.getElementById("vxSectionSheet");if(sec)sec.hidden=true;
+  var bd=document.querySelector(".vx-sheet-backdrop");if(bd)bd.hidden=true;
+  var ms=document.getElementById("mnavSheet");if(ms)ms.hidden=true;
+  ["mnavSectionsBtn","mnavMoreBtn"].forEach(function(id){var b=document.getElementById(id);if(b)b.setAttribute("aria-expanded","false");});
+  sh.classList.remove("open");sh.classList.add("on");
+  sh.style.display="block";sh.style.visibility="visible";sh.style.opacity="1";sh.style.zIndex="99999";
+  sh.setAttribute("aria-hidden","false");setExpanded(true);
+  var c=document.getElementById("vxNotifyClose");if(c){try{c.focus({preventScroll:true});}catch(e){c.focus();}}
+}
+function closeCentre(){
+  var sh=sheet();if(!sh)return;
+  sh.classList.remove("on","open");sh.style.display="none";
+  sh.setAttribute("aria-hidden","true");setExpanded(false);
+}
+function openerOf(t){
+  if(!t||!t.closest)return null;
+  var b=t.closest("button,a");if(!b)return null;
+  if(b.id==="vxNotifyBtn")return b;
+  if(b.classList&&b.classList.contains("vx-notify-entry")&&!b.classList.contains("vx-var-entry"))return b;
+  var txt=(b.textContent||"").replace(/\s+/g," ").trim();
+  if(txt.indexOf("إشعارات الموقع")>-1||txt.indexOf("جاري فتح مركز الإشعارات")>-1)return b;
+  return null;
+}
+document.addEventListener("click",function(e){
+  var sh=sheet();if(!sh)return;
+  var t=e.target;
+  /* Close button inside the centre */
+  if(t&&t.closest&&t.closest("#vxNotifyClose,#vxNotifySheet .vx-sheet-close")){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();closeCentre();return;
+  }
+  /* Any opener: open immediately, never toggle, never show a loading label */
+  var op=openerOf(t);
+  if(op){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    if((op.textContent||"").indexOf("جاري فتح")>-1)op.textContent="🔔 إشعارات الموقع";
+    openCentre();return;
+  }
+  /* Outside click closes, but the click itself still reaches its target */
+  if(isOpen()&&!sh.contains(t))closeCentre();
+},true);
+document.addEventListener("keydown",function(e){
+  if((e.key==="Escape"||e.key==="Esc")&&isOpen()){
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();closeCentre();
+  }
+},true);
+window.VladrexNotifyCentre={open:openCentre,close:closeCentre,isOpen:isOpen};
+})();
+</script>
 </body>
 </html>

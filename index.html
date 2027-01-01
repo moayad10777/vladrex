@@ -6931,5 +6931,94 @@ document.querySelectorAll(".filters .chip[data-filter],[data-trust-filter]").for
 var ns=document.getElementById("newsSearch");if(ns)ns.addEventListener("input",reset);
 apply();
 })();</script>
+<style id="vx-retention-css">
+.vx-retain{max-width:980px;margin:18px auto 0;background:rgba(10,23,66,.72);border:1.5px solid rgba(238,195,63,.55);border-radius:18px;padding:14px 16px;color:#eef1ff;backdrop-filter:blur(6px)}
+.vx-retain h2{margin:0 0 6px;font-size:19px;color:#fff}
+.vx-retain p{margin:0 0 10px;line-height:1.9;font-weight:700;color:#dbe1f5}
+.vx-retain-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.vx-retain a,.vx-retain button{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid rgba(238,195,63,.6);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}
+.vx-retain .gold{background:linear-gradient(135deg,#f5c518,#d9a400);color:#111;border-color:transparent}
+.vx-install-bar{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99990;max-width:560px;margin:auto;background:#0a1742;color:#fff;border:2px solid #f5c518;border-radius:18px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.55);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vx-install-bar p{flex:1 1 220px;margin:0;line-height:1.8;font-weight:800}
+.vx-install-bar button{font:inherit;font-weight:900;border-radius:999px;min-height:44px;padding:9px 18px;cursor:pointer}
+.vx-install-go{background:linear-gradient(135deg,#f5c518,#d9a400);color:#111;border:0}
+.vx-install-x{background:transparent;color:#dbe1f5;border:1.5px solid rgba(219,225,245,.5)}
+</style>
+<script id="vx-retention-js">(function(){"use strict";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+/* streak */
+var t=today(),last=ls("vx-last-visit-day"),streak=parseInt(ls("vx-streak")||"0",10)||0;
+if(last!==t){var y=new Date();y.setDate(y.getDate()-1);var ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+ streak=(last===ys)?streak+1:1;ls("vx-streak",String(streak));ls("vx-last-visit-day",t);}
+/* new since visit */
+var titles=[].slice.call(document.querySelectorAll("#newsGrid .news-card h3")).map(function(h){return h.textContent.trim();});
+var seen=[];try{seen=JSON.parse(ls("vx-seen-news")||"[]");}catch(e){}
+var fresh=titles.filter(function(x){return seen.indexOf(x)===-1;});
+var firstVisit=seen.length===0;
+ls("vx-seen-news",JSON.stringify(titles.slice(0,300)));
+/* continue where left */
+var saved=null;try{saved=JSON.parse(ls("vx-continue")||"null");}catch(e){}
+var saveT=null;
+window.addEventListener("scroll",function(){clearTimeout(saveT);saveT=setTimeout(function(){
+ var secs=[].slice.call(document.querySelectorAll("main section[id]")),cur=null;
+ secs.forEach(function(sec){if(sec.getBoundingClientRect().top<220)cur=sec;});
+ if(cur&&window.scrollY>600){var h=cur.querySelector("h2");ls("vx-continue",JSON.stringify({id:cur.id,label:h?h.textContent.trim():cur.id,y:Math.round(window.scrollY)}));}
+},400);},{passive:true});
+/* retention strip in hero */
+var cta=document.querySelector(".hero-cta");
+if(cta){
+ var box=document.createElement("div");box.className="vx-retain";
+ var head=firstVisit?"أهلًا بك في بيت المدريديستا 🤍":"رجعت لنا، هلا فيك 🤍";
+ var msg=firstVisit?"ثبّت VLADREX على جوالك وارجع له بضغطة وحدة، وكل يوم سؤال جديد ونقاط تجمعها."
+   :(fresh.length?("نزل "+fresh.length+" خبرًا جديدًا منذ زيارتك الأخيرة — شوفهم قبل الكل."):"ما فاتك شي جديد، بس سؤال اليوم ونقاطك بانتظارك.");
+ if(streak>1)msg+=" سلسلة زياراتك: "+streak+" أيام متتالية 🔥";
+ box.innerHTML="<h2>"+head+"</h2><p>"+msg+"</p>";
+ var row=document.createElement("div");row.className="vx-retain-row";
+ function link(txt,href,gold){var a=document.createElement("a");a.textContent=txt;a.href=href;if(gold)a.className="gold";row.appendChild(a);return a;}
+ if(!firstVisit&&fresh.length)link("📰 الجديد منذ زيارتك ("+fresh.length+")","#news",true);
+ if(saved&&saved.id&&document.getElementById(saved.id)){var cb=document.createElement("button");cb.type="button";cb.textContent="↩ أكمل من حيث وقفت: "+saved.label;
+   cb.addEventListener("click",function(){var el=document.getElementById(saved.id);if(el)el.scrollIntoView({behavior:"smooth"});});row.appendChild(cb);}
+ link("⏳ المباراة الجاية وذكّرني","#next");
+ link("❓ سؤال اليوم والاختبار","#fun");
+ link("🏆 نقاطي","#points");
+ var nb=document.createElement("button");nb.type="button";nb.textContent="🔔 إشعارات الموقع";
+ nb.addEventListener("click",function(){var b=document.getElementById("vxNotifyBtn");if(b)b.click();});
+ row.appendChild(nb);
+ box.appendChild(row);cta.parentNode.insertBefore(box,cta.nextSibling);
+}
+/* install bar: first visits, dismissible, not when installed */
+var standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+if(!standalone&&ls("vx-install-dismissed")!=="1"){
+ setTimeout(function(){
+  if(ls("vx-install-dismissed")==="1")return;
+  var bar=document.createElement("div");bar.className="vx-install-bar";bar.setAttribute("role","region");bar.setAttribute("aria-label","تثبيت تطبيق VLADREX");
+  bar.innerHTML="<p>📲 ثبّت VLADREX على جوالك — يفتح مثل التطبيق وترجع له بضغطة وحدة.</p>";
+  var go=document.createElement("button");go.type="button";go.className="vx-install-go";go.textContent="ثبّت الحين";
+  go.addEventListener("click",function(){bar.remove();var b=document.getElementById("pwaInstallBtn");
+    var card=document.getElementById("installApp");if(card)card.scrollIntoView({behavior:"smooth"});
+    setTimeout(function(){if(b)b.click();},700);});
+  var x=document.createElement("button");x.type="button";x.className="vx-install-x";x.textContent="لاحقًا";
+  x.addEventListener("click",function(){ls("vx-install-dismissed","1");bar.remove();});
+  bar.appendChild(go);bar.appendChild(x);document.body.appendChild(bar);
+ },6000);
+}
+/* share buttons on every news card that lacks them */
+document.querySelectorAll("#newsGrid .news-card").forEach(function(c){
+ if(c.querySelector(".news-share"))return;
+ var h=c.querySelector("h3");if(!h)return;
+ var title=h.textContent.replace(/…$/,"").trim();
+ var text=title+"\nhttps://moayad10777.github.io/vladrex/#news";
+ var d=document.createElement("div");d.className="news-share";
+ var a=document.createElement("a");a.className="wa";a.target="_blank";a.rel="noopener";
+ a.href="https://wa.me/?text="+encodeURIComponent(text);a.textContent="مشاركة واتساب";
+ a.setAttribute("aria-label","مشاركة الخبر في واتساب");
+ var b=document.createElement("button");b.type="button";b.className="copy-link";b.textContent="نسخ الرابط";
+ b.addEventListener("click",function(){
+   function done(){b.textContent="تم النسخ ✓";setTimeout(function(){b.textContent="نسخ الرابط";},1800);}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(done);else done();});
+ d.appendChild(a);d.appendChild(b);c.appendChild(d);
+});
+})();</script>
 </body>
 </html>

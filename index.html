@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-status0004" />
+<meta name="vladrex-version" content="2027-01-02-social0008" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-02-status0004"></head>
+</style><meta name="vx-version" content="2027-01-02-social0008"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -7002,7 +7002,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=status0004-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=social0008-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -7010,7 +7010,7 @@ sections.forEach(function(s,i){
     }
     navigator.serviceWorker.addEventListener("controllerchange",function(){
       if(vxReloaded)return;
-      try{if(sessionStorage.getItem("vxReloadedFor")==="status0004")return;sessionStorage.setItem("vxReloadedFor","status0004")}catch(e){}
+      try{if(sessionStorage.getItem("vxReloadedFor")==="social0008")return;sessionStorage.setItem("vxReloadedFor","social0008")}catch(e){}
       vxReloaded=true;location.reload();
     });
     navigator.serviceWorker.addEventListener("message",function(ev){
@@ -12748,7 +12748,7 @@ nav.mnav>#mnavAiBtn .mnav-persona-gem{animation:vxMnavPersonaGem 2.8s ease-in-ou
 @keyframes vxMnavPersonaGem{0%,100%{opacity:.65}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){nav.mnav>#mnavAiBtn .mnav-persona,nav.mnav>#mnavAiBtn .mnav-persona-eyes,nav.mnav>#mnavAiBtn .mnav-persona-gem{animation:none!important}}
 </style>
-<script id="vx-ai-status-voice-owner-status0004">
+<script id="vx-ai-status-voice-owner-social0008">
 (function(){"use strict";
 /* مالك أخير واحد لحالة الشخصية والصوت:
    كل فعل يسويه المساعد يبان تحت VLADREX، ثم يختفي بانتهائه.
@@ -13299,6 +13299,51 @@ paint();syncVoiceBtn();
 window.__vxStatusOwner={setState:setState,clear:clearState,speak:speak,
  state:function(){return current},voiceOn:function(){return voiceOn},
  deviceLocales:deviceLocales,bestVoice:bestVoice,cleanSpoken:cleanSpoken};
+})();
+</script>
+<style id="vx-social-elegant-social0008">
+/* صف تطبيقات أنيق: أيقونات حقيقية أصغر وموحدة، اسم تحت كل وحدة، بلا زحمة */
+html body .hero-social{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;align-items:start!important;justify-items:center!important;width:100%!important;max-width:430px!important;margin:18px auto 0!important;padding:0 4px!important;box-sizing:border-box!important}
+html body .hero-social .hs-label{grid-column:1/-1!important;display:block!important;text-align:center!important;font-size:13px!important;font-weight:800!important;color:#ffe9a3!important;line-height:1.5!important;margin:0 0 2px!important}
+html body .hero-social .hs-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;width:100%!important;min-width:0!important}
+html body .hero-social .hs-btn{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;min-height:44px!important;max-height:44px!important;padding:0!important;margin:0!important;border-radius:50%!important;overflow:hidden!important;display:block!important;flex:none!important;border:1.5px solid rgba(243,217,123,.75)!important;box-shadow:0 3px 10px rgba(0,0,0,.28)!important;background:#111!important;box-sizing:border-box!important}
+html body .hero-social .hs-btn svg,html body .hero-social .hs-btn .vx-app-ico{width:100%!important;height:100%!important;min-width:0!important;display:block!important;border:0!important;border-radius:50%!important}
+html body .hero-social .hs-name{display:block!important;font-size:11px!important;line-height:1.3!important;font-weight:700!important;color:#eef1ff!important;text-align:center!important;white-space:nowrap!important}
+@media(max-width:380px){
+ html body .hero-social{gap:6px!important;max-width:100%!important}
+ html body .hero-social .hs-btn{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;min-height:40px!important;max-height:40px!important}
+ html body .hero-social .hs-name{font-size:10.5px!important}
+}
+</style>
+<script id="vx-social-elegant-social0008-js">
+(function(){"use strict";
+var NAMES={yt:"يوتيوب",ig:"إنستغرام",sc:"سناب شات",tt:"تيك توك",wa:"واتساب"};
+function nameFor(a){
+ var c=" "+a.className+" ",k;
+ for(k in NAMES)if(c.indexOf(" "+k+" ")>-1)return NAMES[k];
+ var h=(a.getAttribute("href")||"").toLowerCase();
+ if(h.indexOf("youtube")>-1)return NAMES.yt;
+ if(h.indexOf("instagram")>-1)return NAMES.ig;
+ if(h.indexOf("snapchat")>-1)return NAMES.sc;
+ if(h.indexOf("tiktok")>-1)return NAMES.tt;
+ if(h.indexOf("whatsapp")>-1)return NAMES.wa;
+ return "";
+}
+function apply(){
+ document.querySelectorAll(".hero-social .hs-btn").forEach(function(a){
+  if(a.parentNode&&a.parentNode.className==="hs-item")return;
+  var wrap=document.createElement("div");wrap.className="hs-item";
+  a.parentNode.insertBefore(wrap,a);wrap.appendChild(a);
+  var label=document.createElement("span");label.className="hs-name";
+  label.textContent=nameFor(a);wrap.appendChild(label);
+ });
+}
+apply();
+if(window.MutationObserver){
+ var t=null;
+ new MutationObserver(function(){clearTimeout(t);t=setTimeout(apply,200)})
+  .observe(document.querySelector(".hero-social")||document.body,{childList:true,subtree:true});
+}
 })();
 </script>
 </body>

@@ -6756,6 +6756,18 @@ button,a{-webkit-tap-highlight-color:transparent}
 .pwa-note{width:100%;color:#cbd5f5;line-height:1.9;margin:0}
 #vxVarSheet,#vxNotifySheet{width:min(560px,calc(100vw - 24px));box-sizing:border-box}
 @media(max-width:760px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}#vxVarBtn{bottom:calc(84px + env(safe-area-inset-bottom))}.vx-sheet{max-height:calc(100dvh - 176px)!important}.pwa-os-grid{grid-template-columns:1fr 1fr}}
+/* Mobile menu overlap fix 2027-01-01: entries must never shrink below content */
+#mnavSheet .vx-notify-entry,.vx-sheet-grid .vx-notify-entry{flex:0 0 auto!important;height:auto!important;min-height:max-content!important;overflow:visible!important}
+#mnavSheet>*{flex:0 0 auto!important}
+#mnavSheet{overflow-y:auto!important;overscroll-behavior:contain}
+@media(max-width:760px){
+ .matchbar-in{box-sizing:border-box;padding-inline:14px!important;max-width:100%}
+ .mb-tag{justify-self:start;max-width:100%}
+ .mb-teams,.mb-when{min-width:0!important;max-width:100%;overflow-wrap:anywhere}
+ .mb-cd{min-width:0!important;max-width:100%;overflow-wrap:anywhere}
+ .mnav-sheet{inset-inline:10px!important;box-sizing:border-box;max-height:min(72dvh,620px)!important}
+ #mnavSheet .vx-notify-entry{margin:4px 0!important}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <script id="vx-polish-script">

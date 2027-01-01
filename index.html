@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-ai2305" />
+<meta name="vladrex-version" content="2027-01-01-ai2307" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-ai2305"></head>
+</style><meta name="vx-version" content="2027-01-01-ai2307"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -10182,6 +10182,156 @@ try{if(!sessionStorage.getItem("vxaiTasksWelcomed")){
   bot("وصرت أنفّذ مهام بعد 👑 اطلبني: «أضف خيتافي للتقويم»، «ثبّت الموقع»، «افتح الإشعارات»، «انسخ الرابط»، «شارك الموقع»، أو «ابحث لي عن كورتوا» — وأدردش معك بأمور ثانية بعد، صوتًا وكتابة.",
    [["أضف خيتافي للتقويم",taskCalendar],["وش تقدر تسوي؟",function(){handle("وش تقدر تسوي")},1]]);
  },900)}}catch(e){}
+})();
+</script>
+<script id="vx-ai-plus-20270101">
+(function(){"use strict";
+/* كل مميزات مساعد VLADREX المحلية الممكنة: ملفات نصية، تذكير، ملخص، قراءة، تنزيل، ذاكرة، مهام يومية.
+   محلي على جهاز الزائر، بلا خادم ولا مفاتيح ولا ادعاء ذكاء حر. */
+var panel=document.getElementById("vxaiPanel"),msgs=document.getElementById("vxaiMsgs"),
+ form=document.getElementById("vxaiForm"),input=document.getElementById("vxaiIn"),chips=document.getElementById("vxaiChips");
+if(!panel||!msgs||!form||!input)return;
+var SITE="https://moayad10777.github.io/vladrex/";
+function norm(s){return (s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ").replace(/\s+/g," ").trim()}
+function has(q,ws){return ws.some(function(w){return q.indexOf(norm(w))>-1})}
+function save(){try{var a=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){a.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});localStorage.setItem("vxaiChat",JSON.stringify(a.slice(-40)))}catch(e){}}
+function bubble(text,who,tasks){var d=document.createElement("div");d.className="vxai-msg "+(who==="me"?"vxai-me":"vxai-bot");
+ d.setAttribute("data-text",text);d.textContent=text;
+ if(tasks&&tasks.length){var r=document.createElement("div");r.className="vxai-taskrow";
+  tasks.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t[0];if(t[2])b.className="ghost";
+   b.addEventListener("click",function(){t[1]()});r.appendChild(b)});d.appendChild(r)}
+ msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;save();return d}
+function bot(t,tasks){return bubble(t,"bot",tasks)}
+function speak(t){if(!("speechSynthesis" in window)){bot("جهازك ما يدعم القراءة الصوتية، بس النص قدامك كتابة 🔊");return}
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.95;
+  var v=(speechSynthesis.getVoices()||[]).filter(function(x){return /^ar/.test(x.lang)})[0];if(v)u.voice=v;
+  setTimeout(function(){speechSynthesis.speak(u)},80)}catch(e){}}
+function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+function newsTexts(n){return Array.prototype.slice.call(document.querySelectorAll(".news-card")).map(function(c){
+  var p=c.querySelector("p"),h=c.querySelector("h3");return ((p?p.textContent:"")||(h?h.textContent:"")).trim()})
+  .filter(Boolean).slice(0,n||5)}
+function summary(){var n=newsTexts(5);if(!n.length){bot("ما لقيت أخبارًا بالصفحة ألخصها الحين.");return}
+ bot("ملخص آخر أخبار VLADREX 📰\n• "+n.join("\n• "),
+  [["🔊 اقرأ الملخص",function(){speak(n.join(". "))}],
+   ["⬇️ نزّل الملخص",function(){download("vladrex-news.txt",new Blob([n.join("\n\n")],{type:"text/plain;charset=utf-8"}))},1]])}
+function counterCard(){var c=document.createElement("canvas");c.width=1080;c.height=1080;var x=c.getContext("2d");
+ x.fillStyle="#0a1742";x.fillRect(0,0,1080,1080);x.strokeStyle="#d4af37";x.lineWidth=14;x.strokeRect(36,36,1008,1008);
+ x.textAlign="center";x.fillStyle="#f3d97b";x.font="900 72px Arial";x.fillText("VLADREX",540,190);
+ x.fillStyle="#ffffff";x.font="900 150px Arial";x.fillText("992/1000",540,430);
+ x.font="700 54px Arial";x.fillText("Ronaldo • 8 to 1000",540,560);
+ x.fillStyle="#f3d97b";x.font="700 44px Arial";x.fillText("moayad10777.github.io/vladrex",540,900);
+ c.toBlob(function(b){download("vladrex-ronaldo-992.png",b);
+  bot("نزّلت لك بطاقة عدّاد رونالدو 992/1000 🐐 صورة جاهزة للمشاركة.")},"image/png")}
+function exportChat(){var lines=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){
+  lines.push((m.classList.contains("vxai-me")?"أنت: ":"مساعد VLADREX: ")+(m.getAttribute("data-text")||m.textContent))});
+ download("vladrex-chat.txt",new Blob([lines.join("\n\n")],{type:"text/plain;charset=utf-8"}));
+ bot("نزّلت محادثتنا ملفًا نصيًا ⬇️ محفوظة عندك بجهازك.")}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");
+ localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var lastText="";
+/* ملفات نصية */
+var docBtn=document.createElement("button");docBtn.type="button";docBtn.textContent="📄";
+ docBtn.title="أرسل ملفًا نصيًا";docBtn.setAttribute("aria-label","أرسل ملفًا نصيًا للمساعد");
+ docBtn.style.cssText="flex:0 0 auto;width:54px;height:54px;min-height:54px;border-radius:50%;border:2px solid #d4af37;background:#0a1742;color:#f3d97b;font-size:21px;cursor:pointer";
+var docIn=document.createElement("input");docIn.type="file";docIn.accept=".txt,.md,.csv,.json,text/*";docIn.hidden=true;
+form.insertBefore(docBtn,form.firstChild);form.appendChild(docIn);
+docBtn.addEventListener("click",function(){docIn.click()});
+docIn.addEventListener("change",function(){var f=docIn.files&&docIn.files[0];docIn.value="";if(!f)return;
+ if(f.size>2000000){bot("الملف كبير عليّ محليًا، أرسل ملفًا نصيًا أصغر من 2MB 📄");return}
+ var r=new FileReader();r.onload=function(){lastText=String(r.result||"");
+  var words=lastText.split(/\s+/).filter(Boolean).length,lines=lastText.split(/\n/).length;
+  bubble("أرسلت ملفًا نصيًا: "+f.name,"me");
+  bot("وصلني ملفك 📄 "+f.name+" — "+words+" كلمة و"+lines+" سطرًا. قريته محليًا على جهازك بلا رفع لأي خادم.\nبدايته: "+lastText.slice(0,300)+(lastText.length>300?"…":""),
+   [["🔊 اقرأ الملف",function(){speak(lastText.slice(0,1200))}],
+    ["⬇️ نزّل نسخة",function(){download(f.name,new Blob([lastText],{type:"text/plain;charset=utf-8"}))},1]])};
+ r.onerror=function(){bot("ما قدرت أقرأ الملف، جرّب ملفًا نصيًا ثانيًا 📄")};r.readAsText(f)});
+function reminder(raw,q){var m=raw.replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)})
+  .match(/بعد\s*(\d+)\s*(دقيق|دقائق|ساع)/);if(!m)return false;
+ var mins=parseInt(m[1],10)*(m[2].indexOf("ساع")===0?60:1);
+ if(mins<1||mins>1440){bot("أقدر أذكّرك بعد 1 دقيقة إلى 24 ساعة، والموقع مفتوح ⏰");return true}
+ var what=raw.replace(/.*?(?:دقائق|دقيقة|ساعة|ساعات)\s*/,"").trim()||"طلبك";
+ bot("تم ⏰ بذكّرك بعد "+mins+" دقيقة: "+what+" — خلك فاتح الموقع، التذكير محلي بجهازك.");
+ setTimeout(function(){bot("⏰ تذكيرك وصل: "+what);speak("تذكير: "+what);
+  try{if(window.Notification&&Notification.permission==="granted")
+   new Notification("مساعد VLADREX 🤖",{body:what})}catch(e){}},mins*60000);return true}
+function handle(raw){var q=norm(raw);
+ if(has(q,["لخص الاخبار","ملخص الاخبار","لخص لي الاخبار","وش صار اليوم","اخر الاخبار ملخص"])){summary();return true}
+ if(has(q,["اقرا الاخبار","اقرأ الاخبار","اقرا لي الاخبار","اسمع الاخبار"])){var n=newsTexts(3);
+  bot("أقرأ لك آخر الأخبار 🔊\n• "+n.join("\n• "));speak(n.join(". "));return true}
+ if(has(q,["اقرا اخر رد","اقرأ آخر رد","اسمع اخر رد"])){var bs=msgs.querySelectorAll(".vxai-bot");
+  var last=bs.length?bs[bs.length-1].getAttribute("data-text"):"";if(last)speak(last);return true}
+ if(has(q,["نزل بطاقه العداد","بطاقه العداد","صوره العداد","نزل العداد صوره"])){counterCard();return true}
+ if(has(q,["نزل المحادثه","احفظ المحادثه","صدر المحادثه","نزل المحادثة"])){exportChat();return true}
+ if(has(q,["امسح المحادثه","احذف المحادثه","محادثه جديده نظيفه"])){msgs.innerHTML="";try{localStorage.removeItem("vxaiChat")}catch(e){}
+  bot("مسحت المحادثة 🧹 نبدأ من جديد، اسألني أي شي.");return true}
+ var nm=raw.match(/اسمي\s+([\u0600-\u06FFA-Za-z ]{2,30})/);
+ if(nm&&has(q,["اسمي"])){var name=nm[1].trim();store("vxaiName",name);
+  bot("تشرفنا يا "+name+" 🤍 حفظت اسمك بجهازك بس، وبناديك فيه.");return true}
+ if(has(q,["وش اسمي","ما اسمي","تعرف اسمي"])){var sn=store("vxaiName");
+  bot(sn?"اسمك "+sn+" 🤍 محفوظ بجهازك.":"ما قلت لي اسمك بعد، قول «اسمي …» وأحفظه بجهازك.");return true}
+ var fv=raw.match(/لاعبي المفضل\s+([\u0600-\u06FFA-Za-z ]{2,30})/);
+ if(fv){store("vxaiFav",fv[1].trim());bot("حفظتها 👑 لاعبك المفضل "+fv[1].trim()+"، محفوظة بجهازك بس.");return true}
+ if(has(q,["من لاعبي المفضل","وش لاعبي المفضل"])){var sf=store("vxaiFav");
+  bot(sf?"لاعبك المفضل "+sf+" 👑":"ما حددت لاعبك المفضل بعد، قول «لاعبي المفضل …».");return true}
+ if(has(q,["ذكرني بعد","ذكّرني بعد"]))return reminder(raw,q);
+ var td=raw.match(/(?:ضيف مهمه|أضف مهمة|ضف مهمة|مهمة جديدة)[:\s]+(.+)/);
+ if(td){var todos=store("vxaiTodos")||[];todos.push(td[1].trim());store("vxaiTodos",todos);
+  bot("ضفتها لقائمتك ✅ عندك الحين "+todos.length+" مهمة، قول «مهامي» وأعرضها لك.");return true}
+ if(has(q,["مهامي","قائمه مهامي","قائمة مهامي"])){var tl=store("vxaiTodos")||[];
+  bot(tl.length?"مهامك 📋\n• "+tl.join("\n• "):"قائمتك فاضية، قول «ضيف مهمة: …» وأضيفها لك.",
+   tl.length?[["✅ خلصت الكل",function(){store("vxaiTodos",[]);bot("مسحت مهامك، يعطيك العافية ✅")}]]:null);return true}
+ var nt=raw.match(/(?:احفظ ملاحظه|احفظ ملاحظة|ملاحظة)[:\s]+(.+)/);
+ if(nt&&has(q,["ملاحظ"])){var notes=store("vxaiNotes")||[];notes.push(nt[1].trim());store("vxaiNotes",notes);
+  bot("حفظت ملاحظتك 📝 بجهازك بس، قول «ملاحظاتي» وأعرضها.");return true}
+ if(has(q,["ملاحظاتي"])){var nl=store("vxaiNotes")||[];
+  bot(nl.length?"ملاحظاتك 📝\n• "+nl.join("\n• "):"ما عندك ملاحظات محفوظة بعد.");return true}
+ if(has(q,["كم باقي على مباراه خيتافي","كم باقي للمباراه","العد التنازلي"])){
+  var diff=new Date("2027-01-03T18:15:00+03:00")-new Date();
+  if(diff>0){var h=Math.floor(diff/3600000),mi=Math.floor(diff%3600000/60000);
+   bot("باقي على ريال مدريد × خيتافي ⏳ "+h+" ساعة و"+mi+" دقيقة، الأحد 3 يناير 18:15 بتوقيت الرياض.")}
+  else bot("مباراة خيتافي موعدها الأحد 3 يناير 2027 الساعة 18:15 بتوقيت الرياض ⏳");return true}
+ if(has(q,["الوقت في مدريد","الساعه في مدريد","وقت مدريد"])){var mt;
+  try{mt=new Date().toLocaleTimeString("ar-SA-u-nu-latn",{hour:"numeric",minute:"2-digit",timeZone:"Europe/Madrid"})}catch(e){mt="—"}
+  bot("الساعة في مدريد الحين "+mt+" 🇪🇸");return true}
+ var cv=raw.match(/(\d+(?:\.\d+)?)\s*(كم|كيلو|كيلومتر|ميل|درجة|درجه|فهرنهايت)/);
+ if(cv&&has(q,["حول","كم يساوي","بالانجليزي"])){var v=parseFloat(cv[1]),u=cv[2],out="";
+  if(u.indexOf("ميل")>-1)out=v+" ميل = "+(Math.round(v*1.609*100)/100)+" كم";
+  else if(u.indexOf("كيلو")>-1&&has(q,["ميل"]))out=v+" كم = "+(Math.round(v/1.609*100)/100)+" ميل";
+  else if(u.indexOf("فهرنهايت")>-1)out=v+"°F = "+(Math.round((v-32)*5/9*10)/10)+"°C";
+  else if(u.indexOf("درج")>-1)out=v+"°C = "+(Math.round((v*9/5+32)*10)/10)+"°F";
+  if(out){bot(out+" 🔄");return true}}
+ if(has(q,["كلمه سر","كلمة سر","باسورد قوي"])){var chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$%";
+  var pw="";for(var i=0;i<14;i++)pw+=chars[Math.floor(Math.random()*chars.length)];
+  bot("كلمة سر قوية مولّدة بجهازك 🔐 "+pw+" — انسخها واحفظها بمكان آمن، ما انحفظت عندي.");return true}
+ if(has(q,["رقم عشوائي","اختر رقم"])){bot("رقمك العشوائي 🎲 "+(1+Math.floor(Math.random()*100))+" من 100.");return true}
+ if(has(q,["ارم النرد","نرد"])){bot("النرد قال 🎲 "+(1+Math.floor(Math.random()*6))+".");return true}
+ if(has(q,["عمله معدنيه","عملة معدنية","وجه ولا ظهر"])){bot("العملة قالت 🪙 "+(Math.random()<.5?"وجه":"ظهر")+".");return true}
+ var sq=raw.match(/جذر\s*(\d+(?:\.\d+)?)/);
+ if(sq){bot("جذر "+sq[1]+" = "+(Math.round(Math.sqrt(parseFloat(sq[1]))*10000)/10000)+" 🧮");return true}
+ var pw2=raw.match(/(\d+(?:\.\d+)?)\s*(?:أس|اس|قوة|\^)\s*(\d+(?:\.\d+)?)/);
+ if(pw2){bot(pw2[1]+" أس "+pw2[2]+" = "+Math.pow(parseFloat(pw2[1]),parseFloat(pw2[2]))+" 🧮");return true}
+ if(has(q,["قدراتك الكامله","كل مميزاتك","وش كل شي تقدر"])){
+  bot("كل مميزاتي 👑 دردشة ومهام موقع وبحث أخبار وأقسام وتنقّل وتقويم وتثبيت وإشعارات ونسخ ومشاركة، صوت وميكروفون، صور وفيديو وملفات نصية أقرأها وألخصها، ملخص أخبار وقراءته صوتًا، تنزيل بطاقة العدّاد والمحادثة والملخص، ذاكرة اسم ولاعب مفضل ومهام وملاحظات بجهازك، تذكير محلي، ترجمة وحساب وجذر وأس وتحويل وحدات ووقت مدريد وعدّاد خيتافي وكلمة سر ونرد وعملة. كلها محلية بجهازك، بلا خادم ولا مفاتيح.",
+   [["📰 ملخص الأخبار",summary],["🐐 بطاقة العدّاد",counterCard,1],
+    ["📄 أرسل ملفًا نصيًا",function(){docIn.click()},1]]);return true}
+ return false}
+form.addEventListener("submit",function(e){var text=(input.value||"").trim();if(!text)return;
+ var q=norm(text);
+ var mine=has(q,["لخص الاخبار","ملخص الاخبار","اقرا الاخبار","اقرا اخر رد","بطاقه العداد","نزل المحادثه","امسح المحادثه",
+  "وش اسمي","لاعبي المفضل","ذكرني بعد","مهامي","ملاحظاتي","كم باقي على مباراه","الوقت في مدريد","كلمه سر","رقم عشوائي",
+  "ارم النرد","وجه ولا ظهر","كل مميزاتك","قدراتك الكامله"])||
+  /اسمي\s+\S/.test(text)||/ضيف مهمه|أضف مهمة/.test(text)||/احفظ ملاحظ/.test(text)||
+  /جذر\s*\d/.test(text)||/\d+\s*(?:أس|اس|\^)\s*\d+/.test(text);
+ if(!mine)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ bubble(text,"me");input.value="";setTimeout(function(){handle(text)},160)},true);
+if(chips){[["📰 ملخص الأخبار",summary],["🔊 اقرأ الأخبار",function(){handle("اقرأ الأخبار")}],
+ ["🐐 بطاقة العدّاد",counterCard],["📄 ملف نصي",function(){docIn.click()}],
+ ["⏰ ذكّرني بعد 5 دقائق",function(){handle("ذكرني بعد 5 دقائق بالمباراة")}],
+ ["👑 كل مميزاتك",function(){handle("كل مميزاتك")}]]
+ .forEach(function(t){var b=document.createElement("button");b.type="button";b.className="vxai-chip-task";
+  b.textContent=t[0];b.addEventListener("click",function(){bubble(t[0],"me");setTimeout(t[1],160)});
+  chips.appendChild(b)})}
 })();
 </script>
 </body>

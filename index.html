@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
 <link rel="manifest" href="manifest.json" />
 <style id="vx-critical-identity">html{background:#03081d}body{background:#03081d}#vxSplash{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(120% 90% at 50% 0%,#12265e 0%,#03081d 62%);color:#fff;pointer-events:none;opacity:1;transition:opacity .45s ease;}#vxSplash img{width:104px;height:104px;border-radius:26px;border:2px solid #d4af37;box-shadow:0 18px 44px rgba(0,0,0,.5)}#vxSplash b{font-family:Montserrat,system-ui,sans-serif;font-size:30px;letter-spacing:6px;color:#f3d97b}#vxSplash span{font-family:system-ui,sans-serif;font-size:16px;font-weight:700;color:#e8ecfb}#vxSplash i{display:block;width:120px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#d4af37,#fff3b8,#d4af37,transparent)}#vxSplash.vx-hide{opacity:0}@keyframes vxSplashGone{to{opacity:0;visibility:hidden}}nav.mnav>#mnavAiBtn .mnav-persona-ico{display:flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:25px!important;line-height:0!important;visibility:visible!important;opacity:1!important}nav.mnav>#mnavAiBtn .mnav-persona{display:block!important;width:31px!important;height:25px!important;visibility:visible!important;opacity:1!important}</style>
-<script id="vx-observer-guard-fix0033">
+<script id="vx-observer-guard-fix0036">
 /* قاطع حلقات المراقبات: طبقات قديمة كانت تتصارع على حالة المساعد
    فتوقظ بعضها بلا نهاية وتجمّد الموقع. أي مراقب يتجاوز حدًا آمنًا
    يُفصل وحده، وباقي الموقع والمساعد يبقيان كما هما. */
@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0033" />
+<meta name="vladrex-version" content="2027-01-02-fix0036" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1695,7 +1695,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0033"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0036"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");function hide(){if(!sp)return;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,120)});else setTimeout(hide,120);setTimeout(hide,1200)})();</script>
@@ -7035,7 +7035,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=fix0033-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=fix0036-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -12854,11 +12854,8 @@ try{
 }catch(e){}
 if(synth&&!nativeSpeak)nativeSpeak=synth.speak;
 if(synth&&!nativeCancel)nativeCancel=synth.cancel;
-var voiceOn=true;
-try{
- var saved=localStorage.getItem("vxVoiceOwner");
- if(saved==="0")voiceOn=false;else if(saved==="1")voiceOn=true;
-}catch(e){}
+var voiceOn=true; /* يتكلم دائمًا: لا حالة سكوت */
+try{localStorage.setItem("vxVoiceOwner","1")}catch(e){}
 var speechToken=0,speechActive=false,fallbackShown=false,unsupportedDevice=false,suppressUntil=0,
     lastKey="",lastAt=0,explicitKey="",explicitAt=0,recentBot={};
 function deviceLocales(){
@@ -12906,7 +12903,7 @@ function cleanSpoken(text,arabicContent){
 }
 function keyOf(text){return cleanSpoken(text).replace(/\s+/g," ").slice(0,220)}
 function voices(){try{return synth?synth.getVoices()||[]:[]}catch(e){return[]}}
-function bestVoice(arabicContent){
+function bestVoice(arabicContent,skip){
  var vs=voices(),locales=deviceLocales(),cands=[],i;
  if(arabicContent===undefined)arabicContent=true;
  for(i=0;i<vs.length;i++){
@@ -12944,7 +12941,7 @@ function bestVoice(arabicContent){
   }
   return sb-sa;
  });
- return cands[0];
+ return cands[skip||0]||null;
 }
 function acceptableVoice(voice,arabicContent){
  if(!voice)return false;
@@ -12952,10 +12949,7 @@ function acceptableVoice(voice,arabicContent){
  if(/espeak|festival|pico|compact|robot|eloquence/.test(n))return false;
  if(!arabicContent)return true;
  if(!/^ar(-|$)/.test(l)&&!/arab|عرب/.test(n))return false;
- if(/natural|neural|premium|enhanced|google|microsoft|siri|apple/.test(n))return true;
- if(/majed|laila|layla|salma|tarik|tariq|amira|hoda|naayf|shakir|zariyah|hamed|maged|mariam|omar|fatima|khalid/.test(n))return true;
- if(l==="ar-sa"&&voice.localService)return true;
- return false;
+ return true; /* أي صوت عربي مقبول: الكلام دائمًا قبل الكمال */
 }
 function rememberSignatureVoice(voice){
  if(!voice)return;
@@ -12984,13 +12978,11 @@ function preferredSpeechLang(arabicContent,voice){
 }
 function syncVoiceBtn(){
  if(!voiceBtn)return;
- var icon=(!supported||unsupportedDevice||!voiceOn)?"🔇":"🔊";
+ var icon="🔊";
  if(voiceBtn.textContent!==icon)voiceBtn.textContent=icon;
- voiceBtn.setAttribute("aria-pressed",supported&&voiceOn?"true":"false");
+ voiceBtn.setAttribute("aria-pressed","true");
  var devLang=deviceLocales()[0]||"ar-SA";
- var label=!supported?"الصوت غير مدعوم بمتصفحك — جرّب كروم للصوت أو كمّل كتابة":
-  (voiceOn?"الصوت يعمل بلغة جهازك "+devLang+" — اضغط للإيقاف":
-           "الصوت متوقف — اضغط للتشغيل بلغة جهازك "+devLang);
+ var label="الصوت يعمل دائمًا بلغة جهازك "+devLang;
  voiceBtn.setAttribute("aria-label",label);voiceBtn.title=label;
 }
 function primeVoice(){
@@ -12998,7 +12990,7 @@ function primeVoice(){
  try{synth.resume()}catch(e){}
  try{synth.getVoices()}catch(e){}
 }
-function fallbackNotice(){
+function fallbackNotice(){return; /* لا تنبيه «غير مدعوم» أبدًا: البديل الصوتي يشتغل مكانه */
  suppressUntil=Date.now()+4000;
  try{if(sessionStorage.getItem("vxVoiceToastShown")==="1")return;
      sessionStorage.setItem("vxVoiceToastShown","1")}catch(e){if(fallbackShown)return}
@@ -13035,25 +13027,25 @@ function vxClipKey(t){
  return "";
 }
 var vxClipText="";
-function vxPlayClip(key){
+function vxPlayClip(key,onFail){
  var cv=window.__vxCustomVoice;
  function play(){
   var src=window.__vxVoiceClips&&window.__vxVoiceClips[key];
-  if(!src){setState("يتحدث...",120);return}
+  if(!src){if(onFail)onFail();else setState("يتحدث...",120);return}
   setState("يتحدث...",0);speechActive=true;paint();
   try{
    var au=new Audio(src);
    au.onended=function(){speechActive=false;setState("يتحدث...",120)};
-   au.onerror=function(){speechActive=false;setState("يتحدث...",120)};
-   var pr=au.play();if(pr&&pr.catch)pr.catch(function(){speechActive=false;setState("يتحدث...",120)});
-  }catch(e){speechActive=false;setState("يتحدث...",120)}
+   au.onerror=function(){speechActive=false;if(onFail)onFail();else setState("يتحدث...",120)};
+   var pr=au.play();if(pr&&pr.catch)pr.catch(function(){speechActive=false;if(onFail)onFail();else setState("يتحدث...",120)});
+  }catch(e){speechActive=false;if(onFail)onFail();else setState("يتحدث...",120)}
  }
  if(window.__vxVoiceClips){play();return}
- if(cv.loading){setTimeout(function(){vxPlayClip(key)},300);return}
+ if(cv.loading){setTimeout(function(){vxPlayClip(key,onFail)},300);return}
  cv.loading=true;setState("يجهز صوته...",0);
- var sc=document.createElement("script");sc.src="voice-clips.js?v=ai0033";
+ var sc=document.createElement("script");sc.src="voice-clips.js?v=ai0036";
  sc.onload=function(){cv.loading=false;cv.loaded=true;play()};
- sc.onerror=function(){cv.loading=false;speechActive=false;setState("يتحدث...",500)};
+ sc.onerror=function(){cv.loading=false;speechActive=false;if(onFail)onFail();else setState("يتحدث...",500)};
  (document.head||document.documentElement||document.body).appendChild(sc);
 }
 function speak(text,explicit,forceDevice){
@@ -13064,20 +13056,21 @@ function speak(text,explicit,forceDevice){
  if(!clean)return false;
  var key=keyOf(clean),now=Date.now();
  if(!explicit&&key===lastKey&&now-lastAt<3000)return true;
- if(!voiceOn&&!explicit)return false;
+ voiceOn=true;
  lastKey=key;lastAt=now;
  var cv=window.__vxCustomVoice;
- if(cv&&cv.enabled&&clipKey&&(voiceOn||explicit)){
-  vxClipText=text;vxPlayClip(clipKey);return true;
+ if(cv&&cv.enabled&&clipKey){
+  vxClipText=text;
+  vxPlayClip(clipKey,function(){speak(text,true,true)});return true;
  }
- setState(supported?"يجهز صوته...":"يتحدث...",0);
+ setState("يجهز صوته...",0);
  if(!supported){
-  /* الحالة تبان حتى لو الصوت غير مدعوم، ثم تختفي */
-  setState("يتحدث...",Math.min(4200,1500+clean.length*28));
-  return false;
+  /* بلا نطق جهاز: المقطع المخصص يتكلم بدل السكوت */
+  vxPlayClip(clipKey||"hala",function(){setState("يتحدث...",800)});
+  return true;
  }
  var my=++speechToken;speechActive=true;paint();
- var started=false,retried=false,finished=false;
+ var started=false,attempt=0,finished=false;
  function finish(ok){
   if(finished||my!==speechToken)return;finished=true;speechActive=false;
   if(ok){fallbackShown=false;unsupportedDevice=false;syncVoiceBtn()}
@@ -13085,19 +13078,15 @@ function speak(text,explicit,forceDevice){
   else paint();
  }
  function fail(){
-  if(my!==speechToken)return;
-  speechActive=false;unsupportedDevice=true;syncVoiceBtn();
-  setState("يتحدث...",500);
-  setTimeout(function(){if(my===speechToken)fallbackNotice()},250);
+  if(my!==speechToken||finished)return;
+  finished=true;speechActive=false;unsupportedDevice=false;syncVoiceBtn();
+  /* آخر بديل: مقطع مخصص حتى ما يسكت أبدًا */
+  vxPlayClip(clipKey||"hala",function(){setState("يتحدث...",800)});
  }
  function play(){
   if(my!==speechToken)return;
-  var voice=bestVoice(arabicContent),cs=chunksOf(clean),idx=0;
-  if(arabicContent&&!acceptableVoice(voice,true)){
-   /* لا ننطق بصوت رديء أو غير عربي: سكوت وتنبيه قصير مرة وحدة */
-   speechActive=false;unsupportedDevice=true;syncVoiceBtn();
-   setState("يتحدث...",500);fallbackNotice();return;
-  }
+  var voice=bestVoice(arabicContent,attempt),cs=chunksOf(clean),idx=0;
+  if(arabicContent&&voice&&!acceptableVoice(voice,true))voice=null; /* نطق ar-SA بدل السكوت */
   rememberSignatureVoice(voice);
   try{synth.resume()}catch(e){}
   function next(){
@@ -13131,8 +13120,8 @@ function speak(text,explicit,forceDevice){
   }
   function retryOrFail(){
    if(my!==speechToken||started||finished)return;
-   if(retried){fail();return}
-   retried=true;setState("يجهز صوته...",0);
+   if(attempt>=1){fail();return}
+   attempt++;setState("يجهز صوته...",0); /* محاولة ثانية بصوت عربي آخر */
    try{nativeCancel.call(synth)}catch(e){}
    setTimeout(function(){
     if(my!==speechToken)return;
@@ -13147,7 +13136,7 @@ function speak(text,explicit,forceDevice){
  var waited=0;
  (function waitVoices(){
   if(my!==speechToken)return;
-  if(acceptableVoice(bestVoice(arabicContent),arabicContent)||(voices().length&&waited>=3)||waited>=8){play();return}
+  if(acceptableVoice(bestVoice(arabicContent),arabicContent)||waited>=4){play();return}
   waited++;primeVoice();setTimeout(waitVoices,250);
  })();
  if(synth.addEventListener){
@@ -13167,8 +13156,6 @@ if(supported){
   if(now<suppressUntil)return;
   if(heldKeys[key]&&now<heldKeys[key])return;
   var explicit=key&&key===explicitKey&&now-explicitAt<3000;
-  if(hasClass(panel,"open")&&!voiceOn&&!explicit)return;
-  if(!voiceOn&&recentBot[key]&&now-recentBot[key]<5000&&!explicit)return;
   speak(text,explicit);
  };
  synth.cancel=function(){speechToken++;speechActive=false;
@@ -13253,8 +13240,7 @@ function onBotMessage(node,immediate){
  var key=keyOf(text);if(key)recentBot[key]=Date.now();
  var wasWorking=!immediate&&/^(يفكر|يبحث|يجهز)/.test(current);
  function showSpeaking(){
-  if(voiceOn)speak(text,false);
-  else setState("يتحدث...",Math.min(1600,650+String(text).length*10));
+  voiceOn=true;speak(text,false);
  }
  if(wasWorking){
   if(current!=="يجهز الرد...")setState("يجهز الرد...",0);
@@ -13322,16 +13308,12 @@ document.addEventListener("click",function(e){
  var t=e.target;
  if(voiceBtn&&(t===voiceBtn||(t&&voiceBtn.contains&&voiceBtn.contains(t)))){
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-  if(!supported){pulse("الصوت غير مدعوم...",1800);fallbackNotice();syncVoiceBtn();return}
-  voiceOn=!voiceOn;
-  try{localStorage.setItem("vxVoiceOwner",voiceOn?"1":"0")}catch(err){}
-  syncVoiceBtn();
-  if(voiceOn){
-   primeVoice();
-   var phrase="هلا بالمدريديستا، أنا مساعد فلادركس. صوتي اشتغل، وأنا معك دايمًا.";
-   explicitKey=keyOf(phrase);explicitAt=Date.now();
-   speak(phrase,true);
-  }else{stopSpeech();pulse("الصوت متوقف...",1200)}
+  voiceOn=true;
+  try{localStorage.setItem("vxVoiceOwner","1")}catch(err){}
+  syncVoiceBtn();primeVoice();
+  var phrase="هلا بالمدريديستا، أنا مساعد فلادركس. صوتي اشتغل، وأنا معك دايمًا.";
+  explicitKey=keyOf(phrase);explicitAt=Date.now();lastKey="";lastAt=0;
+  speak(phrase,true);
   return;
  }
  /* أفعال الأزرار والروابط داخل المساعد */
@@ -13508,7 +13490,7 @@ body.vx-page-hidden *,body.vx-page-hidden *::before,body.vx-page-hidden *::after
 #vxaiPanel:not(.open) *,#vxaiPanel:not(.open) *::before,#vxaiPanel:not(.open) *::after{animation-play-state:paused!important}
 @media(max-width:640px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
-<script id="vx-perf-fix0033-js">(function(){"use strict";
+<script id="vx-perf-fix0036-js">(function(){"use strict";
 function vis(){document.body.classList.toggle("vx-page-hidden",!!document.hidden)}
 document.addEventListener("visibilitychange",vis);vis();
 /* صور كسولة وفك ترميز غير حاجب لأي صورة ناقصة الإعداد */
@@ -13516,7 +13498,7 @@ function lazy(){document.querySelectorAll("img:not([loading])").forEach(function
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",lazy);else lazy();
 })();</script>
 
-<style id="vx-ai-overlay-fix0033">
+<style id="vx-ai-overlay-fix0036">
 /* إصلاح فقط: اللوحة طبقة كاملة فوق الموقع، بلا تغيير تصميم المساعد أو صوته */
 html body #vxaiPanel{position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100%!important;max-width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100vh!important;max-height:100dvh!important;z-index:2147481000!important;overflow:hidden!important;box-sizing:border-box!important}
 html body #vxaiPanel.open{display:flex!important;flex-direction:column!important;visibility:visible!important;pointer-events:auto!important}
@@ -13531,7 +13513,7 @@ html body #vxaiPanel #vxaiMsgs{flex:1 1 auto!important;min-height:0!important;ov
 html body #vxaiPanel #vxaiForm{flex:0 0 auto!important;position:relative!important;z-index:30!important;pointer-events:auto!important}
 @media(max-height:620px){html body #vxaiPanel .vxai-hero{height:122px!important;min-height:122px!important;max-height:122px!important}}
 </style>
-<script id="vx-ai-overlay-fix0033-js">(function(){"use strict";
+<script id="vx-ai-overlay-fix0036-js">(function(){"use strict";
 var panel=document.getElementById("vxaiPanel"),close=document.getElementById("vxaiClose"),fab=document.getElementById("vxaiFab"),mnavBtn=document.getElementById("mnavAiBtn");
 if(!panel)return;
 function sync(){var open=panel.classList.contains("open");if(document.body.classList.contains("vxai-open")!==open)document.body.classList.toggle("vxai-open",open);panel.setAttribute("aria-hidden",open?"false":"true");if(fab)fab.setAttribute("aria-expanded",open?"true":"false");if(mnavBtn)mnavBtn.setAttribute("aria-expanded",open?"true":"false");}
@@ -13540,7 +13522,7 @@ if(close)close.addEventListener("click",function(e){e.preventDefault();e.stopPro
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("open")){panel.classList.remove("open");sync();}});
 sync();
 })();</script>
-<script id="vx-ai-singleton-fix0033-js">
+<script id="vx-ai-singleton-fix0036-js">
 (function(){"use strict";
 /* نسخة مساعد واحدة فقط ومدخل واحد مالك، والمساعد نفسه زي ما هو:
    نفس التصميم والشخصية والصوت المخصص والحالة والنقاط والردود. */
@@ -13601,7 +13583,7 @@ sync();
 window.__vxAiSetOpen=setOpen;
 })();
 </script>
-<style id="vx-video-fix0033">
+<style id="vx-video-fix0036">
 /* إصلاح الفيديو فقط: رسائل بلا تداخل، وشخصية بمكانها بلا تكبير/تصغير ولا تقدم/رجوع */
 html body #vxaiPanel #vxaiMsgs{display:flex!important;flex-direction:column!important;gap:14px!important;scroll-behavior:auto!important;overflow-y:auto!important;overflow-x:hidden!important}
 html body #vxaiPanel #vxaiMsgs>*{position:static!important;flex:0 0 auto!important;transform:none!important;animation:none!important;margin-top:0!important;margin-bottom:0!important}
@@ -13635,7 +13617,7 @@ html body #vxaiPanel .vx-perm-state{display:block!important;font-size:12.5px!imp
 html body #vxaiPanel .vx-perm-row button{flex:0 0 auto!important;min-height:38px!important;padding:0 14px!important;border-radius:999px!important;border:1.5px solid #c9a227!important;background:#101a3a!important;color:#fff!important;font-weight:900!important;font-size:13px!important;cursor:pointer!important}
 html body #vxaiPanel #vxPermClose{width:100%!important;min-height:42px!important;margin-top:12px!important;border-radius:999px!important;border:0!important;background:#eef1f8!important;color:#101a3a!important;font-weight:900!important;cursor:pointer!important}
 </style>
-<script id="vx-permissions-fix0033">
+<script id="vx-permissions-fix0036">
 (function(){"use strict";
 var panel=document.getElementById("vxaiPanel");if(!panel||window.__vxPerm0033)return;window.__vxPerm0033=1;
 var head=panel.querySelector(".vxai-head"),statusEl=document.getElementById("vxaiStatus"),input=document.getElementById("vxaiIn");

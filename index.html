@@ -1589,7 +1589,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-finalfix1"></head>
+</style><meta name="vx-version" content="2027-01-01-mobileclear1"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -4316,11 +4316,11 @@ https://moayad10777.github.io/vladrex/#news">نسخ رابط الخبر</button>
     <a href="#points">نقاطي</a>
     <a class="gold" href="https://www.instagram.com/moayad.10777" target="_blank" rel="noopener">إنستغرام</a>
   </div>
-  <a href="#live">المباشرة</a>
-  <a href="#news">الأخبار</a>
-  <button class="mnav-more-btn mnav-sections-btn" id="mnavSectionsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="vxSectionSheet">الأقسام</button>
-  <button class="mnav-more-btn mnav-ai-btn" id="mnavAiBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="vxaiPanel">👑 مساعد VLADREX</button>
-  <button class="mnav-more-btn" id="mnavMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mnavSheet">المزيد</button>
+  <a href="#live"><span class="mnav-ico" aria-hidden="true">🔴</span><span class="mnav-lbl">المباشرة</span></a>
+  <a href="#news"><span class="mnav-ico" aria-hidden="true">📰</span><span class="mnav-lbl">الأخبار</span></a>
+  <button class="mnav-more-btn mnav-sections-btn" id="mnavSectionsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="vxSectionSheet"><span class="mnav-ico" aria-hidden="true">☰</span><span class="mnav-lbl">الأقسام</span></button>
+  <button class="mnav-more-btn mnav-ai-btn" id="mnavAiBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="vxaiPanel" aria-label="مساعد VLADREX"><span class="mnav-lbl">👑 مساعد</span><span class="mnav-lbl mnav-latin" dir="ltr">VLADREX</span></button>
+  <button class="mnav-more-btn" id="mnavMoreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mnavSheet"><span class="mnav-ico" aria-hidden="true">•••</span><span class="mnav-lbl">المزيد</span></button>
 </nav>
 
 <div id="updateBar" hidden role="status"><p>نزل تحديث جديد في VLADREX — هدف أو تشكيلة رسمية أو خبر. حدّث متى ما بغيت، وتصفحك ما ينقطع.</p><button class="btn btn-gold" id="updateNow" type="button">حدّث الآن</button><button class="btn btn-ghost" id="updateLater" type="button">بعدين</button></div>
@@ -8545,5 +8545,37 @@ ready(function(){
 </style>
 <script id="vx-mnav-ai-js">(function(){"use strict";var b=document.getElementById("mnavAiBtn"),f=document.getElementById("vxaiFab"),p=document.getElementById("vxaiPanel");if(!b||!f||!p)return;b.addEventListener("click",function(){f.click();b.setAttribute("aria-expanded",p.classList.contains("open")?"true":"false");});new MutationObserver(function(){b.setAttribute("aria-expanded",p.classList.contains("open")?"true":"false");}).observe(p,{attributes:true,attributeFilter:["class"]});})();</script>
 <style id="vx-lgfab-removed-20270101">#lgFab{display:none!important}</style>
+<style id="vx-mobile-clear-20270101">
+/* Owner 20:19: clear screen on mobile — no floating buttons, tidy bottom bar, full matchbar text */
+@media(max-width:760px){
+ /* 3) No floating buttons on mobile at all: sections/more live in the bottom bar */
+ .vx-float,#toTop,#vxaiFab,#lgFab,#vxNotifyBtn,#vxVarBtn{display:none!important}
+ body.vx-install-open .vx-float,body.vx-install-open #lgFab{display:none!important}
+ /* section sheet anchored above bottom bar, full width */
+ .vx-sheet{inset-inline:10px!important;width:auto!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 110px)!important}
+ /* 1) Matchbar: two tidy rows, nothing clipped */
+ .matchbar-in{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"tag teams close" "when cd cd"!important;align-items:center!important;gap:2px 8px!important;padding:6px 10px!important;font-size:12.5px!important;overflow:visible!important;flex-wrap:initial!important}
+ .mb-tag{grid-area:tag!important;justify-self:start!important;padding:2px 9px!important;font-size:11px!important;white-space:nowrap!important}
+ .mb-teams{grid-area:teams!important;min-width:0!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.5!important;font-size:13px!important}
+ .mb-teams .crest{width:18px!important;height:18px!important;vertical-align:-3px!important}
+ .mb-close{grid-area:close!important;justify-self:end!important;margin:0!important}
+ .mb-when{display:block!important;grid-area:when!important;white-space:nowrap!important;font-size:11.5px!important;color:#c6cdea!important;line-height:1.5!important}
+ .mb-cd{grid-area:cd!important;justify-self:end!important;white-space:nowrap!important;font-size:11.5px!important;line-height:1.5!important}
+ .matchbar .mb-remind,.matchbar .mb-links{display:none!important}
+ /* 2) Bottom bar: five equal clear cells, icon over full label, nothing clipped */
+ .mnav{display:flex!important;align-items:stretch!important;gap:0!important;padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))!important}
+ .mnav>a,.mnav>button{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:6px 1px!important;min-height:54px!important;font-size:12.5px!important;font-weight:800!important;line-height:1.35!important;text-align:center!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+ .mnav .mnav-ico{font-size:17px!important;line-height:1.15!important}
+ .mnav .mnav-lbl{display:block!important;white-space:nowrap!important}
+ .mnav .mnav-latin{font-family:"Montserrat","Cairo",sans-serif!important;font-size:11px!important;letter-spacing:.04em!important;color:#f3d97b!important}
+ .mnav .mnav-ai-btn{color:#f3d97b!important}
+ .mnav .mnav-sections-btn{color:var(--gold-bright)!important}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
+ /* install card / update bar sit above the bottom bar only */
+ .vx-install-bar{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+ #updateBar{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important;inset-inline:10px!important}
+ #ptsToast{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important;inset-inline:10px!important;max-width:none!important}
+}
+</style>
 </body>
 </html>

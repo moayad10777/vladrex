@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0042" />
+<meta name="vladrex-version" content="2027-01-02-fix0043" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1724,7 +1724,56 @@ footer{padding-bottom:28px!important;background:linear-gradient(180deg,#071233,#
  .news-grid{gap:12px!important}
  .hero-in{padding:18px 12px 24px!important}
 }
-</style><meta name="vx-version" content="2027-01-02-fix0042"></head>
+</style><style id="vx-contrast-fix0043">
+/* fix0043: تباين النصوص — لا كلام لونه نفس الخلفية */
+body{color:#eef2ff!important}
+main section{color:#eef2ff}
+.sec-head h2,section>h2{color:#fff!important}
+.sec-head p,section>p{color:#c9d4f5!important}
+/* بطاقات بيضاء: متغيرات ونصوص داكنة */
+.panel,.news-card{--ink:#060d28;--muted:#3d4a68;--gold:#7a5c00;--gold-pale:#7a5c00;--line:#c3cde4;--surface:#fff;--surface2:#eef1f8;color:#060d28!important}
+.panel :where(h1,h2,h3,h4,h5,h6,strong,b),.news-card :where(h1,h2,h3,h4,h5,h6,strong,b){color:#0a1742!important}
+.panel :where(p,li,td,dt,dd,small,label,figcaption,blockquote),.news-card :where(p,li,td,dt,dd,small,label,figcaption,blockquote){color:#2c3a5c!important}
+.panel th{background:#0a1742!important;color:#fff!important}
+.panel tr:nth-child(even) td{background:#f2f5fc!important}
+.panel a,.news-card a{color:#0a2a6b!important}
+.news-body p{color:#33415f!important}
+.news-meta,.news-meta span{color:#46536f!important}
+.news-meta a{color:#7a5c00!important}
+.news-card .badge{background:#fdf3cd!important;color:#7a5c00!important}
+.news-card .badge.ucl{background:#e3e9ff!important;color:#2b3f9e!important}
+.news-card .badge.hot{background:#fbe3e0!important;color:#a01212!important}
+.news-share a,.news-share button{background:#0a1742!important;color:#eef2ff!important}
+.news-share a.wa{background:#128c4a!important;color:#fff!important}
+.panel .btn-gold,.news-card .btn-gold{background:linear-gradient(135deg,#f3d97b,#eec33f 55%,#d4af37)!important;color:#171106!important}
+.panel .btn-ghost,.news-card .btn-ghost{background:#fff!important;color:#0a1742!important;border-color:#0a1742!important}
+.panel :where(input,textarea,select),.news-card :where(input,textarea,select){background:#fff!important;color:#060d28!important;border-color:#93a3c4!important}
+.panel :where(input,textarea)::placeholder,.news-card :where(input,textarea)::placeholder{color:#5a6a8a!important;opacity:1!important}
+/* بطاقات كحلية: نصوص فاتحة */
+.daily-card,.md-card,.cal-card,.orig-card,.arena-card,.missed-card,.dh-card,.vx2-card,.inj-card,.about-card,.mc{color:#eef2ff!important}
+.daily-card h3,.md-card h3,.cal-card h3,.orig-card h3,.arena-card h3,.missed-card h3,.dh-card h3,.vx2-card h3,.inj-card h3,.about-card h3{color:#fff!important}
+.daily-card p,.md-card p,.cal-card p,.orig-card p,.arena-card p,.missed-card p,.vx2-card p,.inj-card dt,.about-card{color:#c9d4f5!important}
+.daily-card a,.md-card a,.cal-card a,.orig-card a,.arena-card a,.missed-card a,.dh-card a,.vx2-card a,.about-card a{color:#f3d97b!important}
+/* أزرار وروابط على الكحلي */
+.btn-ghost{color:#eef2ff!important}
+footer{color:#dbe6ff!important}
+footer :where(p,small,span,li){color:#c9d4f5!important}
+footer a{color:#f3d97b!important}
+footer h3,footer h4{color:#fff!important}
+/* المساعد: واجهة فاتحة ونص داكن */
+#vxaiPanel{color:#101a3a!important}
+#vxaiPanel .vxai-hero-text b{color:#101a3a!important}
+#vxaiPanel .vxai-hero-text small{color:#3d4a68!important}
+#vxaiPanel :where(p,small,label){color:#2c3a5c!important}
+#vxaiMsgs .vxai-bot{color:#101a3a!important}
+#vxaiMsgs .vxai-me{color:#0a1742!important}
+#vxaiPanel #vxaiIn{color:#101a3a!important}
+#vxaiPanel #vxaiIn::placeholder{color:#5a6a8a!important;opacity:1!important}
+#vxaiPanel #vxPermPanel{color:#101a3a!important}
+#vxaiPanel #vxPermPanel :where(p,small,span,b){color:#2c3a5c!important}
+.panel :where(span,div):not(.badge):not(.chip):not(.trust-badge):not([class*="tag"]):not([class*="btn"]),.news-card :where(span,div):not(.badge):not(.chip):not(.trust-badge):not([class*="tag"]):not([class*="btn"]){color:#2c3a5c!important}
+.panel .mc :where(span,div,p,small),.panel .breaking :where(span,div,p,small),.panel .team-today :where(span,div,p,small){color:#eef2ff!important}
+</style><meta name="vx-version" content="2027-01-02-fix0043"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -7057,7 +7106,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=fix0042-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=fix0043-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });

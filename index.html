@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
 <link rel="manifest" href="manifest.json" />
-<style id="vx-critical-identity">html{background:#03081d}body{background:#03081d}#vxSplash{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(120% 90% at 50% 0%,#12265e 0%,#03081d 62%);color:#fff;pointer-events:none;opacity:1;transition:opacity .45s ease;}#vxSplash img{width:104px;height:104px;border-radius:26px;border:2px solid #d4af37;box-shadow:0 18px 44px rgba(0,0,0,.5)}#vxSplash b{font-family:Montserrat,system-ui,sans-serif;font-size:30px;letter-spacing:6px;color:#f3d97b}#vxSplash span{font-family:system-ui,sans-serif;font-size:16px;font-weight:700;color:#e8ecfb}#vxSplash i{display:block;width:120px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#d4af37,#fff3b8,#d4af37,transparent)}#vxSplash.vx-hide{opacity:0}@keyframes vxSplashGone{to{opacity:0;visibility:hidden}}</style>
+<style id="vx-critical-identity">html{background:#03081d}body{background:#03081d}#vxSplash{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(120% 90% at 50% 0%,#12265e 0%,#03081d 62%);color:#fff;pointer-events:none;opacity:1;transition:opacity .45s ease;}#vxSplash img{width:104px;height:104px;border-radius:26px;border:2px solid #d4af37;box-shadow:0 18px 44px rgba(0,0,0,.5)}#vxSplash b{font-family:Montserrat,system-ui,sans-serif;font-size:30px;letter-spacing:6px;color:#f3d97b}#vxSplash span{font-family:system-ui,sans-serif;font-size:16px;font-weight:700;color:#e8ecfb}#vxSplash i{display:block;width:120px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#d4af37,#fff3b8,#d4af37,transparent)}#vxSplash.vx-hide{opacity:0}@keyframes vxSplashGone{to{opacity:0;visibility:hidden}}nav.mnav>#mnavAiBtn .mnav-persona-ico{display:flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:25px!important;line-height:0!important;visibility:visible!important;opacity:1!important}nav.mnav>#mnavAiBtn .mnav-persona{display:block!important;width:31px!important;height:25px!important;visibility:visible!important;opacity:1!important}</style>
 <script id="vx-notify-controller-20270101">
 /* Single authoritative notifications-centre controller (2027-01-01).
    Root cause of the dead button: several competing click handlers toggled the
@@ -87,7 +87,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-social0024" />
+<meta name="vladrex-version" content="2027-01-02-ai0027" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1672,7 +1672,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-02-social0024"></head>
+</style><meta name="vx-version" content="2027-01-02-ai0027"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");function hide(){if(!sp)return;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,120)});else setTimeout(hide,120);setTimeout(hide,1200)})();</script>
@@ -7012,7 +7012,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=social0024-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=ai0027-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -7904,7 +7904,7 @@ function goTo(hash){
   var el=document.querySelector(hash);
   if(el){setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
 }
-function openPanel(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");fab.setAttribute("aria-expanded","true");setTimeout(function(){input.focus()},80)}
+function openPanel(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");fab.setAttribute("aria-expanded","true");setTimeout(function(){try{input.focus({preventScroll:true})}catch(e){}},380)}
 function closePanel(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");fab.setAttribute("aria-expanded","false");if("speechSynthesis" in window)speechSynthesis.cancel()}
 fab.addEventListener("click",function(){panel.classList.contains("open")?closePanel():openPanel()});
 $("vxaiClose").addEventListener("click",closePanel);
@@ -12782,9 +12782,9 @@ if(nameEl)nameEl.textContent="VLADREX";
 var seq=0,timer=null,current="",currentUntil=0,applying=false,phase="idle",listeningAllowed=false,micListening=false;
 function hasClass(el,c){return !!el&&(" "+el.className+" ").indexOf(" "+c+" ")>-1}
 function addClass(el,c){if(el&&!hasClass(el,c))el.className=(el.className+" "+c).replace(/\s+/g," ")}
-function removeClass(el,c){if(el)el.className=(" "+el.className+" ").replace(" "+c+" "," ").replace(/^\s+|\s+$/g,"")}
+function removeClass(el,c){if(el&&hasClass(el,c))el.className=(" "+el.className+" ").replace(" "+c+" "," ").replace(/^\s+|\s+$/g,"")}
 function paint(){
- applying=true;
+ if(applying)return;applying=true;
  if(nameEl&&nameEl.textContent!=="VLADREX")nameEl.textContent="VLADREX";
  if(current){
   if(status.textContent!==current)status.textContent=current;
@@ -13044,7 +13044,7 @@ function vxPlayClip(key){
  if(window.__vxVoiceClips){play();return}
  if(cv.loading){setTimeout(function(){vxPlayClip(key)},300);return}
  cv.loading=true;setState("يجهز صوته...",0);
- var sc=document.createElement("script");sc.src="voice-clips.js?v=social0024";
+ var sc=document.createElement("script");sc.src="voice-clips.js?v=ai0027";
  sc.onload=function(){cv.loading=false;cv.loaded=true;play()};
  sc.onerror=function(){cv.loading=false;speak(vxClipText,true,true)};
  (document.head||document.documentElement||document.body).appendChild(sc);
@@ -13480,7 +13480,7 @@ html body #vxaiPanel .vxai-hero.vx-typing-user .vx-persona-svg{animation:vxTypeL
 html body #vxaiPanel .vxai-hero.vx-happy .vx-persona-svg{animation:vxHappySoft .9s ease-in-out!important}
 @media(prefers-reduced-motion:reduce){html body #vxaiPanel .vx-persona-svg,html body #vxaiPanel .vx-persona-head,html body #vxaiPanel .vx-mouth{animation:none!important}}
 </style>
-<style id="vx-social-clean-social0024">
+<style id="vx-social-clean-ai0027">
 /* أيقونات تواصل من الصفر: خمس خانات متساوية، شعار واضح بلا قص، بلا دوائر ضخمة ولا حدود ذهبية سميكة */
 html body .hero-social{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important;align-items:start!important;justify-items:center!important;width:100%!important;max-width:440px!important;margin:18px auto 0!important;padding:0 6px!important;box-sizing:border-box!important}
 html body .hero-social .hs-label{grid-column:1/-1!important;display:block!important;text-align:center!important;font-size:13px!important;font-weight:800!important;color:#ffe9a3!important;line-height:1.5!important;margin:0!important}
@@ -13495,13 +13495,13 @@ html body .hero-social .hs-btn svg{width:25px!important;height:25px!important;mi
 html body .hero-social .hs-name{display:block!important;font-size:11.5px!important;line-height:1.35!important;font-weight:700!important;color:#eef1ff!important;text-align:center!important;white-space:nowrap!important}
 @media(max-width:380px){html body .hero-social{gap:6px!important}html body .hero-social .hs-btn{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;min-height:44px!important;max-height:44px!important}html body .hero-social .hs-btn svg{width:23px!important;height:23px!important}html body .hero-social .hs-name{font-size:10.5px!important}}
 </style>
-<style id="vx-perf-social0024">
+<style id="vx-perf-ai0027">
 /* تخفيف: أقسام خارج الشاشة ما تُرسم، والحركات تقف والصفحة مخفية أو المساعد مسكّر */
 body.vx-page-hidden *,body.vx-page-hidden *::before,body.vx-page-hidden *::after{animation-play-state:paused!important}
 #vxaiPanel:not(.open) *,#vxaiPanel:not(.open) *::before,#vxaiPanel:not(.open) *::after{animation-play-state:paused!important}
 @media(max-width:640px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
-<script id="vx-perf-social0024-js">(function(){"use strict";
+<script id="vx-perf-ai0027-js">(function(){"use strict";
 function vis(){document.body.classList.toggle("vx-page-hidden",!!document.hidden)}
 document.addEventListener("visibilitychange",vis);vis();
 /* صور كسولة وفك ترميز غير حاجب لأي صورة ناقصة الإعداد */

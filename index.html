@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0047" />
+<meta name="vladrex-version" content="2027-01-02-fix0048" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1779,7 +1779,7 @@ section .vx-chip{background:rgba(212,175,55,.16);color:#f3d97b;border-color:rgba
 .panel .vx-chip,.news-card .vx-chip,.orig-card .vx-chip,.daily-card .vx-chip{background:#fdf3cd!important;color:#5c4700!important}
 button:disabled{opacity:.75!important}
 ::selection{background:#eec33f;color:#171106}
-</style><meta name="vx-version" content="2027-01-02-fix0047"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0048"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -14054,6 +14054,42 @@ html body .acct-card,html body .acct-feature{color:#f3d97b!important}
 html body .acct-card h3,html body .acct-feature h3{color:#ffd94d!important}
 html body .acct-desc{color:#f3d97b!important}
 html body .foot-accts a{color:#f3d97b!important}
+</style>
+<style id="vx-no-black-text-fix0048">
+/* fix0048: لا كلمات سوداء أو داكنة أبدًا — العادي ذهبي وكل بطولة لونها */
+body :where(p,li,td,th,dt,dd,small,label,figcaption,blockquote,span,div,button,input,textarea,select,option){color:#f3d97b!important}
+body :where(h1,h2,h3,h4,h5,h6,strong,b){color:#ffd94d!important}
+.sec-head h2,section>h2{color:var(--sec)!important}
+section a{color:var(--sec)!important}
+.comp-laliga :where(h1,h2,h3,h4),.t-laliga :where(h1,h2,h3,h4){color:#ff7a93!important}
+.comp-ucl :where(h1,h2,h3,h4),.ucl-panel :where(h1,h2,h3,h4),.t-ucl :where(h1,h2,h3,h4){color:#9dbdff!important}
+.comp-copa :where(h1,h2,h3,h4),.t-copa :where(h1,h2,h3,h4){color:#5ff0bc!important}
+.t-supercopa :where(h1,h2,h3,h4){color:#ffb066!important}
+.t-uefasuper :where(h1,h2,h3,h4){color:#d3a6ff!important}
+.t-cwc :where(h1,h2,h3,h4){color:#ffe9a3!important}
+.t-europa :where(h1,h2,h3,h4){color:#ffb066!important}
+.badge,.comp-tag,.hl-badge{color:#ffd94d!important}
+.badge.laliga,.comp-tag.laliga,.hl-badge.laliga{color:#ff7a93!important}
+.badge.ucl,.comp-tag.ucl{color:#9dbdff!important}
+.badge.copa,.comp-tag.copa{color:#5ff0bc!important}
+.badge.supercopa,.comp-tag.supercopa,.hl-badge.supercopa{color:#ffb066!important}
+.badge.uefasuper,.comp-tag.uefasuper{color:#d3a6ff!important}
+.badge.cwc,.comp-tag.cwc{color:#ffe9a3!important}
+.badge.europa,.comp-tag.europa{color:#ffb066!important}
+.badge.hot{color:#ff8a7a!important}.badge.unverified{color:#ffb84d!important}
+/* أزرار ذهبية الخلفية صارت داكنة بنص ذهبي، فلا نص أسود */
+.btn-gold,.ig-btn,.chip.on,#vxNewsMore,.vx-retain .gold,.vx-install-go,#vxNotifySheet .vx-sheet-close,#vxVarSheet .vx-sheet-close{background:#1a1608!important;color:#ffd94d!important;border:1px solid #d4af37!important}
+.btn-sc{background:#000!important;color:#fffc00!important;border:1px solid #fffc00!important}
+html body .hero-social .hs-btn.sc,html body .acct-ic.sc{background:#000!important;color:#fffc00!important;border-color:#fffc00!important}
+.breaking .tag-b{background:#1a1608!important;color:#ffd94d!important}
+#vxQrBox{background:#0b0b0e!important;color:#ffd94d!important}
+/* داخل المساعد: خلفيات سوداء ونص ذهبي، لا أبيض بنص داكن */
+html body #vxaiPanel,html body #vxaiPanel .vxai-hero-text,html body #vxaiPanel #vxaiForm,html body #vxaiPanel #vxPermPanel{background:#000!important;color:#f3d97b!important}
+html body #vxaiPanel :where(button,input,textarea,select){background:#15151b!important;color:#ffd94d!important;border-color:#3a3a46!important}
+html body #vxaiPanel :where(p,li,small,label,span,strong,b,div){color:#f3d97b!important}
+html body #vxaiPanel .vxai-msg{background:#15151b!important;color:#f3d97b!important}
+html body #vxaiPanel .vxai-msg.user,html body #vxaiPanel .vxai-user{background:#1d2b52!important;color:#ffe9a3!important}
+::placeholder{color:#c9a94e!important;opacity:1!important}
 </style>
 </body>
 

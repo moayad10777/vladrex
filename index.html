@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-persona-bar2359" />
+<meta name="vladrex-version" content="2027-01-02-status0004" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-persona-bar2359"></head>
+</style><meta name="vx-version" content="2027-01-02-status0004"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -7002,7 +7002,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=persona-bar2359-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=status0004-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -7010,7 +7010,7 @@ sections.forEach(function(s,i){
     }
     navigator.serviceWorker.addEventListener("controllerchange",function(){
       if(vxReloaded)return;
-      try{if(sessionStorage.getItem("vxReloadedFor")==="persona-bar2359")return;sessionStorage.setItem("vxReloadedFor","persona-bar2359")}catch(e){}
+      try{if(sessionStorage.getItem("vxReloadedFor")==="status0004")return;sessionStorage.setItem("vxReloadedFor","status0004")}catch(e){}
       vxReloaded=true;location.reload();
     });
     navigator.serviceWorker.addEventListener("message",function(ev){
@@ -12361,6 +12361,17 @@ var panel=document.getElementById("vxaiPanel"),
     status=document.getElementById("vxaiStatus");
 if(!panel||!hero)return;
 if(nameEl)nameEl.textContent="VLADREX";
+var dotsStyle=document.createElement("style");dotsStyle.id="vx-ai-typing-dots-style";
+dotsStyle.textContent=
+"#vxaiMsgs .vxai-typing:not(.vxai-typing-dots){display:none!important}"+
+"#vxaiMsgs .vx-held-reply{display:none!important}"+
+"#vxaiMsgs .vxai-typing-dots{align-self:flex-start!important;display:inline-flex!important;align-items:center!important;gap:6px!important;width:fit-content!important;padding:16px 20px!important;background:#eceef4!important;border-radius:26px 26px 26px 8px!important}"+
+"#vxaiMsgs .vxai-typing-dots i{width:9px;height:9px;border-radius:50%;background:#8a93ad;display:block;animation:vxDotsBounce 1.15s ease-in-out infinite}"+
+"#vxaiMsgs .vxai-typing-dots i:nth-child(2){animation-delay:.16s}"+
+"#vxaiMsgs .vxai-typing-dots i:nth-child(3){animation-delay:.32s}"+
+"@keyframes vxDotsBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-6px);opacity:1}}"+
+"@media(prefers-reduced-motion:reduce){#vxaiMsgs .vxai-typing-dots i{animation:none!important}}";
+document.head.appendChild(dotsStyle);
 function desired(){
  var hc=" "+hero.className+" ",pc=" "+panel.className+" ";
  if(pc.indexOf(" vxai-speaking ")>-1)return "يتكلم…";
@@ -12737,6 +12748,559 @@ nav.mnav>#mnavAiBtn .mnav-persona-gem{animation:vxMnavPersonaGem 2.8s ease-in-ou
 @keyframes vxMnavPersonaGem{0%,100%{opacity:.65}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){nav.mnav>#mnavAiBtn .mnav-persona,nav.mnav>#mnavAiBtn .mnav-persona-eyes,nav.mnav>#mnavAiBtn .mnav-persona-gem{animation:none!important}}
 </style>
+<script id="vx-ai-status-voice-owner-status0004">
+(function(){"use strict";
+/* مالك أخير واحد لحالة الشخصية والصوت:
+   كل فعل يسويه المساعد يبان تحت VLADREX، ثم يختفي بانتهائه.
+   الجذر القديم: طبقة كتابة تترك vxai-typing-user على اللوحة بعد الإرسال
+   لأن معالج الرد الفوري يوقف الحدث، فتعلق الحالة على «يسمعك...». */
+var panel=document.getElementById("vxaiPanel"),hero=document.querySelector(".vxai-hero"),
+    msgs=document.getElementById("vxaiMsgs"),input=document.getElementById("vxaiIn"),
+    form=document.getElementById("vxaiForm"),voiceBtn=document.getElementById("vxaiVoice"),
+    mic=document.getElementById("vxaiMic"),box=document.querySelector(".vxai-character"),
+    nameEl=document.querySelector(".vxai-hero-text b"),oldStatus=document.getElementById("vxaiStatus");
+if(!panel||!hero||!msgs||!input||!form)return;
+/* استبدال عنصر الحالة نفسه: الطبقات القديمة محتفظة بمرجع العنصر القديم،
+   فكتاباتها تروح لعنصر منفصل وما عاد تكتب فوق حالة المالك الأخير. */
+var status=document.createElement("span");status.id="vxaiStatus";status.setAttribute("aria-live","polite");
+if(oldStatus&&oldStatus.parentNode)oldStatus.parentNode.replaceChild(status,oldStatus);
+else{var ht=document.querySelector(".vxai-hero-text");if(ht)ht.appendChild(status)}
+if(nameEl)nameEl.textContent="VLADREX";
+
+var seq=0,timer=null,current="",currentUntil=0,applying=false;
+function hasClass(el,c){return !!el&&(" "+el.className+" ").indexOf(" "+c+" ")>-1}
+function addClass(el,c){if(el&&!hasClass(el,c))el.className=(el.className+" "+c).replace(/\s+/g," ")}
+function removeClass(el,c){if(el)el.className=(" "+el.className+" ").replace(" "+c+" "," ").replace(/^\s+|\s+$/g,"")}
+function paint(){
+ applying=true;
+ if(nameEl&&nameEl.textContent!=="VLADREX")nameEl.textContent="VLADREX";
+ if(current){
+  if(status.textContent!==current)status.textContent=current;
+  addClass(status,"vx-show");
+ }else{
+  removeClass(status,"vx-show");
+  if(status.textContent)status.textContent="";
+ }
+ /* مزامنة حركة الشخصية مع الحالة الفعلية، وشيل علامات الطبقات القديمة */
+ removeClass(hero,"vx-typing-user");removeClass(hero,"vx-thinking");
+ removeClass(panel,"vxai-typing-user");removeClass(panel,"vxai-thinking");
+ if(current==="يسمعك..."){addClass(hero,"vx-typing-user");addClass(panel,"vxai-typing-user")}
+ else if(current==="يفكر..."||current==="يجهز الرد..."||current==="يبحث بالموقع..."||current==="يجهز صوته..."){
+  addClass(hero,"vx-thinking");addClass(panel,"vxai-thinking")}
+ if(current==="يتحدث...")addClass(panel,"vxai-speaking");
+ else if(!speechActive)removeClass(panel,"vxai-speaking");
+ applying=false;
+}
+function clearState(gen){
+ if(gen!==undefined&&gen!==seq)return;
+ seq++;current="";currentUntil=0;
+ if(timer){clearTimeout(timer);timer=null}
+ paint();
+}
+function setState(text,ms){
+ seq++;var gen=seq;current=text||"";currentUntil=ms?Date.now()+ms:0;
+ if(timer){clearTimeout(timer);timer=null}
+ paint();
+ if(ms)timer=setTimeout(function(){clearState(gen)},ms);
+ return gen;
+}
+function pulse(text,ms){return setState(text,ms||1600)}
+/* حارس: أي كتابة قديمة على الحالة أو كلاسات الشخصية تُعاد فورًا لآخر فعل */
+if(window.MutationObserver){
+ new MutationObserver(function(){if(!applying)paint()})
+  .observe(status,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["class"]});
+ new MutationObserver(function(){if(!applying)paint()})
+  .observe(hero,{attributes:true,attributeFilter:["class"]});
+ new MutationObserver(function(){if(!applying)paint()})
+  .observe(panel,{attributes:true,attributeFilter:["class"]});
+}
+
+/* ---------- الصوت: مالك واحد بأقصى حد ممكن على كل المتصفحات ---------- */
+var supported=("speechSynthesis" in window)&&typeof SpeechSynthesisUtterance!=="undefined";
+var synth=supported?window.speechSynthesis:null;
+var nativeSpeak=null,nativeCancel=null;
+try{
+ if(window.SpeechSynthesis&&SpeechSynthesis.prototype){
+  nativeSpeak=SpeechSynthesis.prototype.speak;
+  nativeCancel=SpeechSynthesis.prototype.cancel;
+ }
+}catch(e){}
+if(synth&&!nativeSpeak)nativeSpeak=synth.speak;
+if(synth&&!nativeCancel)nativeCancel=synth.cancel;
+var voiceOn=true;
+try{
+ var saved=localStorage.getItem("vxVoiceOwner");
+ if(saved==="0")voiceOn=false;else if(saved==="1")voiceOn=true;
+}catch(e){}
+var speechToken=0,speechActive=false,fallbackShown=false,suppressUntil=0,
+    lastKey="",lastAt=0,explicitKey="",explicitAt=0,recentBot={};
+function deviceLocales(){
+ var out=[],seen={},list=[];
+ try{list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language]}catch(e){}
+ list=list.concat([navigator.language,"ar-SA"]);
+ list.forEach(function(x){
+  if(!x)return;var v=String(x).replace(/_/g,"-");
+  var parts=v.split("-");v=parts[0].toLowerCase()+(parts[1]?"-"+parts[1].toUpperCase():"");
+  if(!seen[v]){seen[v]=1;out.push(v)}
+ });
+ return out;
+}
+function contentIsArabic(text){
+ var t=String(text||""),ar=(t.match(/[\u0600-\u06FF]/g)||[]).length,
+     la=(t.match(/[A-Za-z]/g)||[]).length;
+ return ar>=la;
+}
+function cleanSpoken(text,arabicContent){
+ var t=String(text||"");
+ if(arabicContent===undefined)arabicContent=contentIsArabic(t);
+ t=t.replace(/https?:\/\/\S+/g," ");
+ if(!arabicContent){
+  /* عبارة بلغة الجهاز: VLADREX كلمة وحدة لا حروفًا منفصلة */
+  t=t.replace(/VLADREX/gi,"Vladrex").replace(/@[A-Za-z0-9_.]+/g," ");
+  t=t.replace(/[\uD800-\uDFFF]/g," ").replace(/\s+/g," ").replace(/^\s+|\s+$/g,"");
+  return t;
+ }
+ t=t.replace(/@[A-Za-z0-9_.]+/g," حسابنا ");
+ t=t.replace(/VLADREX/gi,"فلادركس").replace(/Real Madrid/gi,"ريال مدريد")
+    .replace(/Ronaldo/gi,"رونالدو").replace(/Getafe/gi,"خيتافي")
+    .replace(/LaLiga/gi,"الليغا").replace(/Instagram/gi,"إنستغرام")
+    .replace(/TikTok/gi,"تيك توك").replace(/Snapchat/gi,"سناب شات")
+    .replace(/WhatsApp/gi,"واتساب").replace(/YouTube/gi,"يوتيوب")
+    .replace(/Chrome/gi,"كروم").replace(/Google/gi,"قوقل");
+ t=t.replace(/[\uD800-\uDFFF]/g," ").replace(/[👑🤖🔊🔇🎧💻👂👀🔥🤍😄👌✅⏹️🎙️📷📸📄]/g," ");
+ t=t.replace(/[A-Za-z][A-Za-z0-9_-]*/g," ");
+ t=t.replace(/×/g," ضد ").replace(/(\d)\s*\/\s*(\d)/g,"$1 من $2").replace(/%/g," بالمئة ");
+ t=t.replace(/[«»"“”]/g," ").replace(/[—–]/g,"، ").replace(/[:؛]/g,"، ");
+ t=t.replace(/\s+/g," ").replace(/\s+([.؟!،])/g,"$1").replace(/^\s+|\s+$/g,"");
+ var parts=t.match(/[^.؟!]+[.؟!]?/g)||[t];
+ parts=parts.map(function(x){return x.replace(/^\s+|\s+$/g,"")}).filter(function(x){return !!x});
+ if(t.length>240&&parts.length>2)t=parts.slice(0,2).join(" ")+" وباقي التفاصيل مكتوبة لك بالمحادثة.";
+ return t;
+}
+function keyOf(text){return cleanSpoken(text).replace(/\s+/g," ").slice(0,220)}
+function voices(){try{return synth?synth.getVoices()||[]:[]}catch(e){return[]}}
+function bestVoice(arabicContent){
+ var vs=voices(),locales=deviceLocales(),cands=[],i;
+ if(arabicContent===undefined)arabicContent=true;
+ for(i=0;i<vs.length;i++){
+  var lang=String(vs[i].lang||"").replace(/_/g,"-");
+  if(arabicContent){
+   if(/^ar([-]|$)/i.test(lang)||/arab|عرب/i.test(vs[i].name||""))cands.push(vs[i]);
+  }else{
+   var primary=locales[0].split("-")[0];
+   if(lang.toLowerCase().indexOf(primary+"-")===0||lang.toLowerCase()===primary)cands.push(vs[i]);
+  }
+ }
+ if(!cands.length)return null;
+ function score(v){
+  var n=(v.name||"").toLowerCase(),l=String(v.lang||"").replace(/_/g,"-"),s=0,j;
+  /* لغة الهاتف والمتصفح أولًا: مطابقة البلد ثم ترتيب لغات الجهاز */
+  for(j=0;j<locales.length;j++){
+   if(l.toLowerCase()===locales[j].toLowerCase())s+=120-j*12;
+   else if(l.split("-")[0].toLowerCase()===locales[j].split("-")[0].toLowerCase())s+=55-j*6;
+  }
+  if(arabicContent&&l.toLowerCase()==="ar-sa")s+=18;
+  if(/natural|neural|premium|enhanced/.test(n))s+=40;
+  if(/google/.test(n))s+=25;if(/microsoft/.test(n))s+=20;
+  if(/siri|apple/.test(n))s+=15;if(v.localService)s+=5;if(v.default)s+=3;
+  return s;
+ }
+ /* بصمة صوت VLADREX: نفس الصوت المختار سابقًا يبقى ثابتًا قدر الإمكان،
+    ما لم تتغير لغة الهاتف فتتقدّم مطابقة لغة الجهاز وبلده. */
+ var savedVoice=null;
+ try{savedVoice=JSON.parse(localStorage.getItem("vxVoiceSignature")||"null")}catch(e){}
+ cands.sort(function(a,b){
+  var sa=score(a),sb=score(b);
+  if(savedVoice){
+   if(a.name===savedVoice.name&&String(a.lang).replace(/_/g,"-")===savedVoice.lang)sa+=80;
+   if(b.name===savedVoice.name&&String(b.lang).replace(/_/g,"-")===savedVoice.lang)sb+=80;
+  }
+  return sb-sa;
+ });
+ return cands[0];
+}
+function rememberSignatureVoice(voice){
+ if(!voice)return;
+ try{localStorage.setItem("vxVoiceSignature",JSON.stringify({
+  name:voice.name||"",lang:String(voice.lang||"").replace(/_/g,"-")}))}catch(e){}
+}
+function signatureSpoken(clean,arabicContent){
+ if(!arabicContent)return clean;
+ var t=clean,opened=false;
+ try{opened=sessionStorage.getItem("vxVoiceSignatureOpened")==="1"}catch(e){}
+ if(!opened&&!/^(هلا|وعليكم السلام|السلام عليكم)/.test(t))
+  t="هلا بالمدريديستا، "+t;
+ if(/مع السلامة|تصبح على خير|إلى اللقاء/.test(t)&&t.indexOf("أنا معك دايمًا")<0)
+  t=t.replace(/[.؟!]?$/,"")+"، أنا معك دايمًا يا مدريديستا.";
+ try{sessionStorage.setItem("vxVoiceSignatureOpened","1")}catch(e){}
+ return t;
+}
+function preferredSpeechLang(arabicContent,voice){
+ if(voice&&voice.lang)return String(voice.lang).replace(/_/g,"-");
+ var locales=deviceLocales(),i;
+ if(arabicContent){
+  for(i=0;i<locales.length;i++)if(/^ar-/i.test(locales[i]))return locales[i];
+  return "ar-SA";
+ }
+ return locales[0]||"ar-SA";
+}
+function syncVoiceBtn(){
+ if(!voiceBtn)return;
+ var icon=!supported?"🔇":(voiceOn?"🔊":"🔇");
+ if(voiceBtn.textContent!==icon)voiceBtn.textContent=icon;
+ voiceBtn.setAttribute("aria-pressed",supported&&voiceOn?"true":"false");
+ var devLang=deviceLocales()[0]||"ar-SA";
+ var label=!supported?"الصوت غير مدعوم بمتصفحك — جرّب كروم للصوت أو كمّل كتابة":
+  (voiceOn?"الصوت يعمل بلغة جهازك "+devLang+" — اضغط للإيقاف":
+           "الصوت متوقف — اضغط للتشغيل بلغة جهازك "+devLang);
+ voiceBtn.setAttribute("aria-label",label);voiceBtn.title=label;
+}
+function primeVoice(){
+ if(!supported)return;
+ try{synth.resume()}catch(e){}
+ try{synth.getVoices()}catch(e){}
+}
+function fallbackNotice(){
+ if(fallbackShown)return;fallbackShown=true;suppressUntil=Date.now()+4000;
+ var txt="بصراحة: متصفحك أو جهازك ما فيه محرك نطق عربي أصلًا، فالموقع ما يقدر يخترع صوتًا منه 🔇 جرّب تفتح الموقع بكروم عشان تسمعني، أو كمّل كتابة هنا وردودي توصلك كاملة.";
+ var d=document.createElement("div");d.className="vxai-msg vxai-bot";
+ d.setAttribute("data-text",txt);d.setAttribute("data-vx-voice-notice","1");
+ d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function chunksOf(t){
+ var out=[],cur="",parts=t.match(/[^.؟!،]+[.؟!،]?/g)||[t],i,x;
+ for(i=0;i<parts.length;i++){x=parts[i].replace(/^\s+|\s+$/g,"");if(!x)continue;
+  if(cur&&(cur+" "+x).length>90){out.push(cur);cur=x}else cur=cur?cur+" "+x:x;}
+ if(cur)out.push(cur);return out;
+}
+function speak(text,explicit){
+ var arabicContent=contentIsArabic(text);
+ var clean=signatureSpoken(cleanSpoken(text,arabicContent),arabicContent);
+ if(!clean)return false;
+ var key=keyOf(clean),now=Date.now();
+ if(!explicit&&key===lastKey&&now-lastAt<3000)return true;
+ if(!voiceOn&&!explicit)return false;
+ lastKey=key;lastAt=now;
+ setState(supported?"يجهز صوته...":"يتحدث...",0);
+ if(!supported){
+  /* الحالة تبان حتى لو الصوت غير مدعوم، ثم تختفي */
+  setState("يتحدث...",Math.min(4200,1500+clean.length*28));
+  return false;
+ }
+ var my=++speechToken;speechActive=true;paint();
+ var started=false,retried=false,finished=false;
+ function finish(ok){
+  if(finished||my!==speechToken)return;finished=true;speechActive=false;
+  if(ok)fallbackShown=false;
+  if(current==="يتحدث..."||current==="يجهز صوته...")setState("يتحدث...",450);
+  else paint();
+ }
+ function fail(){
+  if(my!==speechToken)return;
+  speechActive=false;voiceOn=false;syncVoiceBtn();
+  setState("يتحدث...",900);
+  setTimeout(function(){if(my===speechToken)fallbackNotice()},250);
+ }
+ function play(){
+  if(my!==speechToken)return;
+  var voice=bestVoice(arabicContent),cs=chunksOf(clean),idx=0;
+  rememberSignatureVoice(voice);
+  try{synth.resume()}catch(e){}
+  function next(){
+   if(my!==speechToken)return;
+   if(idx>=cs.length){finish(true);return}
+   var c=cs[idx++],u=new SpeechSynthesisUtterance(c);
+   if(voice)u.voice=voice;
+   u.lang=preferredSpeechLang(arabicContent,voice);
+   /* إلقاء VLADREX الثابت: سرعة هادية ونبرة دافئة ووقفات واضحة */
+   u.rate=0.93+((idx%3)*0.01);u.pitch=1.03+((idx%2)*0.01);u.volume=1;
+   u.onstart=function(){
+    if(my!==speechToken)return;started=true;fallbackShown=false;
+    if(current!=="يتحدث...")setState("يتحدث...",0);else paint();
+   };
+   u.onend=function(){if(my===speechToken)setTimeout(next,/[.؟!]$/.test(c)?300:160)};
+   u.onerror=function(ev){
+    if(my!==speechToken)return;
+    var err=ev&&ev.error;
+    if(err==="interrupted"||err==="canceled")return;
+    if(!started&&idx<=1)retryOrFail();else setTimeout(next,120);
+   };
+   try{nativeSpeak.call(synth,u)}catch(e){retryOrFail();return}
+   try{synth.resume()}catch(e){}
+   if(idx===1){
+    setTimeout(function(){
+     if(my!==speechToken||started||finished)return;
+     var busy=false;try{busy=synth.speaking||synth.pending}catch(e){}
+     if(!busy)retryOrFail();
+    },1700);
+   }
+  }
+  function retryOrFail(){
+   if(my!==speechToken||started||finished)return;
+   if(retried){fail();return}
+   retried=true;setState("يجهز صوته...",0);
+   try{nativeCancel.call(synth)}catch(e){}
+   setTimeout(function(){
+    if(my!==speechToken)return;
+    try{synth.resume()}catch(e){}
+    /* إعادة محاولة آمنة: أول جملة قصيرة بلغة ar-SA حتى لو ما ظهر صوت عربي */
+    clean=chunksOf(clean)[0]||clean;play();
+   },220);
+  }
+  next();
+ }
+ /* انتظار تحميل الأصوات، ثم محاولة ar-SA حتى لو القائمة فاضية/بلا عربي */
+ var waited=0;
+ (function waitVoices(){
+  if(my!==speechToken)return;
+  if(bestVoice(arabicContent)||voices().length||waited>=8){play();return}
+  waited++;primeVoice();setTimeout(waitVoices,250);
+ })();
+ if(synth.addEventListener){
+  try{synth.addEventListener("voiceschanged",function(){syncVoiceBtn()})}catch(e){}
+ }
+ return true;
+}
+function stopSpeech(){
+ speechToken++;speechActive=false;
+ if(supported){try{nativeCancel.call(synth)}catch(e){}}
+ if(current==="يتحدث...")clearState();
+}
+/* كل نطق قديم يمر من المالك الأخير، مع منع التكرار واحترام زر الصوت */
+if(supported){
+ synth.speak=function(u){
+  var text=u&&u.text?u.text:"",key=keyOf(text),now=Date.now();
+  if(now<suppressUntil)return;
+  if(heldKeys[key]&&now<heldKeys[key])return;
+  var explicit=key&&key===explicitKey&&now-explicitAt<3000;
+  if(hasClass(panel,"open")&&!voiceOn&&!explicit)return;
+  if(!voiceOn&&recentBot[key]&&now-recentBot[key]<5000&&!explicit)return;
+  speak(text,explicit);
+ };
+ synth.cancel=function(){speechToken++;speechActive=false;
+  try{return nativeCancel.call(synth)}catch(e){}};
+}
+syncVoiceBtn();primeVoice();
+if(synth&&synth.addEventListener){
+ try{synth.addEventListener("voiceschanged",function(){primeVoice();syncVoiceBtn()})}catch(e){}
+}
+window.addEventListener("languagechange",function(){
+ primeVoice();syncVoiceBtn();
+ if(hasClass(panel,"open"))pulse("يجهز صوته...",1400);
+});
+
+/* ---------- أفعال المساعد: كل شي يبان تحته ---------- */
+function classify(text){
+ var t=String(text||"");
+ if(/تقويم|ذكّرني|ذكرني|أضف.*موعد|اضف.*موعد/.test(t))return "يضيف للتقويم...";
+ if(/انسخ|نسخ الرابط|نسخ الرد/.test(t))return "ينسخ...";
+ if(/شارك|مشاركة|واتساب/.test(t))return "يجهز المشاركة...";
+ if(/افتح|ودني|ودّني|خذني|روح.*قسم|قسم /.test(t))return "يفتح القسم...";
+ if(/ابحث|بحث|دور لي|دوّر|وين|أخبار|اخبار|مباراة|رونالدو|ريال مدريد|تشكيلة|إصابات|اصابات|عدّاد|عداد/.test(t))return "يبحث بالموقع...";
+ if(/صورة|كاميرا|ملف|فيديو|مرفق/.test(t))return "يقرأ الملف/الصورة...";
+ if(/ثبّت|ثبت|إشعارات|اشعارات|مؤقت|منبه|احسب|حساب|ترجم|لعبة|نكتة|لخّص|لخص|رتّب|رتب|حفّز|حفز|ذاكر|افتح الكاميرا/.test(t))return "ينفذ الطلب...";
+ return "يفكر...";
+}
+var pendingGen=0,dotsEl=null,dotsShownAt=0,dotsTimer=null,revealTimer=null,heldBots=[],heldKeys={};
+function ensureDots(){
+ if(!dotsEl){
+  dotsEl=document.createElement("div");
+  dotsEl.className="vxai-msg vxai-typing vxai-typing-dots";
+  dotsEl.setAttribute("data-vx-dots","1");dotsEl.setAttribute("aria-label","يفكر");
+  dotsEl.innerHTML="<i></i><i></i><i></i>";
+ }
+ if(dotsEl.parentNode!==msgs)msgs.appendChild(dotsEl);
+ else msgs.appendChild(dotsEl);
+ if(!dotsShownAt)dotsShownAt=Date.now();
+ msgs.scrollTop=msgs.scrollHeight;
+ if(dotsTimer)clearTimeout(dotsTimer);
+ dotsTimer=setTimeout(function(){hideDots();
+  if(/^(يفكر|يبحث|يجهز الرد)/.test(current))clearState()},12000);
+}
+function hideDots(){
+ dotsShownAt=0;
+ if(dotsTimer){clearTimeout(dotsTimer);dotsTimer=null}
+ if(dotsEl&&dotsEl.parentNode)dotsEl.parentNode.removeChild(dotsEl);
+}
+function revealHeld(){
+ if(revealTimer){clearTimeout(revealTimer);revealTimer=null}
+ hideDots();
+ var list=heldBots;heldBots=[];
+ list.forEach(function(n){
+  removeClass(n,"vx-held-reply");
+  var k=keyOf(n.getAttribute("data-text")||n.textContent);delete heldKeys[k];
+  onBotMessage(n,true);
+ });
+ msgs.scrollTop=msgs.scrollHeight;
+}
+function onUserMessage(text){
+ revealHeld();ensureDots();
+ var first=classify(text);
+ pendingGen=setState(first,0);
+ var gen=pendingGen;
+ setTimeout(function(){
+  if(gen===seq&&(current==="يفكر..."||current==="يبحث بالموقع..."))
+   pendingGen=setState("يجهز الرد...",9000);
+ },750);
+ /* لا تعلق حالة أبدًا لو تعطلت طبقة رد */
+ setTimeout(function(){
+  if(gen===seq||pendingGen===seq)clearState(seq);
+ },12000);
+}
+function onBotMessage(node,immediate){
+ var text=node.getAttribute("data-text")||node.textContent||"";
+ var key=keyOf(text);if(key)recentBot[key]=Date.now();
+ var wasWorking=!immediate&&/^(يفكر|يبحث|يجهز)/.test(current);
+ function showSpeaking(){
+  if(voiceOn)speak(text,false);
+  else setState("يتحدث...",Math.min(4200,1500+String(text).length*28));
+ }
+ if(wasWorking){
+  if(current!=="يجهز الرد...")setState("يجهز الرد...",0);
+  setTimeout(showSpeaking,420);
+ }else showSpeaking();
+}
+if(window.MutationObserver){
+ new MutationObserver(function(muts){
+  muts.forEach(function(m){
+   Array.prototype.forEach.call(m.addedNodes,function(n){
+    if(!n||n.nodeType!==1)return;
+    if(n.getAttribute&&n.getAttribute("data-vx-voice-notice")==="1")return;
+    if(hasClass(n,"vxai-me"))onUserMessage(n.getAttribute("data-text")||n.textContent);
+    else if(hasClass(n,"vxai-typing")){
+     if(n.getAttribute("data-vx-dots")!=="1"){ensureDots();setState("يجهز الرد...",9000)}}
+    else if(hasClass(n,"vxai-bot")){
+     var elapsed=dotsShownAt?Date.now()-dotsShownAt:9999;
+     if(dotsShownAt&&elapsed<650){
+      addClass(n,"vx-held-reply");heldBots.push(n);
+      heldKeys[keyOf(n.getAttribute("data-text")||n.textContent)]=Date.now()+2000;
+      if(!revealTimer)revealTimer=setTimeout(revealHeld,650-elapsed);
+     }else{hideDots();onBotMessage(n)}
+    }
+    else if(n.querySelector){
+     var img=n.querySelector("img"),vid=n.querySelector("video"),aud=n.querySelector("audio");
+     if(img)pulse("يقرأ الصورة...",2200);
+     else if(vid)pulse("يقرأ الفيديو...",2200);
+     else if(aud)pulse("يسمع التسجيل...",2200);
+    }
+   });
+  });
+ }).observe(msgs,{childList:true});
+}
+input.addEventListener("input",function(){
+ primeVoice();
+ if(input.value.replace(/^\s+|\s+$/g,""))setState("يسمعك...",2600);
+ else if(current==="يسمعك...")clearState();
+},true);
+input.addEventListener("focus",function(){
+ primeVoice();
+ if(input.value.replace(/^\s+|\s+$/g,""))setState("يسمعك...",2600);
+},true);
+form.addEventListener("submit",function(){
+ primeVoice();
+ if(input.value.replace(/^\s+|\s+$/g,""))onUserMessage(input.value);
+},true);
+if(mic){
+ var wasListening=false;
+ mic.addEventListener("click",function(){primeVoice();pulse("يسمعك...",4500)},true);
+ if(window.MutationObserver)new MutationObserver(function(){
+  var on=hasClass(mic,"listening");
+  if(on){wasListening=true;setState("يسمعك...",0)}
+  else if(wasListening){wasListening=false;
+   if(current==="يسمعك...")setState("يفكر...",9000)}
+ }).observe(mic,{attributes:true,attributeFilter:["class"]});
+}
+if(box)box.addEventListener("click",function(){pulse("هلا! 👋",1200)},true);
+
+/* زر الصوت بملكية أخيرة: ضغطة وحدة تفتح القناة وتنطق تجريبيًا */
+document.addEventListener("click",function(e){
+ var t=e.target;
+ if(voiceBtn&&(t===voiceBtn||(t&&voiceBtn.contains&&voiceBtn.contains(t)))){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  if(!supported){pulse("الصوت غير مدعوم...",2200);fallbackNotice();syncVoiceBtn();return}
+  voiceOn=!voiceOn;fallbackShown=false;
+  try{localStorage.setItem("vxVoiceOwner",voiceOn?"1":"0")}catch(err){}
+  syncVoiceBtn();
+  if(voiceOn){
+   primeVoice();
+   var phrase="هلا بالمدريديستا، أنا مساعد فلادركس. صوتي اشتغل، وأنا معك دايمًا.";
+   explicitKey=keyOf(phrase);explicitAt=Date.now();
+   speak(phrase,true);
+  }else stopSpeech();
+  return;
+ }
+ /* أفعال الأزرار والروابط داخل المساعد */
+ if(!hasClass(panel,"open"))return;
+ var b=t&&t.closest?t.closest("button,a"):null;
+ if(!b||!panel.contains(b))return;
+ var label=((b.textContent||"")+" "+(b.getAttribute("aria-label")||"")+" "+(b.getAttribute("href")||"")).replace(/\s+/g," ");
+ if(b.id==="vxaiClose"){revealHeld();hideDots();clearState();stopSpeech();return}
+ if(/اسمع الرد/.test(label)){
+  var node=b.closest?b.closest(".vxai-msg"):null;
+  var text=node?(node.getAttribute("data-text")||node.textContent):"";
+  voiceOn=true;fallbackShown=false;syncVoiceBtn();primeVoice();
+  explicitKey=keyOf(text);explicitAt=Date.now();lastKey="";lastAt=0;
+  speak(text,true);return;
+ }
+ if(/تقويم|\.ics/.test(label))pulse("يضيف للتقويم...",1800);
+ else if(/انسخ|نسخ/.test(label))pulse("ينسخ...",1500);
+ else if(/شارك|مشاركة|واتساب|wa\.me/.test(label))pulse("يجهز المشاركة...",1800);
+ else if(/كاميرا|صورة/.test(label))pulse("يقرأ الصورة...",2200);
+ else if(/فيديو/.test(label))pulse("يقرأ الفيديو...",2200);
+ else if(/ملف|مرفق/.test(label))pulse("يقرأ الملف...",2200);
+ else if(/ابحث|بحث/.test(label))pulse("يبحث بالموقع...",1800);
+ else if(b.tagName==="A"&&/#/.test(b.getAttribute("href")||""))pulse("يفتح القسم...",1600);
+ else if(/افتح|ودني|قسم/.test(label))pulse("يفتح القسم...",1600);
+},true);
+document.addEventListener("change",function(e){
+ var t=e.target;
+ if(!t||t.type!=="file"||!t.files||!t.files.length)return;
+ if(!hasClass(panel,"open"))return;
+ var f=t.files[0],type=f.type||"";
+ if(/^image\//.test(type))pulse("يقرأ الصورة...",2600);
+ else if(/^video\//.test(type))pulse("يقرأ الفيديو...",2600);
+ else if(/^audio\//.test(type))pulse("يسمع التسجيل...",2600);
+ else pulse("يقرأ الملف...",2600);
+},true);
+window.addEventListener("hashchange",function(){
+ if(hasClass(panel,"open"))pulse("يفتح القسم...",1400);
+});
+/* فتح المساعد ضغطة مستخدم: تجهيز الأصوات من بدري */
+document.addEventListener("pointerdown",function(e){
+ var t=e.target;
+ if(t&&t.closest&&t.closest("#vxaiFab,#mnavAiBtn,#vxaiPanel"))primeVoice();
+},true);
+/* نسخ/مشاركة فعليان من أي طبقة: الحالة تتبع الفعل وتنتهي معه */
+try{
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  var origWrite=navigator.clipboard.writeText.bind(navigator.clipboard);
+  navigator.clipboard.writeText=function(txt){
+   if(hasClass(panel,"open"))setState("ينسخ...",0);
+   var p=origWrite(txt);
+   if(p&&p.then)p.then(function(){if(current==="ينسخ...")pulse("ينسخ...",500)},
+    function(){if(current==="ينسخ...")clearState()});
+   return p;
+  };
+ }
+}catch(e){}
+try{
+ if(navigator.share){
+  var origShare=navigator.share.bind(navigator);
+  navigator.share=function(data){
+   if(hasClass(panel,"open"))setState("يجهز المشاركة...",0);
+   var p=origShare(data);
+   if(p&&p.then)p.then(function(){if(current==="يجهز المشاركة...")clearState()},
+    function(){if(current==="يجهز المشاركة...")clearState()});
+   return p;
+  };
+ }
+}catch(e){}
+paint();syncVoiceBtn();
+window.__vxStatusOwner={setState:setState,clear:clearState,speak:speak,
+ state:function(){return current},voiceOn:function(){return voiceOn},
+ deviceLocales:deviceLocales,bestVoice:bestVoice,cleanSpoken:cleanSpoken};
+})();
+</script>
 </body>
 
 </html>

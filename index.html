@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-ai2258" />
+<meta name="vladrex-version" content="2027-01-01-ai2300" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-ai2258"></head>
+</style><meta name="vx-version" content="2027-01-01-ai2300"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -7799,10 +7799,10 @@ vault();setInterval(vault,4000);
 <button id="vxaiFab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="🤖 مساعد VLADREX — ذكاء اصطناعي">🤖 مساعد VLADREX</button>
 <div id="vxaiPanel" role="dialog" aria-label="🤖 مساعد VLADREX — ذكاء اصطناعي" aria-hidden="true">
   <div class="vxai-head">
-    <div><b>🤖 مساعد VLADREX</b><small>ذكاء اصطناعي يجاوبك من بيانات الموقع نفسه — كتابة وصوت</small></div>
+    <div class="vxai-avatar" aria-hidden="true">🤖</div><div class="vxai-title"><b>مساعد VLADREX</b><small>ذكاء اصطناعي يجاوبك من بيانات الموقع نفسه — كتابة وصوت</small></div>
     <div class="sp"></div>
     <button class="vxai-hbtn" id="vxaiVoice" type="button" aria-pressed="true" title="تشغيل أو إيقاف قراءة الردود بصوت عربي">🔊 الصوت يعمل</button>
-    <button class="vxai-hbtn" id="vxaiClose" type="button" aria-label="إغلاق المساعد">× إغلاق</button>
+    <button class="vxai-hbtn vxai-back" id="vxaiClose" type="button" aria-label="رجوع للموقع">رجوع للموقع</button>
   </div>
   <div id="vxaiMsgs" aria-live="polite"></div>
   <div id="vxaiChips"></div>
@@ -9709,6 +9709,59 @@ document.querySelectorAll(".mb-remind,.vx-remind-btn").forEach(function(el){el.s
 #vxaiVoice{background:linear-gradient(180deg,#f3d97b,#d4af37)!important;color:#0a1f44!important;border:2px solid #fff3c4!important;font-weight:900!important;min-height:40px!important;padding:8px 13px!important;white-space:nowrap!important}
 #vxaiVoice[aria-pressed="false"]{background:rgba(255,255,255,.1)!important;color:#fff!important;border-color:rgba(212,175,55,.7)!important}
 .vxai-head b{white-space:nowrap!important}
+</style>
+<style id="vx-ai-fullpage-20270101">
+/* صفحة محادثة كاملة فخمة لمساعد VLADREX — لا عائم صغير */
+#vxaiPanel{position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+ width:100vw!important;height:100dvh!important;max-height:100dvh!important;border:0!important;border-radius:0!important;
+ z-index:10050!important;background:
+ radial-gradient(900px 480px at 85% -10%,rgba(212,175,55,.22),transparent 60%),
+ radial-gradient(800px 520px at 0% 110%,rgba(35,80,200,.28),transparent 60%),
+ linear-gradient(165deg,#0d1c4e,#050b26 70%)!important;color:#fff!important}
+#vxaiPanel.open{display:flex!important}
+.vxai-head{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:12px!important;
+ padding:calc(14px + env(safe-area-inset-top,0px)) 18px 14px!important;
+ background:rgba(5,11,38,.72)!important;backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.45)!important}
+.vxai-avatar{flex:none;width:52px;height:52px;display:grid;place-items:center;font-size:30px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#2a4aa8,#0a1742);border:2px solid #d4af37;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.vxai-title{min-width:0}
+.vxai-head b{display:block;font-size:21px!important;color:#f3d97b!important;letter-spacing:.01em;white-space:nowrap!important}
+.vxai-head small{display:block!important;color:#cdd8ff!important;font-size:12.5px!important;font-weight:700;line-height:1.5}
+.vxai-back{background:linear-gradient(180deg,#f3d97b,#d4af37)!important;color:#0a1f44!important;border:2px solid #fff3c4!important;
+ border-radius:999px!important;min-height:42px!important;padding:8px 16px!important;font-weight:900!important;white-space:nowrap!important}
+#vxaiMsgs{flex:1 1 auto!important;width:min(860px,100%)!important;margin-inline:auto!important;box-sizing:border-box!important;
+ padding:22px 18px!important;gap:14px!important}
+.vxai-msg{max-width:min(78%,640px)!important;padding:14px 17px!important;border-radius:20px!important;font-size:16px!important;line-height:1.85!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.vxai-bot{background:rgba(255,255,255,.09)!important;border:1px solid rgba(212,175,55,.4)!important;border-bottom-left-radius:6px!important}
+.vxai-me{background:linear-gradient(135deg,#d4af37,#f3d97b)!important;color:#071233!important;border-bottom-right-radius:6px!important}
+#vxaiChips{flex:0 0 auto!important;width:min(860px,100%)!important;margin-inline:auto!important;box-sizing:border-box!important;
+ display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;padding:10px 18px!important;
+ border-top:1px solid rgba(212,175,55,.28)!important;scrollbar-width:none}
+#vxaiChips button{flex:0 0 auto!important;min-height:42px!important;padding:9px 16px!important;font-size:14px!important}
+.vxai-form{flex:0 0 auto!important;width:min(860px,100%)!important;margin-inline:auto!important;box-sizing:border-box!important;
+ display:flex!important;gap:10px!important;align-items:center!important;
+ padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px))!important;border-top:0!important}
+#vxaiIn{flex:1 1 auto!important;min-width:0!important;height:54px!important;border-radius:999px!important;
+ background:rgba(255,255,255,.1)!important;border:1.5px solid rgba(212,175,55,.65)!important;
+ color:#fff!important;padding:0 20px!important;font-size:16px!important}
+.vxai-send{height:54px!important;min-height:54px!important;border-radius:999px!important;padding:0 24px!important;font-size:16px!important}
+.vxai-mic{width:54px!important;height:54px!important;min-height:54px!important;border-radius:50%!important;font-size:21px!important;padding:0!important}
+.vxai-note{flex:0 0 auto!important;width:min(860px,100%)!important;margin-inline:auto!important;box-sizing:border-box!important;
+ display:block!important;padding:0 18px calc(10px + env(safe-area-inset-bottom,0px))!important;
+ color:#9fb0e8!important;font-size:12px!important;text-align:center!important}
+@media(max-width:640px){
+ .vxai-head{padding-inline:12px!important;gap:9px!important}
+ .vxai-avatar{width:44px;height:44px;font-size:25px}
+ .vxai-head b{font-size:18px!important}
+ .vxai-head small{font-size:11px!important}
+ #vxaiVoice{padding:8px 10px!important;font-size:12.5px!important}
+ .vxai-back{padding:8px 12px!important;font-size:13px!important}
+ .vxai-msg{max-width:88%!important;font-size:15.5px!important}
+ #vxaiMsgs{padding:16px 12px!important}
+ .vxai-form{padding-inline:12px!important;gap:8px!important}
+ .vxai-send{padding:0 18px!important}
+}
 </style>
 </body>
 </html>

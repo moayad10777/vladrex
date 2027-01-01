@@ -11,6 +11,29 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
 <link rel="manifest" href="manifest.json" />
 <style id="vx-critical-identity">html{background:#03081d}body{background:#03081d}#vxSplash{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(120% 90% at 50% 0%,#12265e 0%,#03081d 62%);color:#fff;pointer-events:none;opacity:1;transition:opacity .45s ease;}#vxSplash img{width:104px;height:104px;border-radius:26px;border:2px solid #d4af37;box-shadow:0 18px 44px rgba(0,0,0,.5)}#vxSplash b{font-family:Montserrat,system-ui,sans-serif;font-size:30px;letter-spacing:6px;color:#f3d97b}#vxSplash span{font-family:system-ui,sans-serif;font-size:16px;font-weight:700;color:#e8ecfb}#vxSplash i{display:block;width:120px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#d4af37,#fff3b8,#d4af37,transparent)}#vxSplash.vx-hide{opacity:0}@keyframes vxSplashGone{to{opacity:0;visibility:hidden}}nav.mnav>#mnavAiBtn .mnav-persona-ico{display:flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:25px!important;line-height:0!important;visibility:visible!important;opacity:1!important}nav.mnav>#mnavAiBtn .mnav-persona{display:block!important;width:31px!important;height:25px!important;visibility:visible!important;opacity:1!important}</style>
+<script id="vx-observer-guard-fix0032">
+/* قاطع حلقات المراقبات: طبقات قديمة كانت تتصارع على حالة المساعد
+   فتوقظ بعضها بلا نهاية وتجمّد الموقع. أي مراقب يتجاوز حدًا آمنًا
+   يُفصل وحده، وباقي الموقع والمساعد يبقيان كما هما. */
+(function(){"use strict";
+var Native=window.MutationObserver;
+if(!Native||window.__vxObserverGuard)return;
+window.__vxObserverGuard=1;
+function Guarded(callback){
+ var times=[],obs=null;
+ function wrapped(muts){
+  var now=Date.now();times.push(now);
+  while(times.length&&now-times[0]>1000)times.shift();
+  if(times.length>90){try{obs.disconnect()}catch(e){}return;}
+  return callback.call(obs,muts,obs);
+ }
+ obs=new Native(wrapped);
+ return obs;
+}
+Guarded.prototype=Native.prototype;
+window.MutationObserver=Guarded;
+})();
+</script>
 <script id="vx-notify-controller-20270101">
 /* Single authoritative notifications-centre controller (2027-01-01).
    Root cause of the dead button: several competing click handlers toggled the
@@ -87,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0029" />
+<meta name="vladrex-version" content="2027-01-02-fix0032" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1672,7 +1695,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0029"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0032"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");function hide(){if(!sp)return;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,120)});else setTimeout(hide,120);setTimeout(hide,1200)})();</script>
@@ -7012,7 +7035,7 @@ sections.forEach(function(s,i){
       bar.setAttribute("style","position:fixed;inset-inline:12px;bottom:86px;z-index:2147483000;background:linear-gradient(135deg,#d4af37,#f0d27a);color:#141003;border:2px solid #0a1230;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer");
       bar.addEventListener("click",function(){
         bar.textContent="جارٍ التحديث…";
-        var done=function(){location.replace(location.pathname+"?v=fix0029-"+Date.now())};
+        var done=function(){location.replace(location.pathname+"?v=fix0032-"+Date.now())};
         if("caches" in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done)}
         else done();
       });
@@ -9606,6 +9629,7 @@ function fixText(t){if(!t)return t;var out=t.replace(/[٠-٩۰-۹]/g,function(c)
  out=out.replace(/([0-9])g(?=[\s،.:؛]|$)/g,"$1");
  out=out.replace(/([0-9])\s+g(?=[\s،.:؛]|$)/g,"$1");return out}
 function walk(root){if(!root)return;
+ if(root.nodeType===1&&root.closest&&root.closest("#vxaiPanel"))return;
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
   var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
   var tag=p.tagName;if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA"||tag==="INPUT")
@@ -9735,7 +9759,7 @@ function apply(){
  });
 }
 apply();
-var t=null;new MutationObserver(function(muts){var has=false;muts.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1&&(n.tagName==='A'||(n.querySelector&&n.querySelector('a[href]'))))has=true})});if(!has)return;clearTimeout(t);t=setTimeout(apply,900);}).observe(document.body,{childList:true,subtree:true});
+var t=null;new MutationObserver(function(muts){var has=false;muts.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1&&!(n.closest&&n.closest('#vxaiPanel'))&&(n.tagName==='A'||(n.querySelector&&n.querySelector('a[href]'))))has=true})});if(!has)return;clearTimeout(t);t=setTimeout(apply,900);}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 <style id="vx-cal-visible-final-20270101">
@@ -11916,7 +11940,7 @@ box.innerHTML=
 var status=document.getElementById("vxaiStatus");
 if(!status&&heroText){status=document.createElement("span");status.id="vxaiStatus";heroText.appendChild(status)}
 var idleTimer=null;
-function setStatus(t){if(status)status.textContent=t}
+function setStatus(t){/* مالك الحالة الأخير وحده يكتب الحالة */}
 function idle(){hero.classList.remove("vx-thinking","vx-typing-user");
  setStatus(panel.classList.contains("vxai-speaking")?"يتكلم…":"متاح")}
 function thinking(){hero.classList.add("vx-thinking");hero.classList.remove("vx-typing-user");setStatus("يفكر…");
@@ -11950,12 +11974,7 @@ if(msgs&&window.MutationObserver){
    else if(n.classList.contains("vxai-bot"))happy();
    else if(n.classList.contains("vxai-me"))thinking()})})})
  .observe(msgs,{childList:true})}
-/* الحالة تتبع النطق */
-if(window.MutationObserver){
- new MutationObserver(function(){
-  if(panel.classList.contains("vxai-speaking"))setStatus("يتكلم…");
-  else if(!hero.classList.contains("vx-thinking"))setStatus("متاح")})
- .observe(panel,{attributes:true,attributeFilter:["class"]})}
+/* الحالة يملكها مالك الحالة الأخير وحده. */
 window.__vxPersona={thinking:thinking,happy:happy,idle:idle};
 })();
 </script>
@@ -11976,19 +11995,6 @@ window.__vxPersona={thinking:thinking,happy:happy,idle:idle};
 #vxaiPanel .vxai-hero{padding:6px 12px 2px!important}
 #vxaiPanel .vxai-character{width:96px!important;height:96px!important;margin-inline:auto!important;position:relative!important}
 </style>
-<script id="vx-ai-identity2348-js">
-(function(){"use strict";
-/* تفاعل حي: الشخصية تقفز وتلوّح مع كل رد، والحالة سعودية قصيرة */
-var msgs=document.getElementById("vxaiMsgs"),hero=document.querySelector(".vxai-hero");
-if(msgs&&hero&&window.MutationObserver){
- new MutationObserver(function(muts){muts.forEach(function(m){
-  Array.prototype.forEach.call(m.addedNodes,function(n){
-   if(n&&n.nodeType===1&&n.classList.contains("vxai-bot")){
-    hero.classList.remove("vx-happy");void hero.offsetWidth;hero.classList.add("vx-happy");
-    msgs.scrollTop=msgs.scrollHeight;}})})}).observe(msgs,{childList:true});}
-})();
-</script>
-
 <style id="vx-ai-persona-final-2345">
 /* شخصية مساعد VLADREX مثل Muse: فوق، تتحرك، لابسة سماعات وماسكة اللابتوب، وتحتها كلام حالة يتغير */
 #vxaiPanel .vxai-hero{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:8px 12px 6px!important;text-align:center!important}
@@ -12082,7 +12088,7 @@ if(status){
 window.__vxPersonaFinal={phrases:phrases};
 })();
 </script>
-<style id="vx-ai-identity2348-style">
+<style id="vx-ai-identity2348-style-2">
 /* شخصية تعكس هوية VLADREX الملكية: كحلي وذهبي وأبيض، تاج ووشاح ودرع */
 #vxaiPanel .vxai-hero{background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.28),transparent 62%),linear-gradient(180deg,#0d1d55,#081238)!important;border-bottom:2px solid rgba(212,175,55,.65)!important}
 #vxaiPanel .vxai-character{width:168px!important;height:154px!important;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
@@ -12399,12 +12405,7 @@ function apply(){
  else{if(status.className.indexOf("vx-show")>-1)status.className=status.className.replace(/\bvx-show\b/g,"").replace(/\s+/g," ");
   if(status.textContent)status.textContent=""}
 }
-apply();
-if(window.MutationObserver){
- new MutationObserver(apply).observe(hero,{attributes:true,attributeFilter:["class"]});
- new MutationObserver(apply).observe(panel,{attributes:true,attributeFilter:["class"]});
- if(status)new MutationObserver(apply).observe(status,{childList:true,characterData:true,subtree:true});
-}
+/* الحالة يملكها مالك الحالة الأخير وحده؛ لا مراقبات متصارعة هنا. */
 window.__vxFix2353={apply:apply,desired:desired};
 })();
 </script>
@@ -12552,9 +12553,7 @@ function syncVoice(){if(!voice)return;
  voice.setAttribute("aria-label",on?"إيقاف قراءة الردود":"تشغيل قراءة الردود");
  voice.title=on?"الصوت يعمل — اضغط للإيقاف":"الصوت واقف — اضغط للتشغيل"}
 syncVoice();
-if(window.MutationObserver&&voice){
- new MutationObserver(syncVoice).observe(voice,{attributes:true,attributeFilter:["aria-pressed"],childList:true,characterData:true,subtree:true});
-}
+
 /* الضغط على الشخصية: قفزة وتلويح وحالة حسب الطلب بس */
 if(box&&hero){box.addEventListener("click",function(){
  hero.className=hero.className.replace(/\bvx-happy\b/g,"")+" vx-happy";
@@ -12661,7 +12660,7 @@ window.__vxWorld2357={answer:answer,count:KB.length};
 })();
 </script>
 
-<style id="vx-ai-persona-bar2359-style">
+<style id="vx-ai-persona-bar2359-style-2">
 /* مالك أخير: واجهة مثل Muse بكل التفاصيل — فاتحة، بيضاء، بلا زحمة */
 html body #vxaiPanel{background:#f7f8fc!important;background-image:none!important;color:#101a3a!important;border:0!important;box-shadow:none!important}
 html body #vxaiPanel.open{display:flex!important;flex-direction:column!important}
@@ -12713,7 +12712,7 @@ html body #vxaiPanel #vxaiForm.vx-has-text .vxai-send{opacity:1!important}
 html body #vxaiPanel #vxaiAttach{display:none!important}
 @media(max-width:640px){html body #vxaiPanel #vxaiMsgs{padding:16px 13px 10px!important}html body #vxaiPanel #vxaiMsgs .vxai-msg{max-width:88%!important;font-size:15.5px!important}html body #vxaiPanel #vxaiForm{margin-inline:10px!important}}
 </style>
-<script id="vx-ai-persona-bar2359-js">
+<script id="vx-ai-clean2359-js">
 (function(){"use strict";
 /* حارس النظافة: أي زحمة تُنشأ لاحقًا تُخفى فورًا، والواجهة تبقى مثل Muse */
 var panel=document.getElementById("vxaiPanel");if(!panel)return;
@@ -12740,12 +12739,6 @@ function clean(){
  if(nameEl&&nameEl.textContent!=="VLADREX")nameEl.textContent="VLADREX";
 }
 clean();
-if(window.MutationObserver){
- var busy=false;
- new MutationObserver(function(){if(busy)return;busy=true;
-  setTimeout(function(){busy=false;clean()},30);
- }).observe(panel,{childList:true,subtree:true,characterData:true});
-}
 window.__vxClean2359={clean:clean};
 })();
 </script>
@@ -12826,10 +12819,6 @@ function pulse(text,ms){return setState(text,ms||1600)}
 if(window.MutationObserver){
  new MutationObserver(function(){if(!applying)paint()})
   .observe(status,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["class"]});
- new MutationObserver(function(){if(!applying)paint()})
-  .observe(hero,{attributes:true,attributeFilter:["class"]});
- new MutationObserver(function(){if(!applying)paint()})
-  .observe(panel,{attributes:true,attributeFilter:["class"]});
 }
 
 /* حارس أخير: ما تعلق «يسمعك...» أبدًا بلا نص ولا مايك */
@@ -13501,7 +13490,7 @@ body.vx-page-hidden *,body.vx-page-hidden *::before,body.vx-page-hidden *::after
 #vxaiPanel:not(.open) *,#vxaiPanel:not(.open) *::before,#vxaiPanel:not(.open) *::after{animation-play-state:paused!important}
 @media(max-width:640px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 </style>
-<script id="vx-perf-fix0029-js">(function(){"use strict";
+<script id="vx-perf-fix0032-js">(function(){"use strict";
 function vis(){document.body.classList.toggle("vx-page-hidden",!!document.hidden)}
 document.addEventListener("visibilitychange",vis);vis();
 /* صور كسولة وفك ترميز غير حاجب لأي صورة ناقصة الإعداد */
@@ -13509,7 +13498,7 @@ function lazy(){document.querySelectorAll("img:not([loading])").forEach(function
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",lazy);else lazy();
 })();</script>
 
-<style id="vx-ai-overlay-fix0029">
+<style id="vx-ai-overlay-fix0032">
 /* إصلاح فقط: اللوحة طبقة كاملة فوق الموقع، بلا تغيير تصميم المساعد أو صوته */
 html body #vxaiPanel{position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;width:100%!important;max-width:100vw!important;height:100vh!important;height:100dvh!important;max-height:100vh!important;max-height:100dvh!important;z-index:2147481000!important;overflow:hidden!important;box-sizing:border-box!important}
 html body #vxaiPanel.open{display:flex!important;flex-direction:column!important;visibility:visible!important;pointer-events:auto!important}
@@ -13524,7 +13513,7 @@ html body #vxaiPanel #vxaiMsgs{flex:1 1 auto!important;min-height:0!important;ov
 html body #vxaiPanel #vxaiForm{flex:0 0 auto!important;position:relative!important;z-index:30!important;pointer-events:auto!important}
 @media(max-height:620px){html body #vxaiPanel .vxai-hero{height:122px!important;min-height:122px!important;max-height:122px!important}}
 </style>
-<script id="vx-ai-overlay-fix0029-js">(function(){"use strict";
+<script id="vx-ai-overlay-fix0032-js">(function(){"use strict";
 var panel=document.getElementById("vxaiPanel"),close=document.getElementById("vxaiClose"),fab=document.getElementById("vxaiFab"),mnavBtn=document.getElementById("mnavAiBtn");
 if(!panel)return;
 function sync(){var open=panel.classList.contains("open");if(document.body.classList.contains("vxai-open")!==open)document.body.classList.toggle("vxai-open",open);panel.setAttribute("aria-hidden",open?"false":"true");if(fab)fab.setAttribute("aria-expanded",open?"true":"false");if(mnavBtn)mnavBtn.setAttribute("aria-expanded",open?"true":"false");}
@@ -13533,6 +13522,67 @@ if(close)close.addEventListener("click",function(e){e.preventDefault();e.stopPro
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("open")){panel.classList.remove("open");sync();}});
 sync();
 })();</script>
+<script id="vx-ai-singleton-fix0032-js">
+(function(){"use strict";
+/* نسخة مساعد واحدة فقط ومدخل واحد مالك، والمساعد نفسه زي ما هو:
+   نفس التصميم والشخصية والصوت المخصص والحالة والنقاط والردود. */
+if(window.__vxAiSingleton)return;window.__vxAiSingleton=1;
+function all(sel){return Array.prototype.slice.call(document.querySelectorAll(sel))}
+function dedupe(sel){
+ var els=all(sel);
+ for(var i=1;i<els.length;i++)if(els[i].parentNode)els[i].parentNode.removeChild(els[i]);
+ return els[0]||null;
+}
+var panel=dedupe("#vxaiPanel"),fab=dedupe("#vxaiFab"),mnav=dedupe("#mnavAiBtn");
+dedupe("#vxaiStatus");
+var panelHero=panel?panel.querySelector(".vxai-hero"):null;
+all(".vxai-hero").forEach(function(h){if(h!==panelHero&&h.parentNode)h.parentNode.removeChild(h)});
+if(!panel)return;
+var input=document.getElementById("vxaiIn"),lastToggle=0;
+function sync(){
+ var open=panel.classList.contains("open");
+ if(document.body.classList.contains("vxai-open")!==open)
+  document.body.classList.toggle("vxai-open",open);
+ panel.setAttribute("aria-hidden",open?"false":"true");
+ if(fab)fab.setAttribute("aria-expanded",open?"true":"false");
+ if(mnav)mnav.setAttribute("aria-expanded",open?"true":"false");
+}
+function setOpen(open){
+ if(open){
+  dedupe("#vxaiStatus");
+  if(window.__vxClean2359&&window.__vxClean2359.clean)try{window.__vxClean2359.clean()}catch(e){}
+  panel.style.display="";panel.style.visibility="";panel.style.pointerEvents="";
+  panel.classList.add("open");sync();
+  setTimeout(function(){try{input&&input.focus({preventScroll:true})}catch(e){}},120);
+ }else{
+  panel.classList.remove("open");sync();
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ }
+}
+function entry(e){
+ var t=e.target&&e.target.closest?e.target.closest("#mnavAiBtn,#vxaiFab"):null;
+ if(!t)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var now=Date.now();
+ if(!e.isTrusted){
+  if(!panel.classList.contains("open"))setOpen(true);
+  return;
+ }
+ if(now-lastToggle<450)return;
+ lastToggle=now;
+ setOpen(!panel.classList.contains("open"));
+}
+document.addEventListener("click",entry,true);
+document.addEventListener("click",function(e){
+ var t=e.target&&e.target.closest?e.target.closest("#vxaiClose"):null;
+ if(!t)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ lastToggle=Date.now();setOpen(false);
+},true);
+sync();
+window.__vxAiSetOpen=setOpen;
+})();
+</script>
 </body>
 
 </html>

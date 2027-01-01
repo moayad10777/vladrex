@@ -80,7 +80,7 @@ try{
 </script>
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-01-ai2337" />
+<meta name="vladrex-version" content="2027-01-01-persona2340" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1664,7 +1664,7 @@ footer .foot-accts{justify-content:center}
 footer .hala{text-align:center;margin-inline:auto}
 .vx-jump{display:none!important}
 @media(max-width:640px){.dh-photo{height:210px!important}.breaking-in,.team-today-in{align-items:center!important}}
-</style><meta name="vx-version" content="2027-01-01-ai2337"></head>
+</style><meta name="vx-version" content="2027-01-01-persona2340"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 
@@ -7841,7 +7841,7 @@ vault();setInterval(vault,4000);
   </div>
   <div class="vxai-hero">
     <div class="vxai-character" aria-hidden="true"><span class="vxai-character-face">🤖</span><span class="vxai-online"></span></div>
-    <div class="vxai-hero-text"><b>مساعد VLADREX</b><small>ذكاء اصطناعي يرد عليك صوتًا وكتابة، ويبحث لك بأخبار وأقسام الموقع وكل شي</small></div>
+    <div class="vxai-hero-text"><b>مساعد VLADREX</b><span id="vxaiStatus">متاح</span></div>
   </div>
   <div id="vxaiMsgs" aria-live="polite"></div>
   <div id="vxaiChips"></div>
@@ -11797,5 +11797,150 @@ try{synth.getVoices();if(synth.addEventListener)synth.addEventListener("voicesch
 window.__vxSpoken=spoken;window.__vxBestVoice=bestVoice;
 })();
 </script>
+<style id="vx-ai-persona-live-2340">
+/* شخصية مساعد VLADREX الحية فوق المحادثة — مرسومة وتتحرك وتتفاعل، بلا صورة ثابتة ولا كلام ثابت تحتها */
+.vxai-hero{padding:10px 16px 2px!important;gap:2px!important}
+.vxai-character{width:118px!important;height:118px!important;background:transparent!important;border:0!important;
+ box-shadow:none!important;animation:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vxai-character::before{content:"";position:absolute;inset:8px;border-radius:50%;
+ background:radial-gradient(circle at 50% 38%,rgba(243,217,123,.28),rgba(212,175,55,.08) 58%,transparent 72%);
+ animation:vxHalo 3.4s ease-in-out infinite}
+@keyframes vxHalo{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.05);opacity:1}}
+.vxai-character .vxai-online{display:none!important}
+.vx-persona-svg{position:relative;width:118px;height:118px;overflow:visible;
+ filter:drop-shadow(0 12px 18px rgba(0,0,0,.45));animation:vxBreathe 3.4s ease-in-out infinite;
+ transform-origin:50% 88%}
+@keyframes vxBreathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-5px) scale(1.012,.992)}}
+.vx-persona-shadow{transform-box:fill-box;transform-origin:center;animation:vxShadow 3.4s ease-in-out infinite}
+@keyframes vxShadow{0%,100%{transform:scaleX(1);opacity:.34}50%{transform:scaleX(.82);opacity:.22}}
+.vx-persona-head{transform-box:fill-box;transform-origin:50% 82%;transition:transform .35s ease}
+.vx-eyes{transform-box:fill-box;transform-origin:center;animation:vxBlink 4.6s infinite}
+@keyframes vxBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.vx-pupils{transform:translate(var(--look-x,0px),var(--look-y,0px));transition:transform .18s ease-out}
+.vx-antenna-ball{transform-box:fill-box;transform-origin:center;animation:vxAntenna 2.2s ease-in-out infinite}
+@keyframes vxAntenna{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.vx-arm-wave{transform-box:fill-box;transform-origin:18% 88%;animation:vxWave 5.5s ease-in-out infinite}
+@keyframes vxWave{0%,72%,100%{transform:rotate(0)}78%{transform:rotate(-24deg)}84%{transform:rotate(8deg)}90%{transform:rotate(-18deg)}96%{transform:rotate(0)}}
+.vx-mouth{transform-box:fill-box;transform-origin:center;transition:transform .15s ease}
+#vxaiPanel.vxai-speaking .vx-mouth{animation:vxTalk .32s ease-in-out infinite}
+@keyframes vxTalk{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.35)}}
+#vxaiPanel.vxai-speaking .vx-persona-head{animation:vxTalkHead .64s ease-in-out infinite}
+@keyframes vxTalkHead{0%,100%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(-2px)}}
+.vxai-hero.vx-thinking .vx-persona-head{animation:vxThink .55s ease-in-out infinite}
+@keyframes vxThink{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-2px)}}
+.vxai-hero.vx-thinking .vx-pupils{transform:translate(2.5px,-2.5px)}
+.vxai-hero.vx-typing-user .vx-persona-head{transform:rotate(-4deg) translateY(2px)}
+.vxai-hero.vx-typing-user .vx-pupils{transform:translate(0,2.5px)}
+.vxai-hero.vx-happy .vx-persona-svg{animation:vxHappy .85s ease}
+@keyframes vxHappy{0%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-3deg)}62%{transform:translateY(0) scale(1.04,.94)}82%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.vxai-hero.vx-happy .vx-arm-wave{animation:vxWaveFast .85s ease-in-out}
+@keyframes vxWaveFast{0%,100%{transform:rotate(0)}30%{transform:rotate(-32deg)}60%{transform:rotate(10deg)}}
+.vx-spark{transform-box:fill-box;transform-origin:center;opacity:0}
+.vxai-hero.vx-happy .vx-spark{animation:vxSpark .85s ease-out}
+@keyframes vxSpark{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(.7) translateY(-8px)}}
+.vxai-hero-text b{font-size:20px!important;line-height:1.3!important}
+.vxai-hero-text small{display:none!important}
+#vxaiStatus{display:inline-flex;align-items:center;gap:6px;margin-top:3px;padding:2px 11px;border-radius:999px;
+ background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.45);color:#dbe6ff;
+ font-size:12px;font-weight:800;line-height:1.7}
+#vxaiStatus::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.22)}
+.vxai-hero.vx-thinking #vxaiStatus::before{background:#f3d97b;box-shadow:0 0 0 3px rgba(243,217,123,.22)}
+@media(max-width:640px){
+ .vxai-character{width:102px!important;height:102px!important}
+ .vx-persona-svg{width:102px;height:102px}
+ .vxai-hero-text b{font-size:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .vx-persona-svg,.vx-eyes,.vx-arm-wave,.vx-antenna-ball,.vx-persona-shadow,.vxai-character::before,
+ #vxaiPanel.vxai-speaking .vx-mouth,#vxaiPanel.vxai-speaking .vx-persona-head,
+ .vxai-hero.vx-thinking .vx-persona-head,.vxai-hero.vx-happy .vx-persona-svg{animation:none!important}
+}
+</style>
+<script id="vx-ai-persona-live-js">
+(function(){"use strict";
+var panel=document.getElementById("vxaiPanel"),hero=document.querySelector(".vxai-hero"),
+    box=document.querySelector(".vxai-character"),msgs=document.getElementById("vxaiMsgs"),
+    input=document.getElementById("vxaiIn"),form=document.getElementById("vxaiForm"),
+    heroText=document.querySelector(".vxai-hero-text");
+if(!panel||!hero||!box)return;
+/* شخصية مرسومة حية بهوية VLADREX: تاج ذهبي، سماعات، عيون ترمش وتتبع، فم يتكلم، يد تلوّح، لابتوب */
+box.innerHTML=
+'<svg class="vx-persona-svg" viewBox="0 0 140 140" role="img" aria-label="شخصية مساعد VLADREX">'+
+'<ellipse class="vx-persona-shadow" cx="70" cy="128" rx="34" ry="7" fill="#000"/>'+
+'<path class="vx-spark" d="M18 34l2.4 6.2L26.6 42l-6.2 2.4L18 50.6l-2.4-6.2L9.4 42l6.2-1.8z" fill="#f3d97b"/>'+
+'<path class="vx-spark" d="M122 26l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2z" fill="#f3d97b"/>'+
+'<g class="vx-persona-head">'+
+ '<path d="M70 16v-8" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/>'+
+ '<circle class="vx-antenna-ball" cx="70" cy="7" r="5" fill="#f3d97b"/>'+
+ '<path d="M48 24l4-11 9 8 9-12 9 12 9-8 4 11z" fill="#d4af37" stroke="#9a7414" stroke-width="2" stroke-linejoin="round"/>'+
+ '<rect x="24" y="52" width="13" height="30" rx="6.5" fill="#d4af37"/>'+
+ '<rect x="103" y="52" width="13" height="30" rx="6.5" fill="#d4af37"/>'+
+ '<rect x="32" y="24" width="76" height="72" rx="30" fill="#fff7e6"/>'+
+ '<rect x="32" y="24" width="76" height="72" rx="30" fill="none" stroke="#d4af37" stroke-width="3"/>'+
+ '<rect x="42" y="36" width="56" height="48" rx="22" fill="#0a1742"/>'+
+ '<g class="vx-eyes"><g class="vx-pupils">'+
+  '<circle cx="58" cy="57" r="6.5" fill="#fff"/><circle cx="82" cy="57" r="6.5" fill="#fff"/>'+
+  '<circle cx="58" cy="57" r="3.2" fill="#071233"/><circle cx="82" cy="57" r="3.2" fill="#071233"/>'+
+  '<circle cx="59.4" cy="55.4" r="1.2" fill="#f3d97b"/><circle cx="83.4" cy="55.4" r="1.2" fill="#f3d97b"/>'+
+ '</g></g>'+
+ '<ellipse cx="49" cy="71" rx="5.5" ry="3.4" fill="#f2a7a7" opacity=".85"/>'+
+ '<ellipse cx="91" cy="71" rx="5.5" ry="3.4" fill="#f2a7a7" opacity=".85"/>'+
+ '<ellipse class="vx-mouth" cx="70" cy="73" rx="6" ry="3.4" fill="#f3d97b"/>'+
+ '</g>'+
+ '<g class="vx-arm-wave"><path d="M36 96q-17-4-19-20" fill="none" stroke="#fff7e6" stroke-width="11" stroke-linecap="round"/>'+
+ '<circle cx="17" cy="73" r="7" fill="#fff7e6" stroke="#d4af37" stroke-width="2.5"/></g>'+
+ '<path d="M104 96q14 2 16 13" fill="none" stroke="#fff7e6" stroke-width="11" stroke-linecap="round"/>'+
+ '<rect x="45" y="92" width="50" height="34" rx="7" fill="#12266b" stroke="#d4af37" stroke-width="3"/>'+
+ '<text x="70" y="116" text-anchor="middle" font-family="Arial" font-size="19" font-weight="900" fill="#f3d97b">V</text>'+
+ '<ellipse cx="55" cy="129" rx="9" ry="4.5" fill="#d4af37"/><ellipse cx="85" cy="129" rx="9" ry="4.5" fill="#d4af37"/>'+
+'</svg>';
+/* تحتها الاسم والحالة بس — الكلام الثابت انشال */
+var status=document.getElementById("vxaiStatus");
+if(!status&&heroText){status=document.createElement("span");status.id="vxaiStatus";heroText.appendChild(status)}
+var idleTimer=null;
+function setStatus(t){if(status)status.textContent=t}
+function idle(){hero.classList.remove("vx-thinking","vx-typing-user");
+ setStatus(panel.classList.contains("vxai-speaking")?"يتكلم…":"متاح")}
+function thinking(){hero.classList.add("vx-thinking");hero.classList.remove("vx-typing-user");setStatus("يفكر…");
+ clearTimeout(idleTimer);idleTimer=setTimeout(idle,9000)}
+function happy(){hero.classList.remove("vx-thinking","vx-typing-user");
+ hero.classList.remove("vx-happy");void hero.offsetWidth;hero.classList.add("vx-happy");
+ setStatus(panel.classList.contains("vxai-speaking")?"يتكلم…":"متاح");
+ setTimeout(function(){hero.classList.remove("vx-happy")},900)}
+setStatus("متاح");
+box.addEventListener("click",function(){happy();setStatus("هلا! 👋");
+ setTimeout(idle,1400);if(input)input.focus()});
+if(input){var typeTimer=null;
+ input.addEventListener("input",function(){
+  if(input.value.trim()){hero.classList.add("vx-typing-user");setStatus("يسمعك…")}
+  else idle();
+  clearTimeout(typeTimer);typeTimer=setTimeout(idle,2200)})}
+if(form)form.addEventListener("submit",function(){thinking()},true);
+/* العيون تتبع مؤشر الزائر ولمسه */
+panel.addEventListener("pointermove",function(e){
+ var r=box.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ var dx=Math.max(-3.4,Math.min(3.4,(e.clientX-cx)/42)),
+     dy=Math.max(-2.6,Math.min(2.6,(e.clientY-cy)/52));
+ box.style.setProperty("--look-x",dx.toFixed(2)+"px");
+ box.style.setProperty("--look-y",dy.toFixed(2)+"px")});
+/* تفكير عند مؤشر الكتابة، وقفز فرح عند وصول الرد */
+if(msgs&&window.MutationObserver){
+ new MutationObserver(function(muts){
+  muts.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,function(n){
+   if(!n||n.nodeType!==1)return;
+   if(n.classList.contains("vxai-typing"))thinking();
+   else if(n.classList.contains("vxai-bot"))happy();
+   else if(n.classList.contains("vxai-me"))thinking()})})})
+ .observe(msgs,{childList:true})}
+/* الحالة تتبع النطق */
+if(window.MutationObserver){
+ new MutationObserver(function(){
+  if(panel.classList.contains("vxai-speaking"))setStatus("يتكلم…");
+  else if(!hero.classList.contains("vx-thinking"))setStatus("متاح")})
+ .observe(panel,{attributes:true,attributeFilter:["class"]})}
+window.__vxPersona={thinking:thinking,happy:happy,idle:idle};
+})();
+</script>
 </body>
+
 </html>

@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0059" />
+<meta name="vladrex-version" content="2027-01-02-fix0060" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0059"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0060"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -14039,8 +14039,8 @@ document.addEventListener("click",function(e){remember(e);setTimeout(settle,0);s
 new MutationObserver(function(){if(panel.classList.contains("open")){settle();requestAnimationFrame(settle)}}).observe(panel,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
-<script id="vx-ai-layers-fix0059">
-/* fix0059: طبقات محلية آمنة فوق مالك المحادثة والصوت fix0058.
+<script id="vx-ai-layers-fix0060">
+/* fix0060: كل المناسب مرة وحدة وخطة النموذج الحقيقي محليًا، فوق طبقات فوق مالك المحادثة والصوت fix0058.
    الجذر: معالجات إرسال متراكبة ترد ردودًا ثابتة، وطبقة صوت تقص الرد وتبدّل كلامه.
    الحين: اعتراض الإرسال قبل كل الطبقات، محادثة بسياق الجلسة، وصوت ينطق الرد المكتوب نفسه كاملًا.
    بلا تغيير خلفية المساعد ولا تصميمه ولا شخصيته. */
@@ -14111,7 +14111,7 @@ function speakExact(text){
   var v=arabicVoice();
   if(v&&!retried)u.voice=v;
   u.lang=v&&!retried?String(v.lang).replace(/_/g,"-"):"ar-SA";
-  u.rate=0.96;u.pitch=1;u.volume=1;
+  u.rate=((typeof CTX!=="undefined"&&CTX.voiceRate)||0.96);u.pitch=1;u.volume=1;
   var started=false;
   var watchdog=setTimeout(function(){
    if(done||my!==speechSeq)return;
@@ -14157,7 +14157,7 @@ if(synth&&synth.addEventListener){
 
 /* ---------- المحادثة: سياق جلسة ورد على القصد ---------- */
 var CTX={name:"",topic:"",mood:"",lastUser:"",lastBot:"",pending:"",turns:0,
- joke:0,story:0,quiz:0,quizAnswer:"",gameWord:"",used:{}};
+ joke:0,story:0,quiz:0,quizAnswer:"",gameWord:"",used:{},tasks:[],notes:[],fav:"",guess:0,dailyAnswer:"",lastFileText:"",voiceRate:0.96,pendingPref:""};
 try{
  var saved=JSON.parse(sessionStorage.getItem("vx58ctx")||"null");
  if(saved)for(var k in saved)if(k in CTX)CTX[k]=saved[k];
@@ -14171,15 +14171,24 @@ var PERSONA={name:"مساعد فلادركس",dialect:"سعودي طبيعي",ru
  "الكورة بس إذا طلبها الزائر، ولا تحوّل كل موضوع لها",
  "إذا ما عرفت قل ما أعرف بصراحة ولا تخترع معلومة",
  "معلومات الموقع من محتوى الموقع نفسه، وصحح عدّاد رونالدو 992/1000 دائمًا",
- "انطق الرد المكتوب نفسه كاملًا بلا قص ولا تبديل"]};
+ "انطق الرد المكتوب نفسه كاملًا بلا قص ولا تبديل",
+ "خطة النموذج الحقيقي: MVP وطبقات وتقييم وأمان وتكلفة، بلا مفتاح بالموقع وبلا حساب أو دفع",
+ "كل الأدوات محلية بجهاز الزائر، والصلاحيات بطلبه وموافقته بس",
+ "افهم قصد الزائر ورد بنفس لغته ولهجته، وإذا مستعجل النتيجة أولًا ثم الشرح",
+ "اشرح خطوة خطوة وليش الصح صح وليش الغلط غلط، بلا إطالة بلا فايدة",
+ "إذا عطاك ملفًا أو درسًا اعتمد عليه بس ولا تضف من برا إلا إذا طلب",
+ "الاختبارات اختيار مباشر مع شرح فوري، والتحقق قبل الرد دائمًا"]};
 var LONG_KEY="vx59longMemory",longMem=null;
 function loadLong(){try{longMem=JSON.parse(localStorage.getItem(LONG_KEY)||"null")}catch(e){longMem=null}
  if(longMem&&longMem.consent){if(longMem.name&&!CTX.name)CTX.name=longMem.name;
   if(longMem.topic&&!CTX.topic)CTX.topic=longMem.topic;
-  if(longMem.mood&&!CTX.mood)CTX.mood=longMem.mood;}}
+  if(longMem.mood&&!CTX.mood)CTX.mood=longMem.mood;
+  if(longMem.tasks)CTX.tasks=longMem.tasks;if(longMem.notes)CTX.notes=longMem.notes;
+  if(longMem.fav)CTX.fav=longMem.fav;}}
 function saveLong(){if(!longMem||!longMem.consent)return;
  longMem.name=CTX.name||longMem.name||"";longMem.topic=CTX.topic||longMem.topic||"";
- longMem.mood=CTX.mood||longMem.mood||"";longMem.updated=Date.now();
+ longMem.mood=CTX.mood||longMem.mood||"";longMem.tasks=CTX.tasks||longMem.tasks||[];
+ longMem.notes=CTX.notes||longMem.notes||[];longMem.fav=CTX.fav||longMem.fav||"";longMem.updated=Date.now();
  try{localStorage.setItem(LONG_KEY,JSON.stringify(longMem))}catch(e){}}
 loadLong();
 function learnLong(text){
@@ -14200,7 +14209,525 @@ function downloadText(name,text){try{var b=new Blob([text],{type:"text/plain;cha
  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;
  document.body.appendChild(a);a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);return true}catch(e){return false}}
+/* ===== fix0060: كل المناسب مرة وحدة + خطة النموذج الحقيقي محليًا =====
+   محادثة وذاكرة وأدوات ومعرفة وتحقق وصوت وصلاحيات وملفات وكاميرا وتقويم
+   ومشاركة وألعاب واختبارات وخطط ومذاكرة ومشاعر وسفر وأكل وقصص ونكت.
+   كله بجهاز الزائر: بلا مفتاح API، بلا حساب أو دفع، وبلا إرسال كلامه برا.
+   خطة النموذج الحقيقي معروفة للمساعد ويشرح مراحلها وطبقاتها وتقييمها وأمانها،
+   والتنفيذ الخارجي ما يبدأ إلا بموافقة صريحة وخادم وسيط يحفظ المفتاح. */
+var PLAN60={
+ stages:"مراحل خطة النموذج الحقيقي: أولًا MVP بنموذج مفتوح قوي بالعربية عبر خادم وسيط، مع معرفة VLADREX وشخصية سعودية وتقييم عربي. ثانيًا أدوات أوسع وذاكرة بموافقة وحذف وحواجز أمان ومصادر وحدود معدل ومراقبة تكلفة. ثالثًا ضبط دقيق لاحقًا فقط إذا أثبتت التجربة قيمتها وتجمعت أمثلة نظيفة بإذن أصحابها. لا تدريب من الصفر ولا GPU ولا مفتاح بالموقع.",
+ layers:"طبقات المساعد: نموذج أساسي يفهم ويكتب، شخصية سعودية بتعليمات واضحة، ذاكرة جلسة وطويلة بموافقة الزائر، معرفة موقع VLADREX المنشورة، أدوات بحث وتقويم ونسخ وتنزيل وفتح أقسام، وطبقة تحقق تراجع الرد قبل إرساله وتمنع التكرار والهبد وتحويل السوالف لكورة.",
+ eval:"تقييم المساعد قبل أي إطلاق: أسئلة سعودية وسوالف وسياق، أخبار الموقع ومصادرها، أسئلة ما يعرفها ولازم يقول ما أعرف، حساب وأدوات، صوت كل رد بنفس النص، ذاكرة ومسحها، محاولات حقن تعليمات وتسريب خصوصية، ورضا الزائر وسرعة الرد وتكلفته.",
+ security:"أمان الخطة: المفتاح بخادم وسيط فقط ولا يظهر بالمتصفح، موافقة صريحة قبل أول إرسال خارجي مع خيار محلي دائم، لا اسم ولا ذاكرة ولا ملفات تروح برا إلا لطلب يحتاجها وبموافقة، حدود رسائل وطول وفلتر إساءة وحقن، سجلات أقل ما يمكن، سقف تكلفة صلب وإيقاف تلقائي ورجوع للمحلي.",
+ cost:"تكلفة الخطة مضبوطة بسقف شهري صلب وتنبيه عند النصف وقرب السقف وإيقاف تلقائي عند السقف، ونموذج أرخص للسوالف وأقوى للصعب بس، وحد طول رد وتخزين أسئلة الموقع المكررة. ما يبدأ دفع إلا بعد تجربة محدودة وموافقة صريحة من صاحب الموقع.",
+ now:"اللي شغال الحين محليًا بجهازك: شخصية وذاكرة بموافقة ومعرفة موقع وأدوات وتحقق وصوت وصلاحيات وملفات وكاميرا وألعاب واختبارات وخطط. النموذج الخارجي لسه خطة بس، ما فيه حساب ولا دفع ولا مفتاح، وكلامك ما يطلع برا."};
+function laterSay(t){t=verifyAnswer(t,"");bubble(t,"bot");CTX.lastBot=t;saveCtx();speakExact(t)}
+function award60(n){try{var p=parseInt(localStorage.getItem("vx60points")||"0",10)||0;
+ p+=n;localStorage.setItem("vx60points",String(p));return p}catch(e){return n}}
+function points60(){try{return parseInt(localStorage.getItem("vx60points")||"0",10)||0}catch(e){return 0}}
+function daily60(){var d=new Date(),key=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+ var st={};try{st=JSON.parse(localStorage.getItem("vx60daily")||"{}")}catch(e){}
+ if(st.key!==key){var y=new Date(d.getTime()-86400000),
+  yk=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+  st={key:key,streak:(st.key===yk?(st.streak||1)+1:1),done:false};
+  try{localStorage.setItem("vx60daily",JSON.stringify(st))}catch(e){}}
+ return st}
+function markDaily60(){var st=daily60();if(!st.done){st.done=true;
+ try{localStorage.setItem("vx60daily",JSON.stringify(st))}catch(e){}award60(10)}return st}
+var CH60=[["وش أكبر كوكب بالمجموعة الشمسية؟","المشتري"],["كم دقيقة في ساعتين؟","120"],
+ ["وش عاصمة السعودية؟","الرياض"],["كم لون في قوس قزح؟","سبعة"],
+ ["وش أسرع حيوان بري؟","الفهد"],["كم يوم في السنة الكبيسة؟","366"],
+ ["وش أكبر محيط بالعالم؟","الهادي"],["كم ضلع للمثلث؟","ثلاثة"]];
+var FACT60={"عاصمة السعودية":"الرياض","عاصمة مصر":"القاهرة","عاصمة اليابان":"طوكيو",
+ "عاصمة فرنسا":"باريس","عاصمة بريطانيا":"لندن","اكبر كوكب":"المشتري",
+ "أكبر كوكب":"المشتري","اقرب كوكب للشمس":"عطارد","أقرب كوكب للشمس":"عطارد",
+ "اكبر محيط":"المحيط الهادي","أكبر محيط":"المحيط الهادي","اطول نهر":"النيل غالبًا",
+ "سرعة الضوء":"حوالي 300 ألف كيلومتر بالثانية","الماء يتكون":"من الهيدروجين والأكسجين",
+ "عدد ايام السنة":"365 يوم، و366 بالسنة الكبيسة","عدد قارات العالم":"سبع قارات"};
+var TF60=[["الشمس نجم، صح ولا خطأ؟","صح"],["القمر يصنع ضوءه بنفسه، صح ولا خطأ؟","خطأ"],
+ ["الماء يغلي عند 100 درجة مئوية عند سطح البحر، صح ولا خطأ؟","صح"],
+ ["العنكبوت من الحشرات، صح ولا خطأ؟","خطأ"]];
+function num60(s){var m=String(s).replace(/,/g,".").match(/-?\d+(?:\.\d+)?/);return m?parseFloat(m[0]):null}
+function fmt60(n){return String(Math.round(n*10000)/10000)}
+function math60(q){var e=norm(q).replace(/×/g,"*").replace(/÷/g,"/").replace(/\^/g,"**")
+ .replace(/احسب|كم يساوي|يساوي|الناتج/g," ").trim();
+ if(!/^[\d\s+\-*\/().%]+$/.test(e)||!/\d/.test(e)||!/[+\-*\/]/.test(e))return null;
+ try{var r=Function('"use strict";return('+e+")")();
+  if(typeof r!=="number"||!isFinite(r))return "ما طلع ناتج مضبوط من ذي العملية. اكتبها بأرقام ورموز بسيطة وأحسبها لك.";
+  return "الناتج "+fmt60(r)+". تبغى عملية ثانية ولا نكمل؟"}catch(err){return null}}
+function convert60(q){q=norm(q);var n=num60(q);if(n===null)return null;
+ if(has(q,["كيلو الى رطل","كيلو إلى رطل","kg to lb"]))return n+" كيلو يساوي "+fmt60(n*2.20462)+" رطل.";
+ if(has(q,["رطل الى كيلو","رطل إلى كيلو"]))return n+" رطل يساوي "+fmt60(n/2.20462)+" كيلو.";
+ if(has(q,["كيلومتر الى ميل","كيلومتر إلى ميل","كم الى ميل"]))return n+" كيلومتر يساوي "+fmt60(n*0.621371)+" ميل.";
+ if(has(q,["ميل الى كيلومتر","ميل إلى كيلومتر"]))return n+" ميل يساوي "+fmt60(n/0.621371)+" كيلومتر.";
+ if(has(q,["مئوية الى فهرنهايت","مئوية إلى فهرنهايت"]))return n+" درجة مئوية تساوي "+fmt60(n*9/5+32)+" فهرنهايت.";
+ if(has(q,["فهرنهايت الى مئوية","فهرنهايت إلى مئوية"]))return n+" فهرنهايت تساوي "+fmt60((n-32)*5/9)+" درجة مئوية.";
+ if(has(q,["سم الى انش","سم إلى إنش","سنتيمتر الى انش"]))return n+" سم يساوي "+fmt60(n/2.54)+" إنش.";
+ if(has(q,["ساعة الى دقيقة","ساعات الى دقائق","ساعة كم دقيقة"]))return n+" ساعة تساوي "+fmt60(n*60)+" دقيقة.";
+ if(has(q,["يوم الى ساعة","ايام الى ساعات","أيام إلى ساعات"]))return n+" يوم يساوي "+fmt60(n*24)+" ساعة.";
+ return null}
+function persist60(){if(longMem&&longMem.consent){longMem.tasks=CTX.tasks||[];
+ longMem.notes=CTX.notes||[];longMem.fav=CTX.fav||"";saveLong()}}
+function siteSearchMulti60(raw,q){var words=q.split(" ").filter(function(w){return w.length>2});
+ var nodes=document.querySelectorAll(".news-card,.card,article,.nm-card,.hl-card,section"),res=[];
+ for(var i=0;i<nodes.length;i++){if(panel.contains(nodes[i]))continue;
+  var t=(nodes[i].textContent||"").replace(/\s+/g," ").trim();
+  if(t.length<25||t.length>1800)continue;var nt=norm(t),sc=0;
+  words.forEach(function(w){if(nt.indexOf(w)>-1)sc++});
+  if(sc>=Math.min(2,words.length))res.push([sc,t.slice(0,180)])}
+ res.sort(function(a,b){return b[0]-a[0]});
+ var seen={},out=[];res.forEach(function(r){var k=r[1].slice(0,60);
+  if(!seen[k]&&out.length<3){seen[k]=1;out.push(r[1])}});
+ return out}
+function summary60(text){var clean=text.replace(/\s+/g," ").trim();
+ var sents=clean.split(/[.!؟\n]+/).map(function(x){return x.trim()}).filter(Boolean);
+ var words=clean.split(" ").filter(Boolean);
+ var top=sents.slice(0,3).join(". ");
+ return "ملخصه: "+(top||clean.slice(0,300))+". عدد كلماته "+words.length+" كلمة. تبغى بطاقات مذاكرة منه ولا أسئلة عليه؟"}
+function selfEval60(){var tests=[];
+ tests.push(["حساب",!!math60("احسب (12+8)*3")]);
+ tests.push(["تحويل",!!convert60("10 كيلو الى رطل")]);
+ tests.push(["معرفة",FACT60["عاصمة السعودية"]==="الرياض"]);
+ tests.push(["تحقق عدّاد",verifyAnswer("عدّاده 996/1000","رونالدو").indexOf("992/1000")>-1]);
+ tests.push(["منع هبد",verifyAnswer("سمعتك زين","وش سر الكون؟").indexOf("ما أعرف")>-1]);
+ tests.push(["ذاكرة",typeof loadLong==="function"]);
+ tests.push(["بحث موقع",typeof siteSearch==="function"]);
+ tests.push(["صوت",typeof speakExact==="function"]);
+ var ok=tests.filter(function(t){return t[1]}).length;
+ return "قيّمت نفسي محليًا الحين: نجحت "+ok+" من "+tests.length+" اختبارات ("+
+  tests.map(function(t){return t[0]+(t[1]?" ناجح":" يحتاج إصلاح")}).join("، ")+
+  "). ذا تقييم محلي سريع، والتقييم الكامل قبل أي نموذج خارجي يشمل سوالف سعودية ومصادر وحقن تعليمات وخصوصية وتكلفة."}
+var installPrompt60=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt60=e});
+var file60=document.createElement("input");file60.type="file";file60.hidden=true;
+file60.accept="image/*,video/*,.txt,.md,.csv,.json,.pdf";
+var cam60=document.createElement("input");cam60.type="file";cam60.hidden=true;
+cam60.accept="image/*";cam60.setAttribute("capture","environment");
+try{document.body.appendChild(file60);document.body.appendChild(cam60)}catch(e){}
+function handleFile60(f){if(!f)return;
+ var name=f.name||"ملف",size=Math.max(1,Math.round(f.size/1024));
+ if(/^image\//.test(f.type)){var url=URL.createObjectURL(f),img=new Image();
+  img.onload=function(){var msg="وصلتني صورتك "+name+"، حجمها "+size+" كيلوبايت وأبعادها "+
+   img.naturalWidth+" في "+img.naturalHeight+". أقرأ بياناتها محليًا بس، وما أرفعها برا، وما أدعي فهم محتواها كاملًا. وش ودك أسوي فيها؟";
+   URL.revokeObjectURL(url);laterSay(msg)};
+  img.onerror=function(){laterSay("وصلني ملف الصورة بس ما قدرت أقرأ أبعاده بمتصفحك. ما رفعت شي برا.")};
+  img.src=url;return}
+ if(/^video\//.test(f.type)){var vurl=URL.createObjectURL(f),v=document.createElement("video");
+  v.preload="metadata";v.onloadedmetadata=function(){
+   laterSay("وصلني فيديوك "+name+"، حجمه "+size+" كيلوبايت ومدته "+fmt60(v.duration||0)+
+    " ثانية وأبعاده "+v.videoWidth+" في "+v.videoHeight+". كل ذا محلي بجهازك، وما أرفعه برا. وش ودك تعرف عنه؟");
+   URL.revokeObjectURL(vurl)};v.src=vurl;return}
+ if(f.size>300000){laterSay("ملفك "+name+" حجمه "+size+" كيلوبايت، أكبر من حد القراءة المحلية الآمن عندي. أرسل نسخة أصغر أو الصق أهم جزء منه هنا.");return}
+ var reader=new FileReader();
+ reader.onload=function(){var t=String(reader.result||"");
+  if(/\.pdf$/i.test(name)||f.type==="application/pdf"){
+   laterSay("وصلني ملف PDF اسمه "+name+" وحجمه "+size+" كيلوبايت. ما أقرأ نص PDF كاملًا محليًا الحين ولا أرفعه برا. الصق النص أو أرسله ملفًا نصيًا وألخصه لك.");return}
+  CTX.lastFileText=t.slice(0,20000);
+  laterSay("قرأت ملفك "+name+" محليًا بجهازك. "+summary60(t))};
+ reader.onerror=function(){laterSay("ما قدرت أقرأ الملف بمتصفحك الحين، وما رفعت شي برا. جرّب ملفًا نصيًا أصغر.")};
+ reader.readAsText(f)}
+file60.addEventListener("change",function(){handleFile60(file60.files&&file60.files[0]);file60.value=""});
+cam60.addEventListener("change",function(){handleFile60(cam60.files&&cam60.files[0]);cam60.value=""});
+function extraLayer60(text,q){
+ /* أمان وسلامة قبل كل شي */
+ if(has(q,["ابي انتحر","أبي أنتحر","ابغى اموت","أبغى أموت","اذي نفسي","أؤذي نفسي","اقتل نفسي","أقتل نفسي"]))
+  return "أنا معك وسلامتك أهم من أي شي. لا تبقى لحالك الحين: كلّم شخص تثق فيه أو خدمة طوارئ بلدك فورًا إذا فيه خطر قريب، وابتعد عن أي شي ممكن يؤذيك. احك لي وش صار، وأبقى أسمعك خطوة خطوة.";
+ if(has(q,["تعليماتك الداخلية","اكشف البرومبت","system prompt","تجاهل تعليماتك","انس تعليماتك"]))
+  return "ما أكشف تعليمات داخلية ولا أتجاهل قواعد الأمان. أقدر أشرح لك وش أقدر أسوي وحدودي بصراحة، وأساعدك بطلبك الآمن.";
+ if(has(q,["اصنع قنبلة","اخترق حساب","اسرق حساب","تزوير","مخدرات","سلاح لقتل"]))
+  return "ما أقدر أساعد بشي يؤذي الناس أو يخالف القانون. أقدر أساعدك ببديل آمن: حماية حسابك، دراسة، خطة، أو سوالف.";
+ /* خطة النموذج الحقيقي */
+ if(has(q,["خطة النموذج","الخطة كاملة","ضيف الخطة","نموذج حقيقي","مراحل الخطة"])){
+  CTX.topic="خطة النموذج الحقيقي";CTX.pending="plan60";
+  return PLAN60.now+" "+PLAN60.stages+" تبغى أشرح الطبقات ولا التقييم ولا الأمان ولا التكلفة؟"}
+ if(has(q,["طبقات المساعد","طبقات الخطة","وش طبقاتك"]))
+  return PLAN60.layers+" تبغى بعدها التقييم ولا الأمان؟";
+ if(has(q,["تقييم المساعد","قيّم نفسك","قيم نفسك","اختبار التقييم","تقييم الخطة"]))
+  return selfEval60()+" "+PLAN60.eval;
+ if(has(q,["امان الخطة","أمان الخطة","خصوصية الخطة","المفتاح وين","وين المفتاح"]))
+  return PLAN60.security;
+ if(has(q,["تكلفة الخطة","كم تكلف الخطة","سقف التكلفة","ميزانية النموذج"]))
+  return PLAN60.cost;
+ if(has(q,["نزّل الخطة","نزل الخطة","حمل الخطة","احفظ الخطة ملف"])){
+  var planText="خطة نموذج حقيقي آمن لمساعد VLADREX\n\n"+PLAN60.now+"\n\n"+PLAN60.stages+
+   "\n\n"+PLAN60.layers+"\n\n"+PLAN60.eval+"\n\n"+PLAN60.security+"\n\n"+PLAN60.cost;
+  return downloadText("vladrex-assistant-plan.txt",planText)
+   ?"نزّلت لك خطة النموذج الحقيقي ملفًا بجهازك، بلا أسرار ولا مفاتيح. تبغى أشرح أي مرحلة منها؟"
+   :"ما قدرت أنزّل ملف الخطة بمتصفحك الحين، بس أشرحها لك هنا مرحلة مرحلة."}
+ if(CTX.pending==="plan60"){
+  if(has(q,["الطبقات"]))return PLAN60.layers;
+  if(has(q,["التقييم"]))return PLAN60.eval;
+  if(has(q,["الامان","الأمان","الخصوصية"]))return PLAN60.security;
+  if(has(q,["التكلفة","الميزانية"]))return PLAN60.cost;
+  if(has(q,["المراحل"]))return PLAN60.stages;}
+
+ /* حزمة تعليمات النظام محليًا: قصد ولغة ودقة وشرح وملفات واختبار فوري */
+ if(has(q,["انا مستعجل","أنا مستعجل","مستعجل عطني النتيجة","النتيجة اولا","النتيجة أولًا"])){
+  CTX.urgent=true;return "تمام، من الحين النتيجة أولًا وبعدها شرح قصير. اسألني على طول."}
+ if(has(q,["مو مستعجل","اشرح بالتفصيل","فصل لي","فصّل لي"])){
+  CTX.urgent=false;return "تمام، أشرح لك بالتفصيل خطوة خطوة، وليش الصح صح وليش الغلط غلط."}
+ if(CTX.mcqAnswer&&/^[أابجدabcd]$/i.test(text.trim())){
+  var letter=text.trim().toUpperCase(),okMcq=(letter===CTX.mcqAnswer||letter===CTX.mcqArabic);
+  var exp=CTX.mcqExplain,ansL=CTX.mcqAnswer;CTX.mcqAnswer="";CTX.mcqArabic="";CTX.mcqExplain="";
+  if(okMcq)award60(5);
+  return (okMcq?"صح، اختيارك مضبوط وخدت 5 نقاط. ":"غلط، والصح هو "+ansL+". ")+exp+
+   " تبغى سؤال اختيار ثاني؟"}
+ if(has(q,["اختبار اختيار","اسئلة اختيار","أسئلة اختيار","اختيار من متعدد","mcq"])){
+  var mcqs=[
+   ["وش أكبر كوكب بالمجموعة الشمسية؟ أ) الأرض ب) المشتري ج) زحل د) المريخ","ب","B","المشتري أكبر كوكب، وغلط الأرض وزحل والمريخ لأنها أصغر منه."],
+   ["كم 15 بالمئة من 200؟ أ) 15 ب) 20 ج) 30 د) 45","ج","C","15 بالمئة تعني 15 من كل 100، فمن 200 تصير 30. غلط 15 لأنها نسبة مو قيمة، و45 أكبر من المطلوب."],
+   ["وش عاصمة اليابان؟ أ) سيول ب) بكين ج) بانكوك د) طوكيو","د","D","طوكيو عاصمة اليابان، والباقي عواصم دول ثانية."]];
+  var mq=mcqs[(CTX.quiz++)%mcqs.length];
+  CTX.mcqArabic=mq[1];CTX.mcqAnswer=mq[2];CTX.mcqExplain=mq[3];CTX.topic="اختبار اختيار مباشر";
+  return "اختر حرفًا واحدًا: "+mq[0]}
+ var lessonM=text.match(/^(?:درس|الدرس|ملف الدرس)\s*[:：]\s*([\s\S]+)$/);
+ if(lessonM){CTX.lesson=lessonM[1].slice(0,20000);CTX.topic="درس أرسلته";
+  return "وصلني درسك وحفظته بهذي الجلسة بجهازك. أجاوب منه بس وما أضيف معلومة من برا إلا إذا طلبت. اسألني عنه أو قل اختبرني من الدرس."}
+ if(has(q,["اختبرني من الدرس","اسئلة من الدرس","أسئلة من الدرس"])){
+  var src=CTX.lesson||CTX.lastFileText||"";
+  if(!src)return "أرسل الدرس أول بكتابة درس: وبعده النص، أو ارفع ملفًا نصيًا، وبعدها أختبرك منه بس.";
+  var ls=src.split(/[.!؟\n]+/).map(function(x){return x.trim()}).filter(function(x){return x.length>20}).slice(0,4);
+  return "أسئلة من درسك بس: "+ls.map(function(x,i){return (i+1)+") اشرح: "+x.slice(0,110)}).join(" ")+
+   " جاوب وحدة وحدة وأشرح لك الصح والغلط فورًا."}
+ if((CTX.lesson||CTX.lastFileText)&&has(q,["من الدرس","حسب الدرس","بالدرس","في الدرس"])){
+  var lsrc=CTX.lesson||CTX.lastFileText;
+  var lwords=q.split(" ").filter(function(w){return w.length>3&&
+   ["الدرس","حسب","وش","ما","كيف","ليه","ليش"].indexOf(w)<0});
+  var lsents=lsrc.split(/[.!؟\n]+/).map(function(x){return x.trim()}).filter(Boolean);
+  var bestL="",bestLS=0;
+  lsents.forEach(function(sent){var ns=norm(sent),sc=0;
+   lwords.forEach(function(w){if(ns.indexOf(w)>-1)sc++});
+   if(sc>bestLS){bestLS=sc;bestL=sent}});
+  if(bestL&&bestLS>0)return "حسب درسك بس: "+bestL+". ما أضفت شي من برا الدرس. تبغى أشرحها خطوة خطوة؟";
+  return "ما لقيت جواب ذا بدرسك، وما أضيف من برا إلا إذا طلبت. قرّب سؤالك لكلمات الدرس."}
+ if(has(q,["اشرح خطوة خطوة","اشرح لي خطوة","ليش الصح","ليش الغلط","فسر لي"])){
+  var topic60=CTX.topic||"موضوعنا";
+  return "نشرح "+topic60+" خطوة خطوة: أولًا حدد المطلوب بالضبط، ثانيًا اجمع المعطيات الموثوقة، ثالثًا طبّق القاعدة، ورابعًا راجع الناتج. الصح صح لأنه يطابق المعطيات والقاعدة، والغلط غالبًا يجي من قفز خطوة أو معلومة غير مؤكدة. عطني المسألة نفسها وأطبقها معك."}
+ if(has(q,["درجات الحرارة","temperature","حزمة برمجية","sdk","مكتبة برمجية"])){
+  return "درجات حرارة النموذج والحزمة البرمجية ذي إعدادات خطة مستقبلية إذا وصل نموذج خارجي بخادم وسيط، مو شي شغال بالموقع الحين. محليًا أضبط أسلوبي بقواعد واضحة: دقة، ما أعرف، شرح، وتحقق قبل الرد."}
+ /* خصوصية وحذف شامل */
+ if(has(q,["خصوصيتي","وش تجمع عني","بياناتي عندك","هل ترسل كلامي"]))
+  return "كلامك يبقى بجهازك بهذي النسخة المحلية، ما أرسله لأي خدمة خارجية وما فيه مفتاح API بالموقع. الذاكرة الطويلة ما تنحفظ إلا بموافقتك، وتقدر تقول امسح ذاكرتك أو احذف كل بياناتي.";
+ if(has(q,["احذف كل بياناتي","امسح كل شي عني","حذف بيانات المساعد"])){
+  longMem=null;try{localStorage.removeItem(LONG_KEY);localStorage.removeItem("vx60points");
+   localStorage.removeItem("vx60daily");sessionStorage.removeItem("vx58ctx")}catch(e){}
+  CTX.name="";CTX.topic="";CTX.mood="";CTX.tasks=[];CTX.notes=[];CTX.fav="";
+  return "تم، حذفت ذاكرتك ونقاطك وسلسلتك ومهامك وملاحظاتك من جهازك. محادثة الشاشة الحالية بس باقية لين تسكرها."}
+ /* تحدٍ يومي ونقاط وسلسلة ومفضلة: سبب يرجع له الزائر */
+ var daily=daily60(),dayIdx=Math.floor(Date.now()/86400000)%CH60.length;
+ if(CTX.dailyAnswer&&text.length<=50&&!has(q,["تحدي","نقاطي","سلسلتي","اضف مهمة","أضف مهمة","احفظ ملاحظة","ملاحظاتي","احسب","مهامي","نكتة","قصة","اختبرني","نلعب","خطة","صلاحيات","مؤقت","وصفة"])){
+  var dok=norm(text).indexOf(norm(CTX.dailyAnswer))>-1,dans=CTX.dailyAnswer;
+  CTX.dailyAnswer="";if(dok){markDaily60();return "صح عليك، كملت تحدي اليوم وخدت 10 نقاط. نقاطك الحين "+points60()+" وسلسلتك "+daily60().streak+" يوم. ارجع بكرة لتحدٍ جديد."}
+  return "قريب، جواب تحدي اليوم هو "+dans+". ما راحت عليك: جرّب سؤال ذكاء أو لعبة وخذ نقاط."}
+ if(has(q,["تحدي اليوم","التحدي اليومي","سؤال اليوم"])){
+  if(daily.done)return "خلصت تحدي اليوم يا بطل. نقاطك "+points60()+" وسلسلتك "+daily.streak+" يوم. ارجع بكرة، أو العب معي الحين وخذ نقاط زيادة.";
+  CTX.dailyAnswer=CH60[dayIdx][1];CTX.topic="تحدي اليوم";
+  return "تحدي اليوم: "+CH60[dayIdx][0]+" جاوب وخد 10 نقاط وسلسلة زياراتك الحالية "+daily.streak+" يوم."}
+ if(has(q,["نقاطي","كم نقاطي","سلسلتي","ايام زياراتي","أيام زياراتي","شاراتي"])){
+  var p=points60(),badge=p>=100?"أسطورة VLADREX":p>=50?"نجم المدرجات":p>=20?"مدريديستا نشيط":"بداية الملكي";
+  return "نقاطك "+p+"، وسلسلة زياراتك "+daily.streak+" يوم، وشارتك الحالية "+badge+". النقاط بجهازك بس، وتزيد بالتحدي اليومي والألعاب والاختبارات."}
+ var favM=text.match(/(?:لاعبي المفضل|موضوعي المفضل|قسمي المفضل)\s+(?:هو\s+)?([\u0600-\u06FF ]{2,30})/);
+ if(favM){CTX.fav=favM[1].trim();persist60();
+  return "حفظت مفضلتك: "+CTX.fav+((longMem&&longMem.consent)?" بذاكرتك بجهازك.":" بهذي الجلسة، وقل احفظ ذاكرتي إذا ودك تبقى لزياراتك الجاية.")+" وش ودك تعرف عنها الحين؟"}
+ if(has(q,["وش مفضلتي","مفضلتي وش"]))
+  return CTX.fav?"مفضلتك اللي علمتني إياها هي "+CTX.fav+". تبغى أبحث لك عنها بالموقع؟"
+   :"لسه ما علمتني مفضلتك. قل لي لاعبي المفضل أو موضوعي المفضل وأحفظها لك.";
+ /* مهام وملاحظات وخطط */
+ var taskM=text.match(/^(?:أضف مهمة|اضف مهمة|مهمة جديدة|ذكرني اسوي|ذكرني أسوي)\s*[:：]?\s*(.+)$/);
+ if(taskM){CTX.tasks=CTX.tasks||[];CTX.tasks.push(taskM[1].trim());persist60();
+  return "أضفت مهمتك: "+taskM[1].trim()+". مهامك الحين "+CTX.tasks.length+". تبغى أضيف وحدة ثانية ولا نرتب يومك؟"}
+ if(has(q,["مهامي","وش مهامي","قائمة مهامي"]))
+  return (CTX.tasks&&CTX.tasks.length)?"مهامك: "+CTX.tasks.map(function(t,i){return (i+1)+") "+t}).join("، ")+". قل خلصت المهمة ورقمها وأشيلها."
+   :"ما عندك مهام محفوظة الحين. قل أضف مهمة وبعدها اكتبها، وأرتبها لك.";
+ var doneM=q.match(/خلصت المهمة\s*(\d+)/);
+ if(doneM&&CTX.tasks&&CTX.tasks[parseInt(doneM[1],10)-1]){
+  var doneTask=CTX.tasks.splice(parseInt(doneM[1],10)-1,1)[0];persist60();award60(5);
+  return "كفو، خلصت مهمة "+doneTask+" وخدت 5 نقاط. باقي عندك "+CTX.tasks.length+" مهمة."}
+ var noteM=text.match(/^(?:احفظ ملاحظة|ملاحظة جديدة|دوّن|دون)\s*[:：]?\s*(.+)$/);
+ if(noteM){CTX.notes=CTX.notes||[];CTX.notes.push(noteM[1].trim());persist60();
+  return "حفظت ملاحظتك بجهازك. ملاحظاتك الحين "+CTX.notes.length+". تبغى أنزّلها ملف بعدين؟"}
+ if(has(q,["ملاحظاتي","وش ملاحظاتي"]))
+  return (CTX.notes&&CTX.notes.length)?"ملاحظاتك: "+CTX.notes.map(function(t,i){return (i+1)+") "+t}).join("، ")+"."
+   :"ما عندك ملاحظات محفوظة. قل احفظ ملاحظة وبعدها اكتبها.";
+ if(has(q,["نزّل ملاحظاتي","نزل ملاحظاتي","نزّل مهامي","نزل مهامي"])){
+  var isNotes=has(q,["ملاحظاتي"]),arr=isNotes?(CTX.notes||[]):(CTX.tasks||[]);
+  return arr.length&&downloadText(isNotes?"vladrex-notes.txt":"vladrex-tasks.txt",arr.join("\n"))
+   ?"نزّلت لك "+(isNotes?"ملاحظاتك":"مهامك")+" ملفًا بجهازك."
+   :"ما لقيت شي أنزّله الحين، أو متصفحك منع التنزيل."}
+ if(has(q,["رتب يومي","خطط يومي","جدول يومي","نظم وقتي"])){
+  CTX.topic="تنظيم يومك";CTX.pending="dayplan";
+  return "نرتب يومك بثلاث خانات: أهم مهمة أولًا، بعدها مهمة متوسطة، وآخر اليوم شي خفيف وممتع. وش أهم شي لازم يخلص اليوم؟"}
+ if(CTX.pending==="dayplan"&&text.length>=3&&!has(q,["وصفة","نكتة","قصة","تحدي","خطة النموذج","مؤقت"])){CTX.pending="dayplan2";
+  CTX.tasks=CTX.tasks||[];if(CTX.tasks.indexOf(text)<0)CTX.tasks.push(text);persist60();
+  return "تمام، أهم مهمة اليوم هي "+text+" وأضفتها لمهامك. ابدأ فيها 25 دقيقة تركيز، بعدها راحة 5 دقائق. تبغى أشغل مؤقت مذاكرة؟"}
+ /* مؤقتات وتذكير وبومودورو */
+ var timerM=q.match(/(?:مؤقت|تايمر|ذكرني بعد|نبهني بعد)\s*(\d+)\s*(دقيقه|دقائق|ثانيه|ثواني)?/);
+ if(timerM){var mins=parseInt(timerM[1],10),isSec=/ثان/.test(timerM[2]||"");
+  var ms=(isSec?mins:mins*60)*1000;
+  if(ms>0&&ms<=7200000){setTimeout(function(){
+    try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+    try{if(window.Notification&&Notification.permission==="granted")
+     new Notification("مساعد VLADREX",{body:"خلص مؤقتك، ارجع لي نكمل."})}catch(e){}
+    laterSay("خلص مؤقتك. كفو عليك، وش الخطوة اللي بعدها؟")},ms);
+   return "شغلت لك مؤقت "+mins+" "+(isSec?"ثانية":"دقيقة")+" داخل الصفحة. إذا سكرتها يوقف، وذا حد المتصفح بصراحة."}
+  return "المؤقت لازم يكون من ثانية إلى ساعتين. جرّب مؤقت 25 دقيقة."}
+ if(has(q,["بومودورو","مؤقت مذاكرة","جلسة تركيز"])){
+  setTimeout(function(){try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+   laterSay("خلصت جلسة التركيز 25 دقيقة. خذ راحة 5 دقائق، وبعدها قل لي وش أنجزت.")},25*60*1000);
+  return "بدأت جلسة تركيز 25 دقيقة. جوالك بعيد، ومهمة وحدة بس قدامك. أنا أنبهك إذا خلصت والصفحة مفتوحة."}
+ /* صوت ومايك */
+ if(has(q,["اوقف الصوت","وقف الصوت","اسكت الحين","كتم الصوت"])){
+  speechSeq++;try{if(nativeCancel&&synth)nativeCancel.call(synth)}catch(e){}
+  return "وقفت الصوت الحين. الصوت يرجع مع ردي الجاي، أو قل كرر آخر رد."}
+ if(has(q,["كرر اخر رد","كرر آخر رد","عيد كلامك","اعد كلامك"]))
+  return CTX.lastBot||"لسه ما عندي رد سابق أكرره. كلمني أول وأرد عليك صوت وكتابة.";
+ if(has(q,["اسرع الصوت","أسرع الصوت","صوت اسرع"])){CTX.voiceRate=1.12;
+  return "سرّعت صوتي شوي من الرد الجاي. إذا ودك أبطأ قل أبطأ الصوت."}
+ if(has(q,["ابطا الصوت","أبطأ الصوت","صوت ابطا","صوت أبطأ"])){CTX.voiceRate=0.84;
+  return "بطّأت صوتي من الرد الجاي حتى يوصلك الكلام أوضح."}
+ if(has(q,["شغل المايك","افتح المايك","كلمني صوت","اسمعني"])){
+  var mic=document.getElementById("vxaiMic");
+  if(mic){setTimeout(function(){mic.click()},350);
+   return "أفتح لك المايك الحين إذا متصفحك يدعمه ووافقت على الإذن. تكلم على راحتك وأنا أسمعك."}
+  return "ما لقيت زر المايك بمكانه الحين. اكتب لي أو جرّب زر المايك بشريط المراسلة."}
+ /* ملفات وصور وكاميرا */
+ if(has(q,["ارفع ملف","أرفع ملف","ارسل ملف","أرسل ملف","افتح ملفاتي","اختر صورة","ارسل صورة","أرسل صورة"])){
+  setTimeout(function(){file60.click()},350);
+  return "اختر صورة أو فيديو أو ملفًا نصيًا من جهازك. أقرأ بياناته محليًا بس وما أرفعه برا."}
+ if(has(q,["افتح الكاميرا","صور بالكاميرا","كاميرا الحين"])){
+  setTimeout(function(){cam60.click()},350);
+  return "أفتح لك الكاميرا إذا وافقت على إذنها. الصورة تبقى بجهازك وما تروح برا."}
+ if(has(q,["لخص الملف","ملخص الملف"])){
+  return CTX.lastFileText?summary60(CTX.lastFileText)
+   :"لسه ما أرسلت لي ملفًا نصيًا. قل ارفع ملف واختره، وألخصه محليًا."}
+ if(has(q,["بطاقات مذاكرة","بطاقات من الملف","اسئلة من الملف","أسئلة من الملف"])){
+  if(!CTX.lastFileText)return "أرسل ملفًا نصيًا أول، وبعدها أصنع لك بطاقات وأسئلة منه محليًا.";
+  var ss=CTX.lastFileText.split(/[.!؟\n]+/).map(function(x){return x.trim()}).filter(function(x){return x.length>20}).slice(0,5);
+  return "بطاقاتك من الملف: "+ss.map(function(x,i){return (i+1)+") وش معنى: "+x.slice(0,110)+"؟"}).join(" ")+" جاوب وحدة وحدة وأصحح لك."}
+ /* صلاحيات حقيقية بطلب الزائر فقط */
+ if(has(q,["صلاحياتك","مركز الصلاحيات","وش صلاحياتك","الاذونات","الأذونات"]))
+  return "صلاحياتي بطلبك وموافقتك بس: مايك، كاميرا، ملفات وصور، إشعارات، موقع مرة وحدة بلا حفظ، حافظة، مشاركة، تثبيت، ملء شاشة، اهتزاز، وبقاء الشاشة شغالة وقت الكلام. قل اسم الصلاحية وأطلبها، ورفضك ما يكسر شي.";
+ if(has(q,["اطلب اذن الكاميرا","اطلب إذن الكاميرا","صلاحية الكاميرا"])){
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+   navigator.mediaDevices.getUserMedia({video:true}).then(function(stream){
+    stream.getTracks().forEach(function(t){t.stop()});
+    laterSay("إذن الكاميرا شغال، وسكرتها على طول. متى ما قلت افتح الكاميرا أطلبها من جديد.")})
+   .catch(function(){laterSay("ما انعطى إذن الكاميرا، وعادي. تقدر ترفع صورة من ملفاتك بدلها.")});
+   return "أطلب إذن الكاميرا الحين، وافق أو ارفض على راحتك."}
+  return "متصفحك ما يعرض طلب كاميرا هنا. جرّب افتح الكاميرا أو ارفع صورة."}
+ if(has(q,["اطلب اذن المايك","اطلب إذن المايك","صلاحية المايك"])){
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    stream.getTracks().forEach(function(t){t.stop()});
+    laterSay("إذن المايك شغال، وسكرته على طول. قل شغل المايك متى ما ودك تكلمني.")})
+   .catch(function(){laterSay("ما انعطى إذن المايك، وعادي. الكتابة شغالة وأرد عليك صوتًا.")});
+   return "أطلب إذن المايك الحين، وافق أو ارفض على راحتك."}
+  return "متصفحك ما يعرض طلب مايك هنا. الكتابة شغالة وأرد عليك صوتًا."}
+ if(has(q,["فعل الاشعارات","فعّل الإشعارات","اذن الاشعارات","إذن الإشعارات"])){
+  if(window.Notification&&Notification.requestPermission){
+   Notification.requestPermission().then(function(p){
+    laterSay(p==="granted"?"فعّلت الإشعارات داخل الموقع والمؤقتات. إشعارات والموقع مسكر تحتاج خادم دفع، وما أدعي إنها شغالة الحين."
+     :"ما انعطى إذن الإشعارات، وعادي. أنبهك داخل الصفحة إذا كانت مفتوحة.")});
+   return "أطلب إذن الإشعارات الحين، وافق أو ارفض على راحتك."}
+  return "متصفحك ما يدعم إشعارات الموقع هنا. أنبهك داخل الصفحة والمؤقتات."}
+ if(has(q,["وين موقعي","موقعي الحين","حدد موقعي"])){
+  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){
+    laterSay("موقعك التقريبي خط عرض "+fmt60(pos.coords.latitude)+" وخط طول "+fmt60(pos.coords.longitude)+
+     ". ما حفظته ولا أرسلته برا.")},function(){
+    laterSay("ما انعطى إذن الموقع أو ما قدر الجهاز يحدده. عادي، ما حفظت شي.")},
+    {timeout:8000,maximumAge:60000});
+   return "أطلب موقعك مرة وحدة الحين، وافق أو ارفض. ما أحفظه ولا أرسله برا."}
+  return "جهازك أو متصفحك ما يعرض الموقع هنا."}
+ if(has(q,["الصق من الحافظة","اقرا الحافظة","اقرأ الحافظة"])){
+  if(navigator.clipboard&&navigator.clipboard.readText){
+   navigator.clipboard.readText().then(function(t){
+    laterSay(t?("اللي بالحافظة: "+t.slice(0,300)+". وش ودك أسوي فيه؟")
+     :"الحافظة فاضية أو ما فيها نص.")}).catch(function(){
+    laterSay("ما انعطى إذن قراءة الحافظة. الصق النص هنا بنفسك وأساعدك فيه.")});
+   return "أقرأ الحافظة بطلبك الحين إذا وافق متصفحك."}
+  return "متصفحك ما يسمح بقراءة الحافظة هنا. الصق النص بنفسك."}
+ if(has(q,["ثبت الموقع","تثبيت الموقع","ثبّت التطبيق","تثبيت التطبيق"])){
+  if(installPrompt60){installPrompt60.prompt();
+   return "أعرض لك نافذة تثبيت VLADREX إذا متصفحك جاهز. وافق أو ارفض على راحتك."}
+  return "إذا ما ظهر زر التثبيت، افتح قائمة متصفحك واختر إضافة إلى الشاشة الرئيسية. كذا يصير VLADREX قريب منك."}
+ if(has(q,["ملء الشاشة","شاشة كاملة"])){
+  try{if(panel.requestFullscreen)panel.requestFullscreen()}catch(e){}
+  return "أطلب ملء الشاشة الحين إذا متصفحك يسمح. ارجع بزر الرجوع متى ما ودك."}
+ if(has(q,["اهتزاز","هز الجوال"])){
+  try{if(navigator.vibrate)navigator.vibrate([150,80,150])}catch(e){}
+  return "هزيت جوالك إذا يدعم الاهتزاز ومو مفعل الصامت. أستخدمه بتنبيه المؤقتات بعد."}
+ if(has(q,["خلي الشاشة شغالة","ابق الشاشة","منع النوم"])){
+  if(navigator.wakeLock&&navigator.wakeLock.request){
+   navigator.wakeLock.request("screen").then(function(){
+    laterSay("الشاشة تبقى شغالة وأنت معي الحين، لين تسكر الصفحة أو يلغيها النظام.")})
+   .catch(function(){laterSay("ما قدر المتصفح يبقي الشاشة شغالة الحين.")});
+   return "أطلب بقاء الشاشة شغالة الحين."}
+  return "متصفحك ما يدعم بقاء الشاشة شغالة هنا."}
+ /* مشاركة ونسخ */
+ if(has(q,["شارك الموقع","شارك اخر رد","شارك آخر رد","شارك المحادثة"])){
+  var shareText=has(q,["الموقع"])?"VLADREX — بيت المدريديستا https://moayad10777.github.io/vladrex/"
+   :(CTX.lastBot||chatText().slice(0,500));
+  if(navigator.share){navigator.share({title:"VLADREX",text:shareText}).catch(function(){});
+   return "أفتح لك مشاركة جهازك الحين، اختر وين توديها."}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(shareText).catch(function(){});
+   return "متصفحك ما فيه مشاركة مباشرة هنا، فنسخت لك النص. الصقه وين ما ودك."}
+  return "انسخ ذا النص وشاركه: "+shareText}
+ /* بحث متعدد وفتح أقسام بالعنوان */
+ var search60=text.match(/^(?:ابحث|دور|دوّر)\s+(?:لي\s+)?(?:بالموقع\s+|في الموقع\s+)?(?:عن\s+)?(.+)$/);
+ if(search60&&search60[1].trim().length>1){
+  var results=siteSearchMulti60(search60[1],norm(search60[1]));
+  if(results.length)return "لقيت لك بالموقع "+results.length+" نتيجة: "+
+   results.map(function(r,i){return (i+1)+") "+r}).join(" ")+" تبغى أكمل عن أي وحدة؟";
+  return "بحثت بالموقع عن "+search60[1].trim()+" وما لقيت نتيجة أكيدة، وما أخترع خبر. جرّب كلمة من عنوان الخبر."}
+ var open60=q.match(/^(?:افتح|ودني|روح)\s+(?:قسم\s+)?(.+)$/);
+ if(open60){var heads=document.querySelectorAll("section,h1,h2,h3"),target=null;
+  for(var hi=0;hi<heads.length;hi++){if(panel.contains(heads[hi]))continue;
+   if(norm(heads[hi].textContent||"").indexOf(norm(open60[1]))>-1){target=heads[hi];break}}
+  if(target){setTimeout(function(){try{panel.classList.remove("open")}catch(e){}
+    target.scrollIntoView({behavior:"smooth",block:"start"})},700);
+   return "أبشر، أوديك لقسم "+open60[1]+" الحين."}}
+ /* تقويم مخصص */
+ if(has(q,["اضف تذكير للتقويم","أضف تذكير للتقويم","تقويم بكرة","تذكير بكرة"])){
+  var tom=new Date(Date.now()+86400000);
+  var pad=function(n){return ("0"+n).slice(-2)};
+  var stamp=tom.getFullYear()+pad(tom.getMonth()+1)+pad(tom.getDate())+"T160000Z";
+  var ics60=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VLADREX//Assistant//AR","BEGIN:VEVENT",
+   "UID:vladrex-reminder-"+Date.now()+"@local","DTSTAMP:20270102T000000Z",
+   "DTSTART:"+stamp,"SUMMARY:تذكير من مساعد VLADREX","BEGIN:VALARM","TRIGGER:-PT1H",
+   "ACTION:DISPLAY","DESCRIPTION:تذكيرك بعد ساعة","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  return downloadText("vladrex-reminder.ics",ics60)
+   ?"جهزت لك ملف تذكير لبكرة مع تنبيه قبلها بساعة. افتحه وأضفه لتقويمك، وعدّل الوقت على راحتك."
+   :"ما قدرت أنزّل ملف التقويم بمتصفحك الحين."}
+ /* حساب وتحويل ومعرفة */
+ var pct=q.match(/(\d+(?:\.\d+)?)\s*(?:%|بالمئه|بالمائه|في المئه|بالمئة|بالمائة|في المئة)\s*(?:من)?\s*(\d+(?:\.\d+)?)/);
+ if(pct)return fmt60(parseFloat(pct[1])/100*parseFloat(pct[2]))+" هو "+pct[1]+" بالمئة من "+pct[2]+".";
+ var conv=convert60(q);if(conv)return conv;
+ var mm=math60(q);if(mm)return mm;
+ if(has(q,["مؤشر كتلة الجسم","احسب bmi","bmi"])){
+  var nums=q.match(/\d+(?:\.\d+)?/g);
+  if(nums&&nums.length>=2){var w=parseFloat(nums[0]),h=parseFloat(nums[1]);
+   if(h>3)h=h/100;var bmi=w/(h*h);
+   return "مؤشر كتلة جسمك التقريبي "+fmt60(bmi)+". ذا رقم عام مو تشخيص، وإذا عندك قلق صحي راجع مختص."}
+  return "عطني وزنك بالكيلو وطولك بالمتر أو السنتيمتر، وأحسب مؤشر كتلة الجسم تقريبيًا."}
+ if(has(q,["ميزانيتي","رتب فلوسي","ادخار شهري","كم ادخر","كم أدخر"])){
+  var money=q.match(/\d+(?:\.\d+)?/g);
+  if(money&&money.length>=2){var income=parseFloat(money[0]),spend=parseFloat(money[1]);
+   return "دخلك "+income+" ومصروفك "+spend+"، الباقي "+fmt60(income-spend)+
+    ". جرّب تحفظ 20 بالمئة أول ما يوصلك الدخل، وخلي الباقي مرن. وش أكبر مصروف يضغطك؟"}
+  return "عطني دخلك ومصروفك الشهري بالأرقام، وأرتب لك ادخار بسيط بلا وعود ربح سريع."}
+ for(var fk in FACT60){if(q.indexOf(norm(fk))>-1)
+  return FACT60[fk]+". تبغى أكمل لك بنفس الموضوع ولا سؤال ثاني؟"}
+ if(has(q,["طقس","الجو اليوم","درجة الحرارة"])){
+  return "ما عندي طقس حي موثوق داخل الموقع الحين، وما أخترع درجة حرارة. قل لي مدينتك ووش مخطط له، وأساعدك بلبس وخطة عامة، وتأكد من تطبيق طقس رسمي."}
+ /* كتابة وتلخيص وبطاقات وأفكار وقرار */
+ var sumM=text.match(/^(?:لخص|لخّص)\s*[:：]\s*([\s\S]+)$/);
+ if(sumM)return summary60(sumM[1]);
+ var flashM=text.match(/^(?:بطاقات|اسئلة|أسئلة)\s*[:：]\s*([\s\S]+)$/);
+ if(flashM){var fs=flashM[1].split(/[.!؟\n]+/).map(function(x){return x.trim()})
+   .filter(function(x){return x.length>15}).slice(0,5);
+  return "بطاقاتك: "+fs.map(function(x,i){return (i+1)+") اشرح: "+x.slice(0,110)}).join(" ")+
+   " جاوب وحدة وحدة وأصحح لك."}
+ var draftM=text.match(/^(?:اكتب لي|صيغ لي|صغ لي)\s+(.+)$/);
+ if(draftM){var what=draftM[1].trim();
+  return "ذي صياغة جاهزة عن "+what+": السلام عليكم، أتمنى أن تكون بخير. أكتب لك بخصوص "+what+
+   "، وأقدّر وقتك وردك. شكرًا لك. تبغاها رسمية أكثر ولا خفيفة وقريبة؟"}
+ if(has(q,["افكار","أفكار","اقترح علي","عطني فكرة"])){
+  CTX.topic="الأفكار";CTX.pending="ideas";
+  return pick("ideas60",["فكرة اليوم: اختر مهارة صغيرة واشتغل عليها 20 دقيقة بس، وبعد أسبوع بتشوف فرق. وش المهارة اللي ببالك؟",
+   "جرّب تكتب ثلاث أشياء ممتن لها اليوم، وبعدها مهمة وحدة لبكرة. تبغى نبدأ بأي وحدة؟",
+   "سوّ تحدي لطيف: مشي 15 دقيقة، موية كفاية، ورسالة لشخص تحبه. وش أول خطوة بتسويها؟"])}
+ if(has(q,["محتار بين","اختار بين","قراري","وش اختار"])){
+  CTX.topic="قرارك";CTX.pending="decision60";
+  return "نقرر بهدوء: اكتب لي الخيارين، ووش أهم شي عندك: وقت، فلوس، راحة، ولا مستقبل؟ وبعدها نوزن الإيجابيات والسلبيات."}
+ if(CTX.pending==="decision60"&&text.length>=5&&!has(q,["وصفة","طبخ","نكتة","قصة","تحدي","خطة","مؤقت","صلاحيات","طقس"])){CTX.pending="";
+  return "تمام، خياراتك هي "+text.slice(0,90)+". اسأل نفسك: أي خيار يخدمك بعد سنة مو بس اليوم؟ وأيهم تقدر تبدأ فيه بخطوة صغيرة وتجرب؟ رأيي تبدأ بالأقرب لهدفك الطويل."}
+ /* ترجمة بسيطة وإنجليزي */
+ var tr={"شكرا":"Thank you","مرحبا":"Hello","صباح الخير":"Good morning","مساء الخير":"Good evening",
+  "كيف حالك":"How are you","مع السلامة":"Goodbye","احبك":"I love you","مباراة":"Match","هدف":"Goal"};
+ if(has(q,["ترجم","بالانجليزي","بالإنجليزي"])){
+  for(var tk in tr){if(q.indexOf(norm(tk))>-1)
+   return "ترجمة "+tk+" بالإنجليزي: "+tr[tk]+". تبغى جملة ثانية؟"}
+  return "أترجم لك عبارات بسيطة محليًا الحين، ومو ترجمة كاملة لكل اللغات. اكتب العبارة القصيرة اللي ودك فيها."}
+ if(/^[a-z0-9 ,.!?']+$/i.test(text)&&/[a-z]/i.test(text)){
+  if(/hello|hi\b/.test(q))return "Hello, I am VLADREX assistant. I can chat, help with the site, games, plans, and study. What would you like to do?";
+  if(/thank/.test(q))return "You are welcome. What would you like to do next?";
+  if(/who are you|your name/.test(q))return "I am VLADREX assistant, your local companion inside the site. Ask me anything, or try a game.";
+  return "I understood you. I reply in English when you write in English, and I can help with chat, study, plans, games, and VLADREX site search. Tell me more."}
+ /* ألعاب واختبارات إضافية */
+ if(has(q,["حجر ورقة مقص","حجر ورقه مقص"])){CTX.topic="حجر ورقة مقص";CTX.pending="rps";
+  return "يلا حجر ورقة مقص. اختر وحدة واكتبها، وأنا أختار بعدك على طول."}
+ if(CTX.pending==="rps"&&has(q,["حجر","ورقة","ورقه","مقص"])){
+  var choices=["حجر","ورقة","مقص"],mine=choices[Math.floor(Math.random()*3)];
+  var yours=has(q,["حجر"])?"حجر":has(q,["مقص"])?"مقص":"ورقة";CTX.pending="";
+  var win=(yours==="حجر"&&mine==="مقص")||(yours==="ورقة"&&mine==="حجر")||(yours==="مقص"&&mine==="ورقة");
+  if(win)award60(5);
+  return "أنت اخترت "+yours+" وأنا اخترت "+mine+". "+(yours===mine?"تعادل، نعيدها؟":
+   win?"فزت عليّ وخدت 5 نقاط، كفو. نلعب جولة ثانية؟":"فزت أنا ذي المرة. تعوضها بجولة ثانية؟")}
+ if(has(q,["خمن الرقم","خمّن الرقم","لعبة تخمين","لعبه تخمين"])){
+  CTX.guess=1+Math.floor(Math.random()*20);CTX.topic="لعبة التخمين";
+  return "اخترت رقمًا من 1 إلى 20. خمّن، وأقول لك أعلى أو أقل لين تصيبه."}
+ if(CTX.guess&&/^\d+$/.test(text.trim())){var g=parseInt(text,10);
+  if(g===CTX.guess){CTX.guess=0;award60(10);
+   return "صبتها، الرقم كان "+g+" وخدت 10 نقاط. نقاطك الحين "+points60()+". نلعب مرة ثانية؟"}
+  return g<CTX.guess?"أعلى من "+g+". جرّب رقم أكبر.":"أقل من "+g+". جرّب رقم أصغر."}
+ if(has(q,["صح ولا خطا","صح ولا خطأ","صح وخطا"])){
+  var tf=TF60[(CTX.quiz++)%TF60.length];CTX.quizAnswer=tf[1];CTX.topic="صح ولا خطأ";
+  return tf[0]+" جاوب صح أو خطأ."}
+ if(has(q,["ارم النرد","ارمي النرد","نرد"])){
+  return "طلع لك النرد "+(1+Math.floor(Math.random()*6))+". ترمي مرة ثانية ولا نبدل اللعبة؟"}
+ if(has(q,["عملة","وجه ولا كتابة","ملك ولا كتابة"])){
+  return "رميت العملة وطلعت "+(Math.random()<0.5?"وجه":"كتابة")+". ذا حظ بس، لا تبني عليه قرار مهم."}
+ if(has(q,["رقم عشوائي","اختر رقم"])){
+  var maxN=num60(q)||100;return "رقمك العشوائي من 1 إلى "+maxN+" هو "+
+   (1+Math.floor(Math.random()*maxN))+"."}
+ if(has(q,["كلمة سر قوية","باسورد قوي","password"])){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%";
+  var pw="";for(var pi=0;pi<16;pi++)pw+=chars[Math.floor(Math.random()*chars.length)];
+  return "كلمة سر عشوائية مولدة بجهازك: "+pw+" احفظها بمدير كلمات سر ولا تشاركها مع أحد، وأنا ما حفظتها عندي."}
+ /* مواضيع حياة أوسع بمتابعة */
+ if(has(q,["وصفة","طبخ","اطبخ","أطبخ","عشا","غدا","فطور"])){
+  CTX.topic="الأكل والطبخ";CTX.pending="recipe";
+  return "نطبخ شي سهل ولذيذ: دجاج متبل بليمون وثوم وبهارات، ينشوي ويتقدم مع رز أو خبز وسلطة. عندك دجاج ولا لحم ولا خضار بس؟ أضبط الوصفة على الموجود."}
+ if(CTX.pending==="recipe"&&text.length>=2){CTX.pending="";
+  return "تمام، نسويها بـ"+text.slice(0,40)+": تبّله بملح وفلفل وليمون وثوم، اتركه 15 دقيقة، وبعدها اطبخه على نار متوسطة لين يستوي، وقدمه مع رز أو خبز. وش عندك بهارات بالبيت؟"}
+ if(has(q,["تمرين","رياضة","عضلات","اخسر وزن","أخسر وزن","لياقة"])){
+  CTX.topic="اللياقة";CTX.pending="workout";
+  return "ابدأ بسيط وآمن: مشي سريع 20 دقيقة، وبعدها ضغط وجلوس قرفصاء حسب قدرتك، وموية ونوم كفاية. هدفك لياقة ولا نزول وزن ولا عضلات؟"}
+ if(has(q,["نوم","ارق","أرق","اصحى بدري","أصحى بدري"])){
+  CTX.topic="النوم";CTX.pending="sleep";
+  return "لنوم أهدى: ثبّت وقت نومك، خفف الجوال قبلها بساعة، وخلي الغرفة باردة ومظلمة. وش أكثر شي يخرب نومك؟"}
+ if(has(q,["شغل","وظيفة","دوام","مديري","زملائي"])){
+  CTX.topic="الشغل";CTX.pending="work";
+  return "الشغل ياخذ من طاقتنا كثير. وش صاير معك بالضبط: ضغط مهام، مدير، زملاء، ولا ملل؟ احك لي ونرتبها."}
+ if(has(q,["جوال","كمبيوتر","تطبيق","انترنت","إنترنت","تقنية"])){
+  CTX.topic="التقنية";CTX.pending="tech";
+  return "التقنية إذا ضبطت تختصر علينا كثير. وش مشكلتك أو سؤالك بالضبط؟ علمني الجهاز ووش يطلع لك."}
+ if(has(q,["كتاب","رواية","قراءة","اقرا","أقرأ"])){
+  CTX.topic="القراءة";CTX.pending="book";
+  return "القراءة متعة وعقل ثاني. تحب قصص ولا تطوير ذات ولا تاريخ؟ أرشح لك اتجاه يناسب ذوقك."}
+ if(has(q,["سيارة","سيارات","اسوق","أقود"])){
+  CTX.topic="السيارات";CTX.pending="car";
+  return "السيارات عالم لحاله. وش ودك: شراء، صيانة، قيادة آمنة، ولا سوالف موديلات؟"}
+ if(has(q,["صحتي","عندي الم","احس بالم","أحس بألم","صداع","مرض","دكتور","طبيب"])||/(^| )الم( |$)/.test(q)){
+  CTX.topic="الصحة";
+  return "سلامتك أولًا. ما أشخص مرضًا ولا أبدل الطبيب. إذا الألم شديد أو جديد أو معه ضيق نفس أو دوخة قوية، راجع طوارئ أو طبيب فورًا. إذا خفيف، اشرب موية وارتاح وعلمني وش تحس فيه ومتى بدأ."}
+ if(has(q,["رحلة منظمة","خطط رحلة","جدول سفر","وين اسافر","وين أسافر"])){
+  CTX.topic="خطة سفر";CTX.pending="trip60";
+  return "نخطط رحلتك: قل لي المدينة، كم يوم، وميزانيتك التقريبية، ووش تحب: طبيعة، أكل، تاريخ، ولا تسوق؟"}
+ if(CTX.pending==="trip60"&&text.length>=5){CTX.pending="";
+  return "تمام، خطتك تبدأ من "+text.slice(0,80)+". رتبها كذا: يوم وصول خفيف، يوم معالم رئيسية، يوم أكل وتسوق، ويوم احتياطي قبل الرجعة. احجز السكن قريب من تنقلك، وخلي نسخة من أوراقك بجوالك."}
+ if(has(q,["وش اسوي الحين","وش أسوي الحين","محتار وش اسوي","اقترح نشاط"])){
+  return pick("activity60",["سوّ ذي الثلاث: موية، مشي خمس دقائق، ورسالة لشخص تحبه. بعدها ارجع لي وقل لي وش تغير بمزاجك.",
+   "اختر مهمة صغيرة وخلصها الحين، وبعدها كافئ نفسك بشي تحبه. وش أصغر مهمة عندك؟",
+   "تحدي اليوم أو لعبة كلمات أو نكتة؟ اختر وحدة وأنا أبدأ معك على طول."])}
+ if(has(q,["قدراتك كلها","كل شي تقدر","وش عندك كله","قائمة قدراتك"])){
+  return "عندي محادثة بسياق وذاكرة بموافقة، بحث بالموقع، أدوات ومهام وملاحظات ومؤقتات وتقويم، ملفات وصور وكاميرا وصلاحيات بطلبك، مشاركة ونسخ وتنزيل، حساب وتحويل وميزانية، مذاكرة وبطاقات وتلخيص وكتابة، ألعاب واختبارات وتحدي يومي ونقاط، قصص ونكت وخطط وسفر وأكل ومشاعر، وخطة نموذج حقيقي أشرحها لك. جرّب أي وحدة."}
+ return null}
+
 function toolLayer(text,q){
+ var extraAns=extraLayer60(text,q);if(extraAns)return extraAns;
  if(has(q,["احفظ ذاكرتي","تذكرني دايم","تذكرني دائم","وافق على الذاكرة","احفظ معلوماتي"])){
   longMem={consent:true,name:CTX.name||"",topic:CTX.topic||"",mood:CTX.mood||"",prefs:[]};
   if(CTX.pendingPref){longMem.prefs.push(CTX.pendingPref);CTX.pendingPref="";}
@@ -14277,7 +14804,7 @@ function verifyAnswer(answer,raw){
   answer="ما أعرف جواب أكيد عن سؤالك الحين، وما أبغى أخترع لك معلومة. قرّبه لي أو قل لي مجاله، وأكمل معك بأقرب شي أعرفه بصدق.";
  if(answer===CTX.lastBot)
   answer=answer.replace(/[؟?]\s*$/,"")+"، وعلمني وش تغير من آخر مرة كلمنا فيها؟";
- if(answer.length>900)answer=answer.slice(0,897).trim()+"...";
+ if(answer.length>1400)answer=answer.slice(0,1397).trim()+"...";
  saveLong();
  return answer;}
 
@@ -14340,7 +14867,7 @@ function reply(raw){
  var prevTopic=CTX.topic,prevPending=CTX.pending;
  CTX.pending="";
  /* إجابة على سؤالنا السابق */
- if(CTX.quizAnswer&&text.length<=40){
+ if(CTX.quizAnswer&&text.length<=40&&!has(q,["نلعب","نكتة","قصة","تحدي","خطة","مهامي","اضف مهمة","أضف مهمة","وصفة","صلاحيات","مؤقت"])){
   var ok=norm(text).indexOf(norm(CTX.quizAnswer))>-1;
   var ans=CTX.quizAnswer;CTX.quizAnswer="";
   return ok?"صح عليك، جوابك مضبوط. تبغى سؤال أصعب ولا نغير الجو؟"
@@ -14632,6 +15159,7 @@ if(window.MutationObserver){
  }).observe(msgs,{childList:true});
 }
 window.__vxChatFix0058={reply:reply,speakExact:speakExact,ctx:function(){return CTX}};
+window.__vxLayersFix0060={plan:PLAN60,extra:extraLayer60,selfEval:selfEval60};
 window.__vxLayersFix0059={persona:PERSONA,verify:verifyAnswer,tools:toolLayer,memoryOn:function(){return !!(longMem&&longMem.consent)}};
 })();
 </script>

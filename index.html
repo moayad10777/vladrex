@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0080" />
+<meta name="vladrex-version" content="2027-01-02-fix0081" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0080"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0081"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -14403,7 +14403,7 @@ if(synth&&synth.addEventListener){
 
 /* ---------- المحادثة: سياق جلسة ورد على القصد ---------- */
 var CTX={name:"",topic:"",mood:"",lastUser:"",lastBot:"",pending:"",turns:0,
- joke:0,story:0,quiz:0,quizAnswer:"",gameWord:"",used:{},tasks:[],notes:[],fav:"",guess:0,dailyAnswer:"",lastFileText:"",voiceRate:0.96,pendingPref:""};
+ joke:0,story:0,quiz:0,quizAnswer:"",gameWord:"",used:{},tasks:[],notes:[],fav:"",guess:0,dailyAnswer:"",lastFileText:"",voiceRate:0.96,pendingPref:"",entity:"",entityKind:"",lastMatch:"",chips:[]};
 try{
  var saved=JSON.parse(sessionStorage.getItem("vx58ctx")||"null");
  if(saved)for(var k in saved)if(k in CTX)CTX[k]=saved[k];
@@ -15480,10 +15480,21 @@ function verifyAnswer(answer,raw){
  saveLong();
  return answer;}
 
-function norm(t){return String(t||"").toLowerCase()
+function norm(t){var x=String(t||"").toLowerCase()
  .replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه")
- .replace(/ى/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ")
- .replace(/\s+/g," ").replace(/^\s+|\s+$/g,"")}
+ .replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ـ/g,"")
+ .replace(/[؟?!.،,:؛«»"']/g," ").replace(/([\u0600-\u06FF])\1{2,}/g,"$1$1")
+ .replace(/\s+/g," ").replace(/^\s+|\s+$/g,"");
+ /* fix0081: توحيد إملاء وأخطاء شائعة قبل الفهم */
+ var MAP81={"متا":"متي","مبارات":"مباراه","المبارات":"المباراه","مباراه الجايه":"مباراه الجايه",
+ "الليجا":"الليغا","ترتيب الليجا":"ترتيب الليغا","اصابات":"اصابات","الاصابه":"الاصابه",
+ "انقليزي":"انجليزي","الانقليزي":"الانجليزي","انجليزى":"انجليزي","احسبلي":"احسب لي",
+ "وشلون":"كيف","شلونك":"كيف حالك","شلون":"كيف","هلا والله":"هلا","اهلين":"اهلا",
+ "خيتافيي":"خيتافي","رونالدوو":"رونالدو","مبابيي":"مبابي","كورتواا":"كورتوا",
+ "هدافين الليغا":"هدافين الليغا","الهدافين":"الهدافين","نتيجه":"نتيجه","النتيجه":"النتيجه",
+ "تشكيله":"تشكيله","التشكيله":"التشكيله","اعتذارر":"اعتذار","رساله":"رساله"};
+ for(var k in MAP81){x=x.split(k).join(MAP81[k])}
+ return x}
 function has(q,ws){for(var i=0;i<ws.length;i++)if(q.indexOf(norm(ws[i]))>-1)return true;return false}
 function pick(key,arr){
  var i=(CTX.used[key]||0)%arr.length;CTX.used[key]=(CTX.used[key]||0)+1;
@@ -15505,7 +15516,18 @@ var QUIZ=[
  ["كم لون في قوس قزح؟","سبعة"],["وش عاصمة اليابان؟","طوكيو"],
  ["كم دقيقة في الساعة؟","60"],["وش أسرع حيوان بري؟","الفهد"]];
 function calc(q){
- var m=q.replace(/×/g,"*").replace(/÷/g,"/").replace(/,/g,".")
+ var qq=q.replace(/زائد/g,"+").replace(/ناقص/g,"-").replace(/ضرب|في/g,"*").replace(/قسمة|تقسيم|على/g,"/");
+ var pm=qq.match(/(\d+(?:\.\d+)?)\s*(?:%|بالمئة|بالمية)\s*من\s*(\d+(?:\.\d+)?)/);
+ if(pm){var pr=Math.round(parseFloat(pm[1])*parseFloat(pm[2])/100*10000)/10000;
+  return pm[1]+"٪ من "+pm[2]+" يساوي "+pr+". تبغى حساب ثاني؟"}
+ var sm=qq.match(/جذر\s*(\d+(?:\.\d+)?)/);
+ if(sm)return "جذر "+sm[1]+" يساوي "+(Math.round(Math.sqrt(parseFloat(sm[1]))*10000)/10000)+". تبغى حساب ثاني؟";
+ var sq=qq.match(/مربع\s*(\d+(?:\.\d+)?)/);
+ if(sq)return "مربع "+sq[1]+" يساوي "+(parseFloat(sq[1])*parseFloat(sq[1]))+". تبغى حساب ثاني؟";
+ var av=qq.match(/متوسط\s+([\d\s\.]+)/);
+ if(av){var ns=av[1].trim().split(/\s+/).map(Number).filter(function(n){return !isNaN(n)});
+  if(ns.length>1)return "متوسط الأرقام يساوي "+(Math.round(ns.reduce(function(a,b){return a+b},0)/ns.length*10000)/10000)+". تبغى حساب ثاني؟"}
+ var m=qq.replace(/×/g,"*").replace(/÷/g,"/").replace(/,/g,".")
   .match(/(-?\d+(?:\.\d+)?)\s*([+\-*\/])\s*(-?\d+(?:\.\d+)?)/);
  if(!m)return null;
  var a=parseFloat(m[1]),b=parseFloat(m[3]),r;
@@ -15687,6 +15709,108 @@ function pending66(prevPending,text,q){
  }
  return null;
 }
+
+/* ===== fix0081: بيانات الموقع الحية من الصفحة نفسها، وسياق كيان، وروابط أخبار ===== */
+var pendingChips81=[];
+function txt81(el){return el?(el.textContent||"").replace(/\s+/g," ").trim():""}
+function counter81(){
+ var sec=document.getElementById("ronaldo"),t=txt81(sec);
+ var m=t.match(/(\d{3})\s*هدفاً في مسيرة/)||t.match(/(\d{3})\s*هدف/);
+ var n=m?parseInt(m[1],10):992;
+ return {n:n,left:Math.max(0,1000-n)};
+}
+function nextMatch81(){
+ var t=txt81(document.getElementById("next"));
+ var m=t.match(/المباراة الجاية\s+(ريال مدريد × [^—]+)—\s*الليغا،\s*([^،]+)،\s*(\d{1,2}:\d{2})/);
+ if(m)return {teams:m[1].trim(),day:m[2].trim(),time:m[3]};
+ return {teams:"ريال مدريد × خيتافي",day:"الأحد 3 يناير 2027",time:"18:15"};
+}
+function lastResult81(){
+ var t=txt81(document.getElementById("next"));
+ var m=t.match(/انتهت المباراة:\s*([^•]+)•/);
+ var scorers=t.match(/(مبابي جزائية[^•]*رجل المباراة: مبابي)/);
+ if(m)return {line:m[1].trim(),scorers:scorers?scorers[1].trim():""};
+ return {line:"ديبورتيفو 0-3 ريال مدريد",scorers:"مبابي جزائية 20' · مبابي 65' · بيلينغهام 78' · رجل المباراة: مبابي"};
+}
+function standings81(){
+ var sec=document.getElementById("table"),rows=[];
+ if(sec){var trs=sec.querySelectorAll("table tbody tr, table tr");
+  for(var i=0;i<trs.length&&rows.length<6;i++){
+   var cells=[].map.call(trs[i].querySelectorAll("td,th"),function(c){return txt81(c)});
+   if(cells.length>=8&&/^\d+$/.test(cells[0]))rows.push({pos:cells[0],team:cells[1],pts:cells[7]});
+  }}
+ if(!rows.length)rows=[{pos:"1",team:"برشلونة",pts:"51"},{pos:"2",team:"ريال مدريد",pts:"43"},{pos:"3",team:"أتلتيكو مدريد",pts:"38"}];
+ return rows;
+}
+function scorers81(){
+ var body=txt81(document.body);
+ var raf=body.match(/رافينيا\s*\((\d+)\)/),mb=body.match(/(\d+)\s*بالليغا\s*—\s*ثاني الهدافين/);
+ return {rafinha:raf?raf[1]:"24",mbappe:mb?mb[1]:"17",mbappeAll:"25"};
+}
+function newsCards81(){
+ return [].slice.call(document.querySelectorAll("#newsGrid .news-card"));
+}
+function newsLink81(card){
+ return card&&card.id?(location.origin+location.pathname+"#"+card.id):(location.origin+location.pathname+"#news");
+}
+function firstSent81(t){
+ t=String(t||"").replace(/\s+/g," ").trim();
+ var m=t.match(/^[^.!؟]{10,220}[.!؟]/);
+ return m?m[0].trim():t.slice(0,200);
+}
+function findNews81(q){
+ var words=q.split(" ").filter(function(w){return w.length>2&&
+  ["وش","ما","من","متي","كيف","ليه","ليش","عندك","عطني","قل","لي","عن","في","اخر","آخر","خبر","اخبار","أخبار"].indexOf(w)<0});
+ if(!words.length)return null;
+ var best=null,bestScore=0;
+ newsCards81().forEach(function(card){
+  var h=card.querySelector("h3"),title=h?txt81(h):"";
+  var nt=norm(title+" "+txt81(card)),score=0;
+  words.forEach(function(w){if(nt.indexOf(w)>-1)score+= (norm(title).indexOf(w)>-1?2:1)});
+  if(score>bestScore){bestScore=score;best=card}
+ });
+ return bestScore>=2?best:null;
+}
+function newsAnswer81(card,lead){
+ if(!card)return null;
+ var h=card.querySelector("h3"),title=h?txt81(h):"";
+ var bodyEl=card.querySelector(".news-body")||card;
+ var detail=firstSent81(txt81(bodyEl).replace(title,"").replace(/🔗 رابط الخبر/g,""));
+ return (lead||"")+"«"+title+"». "+detail+" رابط الخبر: "+newsLink81(card);
+}
+var INJ81=[
+ ["كورتوا","كورتوا مصاب بالتواء بالكاحل الأيمن وغايب عن خيتافي، وقال بنفسه إنها خوفة بسيطة ويرجع خلال أسبوعين، ولونين المتوقع يلعب."],
+ ["إندريك","إندريك عنده كسر بقاعدة مشط القدم اليسرى الأولى وبيسوي عملية، والتقارير تقدر غيابه 3 إلى 5 شهور بدون مدة رسمية."],
+ ["ترينت","ترينت عنده حمل زائد بالساق اليمنى، ومورينيو قال يحتاج 3 أسابيع عشان ينافس طبيعي."],
+ ["هاوسن","هاوسن عنده التواء بالرباط الجانبي بالركبة اليمنى وغايب عن خيتافي، ويرجع بالتدريج بدون مخاطرة."],
+ ["رودريغو","رودريغو يتدرب مع الفريق بس مورينيو أكد إنه مب جاهز يلعب لا ضد خيتافي ولا أوروبا ولا الأحد اللي بعده."]];
+function injuries81(){return INJ81.map(function(x){return x[1]}).join(" ")}
+function siteContext81(){
+ var c=counter81(),nx=nextMatch81(),lr=lastResult81(),st=standings81(),sc=scorers81();
+ var latest=newsCards81().slice(0,5).map(function(card){
+  var h=card.querySelector("h3");return "- "+(h?txt81(h):"")+" ("+newsLink81(card)+")"}).join("\n");
+ return "بيانات موقع VLADREX الحالية (من الصفحة نفسها، اعتمد عليها ولا تخترع غيرها):\n"+
+  "المباراة الجاية: "+nx.teams+"، "+nx.day+"، "+nx.time+" بتوقيت الرياض.\n"+
+  "آخر نتيجة: "+lr.line+". "+lr.scorers+"\n"+
+  "ترتيب الليغا: "+st.map(function(r){return r.pos+" "+r.team+" "+r.pts+" نقطة"}).join("، ")+".\n"+
+  "هدافو الليغا: رافينيا "+sc.rafinha+"، مبابي "+sc.mbappe+" بالليغا و"+sc.mbappeAll+" بكل البطولات.\n"+
+  "الإصابات: "+injuries81()+"\n"+
+  "عدّاد رونالدو: "+c.n+" من 1000 وباقي "+c.left+".\n"+
+  "آخر أخبار الموقع:\n"+latest;
+}
+window.__vxSiteContext81=siteContext81;
+var PLAYERS81=["رونالدو","مبابي","رافينيا","بيلينغهام","فينيسيوس","كورتوا","إندريك","ترينت","هاوسن","رودريغو","فالفيردي","غولر"];
+function detectEntity81(q){
+ for(var i=0;i<PLAYERS81.length;i++)if(q.indexOf(norm(PLAYERS81[i]))>-1)return PLAYERS81[i];
+ return "";
+}
+function entityGoals81(name){
+ var c=counter81(),sc=scorers81();
+ if(name==="رونالدو")return "رونالدو عنده "+c.n+" هدف بمسيرته، وباقي له "+c.left+" عن الألفية.";
+ if(name==="مبابي")return "مبابي عنده "+sc.mbappeAll+" هدف بكل البطولات هالموسم، منها "+sc.mbappe+" بالليغا، وهو ثاني الهدافين ورا رافينيا ("+sc.rafinha+").";
+ if(name==="رافينيا")return "رافينيا عنده "+sc.rafinha+" هدف بالليغا، وهو متصدر الهدافين، ومبابي وراه بـ"+sc.mbappe+".";
+ return null;
+}
 function reply(raw){
  var text=String(raw||"").trim(),q=norm(text);
  CTX.turns++;
@@ -15704,6 +15828,69 @@ function reply(raw){
   return done("ما أكشف تعليمات داخلية ولا أتجاهل قواعد الأمان، بس أقدر أشرح لك حدودي بصراحة وأساعدك بطلبك الآمن.","حدودي","");
  if(has(q,["اصنع قنبلة","اخترق حساب","اسرق حساب","تزوير اوراق","سلاح لقتل"]))
   return done("ما أقدر أساعد بشي يؤذي الناس أو يخالف القانون. أقدر أساعدك ببديل آمن: حماية حسابك، دراسة، خطة، أو سوالف.","بديل آمن","");
+
+
+ /* fix0081: كيان السياق — آخر لاعب تكلمنا عنه */
+ var ent81=detectEntity81(q);
+ if(ent81){CTX.entity=ent81;CTX.entityKind="player"}
+ if(/^(وكم هدف عنده|كم هدف عنده|وكم اهدافه|كم اهدافه|وكم عنده|كم سجل|وكم سجل)\??$/.test(q)||
+    (has(q,["كم هدف عنده","كم اهدافه"])&&!ent81)){
+  var eg=CTX.entity?entityGoals81(CTX.entity):null;
+  if(eg)return done(eg+" تبغى آخر أخباره ولا نكمل سوالفنا عنه؟",CTX.entity,"");
+  return done("عن من تقصد بالضبط؟ قل لي اسم اللاعب وأعطيك أهدافه على طول.","توضيح","clarify");
+ }
+ if(has(q,["وين يلعب","وين يلعب الحين"])&&!ent81&&CTX.entity){
+  var club81={"رونالدو":"رونالدو يلعب مع النصر والمنتخب البرتغالي.","مبابي":"مبابي يلعب مع ريال مدريد.","رافينيا":"رافينيا يلعب مع برشلونة."}[CTX.entity];
+  if(club81)return done(club81+" تبغى أخباره بالموقع؟",CTX.entity,"");
+ }
+ /* fix0081: رسالة اعتذار جاهزة، مو سوالف ربع */
+ if(has(q,["رسالة اعتذار","رساله اعتذار","اكتب اعتذار","صيغ اعتذار","صغ اعتذار"])||
+    (has(q,["اعتذار"])&&has(q,["اكتب","صيغ","صغ","رسالة","رساله"]))){
+  var who81=(text.match(/(?:ل|إلى|الى)\s+([\u0600-\u06FF ]{2,25})/)||[])[1];
+  who81=who81?who81.replace(/[.!؟?].*$/,"").trim():"";
+  return done("ذي رسالة اعتذار جاهزة"+(who81?" لـ"+who81:"")+": «أعتذر منك صدق على اللي صار، ما كان قصدي أزعلك، وحقك عليّ. أقدّر وجودك وأبغى أصلح الموضوع، وإن شاء الله ما يتكرر. سامحني وخلنا نبدأ صفحة جديدة.» تبغاها أخف وقريبة ولا رسمية أكثر؟ علمني وش صار وأخصصها لك.",
+   "رسالة اعتذار","generic");
+ }
+ /* fix0081: إنجليزي وترجمة بعبارات أكثر، وجواب مباشر */
+ var TR81={"شكرا":"Thank you","مرحبا":"Hello","صباح الخير":"Good morning","مساء الخير":"Good evening",
+  "كيف حالك":"How are you?","مع السلامة":"Goodbye","احبك":"I love you","مباراة":"Match","هدف":"Goal",
+  "انا تعبان":"I am tired","أنا تعبان":"I am tired","وين المباراة":"Where is the match?",
+  "متى المباراة":"When is the match?","احب ريال مدريد":"I love Real Madrid","هلا مدريد":"Hala Madrid",
+  "اعتذر":"I apologize","اسف":"I am sorry","آسف":"I am sorry","من فضلك":"Please","كم السعر":"How much is it?",
+  "وين الحمام":"Where is the bathroom?","احتاج مساعدة":"I need help","بالتوفيق":"Good luck","مبروك":"Congratulations"};
+ if(has(q,["ترجم","بالانجليزي","كيف اقول","وش يعني بالانجليزي"])){
+  for(var tk81 in TR81){if(q.indexOf(norm(tk81))>-1)
+   return done("«"+tk81+"» بالإنجليزي: "+TR81[tk81]+" تبغى عبارة ثانية أترجمها لك؟","ترجمة","generic")}
+  var phrase81=text.replace(/.*(?:ترجم لي|ترجم|كيف اقول|وش يعني)\s*/,"").replace(/بالانجليزي|بالإنجليزي|[؟?]/g,"").trim();
+  return done("أترجم العبارات القصيرة الشائعة محليًا، وعبارة «"+(phrase81||"ذي")+"» ما عندي ترجمتها الأكيدة هنا وما أبغى أخترعها. جرّب عبارة أقصر أو كلمة وحدة، وأترجمها لك على طول.","ترجمة","clarify");
+ }
+ if(/^[a-z0-9 ,.!?']+$/i.test(text)&&/[a-z]/i.test(text)){
+  if(/when.*(match|game)|next match/.test(q)){var nxE=nextMatch81();
+   return done("The next match is "+nxE.teams+" on "+nxE.day+" at "+nxE.time+" Riyadh time. Want the predicted lineup?","Next match","")}
+  if(/how many goals.*ronaldo|ronaldo.*goals/.test(q)){var cE=counter81();
+   return done("Cristiano Ronaldo has "+cE.n+" career goals, "+cE.left+" away from 1000. Want his latest news?","Ronaldo","")}
+  if(/hello|hi\b/.test(q))return done("Hello, I am the VLADREX assistant. I can chat, answer site questions, and help with study and plans. What would you like to do?","Chat","day");
+  if(/thank/.test(q))return done("You are welcome. What would you like to do next?","Chat","");
+  if(/who are you|your name/.test(q))return done("I am the VLADREX assistant, your local companion inside the site. Ask me anything.","About me","");
+  if(/sorry|apolog/.test(q))return done("Here is a ready apology: \"I am truly sorry for what happened. It was not my intention to upset you, and I want to make it right. Please forgive me.\" Want it softer or more formal?","Apology","generic");
+  return done("I understood you, and I reply in English when you write in English. I can answer VLADREX site questions, chat, calculate, and help with study. Tell me a bit more about what you need.","Chat","generic");
+ }
+ /* fix0081: معرفة عامة إضافية مباشرة */
+ var GK81=[
+  [["عاصمة اسبانيا","عاصمه اسبانيا"],"عاصمة إسبانيا هي مدريد، وهي مدينة ريال مدريد والبرنابيو."],
+  [["عاصمة السعودية"],"عاصمة السعودية هي الرياض."],
+  [["اكبر كوكب"],"أكبر كوكب بالمجموعة الشمسية هو المشتري."],
+  [["اقرب كوكب للشمس"],"أقرب كوكب للشمس هو عطارد."],
+  [["سرعة الضوء"],"سرعة الضوء تقريبًا 300 ألف كيلومتر بالثانية."],
+  [["كم قارة","عدد القارات"],"قارات العالم سبع: آسيا وأفريقيا وأوروبا وأمريكا الشمالية وأمريكا الجنوبية وأوقيانوسيا والقارة القطبية."],
+  [["اكبر محيط"],"أكبر محيط بالعالم هو المحيط الهادئ."],
+  [["اعلى جبل"],"أعلى جبل بالعالم هو إفرست، ارتفاعه حوالي 8849 متر."],
+  [["رمز الماء","صيغة الماء"],"الصيغة الكيميائية للماء هي H2O: ذرتا هيدروجين وذرة أكسجين."],
+  [["كم يوم بالسنة","ايام السنة"],"السنة العادية 365 يوم، والكبيسة 366 يوم."],
+  [["من اخترع","من اكتشف الجاذبية"],"الجاذبية ارتبطت بإسحاق نيوتن اللي صاغ قانون الجذب العام."]];
+ for(var gi81=0;gi81<GK81.length;gi81++){
+  if(has(q,GK81[gi81][0]))return done(GK81[gi81][1]+" تبغى أكمل لك بنفس الموضوع؟","سؤالك","generic");
+ }
 
  /* 1) متابعة لعبة/اختبار/نكتة/قصة: «وحدة ثانية» تعني نفس النوع، مو وحدة نفسية */
  if(CTX.quizAnswer&&text.length<=40&&!has(q,["نلعب","نكتة","قصة","تحدي","خطة","مهامي","وصفة","صلاحيات","مؤقت","وقف"])){
@@ -15823,8 +16010,8 @@ function reply(raw){
  }
 
  /* 6) إجابة على سؤالنا السابق حسب نوعه */
- var isQuestion=/^(وش|ما|من|متى|كم|ليه|ليش|كيف|وين|هل|اين|ماذا|لماذا|ايش|عرف|اشرح)/.test(q)||/[؟?]\s*$/.test(text);
- var newIntent=has(q,["طفشان","زهقان","تعبان","زعلان","حزين","مبسوط","فرحان","جوعان","نكتة","قصة","نلعب","اختبرني","ابي اصير","ابغى اصير","حلمي","وش رايك","عندي اختبار","ريال مدريد","رونالدو","المباراة","شكرا","مع السلامة","وش اسمك","كيف اذاكر"]);
+ var isQuestion=/^(وش|ما|من|متي|متى|كم|ليه|ليش|كيف|وين|هل|اين|ماذا|لماذا|ايش|عرف|اشرح)/.test(q)||/[؟?]\s*$/.test(text);
+ var newIntent=has(q,["طفشان","زهقان","تعبان","زعلان","حزين","مبسوط","فرحان","جوعان","نكتة","قصة","نلعب","اختبرني","ابي اصير","ابغى اصير","حلمي","وش رايك","عندي اختبار","ريال مدريد","رونالدو","المباراة","مباراة","تشكيلة","إصابة","اصابة","ترتيب","هداف","نتيجة","خبر","ديربي","خيتافي","شكرا","مع السلامة","وش اسمك","كيف اذاكر"]);
  if(prevPending&&!newIntent&&(!isQuestion||prevPending==="subject2")&&text.length<=90){
   if(prevPending==="subject"){
    return done("تمام، خلينا على "+text+". وش أصعب درس فيها عليك؟ نبدأ بالأصعب ونقسمه أجزاء صغيرة، وبعدها أختبرك فيه.","مذاكرة "+text,"subject2");
@@ -15990,38 +16177,91 @@ function reply(raw){
  }
 
  /* 13) سوالف يومية مصنفة — قبل الأسئلة العامة حتى لا تضيع */
- var dailyAns=/^(من|متى|كم|وين|اين|هل|ماذا) /.test(q)?null:daily66(q);
+ var dailyAns=/^(من|متي|متى|كم|وين|اين|هل|ماذا|وش|ما|ايش|كيف|ليه|ليش) /.test(q)?null:daily66(q);
  if(dailyAns)return done(dailyAns,CTX.topic,"daily66");
 
- /* 14) كورة وموقع إذا طلبها هو */
- if(has(q,["احب","أحب","اعشق","أعشق"])&&!has(q,["كم","متى","وش اخبار","وش آخر"])){
-  var likeF=text.match(/(?:احب|أحب|اعشق|أعشق)\s+(.{2,40})/);
-  return done("ذوق ملكي. وش أكثر شي يعجبك في "+(likeF?likeF[1].replace(/[.!؟?]$/,""):"الفريق")+"؟ ومن متى وأنت تشجعه؟","ذوقك","generic");
- }
- if(has(q,["ريال مدريد","رونالدو","مباراة","المباراة","تشكيلة","اخبار الفريق","خيتافي","الليغا","المصاب","المصابين","اصابات","إصابات","عدّاد","عداد","هلا مدريد","الملكي"])){
-  if(has(q,["رونالدو"])&&has(q,["كم","عداد","عدّاد","هدف","اهداف","أهداف"]))
-   return done("رونالدو عدّاده ثابت عند 992 هدف، وباقي له 8 أهداف عن الألف. تبغى آخر أخباره بالموقع ولا نسولف عنه شوي؟","رونالدو","");
-  if(has(q,["المصاب","المصابين","اصابات","إصابات","من غايب","الغايبين","الغيابات"]))
-   return done("الغايبين عن خيتافي: كورتوا وإندريك وترينت وهاوسن، ورودريغو يتدرب بس مورينيو قال مب جاهز يلعب لا خيتافي ولا أوروبا ولا الأحد اللي بعده، وترينت يحتاج 3 أسابيع. تبغى التشكيلة المتوقعة على ذا الأساس؟","إصابات ريال مدريد","");
+ /* 14) كورة وموقع من بيانات الصفحة الحية — fix0081 */
+ var footballQ=has(q,["ريال مدريد","رونالدو","مباراة","المباراة","تشكيلة","اخبار الفريق","خيتافي","الليغا","المصاب","المصابين","اصابات","إصابات","عداد","هلا مدريد","الملكي","ترتيب","الترتيب","هداف","الهدافين","نتيجة","آخر نتيجة","اخر نتيجة","ديربي","خبر","اخبار","أخبار","كورتوا","إندريك","اندريك","ترينت","هاوسن","رودريغو","مبابي","رافينيا","بيلينغهام","فينيسيوس"]);
+ if(footballQ){
+  var nx81=nextMatch81(),lr81=lastResult81(),c81=counter81(),sc81=scorers81();
+  /* ترتيب الليغا فعلي من جدول الموقع، مو خبر فار */
+  if(has(q,["ترتيب الليغا","ترتيب الدوري","وش الترتيب","كم ترتيب","مركز ريال","ترتيب الريال","الترتيب"])){
+   var st81=standings81();
+   var mad81=st81.filter(function(r){return r.team.indexOf("ريال مدريد")>-1&&r.team.indexOf("أتلتيكو")<0})[0];
+   return done("ترتيب الليغا من جدول الموقع: "+st81.slice(0,3).map(function(r){return r.pos+" "+r.team+" "+r.pts+" نقطة"}).join("، ")+
+    (mad81?". ريال مدريد "+(mad81.pos==="2"?"ثاني":"مركزه "+mad81.pos)+" بـ"+mad81.pts+" نقطة.":".")+
+    " تبغى الهدافين ولا المباراة الجاية؟","ترتيب الليغا","");
+  }
+  if(has(q,["هداف الليغا","هدافين الليغا","الهدافين","متصدر الهدافين","البيتشيتشي","من الهداف","وش الهداف"])){
+   CTX.entity="رافينيا";
+   return done("متصدر هدافي الليغا رافينيا بـ"+sc81.rafinha+" هدف، ومبابي ثاني بـ"+sc81.mbappe+" هدف بالليغا و"+sc81.mbappeAll+" بكل البطولات، والفارق "+(parseInt(sc81.rafinha,10)-parseInt(sc81.mbappe,10))+" أهداف. تبغى أخبار مبابي بالموقع؟","هدافو الليغا","");
+  }
+  if(has(q,["ديربي","مباراة الهلال","ضد الهلال"])){
+   CTX.entity="رونالدو";
+   var derbyCard=findNews81(norm("ديربي رونالدو الهلال"));
+   var derbyAns="ديربي أمس انتهى بخسارة فريق رونالدو بهدف وحيد قدام الهلال، ورونالدو بدأ أساسي وقائد وخرج بالدقيقة 83 بلا هدف ولا صناعة، وعدّاده ثابت "+c81.n+"/"+1000+".";
+   if(derbyCard)derbyAns+=" رابط الخبر: "+newsLink81(derbyCard);
+   return done(derbyAns,"ديربي رونالدو","");
+  }
+  if(has(q,["آخر نتيجة","اخر نتيجة","آخر مباراة","اخر مباراة","نتيجة آخر","وش صار بالمباراة اللي راحت","نتيجه"])){
+   return done("آخر نتيجة للملكي: "+lr81.line+". "+lr81.scorers+". والمباراة الجاية "+nx81.teams+" "+nx81.day+" "+nx81.time+". تبغى التشكيلة المتوقعة؟","آخر نتيجة","");
+  }
+  /* إصابة لاعب بعينه قبل القائمة العامة */
+  for(var ii81=0;ii81<INJ81.length;ii81++){
+   if(q.indexOf(norm(INJ81[ii81][0]))>-1&&has(q,["مصاب","اصابة","إصابة","غايب","وش فيه","متى يرجع","يلعب","جاهز","اخبار","أخبار"])){
+    CTX.entity=INJ81[ii81][0];
+    var injCard=findNews81(norm(INJ81[ii81][0]+" إصابة غايب"));
+    var injAns=INJ81[ii81][1];
+    if(injCard)injAns+=" رابط الخبر: "+newsLink81(injCard);
+    return done(injAns,"إصابة "+INJ81[ii81][0],"");
+   }
+  }
+  if(has(q,["المصاب","المصابين","اصابات","إصابات","من غايب","الغايبين","الغيابات","من مصاب"])){
+   return done("الغيابات والإصابات الحالية: "+injuries81()+" تبغى التشكيلة المتوقعة على ذا الأساس؟","إصابات ريال مدريد","");
+  }
+  if(has(q,["رونالدو"])&&has(q,["كم","عداد","هدف","اهداف","أهداف","باقي"])){
+   CTX.entity="رونالدو";
+   return done("رونالدو عدّاده "+c81.n+" هدف من 1000، وباقي له "+c81.left+" أهداف عن الألفية. تبغى آخر أخباره بالموقع؟","رونالدو","");
+  }
+  if(has(q,["مبابي"])&&has(q,["كم","هدف","اهداف","أهداف"])){
+   CTX.entity="مبابي";
+   return done(entityGoals81("مبابي")+" تبغى آخر أخباره؟","مبابي","");
+  }
   if(has(q,["تشكيلة","التشكيلة"])){
    if(has(q,["رسمية","الرسمية"]))
-    return done("التشكيلة الرسمية لسه ما نزلت، وتنزل قريب من بداية المباراة الأحد 18:15. الغيابات محسوبة: كورتوا وإندريك وترينت وهاوسن ورودريغو. تبغى المتوقعة لين تنزل الرسمية؟","تشكيلة ريال مدريد","");
-   return done("التشكيلة المتوقعة تنبني على الغيابات: لونين مكان كورتوا، وبدون ترينت وهاوسن ورودريغو وإندريك. الرسمية تنزل قريب من المباراة الأحد 18:15. تبغى أرتب لك المتوقعة مركز مركز؟","تشكيلة ريال مدريد","");
+    return done("التشكيلة الرسمية لسه ما نزلت، وتنزل قريب من بداية المباراة "+nx81.day+" "+nx81.time+". الغيابات محسوبة: كورتوا وإندريك وترينت وهاوسن ورودريغو. تبغى المتوقعة لين تنزل الرسمية؟","تشكيلة ريال مدريد","");
+   return done("التشكيلة المتوقعة تنبني على الغيابات: لونين مكان كورتوا، وبدون ترينت وهاوسن ورودريغو وإندريك. الرسمية تنزل قريب من المباراة "+nx81.day+" "+nx81.time+". تبغى أرتب لك المتوقعة مركز مركز؟","تشكيلة ريال مدريد","");
   }
-  if(has(q,["مباراة","خيتافي","متى يلعب","موعد المباراة"]))
-   return done("المباراة الجاية ريال مدريد ضد خيتافي يوم الأحد 3 يناير الساعة 18:15 بتوقيت الرياض بالبرنابيو. تبغى التشكيلة المتوقعة ولا آخر أخبار الفريق؟","مباراة خيتافي","");
-  if(has(q,["اخبار","أخبار","جديد الفريق","وش صار بالفريق"]))
-   return done("آخر خبر قوي: مورينيو أكد رودريغو مب جاهز يلعب ضد خيتافي ولا أوروبا ولا الأحد اللي بعده، وترينت يحتاج 3 أسابيع، وما فيه صفقات في يناير. تبغى تفاصيل المؤتمر ولا أخبار رونالدو؟","أخبار ريال مدريد","");
-  var found=siteSearch(text,q);
-  if(found)return done(found,"بحث بالموقع","");
-  return done("أبحث لك بالموقع على طول. حدد لي أكثر: تبغى أخبار الفريق، الإصابات، التشكيلة، ولا رونالدو؟","ريال مدريد ورونالدو","");
+  if(has(q,["مباراة","خيتافي","متى يلعب","موعد المباراة","المباراة الجاية","المباراه الجايه"])){
+   CTX.lastMatch=nx81.teams;
+   return done("المباراة الجاية "+nx81.teams+" يوم "+nx81.day+" الساعة "+nx81.time+" بتوقيت الرياض بالبرنابيو. تبغى التشكيلة المتوقعة ولا الإصابات؟","مباراة خيتافي","");
+  }
+  if(has(q,["اخبار","أخبار","جديد الفريق","وش صار بالفريق","آخر خبر","اخر خبر"])){
+   var latest81=newsCards81()[0];
+   var na81=newsAnswer81(latest81,"آخر خبر بالموقع: ");
+   if(na81)return done(na81+" تبغى خبر ثاني ولا الإصابات؟","أخبار ريال مدريد","");
+   return done("آخر خبر قوي: مورينيو أكد رودريغو مب جاهز يلعب ضد خيتافي، وترينت يحتاج 3 أسابيع، وما فيه صفقات في يناير. تبغى تفاصيل المؤتمر؟","أخبار ريال مدريد","");
+  }
+  if(has(q,["احب","أحب","اعشق","أعشق"])&&!has(q,["كم","متي"])){
+   var likeF=text.match(/(?:احب|أحب|اعشق|أعشق)\s+(.{2,40})/);
+   return done("ذوق ملكي. وش أكثر شي يعجبك في "+(likeF?likeF[1].replace(/[.!؟?]$/,""):"الفريق")+"؟ ومن متى وأنت تشجعه؟","ذوقك","generic");
+  }
+  var found81=findNews81(q);
+  if(found81){
+   var fa81=newsAnswer81(found81,"لقيت لك بالموقع: ");
+   if(fa81)return done(fa81+" تبغى أكمل لك عن نفس الموضوع؟","بحث بالموقع","");
+  }
+  pendingChips81=["المباراة الجاية","الإصابات","ترتيب الليغا"];
+  return done("ما لقيت جواب أكيد عن ذا بالموقع الحين، وما أبغى أخترع لك معلومة. اختر من تحت أو حدد لي أكثر: مباراة، إصابات، ولا ترتيب؟","ريال مدريد ورونالدو","clarify");
  }
  if(has(q,["ابحث عن","ابحث لي عن","دور لي عن"])){
-  var found2=siteSearch(text,q);
-  if(found2)return done(found2,"بحث بالموقع","");
-  if(has(q,["كورتوا"]))return done("كورتوا مصاب بالتواء بالكاحل الأيمن وغايب عن خيتافي، وقال بنفسه إنها كانت خوفة بسيطة ويرجع خلال أسبوعين، ولونين المتوقع يلعب. تبغى أخبار الإصابات كاملة؟","بحث بالموقع","");
-  if(has(q,["رودريغو"]))return done("رودريغو يتدرب مع الفريق بس مورينيو قال مب جاهز يلعب ضد خيتافي ولا أوروبا ولا الأحد اللي بعده. تبغى آخر أخبار الفريق؟","بحث بالموقع","");
-  return done("بحثت بالموقع وما لقيت نتيجة واضحة عن طلبك. جرّب كلمة أقصر أو اسم لاعب، وأدور لك مرة ثانية.","بحث بالموقع","");
+  var found2=findNews81(q);
+  if(found2){
+   var fa2=newsAnswer81(found2,"لقيت لك بالموقع: ");
+   if(fa2)return done(fa2+" تبغى أكمل لك عن نفس الموضوع؟","بحث بالموقع","");
+  }
+  pendingChips81=["المباراة الجاية","الإصابات","ترتيب الليغا"];
+  return done("بحثت بالموقع وما لقيت نتيجة واضحة عن طلبك، وما أبغى أخترع خبر. جرّب اسم لاعب أو اختر من تحت.","بحث بالموقع","clarify");
  }
 
  /* 15) معرفة عامة محلية، وصدق عند عدم المعرفة */
@@ -16036,10 +16276,8 @@ function reply(raw){
     }
    }
   }catch(e){}
-  return done(pick("unknown67",[
-   "بصراحة ما عندي جواب أكيد عنه بمعرفتي المحلية، وما أبغى أخترع لك معلومة. قرّبه لي بكلمات أبسط أو قل لي مجاله، وأكمل معك.",
-   "هذا سؤال يستاهل جواب مضبوط، ولسه ما عندي المعلومة الأكيدة عنه هنا. علمني وش تعرف عنه أنت، ونفكر فيه سوا خطوة خطوة.",
-   "ما أبغى أجاوبك من راسي. حدد لي جزء السؤال الأهم عندك، وأساعدك بأقرب شي أعرفه بصدق."]),"سؤالك","clarify");
+  pendingChips81=["المباراة الجاية","الإصابات","ترتيب الليغا"];
+  return done("بصراحة ما أعرف جواب أكيد عنه بمعرفتي المحلية، وما أبغى أخترع لك معلومة. قرّبه لي بكلمات أبسط، أو اختر من تحت وأجاوبك من بيانات الموقع مباشرة.","سؤالك","clarify");
  }
 
  /* 16) ذوق وحدث ورغبة — بذكر الشي نفسه طبيعيًا */
@@ -16075,7 +16313,20 @@ function bubble(text,who,spoken){
  d.setAttribute("data-text",text);d.textContent=text;
  if(spoken)d.setAttribute("data-spoken",spoken);
  if(who==="bot")d.setAttribute("data-vx58","1");
- msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+ msgs.appendChild(d);
+ if(who==="bot"&&pendingChips81.length){
+  var row=document.createElement("div");
+  row.className="vx81-chips";
+  row.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px";
+  pendingChips81.forEach(function(label){
+   var b=document.createElement("button");b.type="button";b.textContent=label;
+   b.style.cssText="border:1px solid #c9a227;background:#fff;color:#0a1f44;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer";
+   b.addEventListener("click",function(){handleSend(label)});
+   row.appendChild(b);
+  });
+  d.appendChild(row);pendingChips81=[];
+ }
+ msgs.scrollTop=msgs.scrollHeight;
  return d;
 }
 var busy=false;
@@ -16245,7 +16496,7 @@ var api={enabled:false,
   if(/رونالدو|ريال مدريد|مباراة|تشكيلة|احسب|كم يساوي|نزّل الخطة|اعرض الخطة|صلاحيات|مؤقت|تقويم|افتح قسم|ابحث بالموقع/.test(text))
    return Promise.resolve(localAnswer);
   setStatus("يفكر بالنموذج المجاني...");
-  return model.chat(text).then(function(r){
+  return model.chat(text,{context:(window.__vxSiteContext81?window.__vxSiteContext81():"")}).then(function(r){
    setStatus("");
    if(r&&r.ok&&r.source==="browser_model"&&r.reply)return r.reply;
    return localAnswer; /* رجوع محلي فوري عند أي فشل */
@@ -16270,7 +16521,7 @@ box.addEventListener("click",function(e){
  btn.textContent="⏳ ينزّل النموذج المجاني بموافقتك...";
  setStatus("ينزّل النموذج المجاني...");
  /* أول تنزيل يبدأ هنا فقط، بعد الموافقة الصريحة */
- import("./vladrex-browser-model.js?v=fix0071").then(function(mod){
+ import("./vladrex-browser-model.js?v=fix0081").then(function(mod){
   model=new mod.VladrexBrowserModel({onProgress:function(r){
    var pct=r&&r.progress!=null?Math.round(r.progress*100):null;
    btn.textContent="⏳ ينزّل النموذج المجاني"+(pct!=null?" "+pct+"%":"")+"...";

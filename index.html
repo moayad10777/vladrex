@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0091" />
+<meta name="vladrex-version" content="2027-01-02-fix0092" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1673,7 +1673,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0091"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0092"></head>
 <body><script>/* fix0084: مصدر بيانات المباراة الواحد — كل العدّادات والأقسام تقرأ منه */
 window.VX_MATCH_CORE={next:{home:"ريال مدريد",away:"خيتافي",kickoff:"2027-01-03T18:15:00+03:00",label:"الأحد 3 يناير 2027 · 18:15 بتوقيت الرياض",venue:"سانتياغو برنابيو",comp:"الليغا"},last:{home:"ديبورتيفو لا كورونيا",away:"ريال مدريد",score:"0-3",scorers:"مبابي 20 جزاء و65، بيلينغهام 78",date:"20 ديسمبر 2026"},ronaldo:{goals:992,left:8},verified:"2 يناير 2027"};</script>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
@@ -7906,7 +7906,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.class
 var restored=false;
 try{var old=JSON.parse(localStorage.getItem("vxaiChat")||"[]");
   if(old.length){old.forEach(function(m){bubble(m.x,m.t)});restored=true}}catch(e){}
-if(!restored)bubble("هلا بك في VLADREX 👑 أنا مساعد VLADREX 🤖 ذكاء اصطناعي من الموقع نفسه، أجاوبك من بياناتنا نفسها: المباراة الجاية، عدّاد رونالدو نحو الألفية، الإصابات، التشكيلة، آخر الأخبار، وأدلك على أقسام الموقع. اسألني كتابة أو اضغط الميكروفون 🎙️ واسأل بصوتك.","bot");
+if(!restored)bubble("هلا بك في VLADREX 👑 أنا مساعد VLADREX، مرشد موقع VLADREX مئة بالمئة. أعرف أقسام الموقع، وأبحث وأتنقل وأنفذ طلباتك داخله، وأجاوب عن الأخبار والمباريات والإصابات والترتيب ورونالدو من بيانات الموقع بمصدر وتاريخ، كتابة وصوت. اسألني كتابة أو بالميكروفون.","bot");
 var chips=["متى المباراة الجاية؟","كم عدّاد رونالدو؟","من المصاب؟","التشكيلة المتوقعة","وش آخر الأخبار؟","وين ختم الملكي؟","وين الكنز؟","حسابات VLADREX","ابحث لي عن كورتوا"];
 chips.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;
   b.addEventListener("click",function(){ask(c)});$("vxaiChips").appendChild(b)});
@@ -14123,7 +14123,9 @@ s65:"سالفة حلوة، وش أكثر شي عجبك فيها؟",s66:"فهمت
 s67:"خلنا ناخذها وحدة وحدة ونرتبها سوا.",s68:"وش الخطوة الجاية اللي ببالك؟",s69:"حقك علي، الصوت ما وصلك. شغلته لك الحين، اسمعني.",
 s70:"حقك علي، الصوت ما وصلك. أجرب أشغله الحين بنفس كلامي المكتوب، وإذا ما سمعتني فالمتصفح ما شغله.",
 s71:"بصراحة أنا مساعد محلي داخل الموقع، مو ذكاء عالمي. إذا ما عرفت أقول ما أعرف، وما أخترع لك جواب.",
-s72:"أنا مساعد VLADREX."};
+s72:"أنا مساعد VLADREX.",
+s73:"أنا مساعد VLADREX، مرشد موقع VLADREX مئة بالمئة.",
+s74:"أعرف أقسام الموقع، وأبحث وأتنقل وأنفذ طلباتك داخله، وأجاوب عن الأخبار والمباريات والإصابات والترتيب ورونالدو من بيانات الموقع بمصدر وتاريخ، كتابة وصوت."};
 var VX_SENT_KEY={};for(var _k in VX_SENT)VX_SENT_KEY[VX_SENT[_k]]=_k;
 var vxAudio=null,vxUnlocked=false,vxLastUserText="",vxClipRotate=0;
 function vxNoDevVoice(){try{return sessionStorage.getItem("vxNoDevVoice")==="1"}catch(e){return false}}
@@ -14170,7 +14172,7 @@ function vxLoadChunk(key,cb){
  vxChunkLoaded[chunk]=true;
  var sc=document.createElement("script"),done=false;
  function once(){if(done)return;done=true;cb()}
- sc.src="voice2-"+chunk+".js?v=fix0087";
+ sc.src="voice2-"+chunk+".js?v=fix0092";
  sc.onload=once;sc.onerror=once;
  (document.head||document.documentElement||document.body).appendChild(sc);
  setTimeout(once,8000);
@@ -15815,17 +15817,17 @@ function reply(raw){
 
 
  /* fix0087: الاسم يجاوب فورًا، قبل سياق اليوم وأي متابعة معلقة */
- if(/^(اسمك|وش اسمك|ما اسمك|اسمك وش|من انت|انت مين|عرف بنفسك)[؟?!.\s]*$/.test(q))
-  return done(VX_SENT.s72,"التعرف عليّ","");
+ if(/^(اسمك|وش اسمك|ما اسمك|اسمك وش|من انت|انت مين)[؟?!.\s]*$/.test(q))
+  return done(VX_SENT.s73,"التعرف عليّ","");
  /* fix0087: شكوى الصوت تُفهم مباشرة، بلا صدى وبلا ادعاء تشغيل */
  if(/(صوت|اسمعك|أسمعك)/.test(text)&&/(مافي|ما في|اختفى|ما اسمع|ما أسمع|ما تتكلم|ساكت|غير المكتوب|مختلف)/.test(text))
   return done(VX_SENT.s70,"الصوت","clarify");
  /* fix0089: مرشد VLADREX للموقع 100% — لا سوالف ولا معرفة عامة */
  pendingChips81=["المباراة الجاية","الإصابات","ترتيب الليغا","آخر الأخبار"];pendingActions89=[["الأخبار","#news"],["المباراة الجاية","#next"],["الأقسام","#center"]];
  if(/^(السلام عليكم|سلام عليكم|هلا والله|هلا|مرحبا|اهلا وسهلا|اهلا|صباح الخير|مساء الخير|هاي|hi|hello)( |$)/.test(q)||has(q,["اخبارك","علومك","كيف حالك","كيفك","شلونك"]))
-  return done("هلا بك في VLADREX 👑 أنا مساعد ومرشد الموقع: أجاوبك عن المباراة والتشكيلة والإصابات والترتيب والهدافين وعدّاد رونالدو وأخبار ريال مدريد ورونالدو، وأدلك على أقسام الموقع وحساباته. اختر من تحت أو اسألني عن الموقع.","مرشد VLADREX","");
- if(has(q,["وش تقدر تسوي","وش تسوي","قدراتك","كيف تساعدني","وش فايدتك","وش عندك بالموقع","اقسام الموقع","أقسام الموقع","وش الاقسام","وش الأقسام"]))
-  pendingActions89=[["الأخبار","#news"],["المباراة الجاية","#next"],["الألعاب","#games"],["الإشعارات","#center"]];return done("أنا مرشد VLADREX وأنفذ طلباتك داخل الموقع: أفتح أي قسم أو خبر أو لاعب، أبحث، أضيف تذكير التقويم، أنسخ وأشارك الروابط، أشغّل وأوقف الإشعارات وأنواعها، أوديك للألعاب والتوقعات والنقاط والاختبارات، أثبّت الموقع، أضبط الخط والتباين، أنزّل نسخة إعداداتك أو أمسح بياناتك بموافقتك، وأفتح الحسابات والملخصات والأهداف والمباشرة. قل لي وش تبغى وأسويه لك بزر تنفيذ.","مرشد VLADREX","");
+  return done(VX_SENT.s73+" "+VX_SENT.s74,"مرشد VLADREX","");
+ if(has(q,["وش تقدر تسوي","وش تسوي","قدراتك","مميزاتك","كل مميزاتك","عرف بنفسك","كيف تساعدني","وش فايدتك","وش عندك بالموقع","اقسام الموقع","أقسام الموقع","وش الاقسام","وش الأقسام"]))
+  pendingActions89=[["الأخبار","#news"],["المباراة الجاية","#next"],["الألعاب","#games"],["الإشعارات","#center"]];return done(VX_SENT.s73+" "+VX_SENT.s74,"مرشد VLADREX","");
  if(has(q,["حساباتك","حسابات الموقع","حساباتي","انستا","انستقرام","يوتيوب","سناب","واتساب","تيك توك","قنواتك"]))
   return done("حسابات VLADREX: إنستغرام وتيك توك وسناب شات @moayad.10777، يوتيوب @VLADREX-o5c، وقناة واتساب VLADREX. تلقاها كلها بقسم «حساباتي وقنواتي» بالموقع. المصدر: قسم الحسابات بالموقع، آخر تحقق 2 يناير 2027، الثقة: مؤكد.","حسابات VLADREX","");
 
@@ -15881,7 +15883,7 @@ function reply(raw){
  }
  if(act90){pendingChips81=[];pendingActions89=act90[1];return done(act90[0],"مرشد VLADREX","");}
 
- /* fix0091: جرد قدرات الموقع كلها مربوط بالمرشد — أقسام وأزرار وروابط */
+ /* fix0092: جرد قدرات الموقع كلها مربوط بالمرشد — أقسام وأزرار وروابط */
  var allSec91=[["لك في","#foryou"],["يومك","#myday"],["يوم المباراة","#matchday"],["صفحات المباريات","#matchpages"],["المباراة الجاية","#next"],["رونالدو","#ronaldo"],["المباشرة","#live"],["الاساطير","#legends"],["الأساطير","#legends"],["اختراعات","#inventions"],["كنوز","#treasures"],["مدرجات","#fans"],["الحسابات","#accounts"],["فيديوهات","#media"],["البحث","#globalsearch"],["فاتك","#missed"],["الأخبار","#news"],["الاخبار","#news"],["المحتوى الاصلي","#original"],["المحتوى الأصلي","#original"],["المباريات","#matches"],["التقويم","#calendar"],["الارشيف","#archive"],["الأرشيف","#archive"],["بطاقات الاهداف","#goals"],["بطاقات الأهداف","#goals"],["البيانات","#data"],["الترتيب","#table"],["التشكيلة","#xi"],["الاصابات","#injuries"],["الإصابات","#injuries"],["صانع التشكيلة","#builder"],["نجم الموسم","#spotlight"],["البطولات","#trophies"],["ركن المدريديستا","#community"],["التقييم","#ratings"],["نقاطي","#points"],["النقاط","#points"],["ارينا","#arena"],["ARENA","#arena"],["محفوظاتي","#myvladrex"],["اللاعبين","#players"],["اللاعبون","#players"],["قائمة الفريق","#squad"],["التاريخ","#history"],["الانتقالات","#transfers"],["مثل هذا اليوم","#onthisday"],["الوسائط","#media"],["خلفيات","#media"],["مساحتي","#myhub"],["المدرب","#coach"],["التوقعات","#predictions"],["انجازاتي","#badges"],["إنجازاتي","#badges"],["الشارات","#badges"],["احصائيات","#charts"],["إحصائيات","#charts"],["الاستوديو","#studio"],["الاختبارات","#quizpro"],["المجتمع","#community"],["عن الموقع","#about"],["الالعاب","#games"],["الألعاب","#games"],["الملخصات","#highlights"],["الاهداف","#goals"],["الأهداف","#goals"],["الاشعارات","#center"],["الإشعارات","#center"],["التقنيات","#vxTechPanel"],["التثبيت","#installApp"]];
  function clickBtn91(label){return function(){var btns=[].slice.call(document.querySelectorAll("button"));var b=btns.filter(function(x){return norm(x.textContent).indexOf(norm(label))>-1&&!x.closest("#vxaiPanel")})[0];if(!b)return Promise.reject(new Error("no"));var c=document.getElementById("vxaiClose");if(c)c.click();setTimeout(function(){b.scrollIntoView({behavior:"smooth",block:"center"});b.click()},250);return null}}
  if(has(q,["افتح","ودني","وديني","خذني","روح لقسم","روح الى","روح إلى","ورني","ورّني"])){

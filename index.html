@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0094" />
+<meta name="vladrex-version" content="2027-01-02-fix0095" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1673,7 +1673,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0094"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0095"></head>
 <body><script>/* fix0084: مصدر بيانات المباراة الواحد — كل العدّادات والأقسام تقرأ منه */
 window.VX_MATCH_CORE={next:{home:"ريال مدريد",away:"خيتافي",kickoff:"2027-01-03T18:15:00+03:00",label:"الأحد 3 يناير 2027 · 18:15 بتوقيت الرياض",venue:"سانتياغو برنابيو",comp:"الليغا"},last:{home:"ديبورتيفو لا كورونيا",away:"ريال مدريد",score:"0-3",scorers:"مبابي 20 جزاء و65، بيلينغهام 78",date:"20 ديسمبر 2026"},ronaldo:{goals:992,left:8},verified:"2 يناير 2027"};</script>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
@@ -14165,7 +14165,8 @@ s110:"نزلت نسخة إعداداتك على جهازك.",
 s111:"انمسحت بياناتك من ذا الجهاز.",
 s112:"فتحت لك الحساب المطلوب.",
 s113:"علّمت سجل إشعاراتك كمقروء.",
-s114:"حذفت سجل إشعاراتك من جهازك."};
+s114:"حذفت سجل إشعاراتك من جهازك.",
+s115:"وعليكم السلام ورحمة الله وبركاته."};
 var VX_SENT_KEY={};for(var _k in VX_SENT)VX_SENT_KEY[VX_SENT[_k]]=_k;
 var vxAudio=null,vxUnlocked=false,vxLastUserText="",vxClipRotate=0;
 function vxNoDevVoice(){try{return sessionStorage.getItem("vxNoDevVoice")==="1"}catch(e){return false}}
@@ -14203,7 +14204,7 @@ function clipKeysOf(text){
  return keys.length?keys:null;
 }
 
-/* fix0094: بلا محرك عربي، الرد المكتوب يُقيّد لجمل مقاطع معتمدة فقط فيُنطق كاملًا حرفيًا */
+/* fix0095: بلا محرك عربي، الرد المكتوب يُقيّد لجمل مقاطع معتمدة فقط فيُنطق كاملًا حرفيًا */
 function voiceCover(text){
  text=String(text||"").replace(/\s+/g," ").trim();
  if(!text||clipKeysOf(text))return text;
@@ -14254,7 +14255,7 @@ function vxLoadChunk(key,cb){
  vxChunkLoaded[chunk]=true;
  var sc=document.createElement("script"),done=false;
  function once(){if(done)return;done=true;cb()}
- sc.src="voice2-"+chunk+".js?v=fix0094";
+ sc.src="voice2-"+chunk+".js?v=fix0095";
  sc.onload=once;sc.onerror=once;
  (document.head||document.documentElement||document.body).appendChild(sc);
  setTimeout(once,8000);
@@ -15906,7 +15907,9 @@ function reply(raw){
   return done(VX_SENT.s70,"الصوت","clarify");
  /* fix0089: مرشد VLADREX للموقع 100% — لا سوالف ولا معرفة عامة */
  pendingChips81=["المباراة الجاية","الإصابات","ترتيب الليغا","آخر الأخبار"];pendingActions89=[["الأخبار","#news"],["المباراة الجاية","#next"],["الأقسام","#center"]];
- if(/^(السلام عليكم|سلام عليكم|هلا والله|هلا|مرحبا|اهلا وسهلا|اهلا|صباح الخير|مساء الخير|هاي|hi|hello)( |$)/.test(q)||has(q,["اخبارك","علومك","كيف حالك","كيفك","شلونك"]))
+ if(/(السلام عليكم|سلام عليكم)/.test(q))
+  return done(VX_SENT.s115+" "+VX_SENT.s73+" "+VX_SENT.s74,"مرشد VLADREX","");
+ if(/^(هلا والله|هلا|مرحبا|اهلا وسهلا|اهلا|صباح الخير|مساء الخير|هاي|hi|hello)( |$)/.test(q)||has(q,["اخبارك","علومك","كيف حالك","كيفك","شلونك"]))
   return done(VX_SENT.s73+" "+VX_SENT.s74,"مرشد VLADREX","");
  if(has(q,["وش تقدر تسوي","وش تسوي","قدراتك","مميزاتك","كل مميزاتك","عرف بنفسك","كيف تساعدني","وش فايدتك","وش عندك بالموقع","اقسام الموقع","أقسام الموقع","وش الاقسام","وش الأقسام"]))
   pendingActions89=[["الأخبار","#news"],["المباراة الجاية","#next"],["الألعاب","#games"],["الإشعارات","#center"]];return done(VX_SENT.s73+" "+VX_SENT.s74,"مرشد VLADREX","");
@@ -15965,7 +15968,7 @@ function reply(raw){
  }
  if(act90){pendingChips81=[];pendingActions89=act90[1];return done(act90[0],"مرشد VLADREX","");}
 
- /* fix0094: جرد قدرات الموقع كلها مربوط بالمرشد — أقسام وأزرار وروابط */
+ /* fix0095: جرد قدرات الموقع كلها مربوط بالمرشد — أقسام وأزرار وروابط */
  var allSec91=[["لك في","#foryou"],["يومك","#myday"],["يوم المباراة","#matchday"],["صفحات المباريات","#matchpages"],["المباراة الجاية","#next"],["رونالدو","#ronaldo"],["المباشرة","#live"],["الاساطير","#legends"],["الأساطير","#legends"],["اختراعات","#inventions"],["كنوز","#treasures"],["مدرجات","#fans"],["الحسابات","#accounts"],["فيديوهات","#media"],["البحث","#globalsearch"],["فاتك","#missed"],["الأخبار","#news"],["الاخبار","#news"],["المحتوى الاصلي","#original"],["المحتوى الأصلي","#original"],["المباريات","#matches"],["التقويم","#calendar"],["الارشيف","#archive"],["الأرشيف","#archive"],["بطاقات الاهداف","#goals"],["بطاقات الأهداف","#goals"],["البيانات","#data"],["الترتيب","#table"],["التشكيلة","#xi"],["الاصابات","#injuries"],["الإصابات","#injuries"],["صانع التشكيلة","#builder"],["نجم الموسم","#spotlight"],["البطولات","#trophies"],["ركن المدريديستا","#community"],["التقييم","#ratings"],["نقاطي","#points"],["النقاط","#points"],["ارينا","#arena"],["ARENA","#arena"],["محفوظاتي","#myvladrex"],["اللاعبين","#players"],["اللاعبون","#players"],["قائمة الفريق","#squad"],["التاريخ","#history"],["الانتقالات","#transfers"],["مثل هذا اليوم","#onthisday"],["الوسائط","#media"],["خلفيات","#media"],["مساحتي","#myhub"],["المدرب","#coach"],["التوقعات","#predictions"],["انجازاتي","#badges"],["إنجازاتي","#badges"],["الشارات","#badges"],["احصائيات","#charts"],["إحصائيات","#charts"],["الاستوديو","#studio"],["الاختبارات","#quizpro"],["المجتمع","#community"],["عن الموقع","#about"],["الالعاب","#games"],["الألعاب","#games"],["الملخصات","#highlights"],["الاهداف","#goals"],["الأهداف","#goals"],["الاشعارات","#center"],["الإشعارات","#center"],["التقنيات","#vxTechPanel"],["التثبيت","#installApp"]];
  function clickBtn91(label){return function(){var btns=[].slice.call(document.querySelectorAll("button"));var b=btns.filter(function(x){return norm(x.textContent).indexOf(norm(label))>-1&&!x.closest("#vxaiPanel")})[0];if(!b)return Promise.reject(new Error("no"));var c=document.getElementById("vxaiClose");if(c)c.click();setTimeout(function(){b.scrollIntoView({behavior:"smooth",block:"center"});b.click()},250);return null}}
  if(has(q,["افتح","ودني","وديني","خذني","روح لقسم","روح الى","روح إلى","ورني","ورّني"])){
@@ -16633,7 +16636,7 @@ function handleSend(raw){
  var answer=verifyAnswer(reply(text),text);
  CTX.lastUser=text;saveCtx();
  var finish=function(finalAnswer){
-  /* fix0094: كل رد يُنطق كاملًا حرفيًا؛ بلا محرك عربي يُقيّد المكتوب لجمل المقاطع قبل العرض */
+  /* fix0095: كل رد يُنطق كاملًا حرفيًا؛ بلا محرك عربي يُقيّد المكتوب لجمل المقاطع قبل العرض */
   if(!deviceArabicOk())finalAnswer=voiceCover(finalAnswer);
   var spoken=finalAnswer,voiceNote87=false;
   CTX.lastBot=finalAnswer;CTX.lastSpoken=spoken;saveCtx();
@@ -16729,6 +16732,22 @@ function stopAllSpeech(){speechSeq++;try{if(vxAudio){vxAudio.onended=null;vxAudi
  var d=msgs.querySelector(".vxai-typing-dots");if(d&&d.parentNode)d.parentNode.removeChild(d);}
 ["click","touchend"].forEach(function(ev){window.addEventListener(ev,function(e){
  var t=e.target;if(t&&t.closest&&t.closest("#vxaiClose"))stopAllSpeech();},true);});
+
+/* fix0095: ترحيب أول مرة لكل زائر — مرة وحدة بس، بصوت مطابق حرفيًا */
+try{
+ var vxWelcomed=false;
+ function vxWelcomeOnce(){
+  if(vxWelcomed||!panel.classList.contains("open"))return;
+  try{if(localStorage.getItem("vxWelcome95")==="1"){vxWelcomed=true;return}
+      localStorage.setItem("vxWelcome95","1");}catch(e){}
+  vxWelcomed=true;
+  var w=VX_SENT.s02+" "+VX_SENT.s73+" "+VX_SENT.s74;
+  bubble(w,"bot",w);CTX.lastBot=w;CTX.lastSpoken=w;saveCtx();
+  unlockVoice();setTimeout(function(){speakExact(w)},250);
+ }
+ new MutationObserver(vxWelcomeOnce).observe(panel,{attributes:true,attributeFilter:["class"]});
+ vxWelcomeOnce();
+}catch(e){}
 window.__vxChatFix0058={reply:reply,speakExact:speakExact,stopSpeech:stopAllSpeech,ctx:function(){return CTX}};
 window.__vxLayersFix0060={plan:PLAN60,extra:extraLayer60,selfEval:selfEval60};
 window.__vxLayersFix0059={persona:PERSONA,verify:verifyAnswer,tools:toolLayer,memoryOn:function(){return !!(longMem&&longMem.consent)}};

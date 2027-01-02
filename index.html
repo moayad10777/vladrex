@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0073" />
+<meta name="vladrex-version" content="2027-01-02-fix0074" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0073"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0074"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -14053,6 +14053,8 @@ var panel=document.getElementById("vxaiPanel"),form=document.getElementById("vxa
  input=document.getElementById("vxaiIn"),msgs=document.getElementById("vxaiMsgs"),
  voiceBtn=document.getElementById("vxaiVoice");
 if(!panel||!form||!input||!msgs)return;
+/* fix0074: منع تحية الطبقة القديمة بنطق جهاز بلا عربي؛ الصوت للردود بالمقاطع المعتمدة */
+try{sessionStorage.setItem("vxaiGreeted","1")}catch(e){}
 
 /* ---------- الصوت: الرد المكتوب نفسه، كاملًا، كل مرة ---------- */
 var synth=("speechSynthesis" in window)?window.speechSynthesis:null;
@@ -14196,11 +14198,12 @@ function vxLoadChunk(key,cb){
  var chunk=n<=17?"a":(n<=34?"b":(n<=51?"c":"d"));
  if(vxChunkLoaded[chunk]){cb();return}
  vxChunkLoaded[chunk]=true;
- var sc=document.createElement("script");
+ var sc=document.createElement("script"),done=false;
+ function once(){if(done)return;done=true;cb()}
  sc.src="voice2-"+chunk+".js?v=fix0069";
- sc.onload=function(){cb()};sc.onerror=function(){cb()};
+ sc.onload=once;sc.onerror=once;
  (document.head||document.documentElement||document.body).appendChild(sc);
- setTimeout(cb,8000);
+ setTimeout(once,8000);
 }
 function playClipKeys(keys,my,onFail){
  var idx=0,failed=false;
@@ -14233,6 +14236,7 @@ function vxIntentReply(userText){
  function has(){for(var i=0;i<arguments.length;i++)if(t.indexOf(arguments[i])>-1)return true;return false}
  var R=vxClipRotate++;
  function pick(variants){var v=variants[R%variants.length];return v.map(function(k){return VX_SENT[k]}).join(" ")}
+ if(has("مذاكرة","اذاكر","أذاكر","دراسة")&&has("انام","أنام","نوم","نعسان"))return pick([["s30","s26"],["s29","s38"]]);
  if(has("السلام عليكم","سلام عليكم"))return pick([["s01","s07"],["s01","s11"]]);
  if(has("صباح الخير","صباح النور"))return pick([["s40","s07"],["s40","s11"]]);
  if(has("مساء الخير","مساء النور"))return pick([["s41","s07"],["s41","s12"]]);
@@ -14261,13 +14265,32 @@ function vxIntentReply(userText){
  if(has("اكلت","أكلت","اكل","أكل","جوعان","غدا","عشا","فطور"))return pick([["s35"],["s36","s35"]]);
  if(has("الجو","حر","برد","مطر"))return pick([["s37","s11"]]);
  if(has("نوم","نمت","سهر"))return pick([["s38","s26"]]);
- if(has("كمل","كمّل","وبعدين","ثم وش"))return pick([["s44","s45"],["s54"]]);
+ if(has("كمل","كمّل","وبعدين","ثم وش")){if(typeof CTX!=="undefined"&&(CTX.mood==="زعل"||CTX.pending==="sad"||CTX.pending==="sad2"))return pick([["s20","s19"],["s54","s21"]]);return pick([["s44","s45"],["s54","s65"]]);}
  if(has("ليه","لماذا","ليش"))return pick([["s46","s52"]]);
  if(has("صدق","صحيح","فعلا","فعلًا"))return pick([["s47","s65"]]);
  if(has("تمام","طيب","اوكي","حاضر"))return pick([["s48","s53"],["s10","s12"]]);
  if(has("ايوه","أيوه","نعم","يب"))return pick([["s49","s68"]]);
  if(has("لا ","مو كذا","غلط"))return pick([["s50","s52"]]);
  if(has("هلا","مرحبا","اهلا","أهلا","السلام"))return pick([["s02","s07"],["s03","s04"]]);
+ if(has("قهوة","قهوه","شاي","كوفي","مقهى"))return pick([["s36","s23"],["s35","s11"]]);
+ if(has("سوق","اشتريت","بشتري","طلبت","محل","مول","طلعت","تمشيت","مطعم","بحر","كشتة"))return pick([["s65","s23"],["s11","s65"]]);
+ if(has("اهلي","أهلي","امي","أمي","ابوي","أبوي","اخوي","أخوي","بالبيت","في البيت"))return pick([["s64","s11"],["s08","s12"]]);
+ if(has("صديقي","خويي","اصدقائي","أصدقائي","الشلة","ربع"))return pick([["s65","s11"],["s47","s65"]]);
+ if(has("جيم","تمرين","ركض","مشي","لياقة","دايت"))return pick([["s63","s23"],["s22","s68"]]);
+ if(has("صداع","مريض","وجع","الم","ألم","زكام","كحة"))return pick([["s19","s25"],["s14","s24"]]);
+ if(has("سيارة","سيارتي","بنزين","سقت"))return pick([["s65","s11"],["s37","s12"]]);
+ if(has("جوالي","جوال","تطبيق","بطارية","شاحن","لابتوب","كمبيوتر"))return pick([["s67","s68"],["s52","s53"]]);
+ if(has("لعبت","العب","قيمنق","بلايستيشن","فيفا","لعبة"))return pick([["s22","s23"],["s65","s53"]]);
+ if(has("فيلم","مسلسل","حلقة","انمي","أنمي"))return pick([["s65","s23"],["s66","s65"]]);
+ if(has("كتاب","رواية","قراءة","اقرا","أقرأ"))return pick([["s66","s65"],["s23","s53"]]);
+ if(has("طبخت","طبخ","وصفة"))return pick([["s35","s36"],["s23","s35"]]);
+ if(has("سفر","اسافر","أسافر","رحلة","اجازة","إجازة","عطلة"))return pick([["s22","s23"],["s53","s68"]]);
+ if(has("فلوس","راتب","ادخر","أدخر","استثمار","دين"))return pick([["s67","s34"],["s68","s53"]]);
+ if(has("محتار","متردد","قرار","خيارين","وش رايك","ايش رايك"))return pick([["s67","s68"],["s52","s67"]]);
+ if(has("حلمي","هدفي","طموحي","ابي اصير","ابغى اصير","ودي اصير"))return pick([["s29","s68"],["s63","s67"]]);
+ if(has("بكره","بكرة","خططي","ناوي","مخطط"))return pick([["s34","s68"],["s11","s12"]]);
+ if(has("وحيد","لحالي","منعزل"))return pick([["s20","s19"],["s54","s20"]]);
+ if(has("اسمي","وش اسمي","تعرف اسمي"))return pick([["s03","s07"],["s48","s11"]]);
  return pick([["s66","s65"],["s67","s68"],["s54","s53"],["s48","s11"]]);
 }
 
@@ -14311,10 +14334,8 @@ function speakExact(text){
  }
  if(deviceArabicOk()){speakDevice();return true}
  /* بلا نطق عربي بالجهاز: صوت حقيقي من المكتبة بدل السكوت */
- var intentText=vxIntentReply(vxLastUserText);
- var intentKeys=clipKeysOf(intentText);
- if(intentKeys)playClipKeys(intentKeys,my,null);
- else vxStatus("يتحدث...",400);
+ /* fix0074: رد معلوماتي بلا نطق عربي: مقطع صادق إن الرد مكتوب فوق، لا كلام مختلف */
+ playClipKeys(["s60"],my,null);
  return true;
  function speakDevice(){
   if(my!==speechSeq)return;
@@ -14340,8 +14361,7 @@ function speakExact(text){
     if(!started&&idx===0&&retried){
      /* نطق الجهاز صامت فعليًا: علّمه وسمّع مقاطع حقيقية، والردود الجاية تُبنى منها قبل العرض */
      done=true;vxMarkNoDevVoice();
-     var it=vxIntentReply(vxLastUserText),ik=clipKeysOf(it);
-     if(ik)playClipKeys(ik,my,null);else vxStatus("يتحدث...",400);
+     playClipKeys(["s60"],my,null);
      return;
     }
     done=true;idx++;next();
@@ -14382,6 +14402,10 @@ function primeVoice(){
  try{synth.resume()}catch(e){}
  try{synth.getVoices()}catch(e){}
 }
+/* fix0074: داخل المساعد الصوت للمالك الأخير فقط (مقاطع/نطق حرفي)، ونطق الطبقات القديمة يُكتم حتى لا يزاحم أو يقرأ كلامًا مختلفًا؛ خارج المساعد يبقى كما هو */
+try{if(synth){var prevSynthSpeak=synth.speak;synth.speak=function(u){
+ if(panel.classList.contains("open"))return;
+ return prevSynthSpeak.call(synth,u);}}}catch(e){}
 try{
  panel.addEventListener("pointerdown",unlockVoice,true);
  panel.addEventListener("touchstart",unlockVoice,true);
@@ -15918,7 +15942,7 @@ function handleSend(raw){
  var finish=function(finalAnswer){
   var spoken=finalAnswer;
   if(!deviceArabicOk()&&!clipKeysOf(finalAnswer)){
-   var isInfo=finalAnswer.length>200||finalAnswer.indexOf("\n")>-1||(finalAnswer.match(/[0-9]/g)||[]).length>6;
+   var isInfo=finalAnswer.length>200||finalAnswer.indexOf("\n")>-1||(finalAnswer.match(/[0-9]/g)||[]).length>6||/الناتج|يساوي|لقيت لك بالموقع|الساعة الحين|تاريخ اليوم|اسمك/.test(finalAnswer)||(CTX.name&&finalAnswer.indexOf(CTX.name)>-1);
    if(isInfo){spoken=VX_SENT.s60}
    else{finalAnswer=vxIntentReply(text);spoken=finalAnswer}
   }
@@ -16008,7 +16032,13 @@ if(window.MutationObserver){
   });
  }).observe(msgs,{childList:true});
 }
-window.__vxChatFix0058={reply:reply,speakExact:speakExact,ctx:function(){return CTX}};
+/* fix0074: الرجوع يوقف مقاطع الصوت والحالة ونقاط الكتابة فورًا */
+function stopAllSpeech(){speechSeq++;try{if(vxAudio){vxAudio.onended=null;vxAudio.onerror=null;vxAudio.pause()}}catch(e){}
+ try{if(window.__vxStatusOwner)window.__vxStatusOwner.clear()}catch(e){}
+ var d=msgs.querySelector(".vxai-typing-dots");if(d&&d.parentNode)d.parentNode.removeChild(d);}
+["click","touchend"].forEach(function(ev){window.addEventListener(ev,function(e){
+ var t=e.target;if(t&&t.closest&&t.closest("#vxaiClose"))stopAllSpeech();},true);});
+window.__vxChatFix0058={reply:reply,speakExact:speakExact,stopSpeech:stopAllSpeech,ctx:function(){return CTX}};
 window.__vxLayersFix0060={plan:PLAN60,extra:extraLayer60,selfEval:selfEval60};
 window.__vxLayersFix0059={persona:PERSONA,verify:verifyAnswer,tools:toolLayer,memoryOn:function(){return !!(longMem&&longMem.consent)}};
 })();
@@ -16053,7 +16083,7 @@ box.innerHTML="<h3>🧠 نموذج متصفح مجاني 100%</h3>"+
 '<button type="button" id="vxFreeModelCancel">إلغاء، بلا تنزيل</button></div>';
 panel.appendChild(box);
 var model=null,loading=false;
-function setStatus(t){if(statusEl){statusEl.textContent=t;statusEl.style.opacity="1";statusEl.style.visibility="visible"}}
+function setStatus(t){/* fix0074: مالك الحالة وحده يكتب تحت VLADREX */try{if(window.__vxStatusOwner){if(t)window.__vxStatusOwner.setState(t,0);else window.__vxStatusOwner.clear();return}}catch(e){}if(statusEl)statusEl.textContent=t||""}
 function note(t){
  if(!msgs)return;var d=document.createElement("div");
  d.className="vxai-msg vxai-bot";d.setAttribute("data-text",t);d.setAttribute("data-vx58","1");d.textContent=t;

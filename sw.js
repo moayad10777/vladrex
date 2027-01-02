@@ -1,5 +1,5 @@
-/* VLADREX service worker fix0089: offline-first basics, network-first page */
-const VX_VERSION="fix0089";
+/* VLADREX service worker fix0090: offline-first basics, network-first page */
+const VX_VERSION="fix0090";
 const CACHE="vladrex-"+VX_VERSION;
 const CORE=["./","index.html","offline.html","manifest.json","icon-192.png","icon-512.png",
  "vx-data-0.js","vx-data-1.js","vx-data-2.js","vx-data-3.js","vx-data-4.js"];

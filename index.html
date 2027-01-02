@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0089" />
+<meta name="vladrex-version" content="2027-01-02-fix0090" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1673,7 +1673,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0089"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0090"></head>
 <body><script>/* fix0084: مصدر بيانات المباراة الواحد — كل العدّادات والأقسام تقرأ منه */
 window.VX_MATCH_CORE={next:{home:"ريال مدريد",away:"خيتافي",kickoff:"2027-01-03T18:15:00+03:00",label:"الأحد 3 يناير 2027 · 18:15 بتوقيت الرياض",venue:"سانتياغو برنابيو",comp:"الليغا"},last:{home:"ديبورتيفو لا كورونيا",away:"ريال مدريد",score:"0-3",scorers:"مبابي 20 جزاء و65، بيلينغهام 78",date:"20 ديسمبر 2026"},ronaldo:{goals:992,left:8},verified:"2 يناير 2027"};</script>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
@@ -15828,6 +15828,58 @@ function reply(raw){
   return done("أنا مرشد VLADREX داخل الموقع بس: بحث وتنقل بالأقسام، أخبار ريال مدريد ورونالدو، المباراة والتشكيلة والإصابات، ترتيب الليغا والهدافون، عدّاد رونالدو، وحسابات VLADREX. كل جواب من بيانات الموقع مع مصدره وتاريخه، وإذا مو مذكور عندنا أقولها بصراحة.","مرشد VLADREX","");
  if(has(q,["حساباتك","حسابات الموقع","حساباتي","انستا","انستقرام","يوتيوب","سناب","واتساب","تيك توك","قنواتك"]))
   return done("حسابات VLADREX: إنستغرام وتيك توك وسناب شات @moayad.10777، يوتيوب @VLADREX-o5c، وقناة واتساب VLADREX. تلقاها كلها بقسم «حساباتي وقنواتي» بالموقع. المصدر: قسم الحسابات بالموقع، آخر تحقق 2 يناير 2027، الثقة: مؤكد.","حسابات VLADREX","");
+
+ /* fix0090: أفعال مرشد VLADREX داخل الموقع — تنفيذ فعلي وتأكيد بعد النجاح فقط */
+ function go90(sel){return function(){var c=document.getElementById("vxaiClose");if(c)c.click();setTimeout(function(){try{location.hash=sel}catch(e){}var el=document.querySelector(sel);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});el.style.outline="3px solid #c9a227";setTimeout(function(){el.style.outline=""},2600)}},120);return null}}
+ function copy90(txt,ok){return function(){if(!navigator.clipboard||!navigator.clipboard.writeText)return Promise.reject(new Error("no"));return navigator.clipboard.writeText(txt).then(function(){return ok})}}
+ function share90(title,url){return function(){if(navigator.share)return navigator.share({title:title,text:title,url:url}).then(function(){return "تمت المشاركة 👑"});return copy90(url,"ما فيه مشاركة مباشرة بجهازك، فنسخت لك الرابط بدلها.")()}}
+ var siteUrl90=location.href.split("#")[0];
+ var act90=null;
+ if(has(q,["اضف للتقويم","أضف للتقويم","ذكرني بالمباراة","ذكّرني بالمباراة","تقويم المباراة"]))
+  act90=["جاهز 👑 اضغط الزر وأنزّل لك تذكير مباراة خيتافي (الأحد 3 يناير 2027، 18:15 الرياض) بتنبيه قبلها بساعة.",[["📅 نزّل تذكير المباراة",function(){var b=document.querySelector('.ics-btn[data-ics="getafe"]');if(!b)return Promise.reject(new Error("no"));b.click();return "نزّل ملف التذكير، افتحه وأكّد الإضافة بتقويمك."}]]];
+ else if(has(q,["انسخ رابط الموقع","انسخ الرابط"]))
+  act90=["جاهز 👑 اضغط الزر وأنسخ لك رابط VLADREX.",[["🔗 انسخ رابط الموقع",copy90(siteUrl90,"اننسخ رابط الموقع 👑")]]];
+ else if(has(q,["شارك الموقع","مشاركة الموقع"]))
+  act90=["جاهز 👑 اضغط الزر وأفتح لك مشاركة VLADREX.",[["📤 شارك الموقع",share90("فلادركس VLADREX — بيت المدريديستا",siteUrl90)]]];
+ else if(has(q,["انسخ رابط الخبر","شارك الخبر","مشاركة الخبر","رابط اخر خبر","رابط آخر خبر"])){
+  var card90=document.querySelector(".news-card"),h90=card90&&card90.querySelector("h3");
+  var title90=h90?h90.textContent.trim():"آخر أخبار VLADREX";
+  act90=["آخر خبر عندنا: «"+title90+"». اضغط الزر لنسخ رابطه أو مشاركته.",[["🔗 انسخ رابط الخبر",copy90(title90+"\n"+siteUrl90+"#news","اننسخ رابط الخبر 👑")],["📤 شارك الخبر",share90(title90,siteUrl90+"#news")]]];
+ }
+ else if(has(q,["شغل الاشعارات","شغّل الاشعارات","فعل الاشعارات","فعّل الاشعارات","اوقف الاشعارات","أوقف الاشعارات","طفي الاشعارات","اطفي الاشعارات"])){
+  var on90=has(q,["شغل","شغّل","فعل","فعّل"]);
+  act90=[(on90?"أشغّل":"أوقف")+" لك إشعارات الموقع داخل VLADREX (أهداف وتشكيلة وإصابات وأخبار وVAR وتبديلات). اضغط الزر للتنفيذ.",[[(on90?"🔔 شغّل الإشعارات":"🔕 أوقف الإشعارات"),function(){try{var prefs={};try{prefs=JSON.parse(localStorage.getItem("vladrex-notify-prefs")||"{}")}catch(e){}["goal","lineup","injury","news","var","sub","kickoff","fullTime"].forEach(function(k){prefs[k]=on90});localStorage.setItem("vladrex-notify-prefs",JSON.stringify(prefs));document.querySelectorAll("#vxNotifyTypes input[type=checkbox]").forEach(function(c){c.checked=on90});return on90?"اشتغلت إشعارات الموقع عندك 👑":"توقفت إشعارات الموقع عندك."}catch(e){return Promise.reject(e)}}]]];
+ }
+ else if(has(q,["كبر الخط","كبّر الخط","صغر الخط","صغّر الخط","الخط الطبيعي"])){
+  var big90=has(q,["كبر","كبّر"]),norm90=has(q,["طبيعي","صغر","صغّر"]);
+  act90=["أضبط لك خط الموقع. اضغط الزر للتنفيذ.",[[big90?"🔠 كبّر الخط":"🔡 الخط الطبيعي",function(){try{document.documentElement.classList.toggle("vx-font120",big90);document.documentElement.classList.remove("vx-font110");localStorage.setItem("vxFontScale",big90?"120":"100");return big90?"كبرت خط الموقع 👑":"رجع خط الموقع طبيعي."}catch(e){return Promise.reject(e)}}]]];
+ }
+ else if(has(q,["التباين","تباين اعلى","تباين أعلى"])){
+  act90=["أبدّل لك تباين الموقع. اضغط الزر للتنفيذ.",[["◐ بدّل التباين",function(){try{var on=!document.body.classList.contains("vx-contrast");document.body.classList.toggle("vx-contrast",on);localStorage.setItem("vxContrast",on?"1":"0");return on?"اشتغل التباين الأعلى 👑":"توقف التباين الأعلى."}catch(e){return Promise.reject(e)}}]]];
+ }
+ else if(has(q,["نسخة احتياطية","نسخه احتياطيه","احفظ اعداداتي","احفظ إعداداتي"])){
+  act90=["أنزّل لك نسخة إعداداتك على جهازك بس، بلا حساب وبلا رفع. اضغط الزر.",[["💾 نزّل النسخة الاحتياطية",function(){try{var out={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf("vx")===0||k.indexOf("vladrex")===0))out[k]=localStorage.getItem(k)}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));a.download="vladrex-settings.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);return "نزلت نسخة إعداداتك على جهازك 👑"}catch(e){return Promise.reject(e)}}]]];
+ }
+ else if(has(q,["امسح بياناتي","احذف بياناتي","مسح بياناتي"])){
+  act90=["ذا يمسح إعداداتك ونقاطك وتفضيلاتك من ذا الجهاز بس، وما ينمسح شي إلا بضغطك الزر تأكيدًا.",[["🗑️ أكّد مسح بياناتي",function(){try{var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf("vx")===0||k.indexOf("vladrex")===0))ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)});return "انمسحت بياناتك من ذا الجهاز."}catch(e){return Promise.reject(e)}}]]];
+ }
+ else if(has(q,["ثبت الموقع","ثبّت الموقع","تثبيت الموقع","نزل التطبيق","نزّل التطبيق"])){
+  act90=["أوديك لقسم التثبيت وأضغط زر التثبيت؛ إذا متصفحك ما يدعم الحوار المباشر بتشوف خطوات التثبيت هناك.",[["📲 ثبّت VLADREX",function(){go90("#installApp")();setTimeout(function(){var b=document.getElementById("pwaInstallBtn");if(b)b.click()},450);return null}]]];
+ }
+ else if(has(q,["ابحث عن","ابحث لي","دور لي","ابحث بالموقع"])){
+  var term90=text.replace(/.*?(ابحث عن|ابحث لي عن|ابحث لي|دور لي عن|دور لي|ابحث بالموقع عن)\s*/,"").trim();
+  act90=["أبحث لك بالموقع عن «"+(term90||"")+"» وأفتح لك نتائج البحث.",[["🔎 ابحث بالموقع",function(){go90("#globalsearch")();setTimeout(function(){var inp=document.getElementById("globalSearch")||document.getElementById("newsSearch");if(inp){inp.value=term90;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.focus()}},450);return null}]]];
+ }
+ else if(has(q,["نقاطي","كم نقاطي","توقعاتي","العب","ألعب","لعبة","العاب","الألعاب"])){
+  act90=["أوديك لألعاب وتحديات الملكي: توقعات ونقاط محلية على جهازك، بلا نتائج جماعية وهمية.",[["🎮 افتح الألعاب والتوقعات",go90("#games")]]];
+ }
+ else if(has(q,["الحالة المباشرة","المباشرة الحين","وش يصير بالمباراة","نتيجة مباشرة"])){
+  act90=["أوديك لقسم المباشرة بالموقع؛ إذا ما فيه مباراة شغالة بيبين لك القادمة وعدّادها بصراحة.",[["🔴 افتح المباشرة",go90("#live")]]];
+ }
+ else if(has(q,["ملخصات","الملخصات","اهداف المباراة","أهداف المباراة"])){
+  act90=["أوديك لملخصات وأهداف الملكي بالموقع.",[["🎬 افتح الملخصات والأهداف",go90("#highlights")]]];
+ }
+ if(act90){pendingChips81=[];pendingActions89=act90[1];return done(act90[0],"مرشد VLADREX","");}
  var sec89=[["اشعارات","#center","مركز الإشعارات"],["العاب","#games","ألعاب وتحديات الملكي"],["اخبار","#news","الأخبار"],["لاعبين","#players","اللاعبون"],["اهداف","#goals","الأهداف"],["اساطير","#legends","تجربة الأساطير"],["اصابات","#injuries","الإصابات"],["الاخبار","#news","الأخبار"],["الأخبار","#news","الأخبار"],["المباشرة","#live","المباشرة"],["المباريات","#matches","المباريات"],["المباراة","#next","المباراة الجاية"],["الترتيب","#table","ترتيب الليغا"],["اللاعبين","#players","اللاعبون"],["اللاعبون","#players","اللاعبون"],["القائمة","#squad","قائمة الفريق"],["التشكيلة","#xi","التشكيلة"],["رونالدو","#ronaldo","رونالدو"],["الحسابات","#accounts","حساباتي وقنواتي"],["الالعاب","#games","ألعاب وتحديات الملكي"],["الألعاب","#games","ألعاب وتحديات الملكي"],["التقويم","#calendar","التقويم"],["الاشعارات","#center","مركز الإشعارات"],["الإشعارات","#center","مركز الإشعارات"],["الاصابات","#injuries","الإصابات"],["الإصابات","#injuries","الإصابات"],["الاهداف","#goals","الأهداف"],["الأهداف","#goals","الأهداف"],["الملخصات","#highlights","الملخصات"],["البطولات","#trophies","البطولات"],["التاريخ","#history","التاريخ"],["الاساطير","#legends","تجربة الأساطير"],["الأساطير","#legends","تجربة الأساطير"],["التوقعات","#predictions","التوقعات"],["النقاط","#points","النقاط"],["التقييم","#ratings","التقييم"],["البحث","#globalsearch","بحث الموقع"],["الارشيف","#archive","الأرشيف"],["الأرشيف","#archive","الأرشيف"],["المدرب","#coach","المدرب"],["المجتمع","#community","المجتمع"],["الجماهير","#fans","الجماهير"],["التثبيت","#installApp","تثبيت الموقع"],["عن الموقع","#about","عن VLADREX"],["يوم المباراة","#matchday","يوم المباراة"],["صانع التشكيلة","#builder","صانع التشكيلة"]];
  if(has(q,["افتح قسم","ودني","خذني","وديني","وين قسم","رابط قسم"])){
   for(var si89=0;si89<sec89.length;si89++){if(q.indexOf(norm(sec89[si89][0]))>-1){
@@ -16430,9 +16482,10 @@ function bubble(text,who,spoken){
   var arow=document.createElement("div");
   arow.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px";
   pendingActions89.forEach(function(act){
-   var ab=document.createElement("button");ab.type="button";ab.textContent="افتح "+act[0];
+   var ab=document.createElement("button");ab.type="button";ab.textContent=(typeof act[1]==="function"?act[0]:"افتح "+act[0]);
    ab.style.cssText="border:0;background:#0a1f44;color:#f3d97b;border-radius:999px;padding:8px 14px;font:inherit;font-weight:900;cursor:pointer";
    ab.addEventListener("click",function(){
+    if(typeof act[1]==="function"){try{var r90=act[1]();if(r90&&r90.then)r90.then(function(m){if(m)bubble(m,"bot")}).catch(function(){bubble("ما قدرت أنفذ ذا الحين بجهازك، جرّب من قسمه بالموقع.","bot")});else if(r90)bubble(r90,"bot")}catch(e){bubble("ما قدرت أنفذ ذا الحين بجهازك، جرّب من قسمه بالموقع.","bot")}return}
     var close=document.getElementById("vxaiClose");if(close)close.click();
     setTimeout(function(){
      try{location.hash=act[1]}catch(e){}

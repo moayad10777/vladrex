@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0055" />
+<meta name="vladrex-version" content="2027-01-02-fix0056" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0055"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0056"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -7923,7 +7923,7 @@ function goTo(hash){
   var el=document.querySelector(hash);
   if(el){setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
 }
-function openPanel(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");fab.setAttribute("aria-expanded","true");setTimeout(function(){try{input.focus({preventScroll:true})}catch(e){}},380)}
+function openPanel(){var y=window.scrollY||0;panel.classList.add("open");panel.setAttribute("aria-hidden","false");fab.setAttribute("aria-expanded","true");if(msgs)msgs.scrollTop=msgs.scrollHeight;window.scrollTo(0,y);requestAnimationFrame(function(){if(msgs)msgs.scrollTop=msgs.scrollHeight;window.scrollTo(0,y)})}
 function closePanel(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");fab.setAttribute("aria-expanded","false");if("speechSynthesis" in window)speechSynthesis.cancel()}
 fab.addEventListener("click",function(){panel.classList.contains("open")?closePanel():openPanel()});
 $("vxaiClose").addEventListener("click",closePanel);
@@ -13553,11 +13553,14 @@ function sync(){
 }
 function setOpen(open){
  if(open){
+  var y=window.scrollY||0,msgs=document.getElementById("vxaiMsgs");
   dedupe("#vxaiStatus");
   if(window.__vxClean2359&&window.__vxClean2359.clean)try{window.__vxClean2359.clean()}catch(e){}
   panel.style.display="";panel.style.visibility="";panel.style.pointerEvents="";
   panel.classList.add("open");sync();
-  setTimeout(function(){try{input&&input.focus({preventScroll:true})}catch(e){}},120);
+  if(msgs)msgs.scrollTop=msgs.scrollHeight;
+  window.scrollTo(0,y);
+  requestAnimationFrame(function(){if(msgs)msgs.scrollTop=msgs.scrollHeight;window.scrollTo(0,y)});
  }else{
   panel.classList.remove("open");sync();
   try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
@@ -13968,6 +13971,16 @@ html body #vxaiPanel #vxaiIn{color:#101a3a!important}
 html body #vxaiPanel #vxaiIn::placeholder{color:#9aa1b5!important;opacity:1!important}
 html body #vxaiPanel .badge,html body #vxaiPanel .comp-tag,html body #vxaiPanel .hl-badge{background:rgba(212,175,55,.14)!important;color:#0a1742!important;border-color:rgba(212,175,55,.55)!important}
 </style>
+<script id="vx-ai-open-position-fix0056">
+/* fix0056: فتح المساعد بمكانه فقط — لا قفز لأعلى الصفحة ولا لأول المحادثة. بلا تغيير تصميم/شخصية/صوت/ردود */
+(function(){"use strict";var panel=document.getElementById("vxaiPanel"),msgs=document.getElementById("vxaiMsgs"),savedY=null;
+function remember(e){var t=e.target&&e.target.closest?e.target.closest("#mnavAiBtn,#vxaiFab"):null;if(t&&panel&&!panel.classList.contains("open"))savedY=window.scrollY||0}
+function settle(){if(!panel||!panel.classList.contains("open"))return;if(msgs)msgs.scrollTop=msgs.scrollHeight;if(savedY!==null)window.scrollTo(0,savedY)}
+document.addEventListener("pointerdown",remember,true);
+document.addEventListener("click",function(e){remember(e);setTimeout(settle,0);setTimeout(settle,80);setTimeout(settle,220)},true);
+new MutationObserver(function(){if(panel.classList.contains("open")){settle();requestAnimationFrame(settle)}}).observe(panel,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
 </body>
 
 </html>

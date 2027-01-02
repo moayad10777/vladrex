@@ -4,10 +4,26 @@
 
 export const FREE_BROWSER_MODELS = [
   {
+    id: "Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
+    labelAr: "الكامل العربي (Qwen2.5 ‏1.5B)",
+    downloadMbApprox: 1600,
+    estimatedVramGb: 1.6,
+    contextTokens: 4096,
+    minDeviceMemoryGb: 8,
+  },
+  {
+    id: "Qwen3-0.6B-q4f16_1-MLC",
+    labelAr: "المتوسط (Qwen3 ‏0.6B)",
+    downloadMbApprox: 1400,
+    estimatedVramGb: 1.4,
+    contextTokens: 4096,
+    minDeviceMemoryGb: 6,
+  },
+  {
     id: "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
-    labelAr: "الأصغر العربي (Qwen2.5 ‏0.5B)",
-    downloadMbApprox: 285, // حجم ملفات التنزيل التقريبي، لا ذاكرة التشغيل
-    estimatedVramGb: 0.945, // تقدير WebLLM الرسمي لذاكرة التشغيل
+    labelAr: "الأخف للجوال الأضعف (Qwen2.5 ‏0.5B)",
+    downloadMbApprox: 945,
+    estimatedVramGb: 0.945,
     contextTokens: 4096,
     minDeviceMemoryGb: 3,
   },
@@ -23,8 +39,11 @@ export function pickModel({ deviceMemoryGb = null, preferredId = null } = {}) {
     const found = FREE_BROWSER_MODELS.find((m) => m.id === preferredId);
     if (found) return found;
   }
-  // بلا حساب وبلا إهدار بيانات: الأصغر العربي دائمًا، لا ترقية تلقائية لحجم أكبر.
-  return FREE_BROWSER_MODELS[0];
+  // النموذج الكامل كما كان أولًا، ويُختار الحجم حسب ذاكرة الجهاز؛
+  // إذا الذاكرة غير معروفة نجرّب الكامل، وأي فشل يرجع للمحلي فورًا.
+  if (deviceMemoryGb == null || deviceMemoryGb >= 8) return FREE_BROWSER_MODELS[0];
+  if (deviceMemoryGb >= 6) return FREE_BROWSER_MODELS[1];
+  return FREE_BROWSER_MODELS[2];
 }
 
 export async function checkCapability(nav = globalThis.navigator) {

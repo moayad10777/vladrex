@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0083" />
+<meta name="vladrex-version" content="2027-01-02-fix0084" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1673,8 +1673,8 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0083"></head>
-<body><script>/* fix0083: مصدر بيانات المباراة الواحد — كل العدّادات والأقسام تقرأ منه */
+</style><meta name="vx-version" content="2027-01-02-fix0084"></head>
+<body><script>/* fix0084: مصدر بيانات المباراة الواحد — كل العدّادات والأقسام تقرأ منه */
 window.VX_MATCH_CORE={next:{home:"ريال مدريد",away:"خيتافي",kickoff:"2027-01-03T18:15:00+03:00",label:"الأحد 3 يناير 2027 · 18:15 بتوقيت الرياض",venue:"سانتياغو برنابيو",comp:"الليغا"},last:{home:"ديبورتيفو لا كورونيا",away:"ريال مدريد",score:"0-3",scorers:"مبابي 20 جزاء و65، بيلينغهام 78",date:"20 ديسمبر 2026"},ronaldo:{goals:992,left:8},verified:"2 يناير 2027"};</script>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -15453,7 +15453,7 @@ function verifyAnswer(answer,raw){
  saveLong();
  return answer;}
 
-function norm(t){var x=String(t||"").toLowerCase()
+function norm(t){var x=String(t||"").toLowerCase().replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})
  .replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه")
  .replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ـ/g,"")
  .replace(/[؟?!.،,:؛«»"']/g," ").replace(/([\u0600-\u06FF])\1{2,}/g,"$1$1")
@@ -15805,9 +15805,23 @@ function reply(raw){
   return done("ما أقدر أساعد بشي يؤذي الناس أو يخالف القانون. أقدر أساعدك ببديل آمن: حماية حسابك، دراسة، خطة، أو سوالف.","بديل آمن","");
 
 
- /* fix0083: أسئلة الموقع المباشرة وذاكرة ومركّب — قبل أي طبقة عامة */
+ /* fix0084: أسئلة الموقع المباشرة وذاكرة ومركّب — قبل أي طبقة عامة */
  var prevUser83=CTX.prevUser||""; CTX.prevUser=text;
  var src83=" المصدر: بيانات VLADREX الموثقة، آخر تحقق 2 يناير 2027، الثقة: مؤكد.";
+ /* fix0084 من vx-bot: أول خمسة من جدول الصفحة وبحث بطاقات لاعب بتصنيفها وتاريخها */
+ if(has(q,["اول خمسة","أول خمسة","اول 5","ترتيب اول","الصدارة","الصداره"])){
+  var tbl84=[].slice.call(document.querySelectorAll("table")).filter(function(t){return t.rows&&t.rows.length>18})[0];
+  if(tbl84){var rows84=[].slice.call(tbl84.rows,1,6).map(function(r){var c=r.cells;return c[0].textContent.trim()+". "+c[1].textContent.trim()+" — "+c[c.length-2].textContent.trim()+" نقطة"});
+   return done("أول خمسة في الليغا:\n"+rows84.join("\n")+src83,"الترتيب","");}
+ }
+ var players84=["مبابي","رونالدو","كورتوا","إندريك","فينيسيوس","بيلينغهام","رودريغو","ترينت","هاوسن","غولر","فالفيردي","لونين","هالاند","مورينيو","ميليتاو"];
+ var who84=players84.filter(function(n){return q.indexOf(norm(n))>-1})[0];
+ if(who84&&has(q,["اخر خبر","آخر خبر","وش صار","اخباره","أخباره"])){
+  var card84=[].slice.call(document.querySelectorAll(".news-card")).filter(function(c){return norm(c.textContent).indexOf(norm(who84))>-1})[0];
+  if(card84){var h84=card84.querySelector("h3"),tr84=card84.querySelector(".trust-badge"),dt84=card84.querySelector(".news-meta span");
+   return done("آخر شي عندنا عن "+who84+": "+(h84?h84.textContent.trim():"")+" ("+(tr84?tr84.textContent.replace("التصنيف:","").trim():"")+" · "+(dt84?dt84.textContent.trim():"")+")",who84,"");}
+  return done("ما عندي خبر عن "+who84+" في بطاقات الموقع الحين، وما أخترع لك معلومة.","توضيح","");
+ }
  var parts83=[];
  if(has(q,["متي المباراه","متى مباراة","متي مباراة","موعد المباراة","المباراة القادمة","المباراة الجاية","متى يلعب الريال"]))
   parts83.push("المباراة الجاية ريال مدريد × خيتافي الأحد 3 يناير 2027 الساعة 18:15 بتوقيت الرياض بالبرنابيو."+src83);
@@ -16190,7 +16204,7 @@ function reply(raw){
  var footballQ=has(q,["ريال مدريد","رونالدو","مباراة","المباراة","تشكيلة","اخبار الفريق","خيتافي","الليغا","المصاب","المصابين","اصابات","إصابات","عداد","هلا مدريد","الملكي","ترتيب","الترتيب","هداف","الهدافين","نتيجة","آخر نتيجة","اخر نتيجة","ديربي","خبر","اخبار","أخبار","أرسنال","ارسنال","مانداش","أسينسيو","اسينسيو","ميليتاو","نجم الجولة","كأس الملك","صفقات","آخر تحديث","اخر تحديث","كورتوا","إندريك","اندريك","ترينت","هاوسن","رودريغو","مبابي","رافينيا","بيلينغهام","فينيسيوس"]);
  if(footballQ){
   var nx81=nextMatch81(),lr81=lastResult81(),c81=counter81(),sc81=scorers81();
-  /* fix0083: أسئلة تدقيق بصياغتها — جواب + مصدر + تاريخ + ثقة */
+  /* fix0084: أسئلة تدقيق بصياغتها — جواب + مصدر + تاريخ + ثقة */
   if(has(q,["من سجل هدف الهلال","من سجل بالديربي","مسجل الديربي","هدف مانداش","من جاب هدف الديربي"])){
    return done("مسجل هدف الديربي الوحيد مانداش في الدقيقة 29، وانتهت المباراة بخسارة فريق رونالدو بهدف وحيد. المصدر: بطاقة الديربي بالموقع، بتاريخ 1 يناير 2027، الثقة: مؤكد.","ديربي رونالدو","");
   }
@@ -16893,7 +16907,7 @@ body.vx-games-open #vxGamesEntry{display:none!important}
 
 <script id="vxFix0082">
 (function(){"use strict";
-/* fix0083: شارات قدم، زر اسأل VLADREX، أسئلة مقترحة، توضيح دمج الألعاب والأقسام */
+/* fix0084: شارات قدم، زر اسأل VLADREX، أسئلة مقترحة، توضيح دمج الألعاب والأقسام */
 var today=new Date();today.setHours(0,0,0,0);
 document.querySelectorAll("#newsGrid .news-card").forEach(function(card){
  var d=card.getAttribute("data-date");if(!d)return;

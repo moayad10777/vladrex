@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0079" />
+<meta name="vladrex-version" content="2027-01-02-fix0080" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0079"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0080"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -16446,8 +16446,9 @@ window.addEventListener("focus",check);
 })();
 </script>
 
-<style id="vxFix0078Style">
+<style id="vxFix0080Style">
 .vx-more-hidden{display:none!important}
+.vx-deferred{display:none!important}
 #vxNewsMoreWrap{text-align:center;margin:22px auto 6px}
 #vxNewsMore{background:linear-gradient(135deg,#d4af37,#f3d27a);color:#141414;border:0;border-radius:999px;padding:14px 34px;font-weight:900;font-size:17px;cursor:pointer;min-height:50px}
 #vxGamesEntry{max-width:1180px;margin:18px auto;padding:0 18px}
@@ -16459,14 +16460,25 @@ body.vx-games-open #vxGamesEntry{display:none!important}
 #vxGamesHead{max-width:1180px;margin:22px auto 0;padding:0 18px;text-align:center}
 #vxGamesHead h2{color:#f3d27a;margin:0 0 8px}
 #vxGamesBack{background:linear-gradient(135deg,#d4af37,#f3d27a);color:#141414;border:0;border-radius:999px;padding:12px 28px;font-weight:900;font-size:16px;cursor:pointer;min-height:48px}
+/* يومك في VLADREX: نص واضح في القائمة والقسم */
+.nav-menu a[href="#myday"],.mnav-sheet a[href="#myday"],nav.main .nav-menu a[href="#myday"]{color:#ffd94d!important;background:rgba(212,175,55,.16)!important;font-weight:900!important}
+#myday .sec-head h2{color:#ffd94d!important}
+#myday .sec-head p,#myday .daily-card,#myday .daily-card p,#myday .daily-card span{color:#f2f4fd!important}
+#myday .daily-card{background:rgba(4,10,32,.88)!important}
+#myday .daily-card h3,#myday .daily-card b{color:#ffd94d!important}
+/* رابط خاص لكل خبر */
+.vx-news-link{display:inline-flex;align-items:center;gap:4px;background:#0a0f24;color:#ffd94d;border:1.5px solid rgba(255,217,77,.7);border-radius:999px;padding:5px 12px;font-weight:900;font-size:12.5px;cursor:pointer;min-height:34px}
+.news-card.vx-news-target{outline:3px solid #ffd94d;outline-offset:3px}
 </style>
-<script id="vxFix0078">
+<script id="vxFix0080">
 (function(){
-  /* 1) الأهم أولًا: الأخبار مباشرة بعد قسم المباراة الجاية */
-  var news=document.getElementById('news'), next=document.getElementById('next');
+  "use strict";
+  /* fix0080: متحكم واحد للرئيسية المختصرة والروابط المباشرة والألعاب.
+     الرئيسية: المباراة الجاية + آخر 10 أخبار + الترتيب.
+     باقي الأقسام موجودة كاملة وتفتح من الأقسام/المزيد أو برابطها المباشر. */
+  var news=document.getElementById('news'), next=document.getElementById('next'), table=document.getElementById('table');
   if(news&&next&&next.parentNode){ next.parentNode.insertBefore(news, next.nextSibling); }
 
-  /* الألعاب في عرض مستقل داخل الموقع */
   var gameIds=['legends','inventions','treasures','royal4','fun','arena','quizpro','ratings','points','badges','community'];
   var games=document.createElement('section'); games.id='gamesPage'; games.setAttribute('aria-label','ألعاب وتحديات الملكي');
   games.innerHTML='<div id="vxGamesHead"><h2>🎮 ألعاب وتحديات الملكي</h2><p>كل الألعاب والتحديات هنا بصفحة مستقلة، والصفحة الرئيسية للمباراة والأخبار.</p><button id="vxGamesBack" type="button">← رجوع للمباراة والأخبار</button></div>';
@@ -16475,33 +16487,122 @@ body.vx-games-open #vxGamesEntry{display:none!important}
   var entry=document.createElement('div'); entry.id='vxGamesEntry';
   entry.innerHTML='<a href="#games">🎮 ألعاب وتحديات الملكي — ادخل صفحة الألعاب</a>';
   if(games.parentNode){ games.parentNode.insertBefore(entry, games); }
-  function openGames(target){
+  /* الترتيب بعد الأخبار والألعاب مباشرة في الرئيسية */
+  if(table&&entry.parentNode){ entry.parentNode.insertBefore(table, games.nextSibling); }
+
+  /* إخفاء باقي الأقسام من الرئيسية بلا حذف: تفتح عند طلبها */
+  var core={next:1,news:1,table:1,gamesPage:1};
+  gameIds.forEach(function(id){core[id]=1;});
+  document.querySelectorAll('main > section').forEach(function(sec){
+    if(sec.id && !core[sec.id]) sec.classList.add('vx-deferred');
+  });
+  function reveal(el){
+    if(!el) return null;
+    var sec=el.closest?el.closest('main > section'):null;
+    if(sec) sec.classList.remove('vx-deferred');
+    if(el.classList) el.classList.remove('vx-deferred');
+    return sec||el;
+  }
+
+  /* رابط خاص ثابت لكل خبر + زر نسخ/مشاركة */
+  function slug(t){
+    var h=5381; for(var i=0;i<t.length;i++){ h=((h<<5)+h+t.charCodeAt(i))>>>0; }
+    return h.toString(36);
+  }
+  var used={};
+  document.querySelectorAll('#newsGrid .news-card').forEach(function(card){
+    var h=card.querySelector('h3');
+    var title=h?h.textContent.trim():'';
+    var id='news-'+slug(title+'|'+(card.getAttribute('data-date')||''));
+    if(used[id]){ var n=2; while(used[id+'-'+n]) n++; id=id+'-'+n; }
+    used[id]=1; card.id=id;
+    var meta=card.querySelector('.news-meta')||card.querySelector('.news-body')||card;
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='vx-news-link'; btn.textContent='🔗 رابط الخبر';
+    btn.setAttribute('aria-label','انسخ رابط هذا الخبر: '+title.slice(0,60));
+    btn.addEventListener('click',function(){
+      var url=location.origin+location.pathname+'#'+id;
+      history.replaceState(null,'','#'+id);
+      function done(){ btn.textContent='تم نسخ الرابط ✓'; setTimeout(function(){btn.textContent='🔗 رابط الخبر';},2200); }
+      if(navigator.share){ navigator.share({title:title,url:url}).then(done).catch(function(){}); }
+      else if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(function(){ btn.textContent=url; }); }
+      else { btn.textContent=url; }
+    });
+    meta.appendChild(btn);
+  });
+
+  var userMoved=false;
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(ev){
+    window.addEventListener(ev,function(){userMoved=true;},{once:true,passive:true});
+  });
+  function scrollToEl(el,retries){
+    if(!el) return;
+    el.scrollIntoView({block:'start'});
+    if(retries) [350,900,1800].forEach(function(ms){
+      setTimeout(function(){ if(!userMoved) el.scrollIntoView({block:'start'}); },ms);
+    });
+  }
+  function openGames(target,retries){
     document.body.classList.add('vx-games-open');
     var t=target?document.getElementById(target):games;
-    setTimeout(function(){ if(t) t.scrollIntoView({block:'start'}); },30);
+    setTimeout(function(){ scrollToEl(t,retries); },30);
   }
   function closeGames(){
     document.body.classList.remove('vx-games-open');
     if(location.hash==='#games'||gameIds.indexOf(location.hash.slice(1))>-1){ history.replaceState(null,'','#news'); }
-    var n=document.getElementById('news'); if(n) n.scrollIntoView({block:'start'});
+    if(news) news.scrollIntoView({block:'start'});
   }
   document.getElementById('vxGamesBack').addEventListener('click',closeGames);
+
+  function route(retries){
+    var id='';
+    try{ id=decodeURIComponent(location.hash.slice(1)); }catch(e){ id=location.hash.slice(1); }
+    if(!id||id==='top') return;
+    if(id==='games'){ openGames(null,retries); return; }
+    if(gameIds.indexOf(id)>-1){ openGames(id,retries); return; }
+    document.body.classList.remove('vx-games-open');
+    if(/^player-/.test(id)){
+      var pp=document.getElementById('playerPage');
+      reveal(pp);
+      /* صفحة اللاعب تُرسم بسكربت آخر: انتظر ظهورها ثم انزل لها */
+      var tries=0;
+      (function wait(){
+        if(pp&&!pp.hidden){ scrollToEl(pp,retries); return; }
+        if(++tries<25) setTimeout(wait,120);
+      })();
+      return;
+    }
+    if(/^match-/.test(id)){
+      var mp=document.getElementById('matchpages');
+      reveal(mp); setTimeout(function(){scrollToEl(mp,retries);},60); return;
+    }
+    var el=document.getElementById(id);
+    if(!el) return;
+    reveal(el);
+    if(el.classList&&el.classList.contains('news-card')){
+      el.classList.remove('vx-folded'); el.style.display='';
+      document.querySelectorAll('.news-card.vx-news-target').forEach(function(c){c.classList.remove('vx-news-target');});
+      el.classList.add('vx-news-target');
+    }
+    setTimeout(function(){ scrollToEl(el,retries); },30);
+  }
   document.addEventListener('click',function(e){
     var a=e.target.closest?e.target.closest('a[href^="#"]'):null; if(!a) return;
     var id=a.getAttribute('href').slice(1);
-    if(id==='games'){ e.preventDefault(); history.replaceState(null,'','#games'); openGames(null); }
-    else if(gameIds.indexOf(id)>-1){ e.preventDefault(); history.replaceState(null,'','#'+id); openGames(id); }
-    else if(document.body.classList.contains('vx-games-open')){ document.body.classList.remove('vx-games-open'); }
+    if(id==='games'||gameIds.indexOf(id)>-1){
+      e.preventDefault(); history.replaceState(null,'','#'+id); route(false);
+    } else {
+      /* اكشف القسم قبل قفزة المتصفح حتى يوصل الرابط لموضعه */
+      var el=document.getElementById(id);
+      if(el) reveal(el);
+      if(/^player-/.test(id)) reveal(document.getElementById('playerPage'));
+      if(/^match-/.test(id)) reveal(document.getElementById('matchpages'));
+      document.body.classList.remove('vx-games-open');
+      setTimeout(function(){ route(false); },40);
+    }
   });
-  window.addEventListener('hashchange',function(){
-    var id=location.hash.slice(1);
-    if(id==='games') openGames(null);
-    else if(gameIds.indexOf(id)>-1) openGames(id);
-    else document.body.classList.remove('vx-games-open');
-  });
-  var h0=location.hash.slice(1);
-  if(h0==='games') openGames(null); else if(gameIds.indexOf(h0)>-1) openGames(h0);
-
+  window.addEventListener('hashchange',function(){ route(false); });
+  route(true);
 })();
 </script>
 </body>

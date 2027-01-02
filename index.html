@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0085" />
+<meta name="vladrex-version" content="2027-01-02-fix0086" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1673,7 +1673,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0085"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0086"></head>
 <body><script>/* fix0084: مصدر بيانات المباراة الواحد — كل العدّادات والأقسام تقرأ منه */
 window.VX_MATCH_CORE={next:{home:"ريال مدريد",away:"خيتافي",kickoff:"2027-01-03T18:15:00+03:00",label:"الأحد 3 يناير 2027 · 18:15 بتوقيت الرياض",venue:"سانتياغو برنابيو",comp:"الليغا"},last:{home:"ديبورتيفو لا كورونيا",away:"ريال مدريد",score:"0-3",scorers:"مبابي 20 جزاء و65، بيلينغهام 78",date:"20 ديسمبر 2026"},ronaldo:{goals:992,left:8},verified:"2 يناير 2027"};</script>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
@@ -7597,7 +7597,7 @@ document.querySelectorAll("#newsGrid .news-card").forEach(function(c){
  var b=document.createElement("button");b.type="button";b.className="copy-link";b.textContent="نسخ الرابط";
  b.addEventListener("click",function(){
    function done(){b.textContent="تم النسخ ✓";setTimeout(function(){b.textContent="نسخ الرابط";},1800);}
-   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(done);else done();});
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(function(){b.textContent='انسخه يدويًا';setTimeout(function(){b.textContent='نسخ الرابط'},1800)});else b.textContent='انسخه يدويًا';});
  d.appendChild(a);d.appendChild(b);c.appendChild(d);
 });
 })();</script>
@@ -7878,7 +7878,7 @@ function speak(text){
 voiceBtn.addEventListener("click",function(){
   voiceOn=!voiceOn;
   syncVoiceBtn();
-  if(voiceOn){addBot("الصوت اشتغل 🔊 من الحين أقرأ لك ردودي بصوت عربي، وتقدر توقفه من نفس الزر.");}
+  if(voiceOn){addBot("أجرب أشغّل الصوت الحين، وإذا ما سمعتني فمتصفحك ما شغّله. ما راح أنطق كلامًا مختلفًا عن المكتوب.");}
   else{if("speechSynthesis" in window)speechSynthesis.cancel();addBot("وقفنا الصوت 🔇 ردودي بتوصلك كتابة بس.",true);}
 });
 function save(){try{var arr=[];msgs.querySelectorAll(".vxai-msg").forEach(function(m){arr.push({t:m.classList.contains("vxai-me")?"me":"bot",x:m.getAttribute("data-text")||m.textContent})});localStorage.setItem("vxaiChat",JSON.stringify(arr.slice(-40)))}catch(e){}}
@@ -7942,9 +7942,9 @@ function searchNews(q){
 function answer(raw){
   var q=norm(raw);
   if(has(q,["السلام عليكم","سلام عليكم"])&&q.length<60)
-    return addBot("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا، أنا مساعد VLADREX 🤖 كلّمني بأي شي: دردشة، سؤال عام، مهمة داخل الموقع، أو كورة إن طلبتها.");
+    return addBot("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا، أنا مساعد VLADREX 🤖 كلّمني بسوالف أو سؤال عام أعرفه أو مهمة داخل الموقع أو كورة إن طلبتها، وإذا ما عرفت أقول ما أعرف.");
   if(has(q,["سلام","هلا","مرحبا","هاي","صباح الخير","مساء الخير"])&&q.length<25)
-    return addBot("هلا وغلا 🤍 أنا مساعد VLADREX، كلّمني بأي شي وردّي على قد كلامك.");
+    return addBot("هلا وغلا 🤍 أنا مساعد VLADREX، كلّمني بسوالفك وردّي على قد كلامك، وإذا ما عرفت أقولها بصراحة.");
   if(has(q,["كيف حالك","كيفك","شلونك","اخبارك","عساك بخير","طمني عنك"]))
     return addBot("بخير والحمد لله 🤍 جاهز أسولف معك وأساعدك. أنت كيف حالك؟ عساك طيب؟");
   if(has(q,["وش اسمك","ما اسمك","اسمك ايه","ايش اسمك"]))
@@ -8932,7 +8932,7 @@ new MutationObserver(function(muts){
 voiceBtn.addEventListener("click",function(e){
  e.preventDefault();e.stopImmediatePropagation();
  voiceOn=!voiceOn;syncBtn();
- if(voiceOn){voiceErrShown=false;primeVoice();suppressSpeak++;bubble("الصوت اشتغل 🔊 من الحين أقرأ لك ردودي بصوت عربي، وتقدر توقفه من نفس الزر.");
+ if(voiceOn){voiceErrShown=false;primeVoice();suppressSpeak++;bubble("أجرب أشغّل الصوت الحين، وإذا ما سمعتني فمتصفحك ما شغّله. ما راح أنطق كلامًا مختلفًا عن المكتوب.");
   speak("الصوت اشتغل. أنا مساعد VLADREX، وأقرأ لك ردودي بصوت عربي.")}
  else{if("speechSynthesis" in window)speechSynthesis.cancel();
   suppressSpeak++;bubble("وقفنا الصوت 🔇 ردودي بتوصلك كتابة بس.")}
@@ -10105,7 +10105,7 @@ function general(raw,q){
   bot("سلامتك يا وحش 🤍 خذ نفسًا عميقًا، اشرب موية، وغيّر جوك شوي. تبيني أوديك لتجربة الأساطير أو أقول لك نكتة خفيفة؟",
    [["تجربة الأساطير",function(){go("#legends")}],["نكتة",function(){bot(JOKES[Math.floor(Math.random()*JOKES.length)])},1]]);return true}
  if(has(q,["وش تقدر تسوي","وش تسوي","مهامك","قدراتك","ساعدني","وش عندك"])){
-  bot("أقدر أنفّذ لك مهام داخل الموقع فعليًا 👑: أبحث بالأخبار والأقسام، أنقّلك لأي قسم، أضيف مباراة خيتافي لتقويمك، أجهّز تثبيت الموقع، أفتح مركز الإشعارات، أنسخ الرابط أو عدّاد رونالدو، وأشارك الموقع. وأدردش معك بعد: وقت وتاريخ وحسابات وترجمة كلمات ونصائح دراسة ونكت خفيفة. اطلبني بصوتك أو كتابة.",
+  bot("أقدر أساعدك بمهام داخل الموقع إذا متصفحك يسمح 👑: أبحث بالأخبار والأقسام، أنقّلك لأي قسم، أضيف مباراة خيتافي لتقويمك، أجهّز تثبيت الموقع، أفتح مركز الإشعارات، أنسخ الرابط أو عدّاد رونالدو، وأشارك الموقع. وأدردش معك بعد: وقت وتاريخ وحسابات وترجمة كلمات ونصائح دراسة ونكت خفيفة. اطلبني بصوتك أو كتابة.",
    [["أضف خيتافي للتقويم",taskCalendar],["ثبّت الموقع",taskInstall,1],
     ["افتح الإشعارات",taskNotify,1],["شارك الموقع",taskShare,1]]);return true}
  for(var i=0;i<KNOW.length;i++){if(q.indexOf(norm(KNOW[i][0]))>-1){bot(KNOW[i][1]);return true}}
@@ -10211,7 +10211,7 @@ if(chips){var mb=document.createElement("button");mb.type="button";mb.className=
 try{if(!sessionStorage.getItem("vxaiTasksWelcomed")){
  sessionStorage.setItem("vxaiTasksWelcomed","1");
  setTimeout(function(){if(panel.classList.contains("open"))
-  bot("وصرت أنفّذ مهام بعد 👑 اطلبني: «أضف خيتافي للتقويم»، «ثبّت الموقع»، «افتح الإشعارات»، «انسخ الرابط»، «شارك الموقع»، أو «ابحث لي عن كورتوا» — وأدردش معك بأمور ثانية بعد، صوتًا وكتابة.",
+  bot("وأقدر أساعدك بمهام داخل الموقع إذا متصفحك يسمح 👑 اطلبني: «أضف خيتافي للتقويم»، «ثبّت الموقع»، «افتح الإشعارات»، «انسخ الرابط»، «شارك الموقع»، أو «ابحث لي عن كورتوا» — وأدردش معك بأمور ثانية بعد. الصوت يطابق المكتوب إذا اشتغل بجهازك، وإذا ما اشتغل أقولها صراحة.",
    [["أضف خيتافي للتقويم",taskCalendar],["وش تقدر تسوي؟",function(){handle("وش تقدر تسوي")},1]]);
  },900)}}catch(e){}
 })();
@@ -11538,7 +11538,7 @@ form.addEventListener("submit",function(e){
  if(!greeting)return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  bubble(text,"me");input.value="";
- setTimeout(function(){bubble("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا، أنا مساعد VLADREX 🤖 كلّمني بأي شي: دردشة، سؤال عام، مهمة داخل الموقع، أو كورة إن طلبتها.","bot")},140);
+ setTimeout(function(){bubble("وعليكم السلام ورحمة الله وبركاته 🤍 هلا وغلا، أنا مساعد VLADREX 🤖 كلّمني بسوالف أو سؤال عام أعرفه أو مهمة داخل الموقع أو كورة إن طلبتها، وإذا ما عرفت أقول ما أعرف.","bot")},140);
 },true);
 })();
 </script>
@@ -11662,8 +11662,8 @@ var TOOLS=["تقويم","ثبت الموقع","تثبيت الموقع","ثبت 
 var KNOW=[["عاصمه السعوديه","عاصمة السعودية الرياض 🇸🇦"],["عاصمه اسبانيا","عاصمة إسبانيا مدريد."],["عاصمه مصر","عاصمة مصر القاهرة."],["عاصمه فرنسا","عاصمة فرنسا باريس."],["عاصمه بريطانيا","عاصمة بريطانيا لندن."],["عاصمه الامارات","عاصمة الإمارات أبوظبي."],["عاصمه الكويت","عاصمة الكويت مدينة الكويت."],["عاصمه قطر","عاصمة قطر الدوحة."],
 ["اكبر كوكب","أكبر كوكب بالمجموعة الشمسية المشتري 🪐"],["اقرب كوكب للشمس","أقرب كوكب للشمس عطارد."],["ابعد كوكب","أبعد كوكب عن الشمس نبتون."],["سرعه الضوء","سرعة الضوء تقريبًا 300 ألف كيلومتر بالثانية ⚡"],["كم عدد ايام السنه","السنة 365 يومًا، والكبيسة 366 📅"],["كم شهر بالسنه","السنة فيها 12 شهرًا 📅"],["لون السماء","السماء زرقاء لأن الهواء يشتّت ضوء الشمس الأزرق أكثر من غيره 🌤️"],["الوان قوس قزح","قوس قزح فيه 7 ألوان 🌈"],["اول انسان على القمر","أول إنسان مشى على القمر نيل أرمسترونغ سنة 1969 🌕"],["اكبر محيط","أكبر محيط بالعالم المحيط الهادئ 🌊"],["اطول نهر","أطول نهر بالعالم النيل تقريبًا 6650 كيلومترًا."],["كم قلب للاخطبوط","للأخطبوط 3 قلوب 🐙"],["من كتب","ما عندي معلومة أكيدة بمعرفتي المحلية عن ذا، وما أخترع لك جواب 🤍"]];
 function reply(text,q){
- /* fix0085: شكوى الصوت تُفهم مباشرة بلا صدى */
- if(/(صوت|اسمعك|أسمعك)/.test(text)&&/(مافي|ما في|اختفى|ما اسمع|ما أسمع|ما تتكلم|ساكت)/.test(text))return VX_SENT.s69+" "+VX_SENT.s04;
+ /* fix0086: شكوى الصوت تُفهم مباشرة بلا صدى */
+ if(/(صوت|اسمعك|أسمعك)/.test(text)&&/(مافي|ما في|اختفى|ما اسمع|ما أسمع|ما تتكلم|ساكت)/.test(text))return VX_SENT.s70;
 
  if(/^(السلام عليكم|سلام عليكم|وعليكم السلام)/.test(q)){
   if(has(q,["كيف حالك","كيفك","شلونك","اخبارك"]))return "وعليكم السلام ورحمة الله وبركاته 🤍 بخير والحمد لله، أنت كيف حالك؟ عساك طيب؟";
@@ -14116,7 +14116,9 @@ s60:"ذا الرد طويل ومكتوب فوق، وصوتي الجاهز يغط
 s61:"الله يحبك ويبارك لك.",s62:"جزاك الله خير على كلامك الطيب.",
 s63:"كفو منك، ذا من ذوقك.",s64:"أنت اللي نورت الموقع بوجودك.",
 s65:"سالفة حلوة، وش أكثر شي عجبك فيها؟",s66:"فهمت قصدك، وذا موضوع يستاهل نسولف فيه.",
-s67:"خلنا ناخذها وحدة وحدة ونرتبها سوا.",s68:"وش الخطوة الجاية اللي ببالك؟",s69:"حقك علي، الصوت ما وصلك. شغلته لك الحين، اسمعني."};
+s67:"خلنا ناخذها وحدة وحدة ونرتبها سوا.",s68:"وش الخطوة الجاية اللي ببالك؟",s69:"حقك علي، الصوت ما وصلك. شغلته لك الحين، اسمعني.",
+s70:"حقك علي، الصوت ما وصلك. أجرب أشغله الحين بنفس كلامي المكتوب، وإذا ما سمعتني فالمتصفح ما شغله.",
+s71:"بصراحة أنا مساعد محلي داخل الموقع، مو ذكاء عالمي. إذا ما عرفت أقول ما أعرف، وما أخترع لك جواب."};
 var VX_SENT_KEY={};for(var _k in VX_SENT)VX_SENT_KEY[VX_SENT[_k]]=_k;
 var vxAudio=null,vxUnlocked=false,vxLastUserText="",vxClipRotate=0;
 function vxNoDevVoice(){try{return sessionStorage.getItem("vxNoDevVoice")==="1"}catch(e){return false}}
@@ -14163,7 +14165,7 @@ function vxLoadChunk(key,cb){
  vxChunkLoaded[chunk]=true;
  var sc=document.createElement("script"),done=false;
  function once(){if(done)return;done=true;cb()}
- sc.src="voice2-"+chunk+".js?v=fix0085";
+ sc.src="voice2-"+chunk+".js?v=fix0086";
  sc.onload=once;sc.onerror=once;
  (document.head||document.documentElement||document.body).appendChild(sc);
  setTimeout(once,8000);
@@ -14209,11 +14211,11 @@ function vxIntentReply(userText){
  if(has("جزاك الله"))return pick([["s62","s61"]]);
  if(has("احبك","أحبك","الله يحبك"))return pick([["s61","s64"]]);
  if(has("كفو","احسنت","أحسنت","رائع","جامد"))return pick([["s63","s64"]]);
- if(has("وش اسمك","ما اسمك","من انت","من أنت","عرف بنفسك"))return pick([["s17","s18"],["s03","s04"]]);
- if(has("مافي صوت","ما في صوت","صوت لك مافي","صوتك مافي","لك صوت مافي","ما لك صوت","صوت مافي","الصوت اختفى","ما تتكلم","ما اسمعك","ما أسمعك","صوتك"))return pick([["s69"],["s69","s04"]]);
+ if(has("وش اسمك","ما اسمك","من انت","من أنت","عرف بنفسك"))return pick([["s17","s71"],["s03","s71"]]);
+ if(has("مافي صوت","ما في صوت","صوت لك مافي","صوتك مافي","لك صوت مافي","ما لك صوت","صوت مافي","الصوت اختفى","ما تتكلم","ما اسمعك","ما أسمعك","صوتك"))return pick([["s70"],["s70"]]);
  if(has("وش تقدر","وش تسوي","ساعدني","مساعدة","قدراتك"))return pick([["s55","s56"]]);
- if(has("رونالدو","العدّاد","العداد","كم هدف"))return pick([["s57","s56"]]);
- if(has("المباراة الجاية","المباراه الجايه","متى المباراة","خيتافي"))return pick([["s58","s59"]]);
+ if(has("رونالدو","العدّاد","العداد","كم هدف"))return pick([["s71","s56"]]);
+ if(has("المباراة الجاية","المباراه الجايه","متى المباراة","خيتافي"))return pick([["s71","s56"]]);
  if(has("ريال مدريد","هلا مدريد","الملكي"))return pick([["s59","s56"],["s59","s53"]]);
  if(has("نكتة","نكته","ضحكني"))return pick([["s42","s43"]]);
  if(has("اخبارك","أخبارك","علومك","عساك طيب","كيف حالك","كيفك","شلونك"))return pick([["s05","s07"],["s06","s11"],["s05","s12"]]);
@@ -14234,7 +14236,7 @@ function vxIntentReply(userText){
  if(has("تمام","طيب","اوكي","حاضر"))return pick([["s48","s53"],["s10","s12"]]);
  if(has("ايوه","أيوه","نعم","يب"))return pick([["s49","s68"]]);
  if(has("لا ","مو كذا","غلط"))return pick([["s50","s52"]]);
- if(has("هلا","مرحبا","اهلا","أهلا","السلام"))return pick([["s02","s07"],["s03","s04"]]);
+ if(has("هلا","مرحبا","اهلا","أهلا","السلام"))return pick([["s02","s07"],["s03","s71"]]);
  if(has("قهوة","قهوه","شاي","كوفي","مقهى"))return pick([["s36","s23"],["s35","s11"]]);
  if(has("سوق","اشتريت","بشتري","طلبت","محل","مول","طلعت","تمشيت","مطعم","بحر","كشتة"))return pick([["s65","s23"],["s11","s65"]]);
  if(has("اهلي","أهلي","امي","أمي","ابوي","أبوي","اخوي","أخوي","بالبيت","في البيت"))return pick([["s64","s11"],["s08","s12"]]);
@@ -14252,9 +14254,9 @@ function vxIntentReply(userText){
  if(has("محتار","متردد","قرار","خيارين","وش رايك","ايش رايك"))return pick([["s67","s68"],["s52","s67"]]);
  if(has("حلمي","هدفي","طموحي","ابي اصير","ابغى اصير","ودي اصير"))return pick([["s29","s68"],["s63","s67"]]);
  if(has("بكره","بكرة","خططي","ناوي","مخطط"))return pick([["s34","s68"],["s11","s12"]]);
- if(has("وحيد","لحالي","منعزل"))return pick([["s20","s19"],["s54","s20"]]);
+ if(has("وحيد","لحالي","منعزل"))return pick([["s20","s19"],["s20","s19"]]);
  if(has("اسمي","وش اسمي","تعرف اسمي"))return pick([["s03","s07"],["s48","s11"]]);
- return pick([["s66","s65"],["s67","s68"],["s54","s53"],["s48","s11"]]);
+ return pick([["s66","s65"],["s67","s68"],["s52","s53"],["s48","s11"]]);
 }
 
 function speakExact(text){
@@ -14288,7 +14290,7 @@ function speakExact(text){
   };
   if(window.__vxVoiceClips)playClip();
   else{
-   var sc=document.createElement("script");sc.src="voice-clips.js?v=fix0085";
+   var sc=document.createElement("script");sc.src="voice-clips.js?v=fix0086";
    sc.onload=playClip;sc.onerror=clipFail;
    (document.head||document.documentElement||document.body).appendChild(sc);
    setTimeout(clipFail,6000);
@@ -14296,7 +14298,7 @@ function speakExact(text){
   return true;
  }
  if(deviceArabicOk()){speakDevice();return true}
- /* fix0085: ممنوع صوت لا يطابق المكتوب حرفيًا — لا مقطع بديل أبدًا */
+ /* fix0086: ممنوع صوت لا يطابق المكتوب حرفيًا — لا مقطع بديل أبدًا */
  vxStatus("",0);return false;
  function speakDevice(){
   if(my!==speechSeq)return;
@@ -14700,7 +14702,7 @@ function extraLayer60(text,q){
   speechSeq++;try{if(nativeCancel&&synth)nativeCancel.call(synth)}catch(e){}
   return "وقفت الصوت الحين. الصوت يرجع مع ردي الجاي، أو قل كرر آخر رد."}
  if(has(q,["كرر اخر رد","كرر آخر رد","عيد كلامك","اعد كلامك"]))
-  return CTX.lastBot||"لسه ما عندي رد سابق أكرره. كلمني أول وأرد عليك صوت وكتابة.";
+  return CTX.lastBot||"لسه ما عندي رد سابق أكرره. كلمني أول وأرد عليك، والصوت يطابق المكتوب إذا اشتغل بجهازك.";
  if(has(q,["اسرع الصوت","أسرع الصوت","صوت اسرع"])){CTX.voiceRate=1.12;
   return "سرّعت صوتي شوي من الرد الجاي. إذا ودك أبطأ قل أبطأ الصوت."}
  if(has(q,["ابطا الصوت","أبطأ الصوت","صوت ابطا","صوت أبطأ"])){CTX.voiceRate=0.84;
@@ -15376,7 +15378,8 @@ function toolLayer(text,q){
  if(has(q,["احفظ ذاكرتي","تذكرني دايم","تذكرني دائم","وافق على الذاكرة","احفظ معلوماتي"])){
   longMem={consent:true,name:CTX.name||"",topic:CTX.topic||"",mood:CTX.mood||"",prefs:[]};
   if(CTX.pendingPref){longMem.prefs.push(CTX.pendingPref);CTX.pendingPref="";}
-  saveLong();
+  saveLong(); var savedOk=false; try{savedOk=!!JSON.parse(localStorage.getItem(LONG_KEY)||"null")}catch(e){}
+  if(!savedOk)return "حاولت أحفظ ذاكرتك بجهازك بس المتصفح ما سمح، فما راح أدعي إنها انحفظت. ذاكرة جلستنا الحالية شغالة، وجرّب بعد ما تسمح بالتخزين.";
   return "تمام، وافقت وحفظت ذاكرتك بجهازك بس، ما تطلع لأي خدمة خارجية. أذكر اسمك وموضوعك وتفضيلاتك بزياراتك الجاية، ومتى ما قلت امسح ذاكرتك أنساها على طول.";}
  if(has(q,["امسح ذاكرتك","انساني","انسى ذاكرتي","احذف ذاكرتك","لا تتذكرني"])){
   longMem=null;try{localStorage.removeItem(LONG_KEY)}catch(e){}
@@ -15400,8 +15403,8 @@ function toolLayer(text,q){
  if(has(q,["انسخ اخر رد","انسخ آخر رد","انسخ ردك"])){
   var last=CTX.lastBot||"";
   if(last&&navigator.clipboard&&navigator.clipboard.writeText){
-   navigator.clipboard.writeText(last).catch(function(){});
-   return "نسخت لك آخر رد. الصقه وين ما ودك، ونكمل؟";}
+   navigator.clipboard.writeText(last).then(function(){laterSay("اننسخ آخر رد فعليًا، الصقه وين ما ودك.")},function(){laterSay("ما قدرت أنسخ آخر رد، حدده بنفسك وانسخه.")});
+   return "أجرب أنسخ لك آخر رد الحين، وأكد لك إذا تم النسخ فعلًا.";}
   return "ما قدرت أوصل للحافظة بمتصفحك الحين. حدد الرد بنفسك وانسخه، وأنا معك.";}
  if(has(q,["اضف المباراة للتقويم","أضف المباراة للتقويم","ذكرني بالمباراة","نزل تقويم المباراة"])){
   var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VLADREX//Assistant//AR","BEGIN:VEVENT",
@@ -15465,7 +15468,8 @@ function norm(t){var x=String(t||"").toLowerCase().replace(/[٠-٩]/g,function(d
  "وشلون":"كيف","شلونك":"كيف حالك","شلون":"كيف","هلا والله":"هلا","اهلين":"اهلا",
  "خيتافيي":"خيتافي","رونالدوو":"رونالدو","مبابيي":"مبابي","كورتواا":"كورتوا","هويسن":"هاوسن","بيتارتش":"بيتارش","يوروبا":"CE Europa","مانداش":"مانداش",
  "هدافين الليغا":"هدافين الليغا","الهدافين":"الهدافين","نتيجه":"نتيجه","النتيجه":"النتيجه",
- "تشكيله":"تشكيله","التشكيله":"التشكيله","اعتذارر":"اعتذار","رساله":"رساله"};
+ "تشكيله":"تشكيله","التشكيله":"التشكيله","اعتذارر":"اعتذار","رساله":"رساله",
+ "اخباركك":"اخبارك","وشلونك":"كيف حالك","شلونكك":"كيف حالك","تعبانن":"تعبان","طفشانن":"طفشان","شكرن":"شكرا","مشكورن":"مشكور","هلاا":"هلا","مرحباا":"مرحبا","نسولف":"نسولف","سالفه":"سالفة","مباراه الجايه":"مباراه الجايه","متا":"متي","وين المبارات":"وين المباراه","كم هدف عندهه":"كم هدف عنده"};
  for(var k in MAP81){x=x.split(k).join(MAP81[k])}
  return x}
 function has(q,ws){for(var i=0;i<ws.length;i++)if(q.indexOf(norm(ws[i]))>-1)return true;return false}
@@ -15805,6 +15809,9 @@ function reply(raw){
   return done("ما أقدر أساعد بشي يؤذي الناس أو يخالف القانون. أقدر أساعدك ببديل آمن: حماية حسابك، دراسة، خطة، أو سوالف.","بديل آمن","");
 
 
+ /* fix0086: شكوى الصوت تُفهم مباشرة، بلا صدى وبلا ادعاء تشغيل */
+ if(/(صوت|اسمعك|أسمعك)/.test(text)&&/(مافي|ما في|اختفى|ما اسمع|ما أسمع|ما تتكلم|ساكت|غير المكتوب|مختلف)/.test(text))
+  return done(VX_SENT.s70,"الصوت","clarify");
  /* fix0084: أسئلة الموقع المباشرة وذاكرة ومركّب — قبل أي طبقة عامة */
  var prevUser83=CTX.prevUser||""; CTX.prevUser=text;
  var src83=" المصدر: بيانات VLADREX الموثقة، آخر تحقق 2 يناير 2027، الثقة: مؤكد.";
@@ -15822,6 +15829,8 @@ function reply(raw){
    return done("آخر شي عندنا عن "+who84+": "+(h84?h84.textContent.trim():"")+" ("+(tr84?tr84.textContent.replace("التصنيف:","").trim():"")+" · "+(dt84?dt84.textContent.trim():"")+")",who84,"");}
   return done("ما عندي خبر عن "+who84+" في بطاقات الموقع الحين، وما أخترع لك معلومة.","توضيح","");
  }
+ if(has(q,["CE Europa","يوروبا","كاس الملك","كأس الملك"])&&has(q,["متي","متى","موعد","مباراة","مباراه"]))
+  return done("مباراة كأس الملك ضد CE Europa خارج الأرض يوم الأربعاء 6 يناير 2027، ووقت البداية لسه ما أُعلن رسميًا عندنا. المصدر: بطاقات الكأس بالموقع، آخر تحقق 2 يناير 2027، الثقة: التاريخ مؤكد والوقت مو مذكور عندنا.","كأس الملك","");
  var parts83=[];
  if(has(q,["متي المباراه","متى مباراة","متي مباراة","موعد المباراة","المباراة القادمة","المباراة الجاية","متى يلعب الريال"]))
   parts83.push("المباراة الجاية ريال مدريد × خيتافي الأحد 3 يناير 2027 الساعة 18:15 بتوقيت الرياض بالبرنابيو."+src83);
@@ -15830,6 +15839,8 @@ function reply(raw){
  if(has(q,["من المصاب","المصابين","الاصابات","الإصابات"])&&parts83.length)
   parts83.push("الغيابات ضد خيتافي: كورتوا وإندريك وترينت وهاوسن، ورودريغو مب جاهز بعد."+src83);
  if(parts83.length>1) return done(parts83.join(" "),"المباراة ورونالدو والإصابات","");
+ var eg86=ent81Early86(q); function ent81Early86(qq){var e=detectEntity81(qq);return e&&has(qq,["كم هدف","كم اهداف","اهدافه","أهدافه","كم سجل"])?e:null}
+ if(eg86){CTX.entity=eg86;var g86=entityGoals81(eg86);if(g86)return done(g86+" المصدر: بيانات الموقع، آخر تحقق 2 يناير 2027، الثقة: مؤكد. تبغى آخر أخباره؟",eg86,"");}
  if(has(q,["من سجل الاهداف","من سجل الأهداف","مسجلي","من سجل"])&&!has(q,["رونالدو","الهلال","الديربي"]))
   return done("بآخر مباراة للملكي ضد ديبورتيفو (0-3): مبابي سجل جزائية 20 وهدف 65، وبيلينغهام سجل 78، ومبابي رجل المباراة."+src83,"آخر نتيجة","");
  if(has(q,["من مدرب ريال مدريد","مدرب الريال","من المدرب"]))
@@ -15891,9 +15902,9 @@ function reply(raw){
    return done("Cristiano Ronaldo has "+cE.n+" career goals, "+cE.left+" away from 1000. Want his latest news?","Ronaldo","")}
   if(/hello|hi\b/.test(q))return done("Hello, I am the VLADREX assistant. I can chat, answer site questions, and help with study and plans. What would you like to do?","Chat","day");
   if(/thank/.test(q))return done("You are welcome. What would you like to do next?","Chat","");
-  if(/who are you|your name/.test(q))return done("I am the VLADREX assistant, your local companion inside the site. Ask me anything.","About me","");
+  if(/who are you|your name/.test(q))return done("I am the VLADREX assistant, your local companion inside the site. Ask me about the site, chat, study, or plans, and I will say so if I do not know.","About me","");
   if(/sorry|apolog/.test(q))return done("Here is a ready apology: \"I am truly sorry for what happened. It was not my intention to upset you, and I want to make it right. Please forgive me.\" Want it softer or more formal?","Apology","generic");
-  return done("I understood you, and I reply in English when you write in English. I can answer VLADREX site questions, chat, calculate, and help with study. Tell me a bit more about what you need.","Chat","generic");
+  return done("I reply in English when you write in English, but I am a local assistant inside this site, not a global model, and I will say so if I do not know. I can answer VLADREX site questions, chat, calculate, and help with study. Tell me a bit more about what you need.","Chat","generic");
  }
  /* fix0081: معرفة عامة إضافية مباشرة */
  var GK81=[
@@ -15947,6 +15958,20 @@ function reply(raw){
    prevTopic||"تصليح الرد","clarify");
  }
 
+ /* fix0086: صدق وذاكرة جلسة وتصحيح — قبل التحية */
+ if(has(q,["ما يقول صدق","انت تكذب","أنت تكذب","كذاب","ما انت صادق","مو صادق","تقول شي وتسوي شي","صوتك غير كلامك","يتكلم غير المكتوب","تكلم غير المكتوب"]))
+  return done(VX_SENT.s71+" وإذا سمعت صوتًا مختلفًا عن المكتوب فذا عيب مني، علّمني وش كتبت ووش سمعت وأصلحه. وش آخر رد ضايقك؟","صدقي","clarify");
+ if(has(q,["وش قلت لك قبل","وش قلت قبل شوي","تذكر وش قلنا","وش كان موضوعنا","اخر شي قلته","آخر شي قلته"]))
+  return done(prevUser83?("آخر شي قلته لي بهذي الجلسة: «"+prevUser83+"»"+(prevTopic?(" وموضوعنا "+prevTopic):"")+". نكمل من عنده ولا نبدل؟")
+   :"لسه ما قلت لي شي قبل ذا بهذي الجلسة، فما أخترع ذاكرة. علّمني وش ببالك ونبدأ.","ذاكرة الجلسة","");
+ if(/^(لا مو كذا|لا مب كذا|مو قصدي|مب قصدي|قصدي غير|فهمتني غلط)/.test(q))
+  return done("حقك عليّ، فهمتك غلط. علّمني قصدك بكلماتك أنت، وأرد على قصدك مباشرة بدون ما أبدل الموضوع.",prevTopic||"تصحيح","clarify");
+ if(has(q,["خلنا نسولف","ابي اسولف","ابغى اسولف","عندي سالفة","عندي سالفه","فضفضة","ابي افضفض"]))
+  return done(pick("chat86",["أنا معك، خذ راحتك وقول سالفتك من أولها. وش صار؟","يلا نسولف على راحتك، بلا استعجال. وش أول شي ببالك؟","أسمعك للآخر. ابدأ من الموقف اللي علّق ببالك."]),"سوالفنا","day2");
+ if(has(q,["وش مسوي","وش قاعد تسوي","وين رحت","غبت عني","اشتقت لك","انت صديقي","أنت صديقي"]))
+  return done(pick("friend86",["موجود هنا وأسولف معك، ذا شغلي. أنت وش مسوي؟ وش صار معك اليوم؟","ما رحت مكان، أنا داخل الموقع وأنتظر سوالفك. علّمني جديدك."]),"سوالفنا","day");
+ if(has(q,["عندي مشكلة","عندي مشكله","مشكلتي","ما ادري وش اسوي","ما أدري وش أسوي","ساعدني افكر","ساعدني أفكر"]))
+  return done("أنا معك، ونفككها وحدة وحدة. وش المشكلة بالضبط، ووش أكثر شي مضغطك فيها الحين؟","مشكلتك","sad");
  /* 3) تحية وسؤال حال — بحدود عربية صحيحة */
  if(/^(السلام عليكم|سلام عليكم|هلا والله|هلا|مرحبا|اهلا وسهلا|اهلا|صباح الخير|صباح النور|مساء الخير|مساء النور|هاي|hi|hello)( |$)/.test(q)){
   if(/سلام/.test(q))return done("وعليكم السلام ورحمة الله"+(CTX.name?" يا "+CTX.name:"")+". نورت. كيف يومك؟ قول لي وش صار معك.","يومك","day");
@@ -15985,7 +16010,7 @@ function reply(raw){
  if(has(q,["وش اسمك","من انت","عرف بنفسك","انت مين","أنت مين"]))
   return done("أنا مساعد فلادركس، صاحبك داخل الموقع. أسولف معك بموضوعك وأتابع سياقك، وأبحث لك بأخبار ريال مدريد ورونالدو إذا طلبت. بصراحة أنا محلي بجهازك، مو نموذج لغوي عالمي. وش ودك نبدأ فيه؟","التعرف عليّ","");
  if(has(q,["وش تقدر تسوي","وش تسوي","قدراتك","كيف تساعدني","وش فايدتك","ادواتك","وش تقدر تنفذ"]))
-  return done("أقدر أسولف معك بموضوعك وأتذكر سياق جلستنا، أجاوب أسئلة عامة أعرفها بصدق، أحسب وأحوّل، ألعب وأختبرك، أرتب خطط ومهام، وأبحث لك داخل الموقع عن الأخبار والمباريات. جرّب تكلمني بأي شي ببالك.","قدراتي","");
+  return done("بصراحة: أنا مساعد محلي داخل الموقع، مو ذكاء عالمي ولا أبحث بالإنترنت. أقدر أسولف معك بموضوعك وأتذكر سياق جلستنا، أجاوب من بيانات الموقع وأسئلة عامة أعرفها، أحسب وأحوّل وأرتب خطط ومهام داخل الصفحة. الصوت يطابق المكتوب حرفيًا إذا اشتغل بجهازك، وإذا ما اشتغل أقولها لك صراحة وما أنطق كلامًا مختلفًا. وإذا ما عرفت أقول ما أعرف.","قدراتي","");
  if(has(q,["شكرا","مشكور","يعطيك العافية","جزاك الله خير"]))
   return done(pick("thanks67",[
    "العفو، هذا واجبي"+(CTX.name?" يا "+CTX.name:"")+". وش الخطوة الجاية؟ أنا معك.",
@@ -16238,21 +16263,21 @@ function reply(raw){
    var mad81=st81.filter(function(r){return r.team.indexOf("ريال مدريد")>-1&&r.team.indexOf("أتلتيكو")<0})[0];
    return done("ترتيب الليغا من جدول الموقع: "+st81.slice(0,3).map(function(r){return r.pos+" "+r.team+" "+r.pts+" نقطة"}).join("، ")+
     (mad81?". ريال مدريد "+(mad81.pos==="2"?"ثاني":"مركزه "+mad81.pos)+" بـ"+mad81.pts+" نقطة.":".")+
-    " تبغى الهدافين ولا المباراة الجاية؟","ترتيب الليغا","");
+    " المصدر: جدول الليغا بالموقع، بياناته بتاريخ 21 ديسمبر 2026، الثقة: مؤكد بتاريخه. تبغى الهدافين ولا المباراة الجاية؟","ترتيب الليغا","");
   }
   if(has(q,["هداف الليغا","هدافين الليغا","الهدافين","متصدر الهدافين","البيتشيتشي","من الهداف","وش الهداف"])){
    CTX.entity="رافينيا";
-   return done("متصدر هدافي الليغا رافينيا بـ"+sc81.rafinha+" هدف، ومبابي ثاني بـ"+sc81.mbappe+" هدف بالليغا و"+sc81.mbappeAll+" بكل البطولات، والفارق "+(parseInt(sc81.rafinha,10)-parseInt(sc81.mbappe,10))+" أهداف. تبغى أخبار مبابي بالموقع؟","هدافو الليغا","");
+   return done("متصدر هدافي الليغا رافينيا بـ"+sc81.rafinha+" هدف، ومبابي ثاني بـ"+sc81.mbappe+" هدف بالليغا و"+sc81.mbappeAll+" بكل البطولات، والفارق "+(parseInt(sc81.rafinha,10)-parseInt(sc81.mbappe,10))+" أهداف. المصدر: بيانات الهدافين بالموقع، آخر تحقق 2 يناير 2027، الثقة: مؤكد. تبغى أخبار مبابي بالموقع؟","هدافو الليغا","");
   }
   if(has(q,["ديربي","مباراة الهلال","ضد الهلال"])){
    CTX.entity="رونالدو";
    var derbyCard=findNews81(norm("ديربي رونالدو الهلال"));
-   var derbyAns="ديربي أمس انتهى بخسارة فريق رونالدو بهدف وحيد قدام الهلال، ورونالدو بدأ أساسي وقائد وخرج بالدقيقة 83 بلا هدف ولا صناعة، وعدّاده ثابت "+c81.n+"/"+1000+".";
+   var derbyAns="ديربي 1 يناير 2027 انتهى بخسارة فريق رونالدو بهدف وحيد قدام الهلال، ورونالدو بدأ أساسي وقائد وخرج بالدقيقة 83 بلا هدف ولا صناعة، وعدّاده ثابت "+c81.n+"/"+1000+".";
    if(derbyCard)derbyAns+=" رابط الخبر: "+newsLink81(derbyCard);
    return done(derbyAns,"ديربي رونالدو","");
   }
   if(has(q,["آخر نتيجة","اخر نتيجة","آخر مباراة","اخر مباراة","نتيجة آخر","وش صار بالمباراة اللي راحت","نتيجه"])){
-   return done("آخر نتيجة للملكي: "+lr81.line+". "+lr81.scorers+". والمباراة الجاية "+nx81.teams+" "+nx81.day+" "+nx81.time+". تبغى التشكيلة المتوقعة؟","آخر نتيجة","");
+   return done("آخر نتيجة للملكي: "+lr81.line+". "+lr81.scorers+". والمباراة الجاية "+nx81.teams+" "+nx81.day+" "+nx81.time+". المصدر: بطاقة المباراة بالموقع، بتاريخ 20 ديسمبر 2026، الثقة: مؤكد. تبغى التشكيلة المتوقعة؟","آخر نتيجة","");
   }
   /* إصابة لاعب بعينه قبل القائمة العامة */
   for(var ii81=0;ii81<INJ81.length;ii81++){
@@ -16265,11 +16290,11 @@ function reply(raw){
    }
   }
   if(has(q,["المصاب","المصابين","اصابات","إصابات","من غايب","الغايبين","الغيابات","من مصاب"])){
-   return done("الغيابات والإصابات الحالية: "+injuries81()+" تبغى التشكيلة المتوقعة على ذا الأساس؟","إصابات ريال مدريد","");
+   return done("الغيابات والإصابات الحالية: "+injuries81()+" المصدر: مؤتمر مورينيو الرسمي وبطاقات الموقع، آخر تحقق 2 يناير 2027، الثقة: مؤكد. تبغى التشكيلة المتوقعة على ذا الأساس؟","إصابات ريال مدريد","");
   }
   if(has(q,["رونالدو"])&&has(q,["كم","عداد","هدف","اهداف","أهداف","باقي"])){
    CTX.entity="رونالدو";
-   return done("رونالدو عدّاده "+c81.n+" هدف من 1000، وباقي له "+c81.left+" أهداف عن الألفية. تبغى آخر أخباره بالموقع؟","رونالدو","");
+   return done("رونالدو عدّاده "+c81.n+" هدف من 1000، وباقي له "+c81.left+" أهداف عن الألفية. المصدر: عدّاد رونالدو بالموقع، آخر تحقق 2 يناير 2027، الثقة: مؤكد. تبغى آخر أخباره بالموقع؟","رونالدو","");
   }
   if(has(q,["مبابي"])&&has(q,["كم","هدف","اهداف","أهداف"])){
    CTX.entity="مبابي";
@@ -16277,12 +16302,12 @@ function reply(raw){
   }
   if(has(q,["تشكيلة","التشكيلة"])){
    if(has(q,["رسمية","الرسمية"]))
-    return done("التشكيلة الرسمية لسه ما نزلت، وتنزل قريب من بداية المباراة "+nx81.day+" "+nx81.time+". الغيابات محسوبة: كورتوا وإندريك وترينت وهاوسن ورودريغو. تبغى المتوقعة لين تنزل الرسمية؟","تشكيلة ريال مدريد","");
+    return done("التشكيلة الرسمية لسه ما نزلت عندنا، وتنزل عادة قريب من بداية المباراة "+nx81.day+" "+nx81.time+". الغيابات محسوبة: كورتوا وإندريك وترينت وهاوسن ورودريغو. المصدر: قائمة المباراة وبطاقات الموقع، آخر تحقق 2 يناير 2027، الثقة: مؤكد إن الرسمية مو مذكورة عندنا لسه. تبغى المتوقعة؟","تشكيلة ريال مدريد","");
    return done("التشكيلة المتوقعة تنبني على الغيابات: لونين مكان كورتوا، وبدون ترينت وهاوسن ورودريغو وإندريك. الرسمية تنزل قريب من المباراة "+nx81.day+" "+nx81.time+". تبغى أرتب لك المتوقعة مركز مركز؟","تشكيلة ريال مدريد","");
   }
   if(has(q,["مباراة","خيتافي","متى يلعب","موعد المباراة","المباراة الجاية","المباراه الجايه"])){
    CTX.lastMatch=nx81.teams;
-   return done("المباراة الجاية "+nx81.teams+" يوم "+nx81.day+" الساعة "+nx81.time+" بتوقيت الرياض بالبرنابيو. تبغى التشكيلة المتوقعة ولا الإصابات؟","مباراة خيتافي","");
+   return done("المباراة الجاية "+nx81.teams+" يوم "+nx81.day+" الساعة "+nx81.time+" بتوقيت الرياض بالبرنابيو. المصدر: بيانات المباريات بالموقع، آخر تحقق 2 يناير 2027، الثقة: مؤكد. تبغى التشكيلة المتوقعة ولا الإصابات؟","مباراة خيتافي","");
   }
   if(has(q,["اخبار","أخبار","جديد الفريق","وش صار بالفريق","آخر خبر","اخر خبر"])){
    var latest81=newsCards81()[0];
@@ -16324,8 +16349,7 @@ function reply(raw){
     }
    }
   }catch(e){}
-  pendingChips81=["المباراة الجاية","الإصابات","ترتيب الليغا"];
-  return done("بصراحة ما أعرف جواب أكيد عنه بمعرفتي المحلية، وما أبغى أخترع لك معلومة. قرّبه لي بكلمات أبسط، أو اختر من تحت وأجاوبك من بيانات الموقع مباشرة.","سؤالك","clarify");
+  return done("بصراحة ما أعرف جواب أكيد عنه بمعرفتي المحلية، ومو مذكورة عندنا إجابته، وما أبغى أخترع لك معلومة. قرّبه لي بكلمات أبسط أو قل لي مجاله، وأكمل معك بنفس موضوعك.","سؤالك","clarify");
  }
 
  /* 16) ذوق وحدث ورغبة — بذكر الشي نفسه طبيعيًا */
@@ -16390,9 +16414,11 @@ function handleSend(raw){
  var finish=function(finalAnswer){
   var spoken=finalAnswer;
   if(!deviceArabicOk()&&!clipKeysOf(finalAnswer)){
-   var isInfo=finalAnswer.length>200||finalAnswer.indexOf("\n")>-1||(finalAnswer.match(/[0-9]/g)||[]).length>6||/الناتج|يساوي|لقيت لك بالموقع|الساعة الحين|تاريخ اليوم|اسمك|المصادر:|التصنيف:/.test(finalAnswer)||(CTX.name&&finalAnswer.indexOf(CTX.name)>-1);
-   if(isInfo){spoken="";} /* طويل: مكتوب كامل بلا صوت مختلف ولا ادعاء مطابقة */
-   else{finalAnswer=vxIntentReply(text);spoken=finalAnswer;} /* يومي: مكتوب من مقاطع مطابقة حرفيًا */
+   /* fix0086 صدق: الرد الذكي يبقى كما هو، ما يُستبدل برد مقاطع عام،
+      والصوت إما يطابق المكتوب حرفيًا أو يسكت مع تنبيه مكتوب صريح */
+   spoken="";
+   if(!CTX.voiceNote86){CTX.voiceNote86=1;
+    finalAnswer+="\n(تنبيه صريح: ما قدرت أشغّل الصوت لهذا الرد بجهازك، فهو مكتوب بس. ما راح أنطق كلامًا مختلفًا عن المكتوب.)";}
   }
   CTX.lastBot=finalAnswer;CTX.lastSpoken=spoken;saveCtx();
   bubble(finalAnswer,"bot",spoken);
@@ -16431,7 +16457,7 @@ window.addEventListener("click",function(e){
   }
   if(last)speakExact(last.trim());
   else{
-   var greet=VX_SENT.s03+" "+VX_SENT.s04;
+   var greet=VX_SENT.s02+" "+VX_SENT.s03;
    bubble(greet,"bot",greet);CTX.lastBot=greet;CTX.lastSpoken=greet;saveCtx();speakExact(greet);
   }
   return;
@@ -16769,7 +16795,7 @@ body.vx-games-open #vxGamesEntry{display:none!important}
 .vx-news-link{display:inline-flex;align-items:center;gap:4px;background:#0a0f24;color:#ffd94d;border:1.5px solid rgba(255,217,77,.7);border-radius:999px;padding:5px 12px;font-weight:900;font-size:12.5px;cursor:pointer;min-height:34px}
 .news-card.vx-news-target{outline:3px solid #ffd94d;outline-offset:3px}
 
-/* fix0085: جوال بلا عائمات/زحزحة/تداخل — داخل مالك الأنماط الأخير نفسه */
+/* fix0086: جوال بلا عائمات/زحزحة/تداخل — داخل مالك الأنماط الأخير نفسه */
 html,body{overflow-x:clip!important;max-width:100vw}
 body{position:relative}
 #vxAskBtn,#vxaiFab,.vx-float{display:none!important}
@@ -16940,7 +16966,7 @@ document.querySelectorAll("#newsGrid .news-card").forEach(function(card){
   var body=card.querySelector(".news-body");if(body)body.insertBefore(b,body.firstChild);
  }
 });
-/* fix0085: لا زر عائم — المساعد بالشريط السفلي، الشاشة خالية */
+/* fix0086: لا زر عائم — المساعد بالشريط السفلي، الشاشة خالية */
 /* 4 أسئلة مقترحة داخل المساعد */
 var chipsBox=document.getElementById("vxaiChips");
 if(chipsBox&&!chipsBox.querySelector(".vx82-q")){

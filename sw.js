@@ -1,5 +1,5 @@
-/* VLADREX service worker — fix0054 */
-var VX_VERSION="fix0054";
+/* VLADREX service worker — fix0055 */
+var VX_VERSION="fix0055";
 self.addEventListener("install",function(event){self.skipWaiting();});
 self.addEventListener("activate",function(event){
   event.waitUntil(caches.keys().then(function(keys){

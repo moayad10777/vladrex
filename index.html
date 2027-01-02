@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0057" />
+<meta name="vladrex-version" content="2027-01-02-fix0058" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -14037,6 +14037,482 @@ function settle(){if(!panel||!panel.classList.contains("open"))return;if(msgs)ms
 document.addEventListener("pointerdown",remember,true);
 document.addEventListener("click",function(e){remember(e);setTimeout(settle,0);setTimeout(settle,80);setTimeout(settle,220)},true);
 new MutationObserver(function(){if(panel.classList.contains("open")){settle();requestAnimationFrame(settle)}}).observe(panel,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+<script id="vx-ai-chat-voice-fix0058">
+/* fix0058: مالك أخير واحد للمحادثة والصوت.
+   الجذر: معالجات إرسال متراكبة ترد ردودًا ثابتة، وطبقة صوت تقص الرد وتبدّل كلامه.
+   الحين: اعتراض الإرسال قبل كل الطبقات، محادثة بسياق الجلسة، وصوت ينطق الرد المكتوب نفسه كاملًا.
+   بلا تغيير خلفية المساعد ولا تصميمه ولا شخصيته. */
+(function(){"use strict";
+var panel=document.getElementById("vxaiPanel"),form=document.getElementById("vxaiForm"),
+ input=document.getElementById("vxaiIn"),msgs=document.getElementById("vxaiMsgs"),
+ voiceBtn=document.getElementById("vxaiVoice");
+if(!panel||!form||!input||!msgs)return;
+
+/* ---------- الصوت: الرد المكتوب نفسه، كاملًا، كل مرة ---------- */
+var synth=("speechSynthesis" in window)?window.speechSynthesis:null;
+var NativeUtterance=window.SpeechSynthesisUtterance||null;
+var nativeSpeak=null,nativeCancel=null;
+try{if(window.SpeechSynthesis&&SpeechSynthesis.prototype){
+ nativeSpeak=SpeechSynthesis.prototype.speak;nativeCancel=SpeechSynthesis.prototype.cancel;
+}}catch(e){}
+var lastSpoken="",lastSpokenAt=0,speechSeq=0;
+/* كتم نطق الطبقات القديمة إذا كان تكرارًا مقصوصًا لنفس الرد اللي نطقناه كاملًا */
+if(NativeUtterance&&window.SpeechSynthesisUtterance){
+ try{
+  var OrigUtt=NativeUtterance;
+  window.SpeechSynthesisUtterance=function(text){
+   var t=String(text||"");
+   if(t&&lastSpoken&&Date.now()-lastSpokenAt<9000&&lastSpoken.indexOf(t.replace(/\s+/g," ").trim())>-1)
+    return new OrigUtt("");
+   return new OrigUtt(t);
+  };
+ }catch(e){}
+}
+function arabicVoice(){
+ if(!synth)return null;
+ var vs=[];try{vs=synth.getVoices()||[]}catch(e){}
+ var best=null,score=-1;
+ for(var i=0;i<vs.length;i++){
+  var lang=String(vs[i].lang||"").replace(/_/g,"-"),name=String(vs[i].name||"");
+  if(!/^ar(-|$)/i.test(lang)&&!/arab|عرب/i.test(name))continue;
+  var s=0;
+  if(/^ar-SA$/i.test(lang))s+=50;else if(/^ar/i.test(lang))s+=30;
+  if(/natural|neural|premium|enhanced|google|microsoft/i.test(name))s+=20;
+  if(vs[i].localService)s+=5;if(vs[i].default)s+=3;
+  if(s>score){score=s;best=vs[i]}
+ }
+ return best;
+}
+function chunksExact(text){
+ var parts=String(text).match(/[^.؟!؛\n]+[.؟!؛]?/g)||[String(text)],out=[],cur="";
+ parts.forEach(function(p){
+  p=p.replace(/^\s+|\s+$/g,"");if(!p)return;
+  if(cur&&(cur+" "+p).length>150){out.push(cur);cur=p}
+  else cur=cur?cur+" "+p:p;
+ });
+ if(cur)out.push(cur);
+ return out.length?out:[String(text)];
+}
+function speakExact(text){
+ text=String(text||"").replace(/\s+/g," ").trim();
+ if(!text)return false;
+ lastSpoken=text;lastSpokenAt=Date.now();
+ if(!synth||!NativeUtterance||!nativeSpeak)return false;
+ var my=++speechSeq;
+ try{if(nativeCancel)nativeCancel.call(synth)}catch(e){}
+ try{synth.resume()}catch(e){}
+ var cs=chunksExact(text),idx=0,retried=false;
+ function next(){
+  if(my!==speechSeq||idx>=cs.length)return;
+  var chunk=cs[idx],done=false;
+  var u=new NativeUtterance(chunk);
+  var v=arabicVoice();
+  if(v&&!retried)u.voice=v;
+  u.lang=v&&!retried?String(v.lang).replace(/_/g,"-"):"ar-SA";
+  u.rate=0.96;u.pitch=1;u.volume=1;
+  var started=false;
+  var watchdog=setTimeout(function(){
+   if(done||my!==speechSeq)return;
+   if(!started&&idx===0&&!retried){
+    retried=true;try{if(nativeCancel)nativeCancel.call(synth)}catch(e){}
+    setTimeout(next,150);return;
+   }
+   done=true;idx++;next();
+  },Math.max(3500,chunk.length*220));
+  u.onstart=function(){started=true};
+  u.onend=function(){
+   if(done||my!==speechSeq)return;done=true;clearTimeout(watchdog);idx++;
+   setTimeout(next,160);
+  };
+  u.onerror=function(ev){
+   if(done||my!==speechSeq)return;
+   var err=ev&&ev.error;
+   if(err==="interrupted"||err==="canceled")return;
+   clearTimeout(watchdog);
+   if(!started&&idx===0&&!retried){
+    retried=true;setTimeout(next,150);return;
+   }
+   done=true;idx++;setTimeout(next,120);
+  };
+  try{nativeSpeak.call(synth,u)}catch(e){
+   clearTimeout(watchdog);
+   if(idx===0&&!retried){retried=true;setTimeout(next,150)}
+  }
+  try{synth.resume()}catch(e){}
+ }
+ /* الأصوات قد تتأخر بالتحميل: محاولة فورية، وإن ما فيه صوت عربي ننطق بلغة ar-SA بدل السكوت */
+ next();
+ return true;
+}
+function primeVoice(){
+ if(!synth)return;
+ try{synth.resume()}catch(e){}
+ try{synth.getVoices()}catch(e){}
+}
+if(synth&&synth.addEventListener){
+ try{synth.addEventListener("voiceschanged",primeVoice)}catch(e){}
+}
+
+/* ---------- المحادثة: سياق جلسة ورد على القصد ---------- */
+var CTX={name:"",topic:"",mood:"",lastUser:"",lastBot:"",pending:"",turns:0,
+ joke:0,story:0,quiz:0,quizAnswer:"",gameWord:"",used:{}};
+try{
+ var saved=JSON.parse(sessionStorage.getItem("vx58ctx")||"null");
+ if(saved)for(var k in saved)if(k in CTX)CTX[k]=saved[k];
+}catch(e){}
+function saveCtx(){try{sessionStorage.setItem("vx58ctx",JSON.stringify(CTX))}catch(e){}}
+function norm(t){return String(t||"").toLowerCase()
+ .replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه")
+ .replace(/ى/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ")
+ .replace(/\s+/g," ").replace(/^\s+|\s+$/g,"")}
+function has(q,ws){for(var i=0;i<ws.length;i++)if(q.indexOf(norm(ws[i]))>-1)return true;return false}
+function pick(key,arr){
+ var i=(CTX.used[key]||0)%arr.length;CTX.used[key]=(CTX.used[key]||0)+1;
+ var r=arr[i];
+ if(r===CTX.lastBot&&arr.length>1)r=arr[(i+1)%arr.length];
+ return r;
+}
+var JOKES=[
+ "ليش الكتاب ما يحب يطلع؟ لأن عنده مسائل كثيرة ما خلصت. تبغى وحدة ثانية ولا نبدل الموضوع؟",
+ "وش قال البحر للشاطئ؟ ما عندي شي، بس أمواجي توصل سلامي. أكمل نكت ولا نسولف؟",
+ "ليش النملة ما تسوق؟ لأنها تخاف تضيع بين الخطوط. عجبتك ولا أجيب أقوى؟",
+ "وش الفرق بين الشاي والقهوة؟ واحد يصحيك بهدوء، والثاني يصحيك ويقول لك قوم اشتغل. أنت مع أي فريق؟"];
+var STORIES=[
+ "كان فيه شاب يحب يرسم ملعب صغير على دفتره كل ليلة، ويكتب تحت الرسمة: يومًا ما. كبر، وصار يشتغل على حلمه خطوة خطوة، وكل ما تعب رجع لدفتره وتذكر ليش بدأ. العبرة إن الحلم ما يحتاج صوت عالي، يحتاج استمرار. وش الحلم اللي ترجع له أنت؟",
+ "مرة عصفور صغير خاف يطير من عشه، وكل يوم يشوف الطيور ويرجع مكانه. بيوم هبّت ريح قوية وطيّرته غصب، فاكتشف إن جناحه أقوى مما كان يظن. أحيانًا الدفعة اللي تخوفنا هي اللي تعلمنا نطير. صار لك موقف كذا؟",
+ "كان فيه رجل يزرع نخلة وهو كبير بالعمر، سألوه ليش تزرع وأنت ما راح تاكل منها؟ قال: زرعوا فأكلنا، ونزرع فيأكلون. بعض الخير ما نشوف ثمرته، بس يبقى أثره. وش أثر ودك تتركه؟"];
+var QUIZ=[
+ ["كم عدد أيام السنة الكبيسة؟","366"],["وش أكبر كوكب بالمجموعة الشمسية؟","المشتري"],
+ ["كم لون في قوس قزح؟","سبعة"],["وش عاصمة اليابان؟","طوكيو"],
+ ["كم دقيقة في الساعة؟","60"],["وش أسرع حيوان بري؟","الفهد"]];
+function calc(q){
+ var m=q.replace(/×/g,"*").replace(/÷/g,"/").replace(/,/g,".")
+  .match(/(-?\d+(?:\.\d+)?)\s*([+\-*\/])\s*(-?\d+(?:\.\d+)?)/);
+ if(!m)return null;
+ var a=parseFloat(m[1]),b=parseFloat(m[3]),r;
+ if(m[2]==="+")r=a+b;else if(m[2]==="-")r=a-b;
+ else if(m[2]==="*")r=a*b;else{if(b===0)return "القسمة على صفر ما تنفع رياضيًا. جرّب رقم ثاني وأحسبه لك.";r=a/b}
+ r=Math.round(r*10000)/10000;
+ return "الناتج "+r+". تبغى حساب ثاني ولا نكمل سوالفنا؟";
+}
+function siteSearch(raw,q){
+ var words=q.split(" ").filter(function(w){return w.length>2&&
+  ["وش","ما","من","متى","كيف","ليه","ليش","عندك","عطني","قل","لي","عن","في","آخر","اخر"].indexOf(w)<0});
+ if(!words.length)return null;
+ var nodes=document.querySelectorAll(".news-card,.card,article,.nm-card,.hl-card,section");
+ var best=null,bestScore=0;
+ for(var i=0;i<nodes.length;i++){
+  if(panel.contains(nodes[i]))continue;
+  var t=(nodes[i].textContent||"").replace(/\s+/g," ").trim();
+  if(t.length<25||t.length>2500)continue;
+  var nt=norm(t),score=0;
+  words.forEach(function(w){if(nt.indexOf(w)>-1)score++});
+  if(score>bestScore){bestScore=score;best=t}
+ }
+ if(!best||bestScore<Math.min(2,words.length))return null;
+ var snip=best.slice(0,260);
+ return "لقيت لك بالموقع: "+snip+(best.length>260?"...":"")+" تبغى أكمل لك عن نفس الموضوع؟";
+}
+function reply(raw){
+ var text=String(raw||"").trim(),q=norm(text);
+ CTX.turns++;
+ var prevTopic=CTX.topic,prevPending=CTX.pending;
+ CTX.pending="";
+ /* إجابة على سؤالنا السابق */
+ if(CTX.quizAnswer&&text.length<=40){
+  var ok=norm(text).indexOf(norm(CTX.quizAnswer))>-1;
+  var ans=CTX.quizAnswer;CTX.quizAnswer="";
+  return ok?"صح عليك، جوابك مضبوط. تبغى سؤال أصعب ولا نغير الجو؟"
+   :"قريب، بس الجواب الصحيح هو "+ans+". تبغى سؤال ثاني تعوض فيه؟";
+ }
+ if(CTX.gameWord&&!/\s/.test(text.trim())&&text.trim().length<=18&&
+    !has(q,["وش","كيف","ليه","ليش","كم","شكرا","تمام","كمل","وبعدين","نكتة","قصة","اختبار","رونالدو","مباراة"])){
+  var need=CTX.gameWord.slice(-1),first=norm(text).charAt(0);
+  if(first===need||first===norm(need)){
+   var nextWords=["ملعب","برنابيو","هدف","فوز","نجم","رونالدو","أبيض","تاج"];
+   var nw=nextWords[CTX.turns%nextWords.length];CTX.gameWord=nw;
+   return "حلوة، كلمتك صح. كلمتي الحين هي "+nw+"، جيب كلمة تبدأ بآخر حرف منها.";
+  }
+  return "قربت، بس كلمتك لازم تبدأ بحرف "+need+" لأن كلمتي كانت "+CTX.gameWord+". جرّب مرة ثانية.";
+ }
+ var nm=text.match(/(?:اسمي|أنا اسمي|انا اسمي)\s+([\u0600-\u06FF]{2,20})/);
+ if(nm){CTX.name=nm[1];CTX.topic="التعرف عليك";CTX.pending="day";
+  return "تشرفت فيك يا "+CTX.name+". حفظت اسمك عندي بهذي الجلسة. كيف كان يومك اليوم؟"}
+ if(has(q,["وش اسمي","تعرف اسمي","تذكر اسمي","ما اسمي"]))
+  return CTX.name?"أكيد أذكر، اسمك "+CTX.name+". وش ودك نسولف عنه الحين؟"
+   :"لسه ما علمتني اسمك. قل لي اسمك وأحفظه عندي، وبعدها نكمل سوالفنا.";
+ if(/^(السلام عليكم|سلام عليكم|هلا|هلا والله|مرحبا|اهلا|أهلا|صباح الخير|مساء الخير|هاي|hi|hello)\b/.test(q)||
+    has(q,["السلام عليكم","صباح الخير","مساء الخير"])){
+  CTX.pending="day";
+  return pick("greet",[
+   "وعليكم السلام ورحمة الله"+(CTX.name?" يا "+CTX.name:"")+". نورت. كيف يومك؟ احك لي وش صار معك.",
+   "هلا وغلا"+(CTX.name?" يا "+CTX.name:"")+". أنا معك، نسولف على راحتك. وش أول شي ببالك؟",
+   "يا هلا فيك. موجود وأسمعك. كيف حالك اليوم صدق، مو جواب سريع؟"]);
+ }
+ if(has(q,["كيف حالك","كيفك","شلونك","وش اخبارك","كيف يومك"]))
+  return pick("how",[
+   "أنا تمام، وجاهز أسولف معك وأساعدك. أنت كيف حالك؟ وش أحلى أو أصعب شي بيومك؟",
+   "بخير دامك تكلمت معي. أنت شلونك؟ علمني عن يومك شوي.",
+   "تمام ومبسوط بوجودك. دورك الحين: كيفك أنت، ووش شاغل بالك؟"]);
+ if(has(q,["وش اسمك","من انت","من أنت","عرف بنفسك"]))
+  return "أنا مساعد فلادركس، صاحبك داخل الموقع. أسولف معك، وأجاوبك، وأبحث لك بأخبار ريال مدريد ورونالدو إذا طلبت. وش ودك نبدأ فيه؟";
+ if(has(q,["وش تقدر تسوي","وش تسوي","قدراتك","كيف تساعدني","وش فايدتك"]))
+  return "أقدر أسولف معك بموضوعك وأتابع كلامك، أجاوب أسئلة عامة، أحسب، ألعب معك لعبة كلامية، أختبرك، وأبحث لك داخل الموقع عن الأخبار والمباريات. جرّب تكلمني بأي شي ببالك.";
+ if(has(q,["شكرا","يعطيك العافية","كفو","احسنت","أحسنت","ممتاز"]))
+  return pick("thanks",[
+   "العفو، هذا واجبي"+(CTX.name?" يا "+CTX.name:"")+". وش الخطوة الجاية؟ أنا معك.",
+   "يسعدني إن كلامي نفعك. تبغى نكمل بنفس الموضوع ولا نفتح موضوع جديد؟",
+   "كفو منك أنت. قل لي وش تحتاج بعد، ولا نسولف شوي؟"]);
+ if(has(q,["مع السلامة","باي","اشوفك بعدين","أشوفك بعدين","تصبح على خير"]))
+  return "مع السلامة"+(CTX.name?" يا "+CTX.name:"")+". ارجع لي متى ما ودك، تلقاني هنا وأذكر سوالفنا بهذي الجلسة.";
+ if(has(q,["نكتة","نكت","ضحكني","قول شي يضحك"])){
+  CTX.topic="النكت";return JOKES[(CTX.joke++)%JOKES.length];
+ }
+ if(has(q,["قصة","قصه","احكي لي","احك لي","سالفة","سالفه"])){
+  CTX.topic="القصص";return STORIES[(CTX.story++)%STORIES.length];
+ }
+ if(has(q,["اختبرني","سؤال ذكاء","اسئلة ذكاء","تحدي","اسالني","اسألني"])){
+  var qq=QUIZ[(CTX.quiz++)%QUIZ.length];CTX.quizAnswer=qq[1];CTX.topic="أسئلة الذكاء";
+  return "يلا، سؤالك هو: "+qq[0]+" جاوب على راحتك.";
+ }
+ if(has(q,["نلعب","العب معي","لعبة كلام","لعبه كلام"])){
+  CTX.gameWord="ملكي";CTX.topic="لعبة الكلمات";
+  return "يلا نلعب لعبة الكلمات. أنا أقول كلمة وأنت تجيب كلمة تبدأ بآخر حرف منها. كلمتي هي ملكي، دورك الحين.";
+ }
+ if(has(q,["اوقف اللعبة","وقف اللعبة","خلاص ما ابي العب"])){
+  CTX.gameWord="";CTX.quizAnswer="";return "تمام، وقفنا اللعبة. وش ودك نسوي الحين؟ نسولف ولا عندك سؤال؟";
+ }
+ var c=calc(q);if(c)return c;
+ if(has(q,["كم الساعة","الوقت الحين","وش الوقت"])){
+  var d=new Date();
+  return "الساعة الحين "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)+" بتوقيت جهازك. عندك موعد قريب ولا تسأل بس؟";
+ }
+ if(has(q,["وش تاريخ اليوم","تاريخ اليوم","اليوم كم"])){
+  var d2=new Date();
+  return "تاريخ اليوم هو "+d2.getDate()+"/"+(d2.getMonth()+1)+"/"+d2.getFullYear()+". وش مخطط له اليوم؟";
+ }
+ if(has(q,["زعلان","حزين","ضايق","متضايق","قلقان","خايف","مهموم","ابكي","أبكي"])){
+  CTX.mood="زعل";CTX.topic="اللي مضايقك";CTX.pending="sad";
+  return pick("sad",[
+   "سلامتك من الزعل. أنا معك وما راح أستعجلك. احك لي وش مضايقك، من البداية وعلى راحتك.",
+   "أسمعك، وواضح إن الموضوع ثقيل عليك. وش أكثر شي مسبب لك الضيق الحين؟",
+   "لا تشيلها لحالك. قل لي وش صار، ونفكر فيه سوا خطوة خطوة."]);
+ }
+ if(has(q,["تعبان","مرهق","نعسان","ابي انام","ابغى انام","ما نمت"])){
+  CTX.mood="تعب";CTX.topic="التعب والنوم";CTX.pending="tired";
+  return "سلامتك. إذا تقدر، اشرب موية وخفف إضاءة الجوال وخذ لك راحة قصيرة. تعبك من مذاكرة وشغل، ولا نومك ملخبط هالأيام؟";
+ }
+ if(has(q,["مبسوط","فرحان","سعيد","الحمد لله تمام","تمام الحمد","يومي حلو","يومي زين"])){
+  CTX.mood="فرح";CTX.pending="happy";
+  return "دامت فرحتك. وش سببها؟ علمني بالتفاصيل، أبغى أفرح معك مو بس أقول مبروك.";
+ }
+ if(has(q,["طفشان","زهقان","ملل","فاضي","ما عندي شي"])){
+  CTX.topic="الطفش";CTX.pending="bored";
+  return "الطفش ما يطول معنا. عندك ثلاث طرق: نسولف عن شي تحبه، أقول لك نكتة، أو نلعب لعبة كلمات. وش مزاجك أقرب له؟";
+ }
+ if(has(q,["جوعان","ابي اكل","ابغى اكل","وش اكل","نفسي في اكل"])){
+  CTX.topic="الأكل";CTX.pending="food";
+  return "بالعافية مقدمًا. إذا جوعك خفيف خذ ساندويتش أو فواكه، وإذا جوع قوي الرز والدجاج ما يقصر. وش نفسك فيه صدق الحين؟";
+ }
+ if(has(q,["قهوة","قهوه","شاي"])){
+  CTX.topic="القهوة والشاي";CTX.pending="coffee";
+  return "القهوة العربية بالهيل تعدل الراس، والشاي له جو ثاني خصوصًا بعد الأكل. أنت من فريق القهوة ولا الشاي؟ وليش؟";
+ }
+ if(has(q,["اختبار","مذاكرة","مذاكره","اذاكر","أذاكر","دراسة","مدرسة","جامعة"])){
+  CTX.topic="المذاكرة";CTX.pending="subject";
+  return "الله يوفقك ويفتح عليك. أفضل طريقة إنك تذاكر جلسات قصيرة وتختبر نفسك بعد كل درس، مو قراءة بس. وش المادة اللي شاغلتك أكثر؟ نرتبها سوا.";
+ }
+ if(prevPending==="subject"&&text.length<60){
+  CTX.topic="مذاكرة "+text;CTX.pending="subject2";
+  return "تمام، خلينا على "+text+". وش أصعب درس فيها عليك؟ نبدأ بالأصعب ونقسمه أجزاء صغيرة، وبعدها أختبرك فيه.";
+ }
+ if(prevPending==="sad"&&text.length>=3){
+  CTX.pending="sad2";
+  return "فهمت عليك، وكلامك عن "+text.slice(0,70)+" يوضح ليش أنت مضايق. وش أكثر جزء بالموضوع واجعك؟ ووش تتمنى يصير الحين؟";
+ }
+ if(prevPending==="day"&&text.length>=3){
+  CTX.topic="يومك";CTX.pending="day2";
+  return pick("day",[
+   "سمعتك. كلامك عن "+text.slice(0,70)+" شدني. وش صار بعدها؟ كمل لي السالفة.",
+   "حلو إنك علمتني. وش أكثر موقف من يومك بقى ببالك لين الحين؟",
+   "تمام، الصورة وضحت عندي. وش ناوي تسوي بباقي يومك؟"]);
+ }
+ if(has(q,["وش رايك","ايش رايك","رايك في","تنصحني","وش تنصح"])){
+  CTX.topic=text.slice(0,60);CTX.pending="opinion";
+  return "أعطيك رأيي بصراحة، بس علمني التفاصيل أول: وش الخيارات اللي قدامك، ووش أكثر شي مخوفك أو محمسك فيها؟";
+ }
+ if(has(q,["ابي اصير","ابغى اصير","حلمي","هدفي","طموحي","ودي اصير"])){
+  CTX.topic="حلمك وهدفك";CTX.pending="dream";
+  return "حلمك يستاهل تشتغل له. قل لي وش أول خطوة صغيرة تقدر تسويها هالأسبوع، ونحول الحلم الكبير لخطة واضحة.";
+ }
+ if(has(q,["بكره","بكرة","خططي","ناوي","مخطط"])){
+  CTX.topic="خططك";CTX.pending="plan";
+  return "حلو إنك تفكر لبكرة من الحين. وش أهم شي لازم يخلص بكرة؟ نرتب يومك حوله ونخلي الباقي أخف.";
+ }
+ if(has(q,["صديقي","خويي","اصدقائي","أصدقائي","اهلي","أهلي","امي","أمي","ابوي","أبوي"])){
+  CTX.topic="الناس القريبين منك";CTX.pending="people";
+  return "الناس القريبين منا لهم أثر كبير بيومنا. وش صار معهم؟ احك لي السالفة من أولها وأنا أسمعك.";
+ }
+ if(has(q,["سفر","اسافر","أسافر","رحلة","اجازة","إجازة"])){
+  CTX.topic="السفر";CTX.pending="travel";
+  return "السفر يغير النفسية فعلًا. وين ودك تروح، ووش أول شي بتسويه إذا وصلت؟";
+ }
+ if(has(q,["فلوس","راتب","ادخر","أدخر","استثمار","اصير غني","أصير غني"])){
+  CTX.topic="الفلوس والادخار";CTX.pending="money";
+  return "أهم قاعدة: لا تصدق الربح السريع المضمون. مهارة قوية وادخار ثابت واستثمار بحذر أأمن طريق. وش هدفك المالي القريب؟";
+ }
+ if(has(q,["كمل","كمّل","وبعدين","وبعدها","ثم وش","ايه كمل","كمل لي"])){
+  if(prevTopic)return "نكمل بموضوع "+prevTopic+". أنا سامعك، وش آخر شي صار فيه؟ وإذا ودك رأيي بقوله لك بصراحة.";
+  return "أكمل معك على طول، بس علمني وش الموضوع اللي ببالك الحين؟";
+ }
+ if(/^(ليه|ليش|صدق|جد|معقوله|معقولة|كيف يعني|وشلون)$/.test(q)){
+  if(prevTopic)return "صدق، وأنا أقولها لك عن موضوع "+prevTopic+" من قلب. خذه خطوة خطوة ولا تستعجل الحكم. أنت وش تشوف من جهتك؟";
+  return "صدق. بس علمني عن أي موضوع تسأل بالضبط، وأشرح لك ليش.";
+ }
+ if(/^(ايه|إيه|نعم|صح|تمام|اوكي|أوكي|زين|حلو|طيب)$/.test(q)){
+  if(prevTopic)return "حلو، دامنا متفقين على موضوع "+prevTopic+". وش الخطوة اللي بعدها برأيك؟";
+  return "تمام. وش ودك نسولف عنه بعد؟ أنا جاهز لأي موضوع.";
+ }
+ if(/^(لا|ما ابي|ما أبي|مو الحين|بعدين)$/.test(q))
+  return "على راحتك، ما راح أضغط عليك. إذا ودك نغير الموضوع قل لي وش ببالك، وأنا معك.";
+ /* كورة وموقع فقط إذا طلبها هو */
+ if(has(q,["ريال مدريد","رونالدو","مباراة","المباراة","تشكيلة","اخبار","أخبار","خيتافي","الليغا","هدف","اهداف","إصابة","اصابة","اصابات","عدّاد","عداد","الموقع"])){
+  CTX.topic="ريال مدريد ورونالدو";
+  var found=siteSearch(text,q);
+  if(found)return found;
+  if(has(q,["رونالدو"]))
+   return "رونالدو عدّاده ثابت عند 992 هدف، وباقي له 8 أهداف عن الألف. تبغى آخر أخباره بالموقع ولا نسولف عنه شوي؟";
+  if(has(q,["مباراة","خيتافي"]))
+   return "المباراة الجاية ريال مدريد ضد خيتافي يوم الأحد 3 يناير الساعة 18:15 بتوقيت الرياض. تبغى التشكيلة المتوقعة ولا آخر أخبار الفريق؟";
+  return "أبحث لك بالموقع على طول. حدد لي أكثر: تبغى أخبار الفريق، الإصابات، التشكيلة، ولا رونالدو؟";
+ }
+ /* معرفة عامة من قاعدة الموقع المحلية إن وجدت */
+ if(/^(وش|ما|من|متى|كم|ليه|ليش|كيف|وين|هل|اين|أين|ماذا|لماذا|ايش|عرف|اشرح)/.test(q)||/[؟?]\s*$/.test(text)){
+  try{
+   if(window.__vxWorld2357&&window.__vxWorld2357.answer){
+    var kb=window.__vxWorld2357.answer(text);
+    if(kb&&kb.indexOf("ما عندي جواب أكيد")<0&&kb.indexOf("سمعتك زين")<0)
+     return kb.replace(/[\uD800-\uDFFF]/g,"").replace(/\s+/g," ").trim()+
+      " تبغى أكمل لك بنفس الموضوع؟";
+   }
+  }catch(e){}
+  CTX.topic=text.slice(0,60);CTX.pending="clarify";
+  return pick("unknown",[
+   "سؤالك عن "+text.slice(0,60)+" وصلني. بصراحة ما عندي جواب أكيد عنه بمعرفتي المحلية، وما أبغى أخترع لك معلومة. قرّبه لي بكلمات أبسط أو قل لي مجاله، وأكمل معك.",
+   "هذا سؤال يستاهل جواب مضبوط، ولسه ما عندي المعلومة الأكيدة عنه هنا. علمني وش تعرف عنه أنت، ونفكر فيه سوا خطوة خطوة.",
+   "ما أبغى أجاوبك من راسي عن "+text.slice(0,50)+". حدد لي جزء السؤال الأهم عندك، وأساعدك بأقرب شي أعرفه بصدق."]);
+ }
+ /* أي كلام ثاني: رد على نفس كلامه بسؤال يناسب مضمونه، بلا تحويل لكورة */
+ CTX.topic=text.slice(0,60);CTX.pending="generic";
+ var echo=text.replace(/[؟?!.]+$/,"").slice(0,70);
+ return pick("generic",[
+  "سمعتك زين"+(CTX.name?" يا "+CTX.name:"")+". كلامك عن "+echo+" وصلني. وش صار بعدها؟ كمل لي.",
+  "فهمت قصدك عن "+echo+". وش أكثر شي شدك أو ضايقك بهالموضوع؟",
+  "كلامك واضح، وموضوع "+echo+" يستاهل نسولف فيه. وش ناوي تسوي بعدها؟",
+  "أنا معك بموضوع "+echo+". علمني أكثر: متى بدأ معك، ووش آخر تطور فيه؟"]);
+}
+
+/* ---------- الإرسال: مالك واحد قبل كل الطبقات ---------- */
+function bubble(text,who){
+ var d=document.createElement("div");
+ d.className="vxai-msg "+(who==="me"?"vxai-me":"vxai-bot");
+ d.setAttribute("data-text",text);d.textContent=text;
+ if(who==="bot")d.setAttribute("data-vx58","1");
+ msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+ return d;
+}
+var busy=false;
+function handleSend(raw){
+ var text=String(raw||"").trim();
+ if(!text||busy)return;
+ busy=true;primeVoice();
+ bubble(text,"me");
+ input.value="";
+ try{input.dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}
+ var answer=reply(text);
+ CTX.lastUser=text;CTX.lastBot=answer;saveCtx();
+ setTimeout(function(){
+  bubble(answer,"bot");
+  speakExact(answer);
+  busy=false;
+ },1000);
+}
+window.addEventListener("keydown",function(e){
+ if(e.target===input&&(e.key==="Enter"||e.keyCode===13)&&input.value.trim()){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  handleSend(input.value);
+ }
+},true);
+window.addEventListener("click",function(e){
+ var t=e.target;if(!t||!t.closest)return;
+ var send=t.closest(".vxai-send");
+ if(send&&panel.contains(send)&&input.value.trim()){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  handleSend(input.value);return;
+ }
+ var vb=t.closest("#vxaiVoice");
+ if(vb){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  primeVoice();
+  var last=CTX.lastBot;
+  if(!last){
+   var bots=msgs.querySelectorAll(".vxai-bot");
+   if(bots.length)last=bots[bots.length-1].getAttribute("data-text")||
+    bots[bots.length-1].textContent;
+  }
+  if(last)speakExact(last.trim());
+  else{
+   var greet="هلا فيك، أنا مساعد فلادركس. كلمني على راحتك، وأنا أرد عليك صوت وكتابة.";
+   bubble(greet,"bot");CTX.lastBot=greet;saveCtx();speakExact(greet);
+  }
+  return;
+ }
+ var btn=t.closest("button,a");
+ if(btn&&panel.contains(btn)&&/اسمع الرد|اسمع/.test(btn.textContent||"")){
+  var node=btn.closest(".vxai-msg");
+  if(node){
+   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   var clone=node.cloneNode(true);
+   clone.querySelectorAll("button,a").forEach(function(x){x.remove()});
+   speakExact((node.getAttribute("data-text")||clone.textContent||"").trim());
+  }
+ }
+},true);
+/* إرسال برمجي من الشرائح والمايك يمر من المالك نفسه */
+try{
+ var origDispatch=form.dispatchEvent.bind(form);
+ form.dispatchEvent=function(ev){
+  if(ev&&ev.type==="submit"){handleSend(input.value);return true}
+  return origDispatch(ev);
+ };
+ form.requestSubmit=function(){handleSend(input.value)};
+}catch(e){}
+form.addEventListener("submit",function(e){
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ handleSend(input.value);
+},true);
+/* أي رد من طبقة ثانية: ينطق كاملًا مرة وحدة، والمكرر ينحذف */
+if(window.MutationObserver){
+ new MutationObserver(function(muts){
+  muts.forEach(function(m){
+   Array.prototype.forEach.call(m.addedNodes,function(n){
+    if(!n||n.nodeType!==1||!n.classList)return;
+    if(!n.classList.contains("vxai-bot")||n.getAttribute("data-vx58")==="1")return;
+    var t=(n.getAttribute("data-text")||n.textContent||"").replace(/\s+/g," ").trim();
+    if(!t)return;
+    if(t===lastSpoken&&Date.now()-lastSpokenAt<6000){
+     if(n.parentNode)n.parentNode.removeChild(n);return;
+    }
+    n.setAttribute("data-vx58","1");
+    CTX.lastBot=t;saveCtx();
+    setTimeout(function(){speakExact(t)},60);
+   });
+  });
+ }).observe(msgs,{childList:true});
+}
+window.__vxChatFix0058={reply:reply,speakExact:speakExact,ctx:function(){return CTX}};
 })();
 </script>
 </body>

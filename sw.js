@@ -1,10 +1,10 @@
-/* VLADREX service worker fix0074 */
-const VX_VERSION="fix0074";
+/* VLADREX service worker fix0075 */
+const VX_VERSION="fix0075";
 const CACHE="vladrex-"+VX_VERSION;
 self.addEventListener("install",e=>{self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{
  const keys=await caches.keys();
- await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));
+ await Promise.all(keys.map(k=>caches.delete(k)));
  await self.clients.claim();
  const cs=await self.clients.matchAll({type:"window"});
  cs.forEach(c=>c.postMessage({type:"vx-updated",version:VX_VERSION}));

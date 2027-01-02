@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0061" />
+<meta name="vladrex-version" content="2027-01-02-fix0062" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0061"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0062"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -14888,8 +14888,84 @@ try{var savedAccess=JSON.parse(localStorage.getItem("vx61access")||"{}");
    (savedAccess.contrast?"body{filter:contrast(1.15)}":"")+
    (savedAccess.motion?"*{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}":"");
   document.head.appendChild(el61);}}catch(e){}
+/* ===== fix0062: منظومة الذكاء الشاملة — الناقص المفيد محليًا وآمنًا =====
+   عقل واستدلال وقرار وأولويات وجداول وبيانات وتحقق مصادر ومهام متعددة
+   الخطوات، كله بجهاز الزائر. بلا تغيير تصميم الموقع القديم ولا خلفية
+   المساعد ولا تصميمه ولا شخصيته، وبلا مفتاح API وبلا إرسال كلامه برا. */
+function body62(t){return String(t).replace(/^[^:：]{0,40}[:：]\s*/,"").trim()}
+function list62(t){return body62(t).split(/\n|،|,|؛|;|\s+و\s+/).map(function(x){return x.trim()}).filter(Boolean).slice(0,12)}
+function useful62(text,q){
+ if(has(q,["وش الجديد عندك","ايش الجديد عندك","جديدك","تحديثاتك"]))
+  return "جديدي: أرتب لك قرار بين خيارين بإيجابياته وسلبياته، أرتب أولوياتك، أبني خطة خطوات لأي هدف، أبسّط وأعيد صياغة نصك، أحلّل جدول CSV تلصقه، أحوّل قائمتك لجدول، أتحقق من صيغة JSON، وأعطيك قائمة تحقق من أي خبر أو مصدر. جرّب: رتب أولوياتي: مذاكرة، نوم، تمرين.";
+ if(has(q,["قائمة اوامر","قائمة الأوامر","اوامرك","أوامرك","وش اقدر اطلب","وش أقدر أطلب"]))
+  return "اطلب مني: قرر بين كذا وكذا، رتب أولوياتي: كذا وكذا، خطة خطوات لهدفي كذا، بسّط النص: كذا، أعد صياغة: كذا، حلل الجدول: الصق CSV، حوّل لجدول: كذا وكذا، تحقق من JSON: كذا، تحقق من الخبر: كذا، وكيل مهام: كذا. ولسا عندي بحث الموقع والذاكرة والأدوات والصوت وكل اللي قبل.";
+ if(has(q,["قرر بين","اختار بين","أختار بين","ايهم افضل","أيهم أفضل","مقارنة بين","قارن بين"])){
+  var raw=text.replace(/.*?(?:قرر بين|اختار بين|أختار بين|ايهم افضل|أيهم أفضل|مقارنة بين|قارن بين)\s*/,"");
+  var opts=raw.split(/\s+(?:ولا|أو|او|و)\s+|،|,/).map(function(x){return x.trim()}).filter(Boolean).slice(0,4);
+  if(opts.length<2)return "علمني الخيارين، مثل: قرر بين المذاكرة الحين ولا النوم بدري، وأرتب لك القرار بإيجابياته وسلبياته.";
+  var out="قرارك مرتب خطوة خطوة:\n";
+  opts.forEach(function(o,i){out+=(i+1)+". "+o+": إيجابياته تعتمد على هدفك ووقتك، وسلبياته اللي تدفعها مقابله. اسأل نفسك: وش يفيدني بعد أسبوع، مو بس الحين؟\n"});
+  out+="الترجيح: اختر اللي يخدم هدفك الأهم وتقدر تلتزم فيه، وجرّبه مدة قصيرة ثم راجع. وش هدفك الأهم الحين؟ أرجّح لك واحد بالاسم.";
+  return out}
+ if(has(q,["رتب اولوياتي","رتب أولوياتي","اولوياتي","أولوياتي","رتب مهامي"])){
+  var items=list62(text.replace(/.*?(?:رتب اولوياتي|رتب أولوياتي|اولوياتي|أولوياتي|رتب مهامي)\s*/,""));
+  if(items.length<2)return "اكتب مهامك مفصولة بفواصل، مثل: رتب أولوياتي: مذاكرة، نوم، تمرين، مشوار.";
+  var scored=items.map(function(x,i){var s=items.length-i;
+   if(/مذاكرة|اختبار|واجب|عمل|شغل|موعد|تسليم/.test(x))s+=5;
+   if(/نوم|صحة|تمرين|رياضة|أكل|اكل/.test(x))s+=3;
+   if(/لعب|جوال|تصفح|ترفيه/.test(x))s-=2;
+   return {x:x,s:s}}).sort(function(a,b){return b.s-a.s});
+  return "أولوياتك مرتبة: "+scored.map(function(o,i){return (i+1)+". "+o.x}).join("، ")+". ابدأ بالأولى وخلص أصغر خطوة فيها الحين، والباقي يجي دوره. تبغى أحوّلها مهام محفوظة؟"}
+ if(has(q,["خطة خطوات","خطوات لهدفي","كيف احقق","كيف أحقق","وكيل مهام","نفذ مهمة","مهمة متعددة"])){
+  var goal=body62(text.replace(/.*?(?:خطة خطوات|خطوات لهدفي|كيف احقق|كيف أحقق|وكيل مهام|نفذ مهمة|مهمة متعددة)\s*/,""))||"هدفك";
+  return "خطة خطوات لـ«"+goal+"»: 1. حدد النتيجة بالضبط ومتى تبغاها. 2. قسّمها أصغر خطوات تقدر تخلص وحدة اليوم. 3. جهّز اللي تحتاجه قبل تبدأ. 4. نفّذ أول خطوة الحين بلا كمال. 5. راجع وش صار وعدّل الخطوة الجاية. 6. كرر لين توصل، واحتفل بالتقدم الصغير. وش أول خطوة تقدر تسويها الحين؟"}
+ if(has(q,["بسط النص","بسّط النص","بسط ذا","اشرح كاني","اشرح كأني","ببساطة"])){
+  var b=body62(text);if(b.length<20)return "الصق النص بعد نقطتين، مثل: بسّط النص: كذا، وأشرحه لك ببساطة ومثال.";
+  return "ببساطة: "+summary60(b)+" ومثال يقربها: تخيلها خطوات صغيرة وحدة ورا وحدة، كل خطوة تبني على اللي قبلها. وش الجزء اللي لسه مو واضح؟ أشرحه لحاله."}
+ if(has(q,["اعد صياغة","أعد صياغة","صياغة ثانية","اكتبها بطريقة"])){
+  var b2=body62(text);if(b2.length<10)return "الصق كلامك بعد نقطتين، مثل: أعد صياغة: كذا، وأكتبه لك بطريقة أوضح.";
+  return "صياغة أوضح: "+b2.replace(/\s+/g," ").trim()+" ونسخة أقصر: "+b2.split(/[.!؟\n]/)[0].trim().slice(0,120)+". تبغاها رسمية ولا خفيفة؟"}
+ if(has(q,["حلل الجدول","حلل csv","تحليل csv","جدول csv"])){
+  var lines=body62(text).split(/\n/).map(function(x){return x.trim()}).filter(Boolean);
+  if(lines.length<2)return "الصق جدول CSV بعد نقطتين، سطر عناوين ثم سطور أرقام، وأحلله لك بجهازك بلا رفع.";
+  var rows=lines.map(function(l){return l.split(/,|؛|;/).map(function(c){return c.trim()})});
+  var cols=rows[0].length,nums=[];
+  rows.slice(1).forEach(function(r){r.forEach(function(c){var n=parseFloat(c);if(!isNaN(n))nums.push(n)})});
+  var out2="جدولك فيه "+(rows.length-1)+" سطر و"+cols+" عمود، وعناوينه: "+rows[0].join("، ")+".";
+  if(nums.length){var sum=nums.reduce(function(a,b){return a+b},0);
+   out2+=" الأرقام فيه "+nums.length+"، مجموعها "+fmt60(sum)+"، ومتوسطها "+fmt60(sum/nums.length)+"، وأكبرها "+fmt60(Math.max.apply(null,nums))+"، وأصغرها "+fmt60(Math.min.apply(null,nums))+"."}
+  return out2+" تبغى أحوّله جدول مرتب للنسخ؟"}
+ if(has(q,["حول لجدول","حوّل لجدول","جدول من قائمة","نسخ كجدول"])){
+  var items2=list62(text.replace(/.*?(?:حول لجدول|حوّل لجدول|جدول من قائمة|نسخ كجدول)\s*/,""));
+  if(items2.length<2)return "اكتب قائمتك مفصولة بفواصل، مثل: حوّل لجدول: رياضيات، فيزياء، إنجليزي.";
+  var md="| # | العنصر |\n| --- | --- |\n"+items2.map(function(x,i){return "| "+(i+1)+" | "+x+" |"}).join("\n");
+  try{downloadText("vladrex-table.md",md)}catch(e){}
+  return "جهزت جدولك ونزّلته ملفًا بعد:\n"+md}
+ if(has(q,["تحقق من json","تحقق json","صيغة json","json صحيح"])){
+  var raw2=body62(text);if(raw2.length<2)return "الصق JSON بعد نقطتين وأتحقق من صيغته بجهازك.";
+  try{var obj=JSON.parse(raw2);var keys=obj&&typeof obj==="object"?Object.keys(obj):[];
+   return "JSON صحيح ✅ نوعه "+(Array.isArray(obj)?"قائمة فيها "+obj.length+" عنصر":"كائن مفاتيحه: "+keys.join("، "))+". تبغى أرتبه لك بصيغة مقروءة؟"}
+  catch(e){return "JSON مو صحيح، فيه خطأ بالصيغة. راجع الأقواس والفواصل وعلامات التنصيص، والصقه ثاني وأتحقق لك."}}
+ if(has(q,["تحقق من الخبر","تحقق من المصدر","خبر صحيح","مصدر موثوق","اشاعة","إشاعة"])){
+  var claim=body62(text);
+  return "قائمة تحقق من أي خبر: 1. مين المصدر الأصلي، رسمي ولا حساب ناقل؟ 2. فيه مصدر ثاني مستقل يؤكد؟ 3. التاريخ جديد ولا قديم معاد؟ 4. الصورة أو الفيديو من نفس الحدث ولا أرشيف؟ 5. العنوان أكبر من المحتوى؟ إذا نقص تأكيد، اعتبره غير مؤكد ولا تنشره كحقيقة."+(claim.length>15?" وخبرك اللي عطيتني يحتاج ذي الخطوات قبل تصديقه.":"")}
+ if(has(q,["سبب ونتيجة","ليش يصير","وش يصير لو","ماذا لو"])){
+  var topic=body62(text.replace(/.*?(?:سبب ونتيجة|ليش يصير|وش يصير لو|ماذا لو)\s*/,""))||"ذا الشي";
+  return "نفكر فيها سبب ونتيجة: «"+topic+"» اسأل: وش السبب المباشر؟ وش اللي قبله؟ ووش النتيجة القريبة والبعيدة؟ ولو تغيّر عامل واحد، وش يتبدل؟ علمني تفاصيل أكثر وأرتب لك السلسلة خطوة خطوة بلا تخمين."}
+ var eq=text.match(/(-?\d+(?:\.\d+)?)\s*([+\-*×x\/÷])\s*(-?\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)/);
+ if(eq&&has(q,["صحح","جوابي","إجابتي","اجابتي"])){
+  var a=parseFloat(eq[1]),b=parseFloat(eq[3]),given=parseFloat(eq[4]),op=eq[2];
+  var real=op==="+"?a+b:op==="-"?a-b:(op==="*"||op==="×"||op==="x")?a*b:(b!==0?a/b:NaN);
+  return Math.abs(real-given)<0.0001?"صح عليك ✅ "+fmt60(a)+" "+op+" "+fmt60(b)+" = "+fmt60(real)+". جوابك مضبوط.":
+   "جوابك غلط، والصح "+fmt60(real)+" مو "+fmt60(given)+". ليش؟ لأن "+fmt60(a)+" "+op+" "+fmt60(b)+" ناتجها "+fmt60(real)+" بالحساب المباشر. جرّب وحدة ثانية وأصحح لك."}
+ if(has(q,["صحح جوابي","صحح إجابتي","جوابي صح","اجابتي صح","إجابتي صح"])){
+  return "اكتب السؤال وجوابك، مثل: صحح جوابي: 7×8=54، وأقول لك صح ولا غلط وليش الصح صح والغلط غلط، خطوة خطوة."}
+ return null}
+window.__vxUsefulFix0062={useful:useful62};
+
 window.__vxUsefulFix0061={useful:useful61};
 function toolLayer(text,q){
+ var useful62Ans=useful62(text,q);if(useful62Ans)return useful62Ans;
  var usefulAns=useful61(text,q);if(usefulAns)return usefulAns;
  var extraAns=extraLayer60(text,q);if(extraAns)return extraAns;
  if(has(q,["احفظ ذاكرتي","تذكرني دايم","تذكرني دائم","وافق على الذاكرة","احفظ معلوماتي"])){

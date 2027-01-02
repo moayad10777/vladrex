@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0067" />
+<meta name="vladrex-version" content="2027-01-02-fix0068" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0067"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0068"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -13156,6 +13156,8 @@ function stopSpeech(){
 if(supported){
  synth.speak=function(u){
   var text=u&&u.text?u.text:"",key=keyOf(text),now=Date.now();
+  var ex=window.__vxExactSpeech;
+  if(ex&&now-ex.at<12000&&text&&ex.text.indexOf(String(text).replace(/\s+/g," ").trim())>-1)return;
   if(now<suppressUntil)return;
   if(heldKeys[key]&&now<heldKeys[key])return;
   var explicit=key&&key===explicitKey&&now-explicitAt<3000;
@@ -13237,6 +13239,9 @@ function onUserMessage(text){
  },12000);
 }
 function onBotMessage(node,immediate){
+ /* fix0068: الرد الموسوم data-vx58 ينطقه مالك الصوت الأخير حرفيًا؛
+    نطق هذه الطبقة له كان يولّد عبارات فارغة مكتمة ثم retry يلغي النطق الصحيح فيختفي الصوت */
+ if(node.getAttribute&&node.getAttribute("data-vx58")==="1")return;
  addClass(hero,"vx-happy");
  setTimeout(function(){removeClass(hero,"vx-happy")},950);
  var text=node.getAttribute("data-text")||node.textContent||"";
@@ -14085,65 +14090,115 @@ function arabicVoice(){
  return best;
 }
 function chunksExact(text){
- var parts=String(text).match(/[^.؟!؛\n]+[.؟!؛]?/g)||[String(text)],out=[],cur="";
+ /* fix0068: مقاطع عربية قصيرة (<=70)؛ المقاطع الطويلة تسكت صامتة بمتصفحات جوال */
+ var parts=String(text).match(/[^.؟!؛،\n]+[.؟!؛،]?/g)||[String(text)],out=[],cur="";
+ function pushLong(p){
+  while(p.length>70){
+   var cut=p.lastIndexOf(" ",70);if(cut<25)cut=70;
+   out.push(p.slice(0,cut).trim());p=p.slice(cut).trim();
+  }
+  if(p)out.push(p);
+ }
  parts.forEach(function(p){
   p=p.replace(/^\s+|\s+$/g,"");if(!p)return;
-  if(cur&&(cur+" "+p).length>150){out.push(cur);cur=p}
+  if(p.length>70){if(cur){out.push(cur);cur=""}pushLong(p);return}
+  if(cur&&(cur+" "+p).length>70){out.push(cur);cur=p}
   else cur=cur?cur+" "+p:p;
  });
  if(cur)out.push(cur);
  return out.length?out:[String(text)];
 }
+function vxStatus(t,ms){
+ try{if(window.__vxStatusOwner)window.__vxStatusOwner.setState(t,ms||0)}catch(e){}
+}
 function speakExact(text){
  text=String(text||"").replace(/\s+/g," ").trim();
  if(!text)return false;
  lastSpoken=text;lastSpokenAt=Date.now();
- if(!synth||!NativeUtterance||!nativeSpeak)return false;
+ window.__vxExactSpeech={text:text,at:Date.now()};
  var my=++speechSeq;
- try{if(nativeCancel)nativeCancel.call(synth)}catch(e){}
- try{synth.resume()}catch(e){}
- var cs=chunksExact(text),idx=0,retried=false;
- function next(){
-  if(my!==speechSeq||idx>=cs.length)return;
-  var chunk=cs[idx],done=false;
-  var u=new NativeUtterance(chunk);
-  var v=arabicVoice();
-  if(v&&!retried)u.voice=v;
-  u.lang=v&&!retried?String(v.lang).replace(/_/g,"-"):"ar-SA";
-  u.rate=((typeof CTX!=="undefined"&&CTX.voiceRate)||0.96);u.pitch=1;u.volume=1;
-  var started=false;
-  var watchdog=setTimeout(function(){
-   if(done||my!==speechSeq)return;
-   if(!started&&idx===0&&!retried){
-    retried=true;try{if(nativeCancel)nativeCancel.call(synth)}catch(e){}
-    setTimeout(next,150);return;
-   }
-   done=true;idx++;next();
-  },Math.max(3500,chunk.length*220));
-  u.onstart=function(){started=true};
-  u.onend=function(){
-   if(done||my!==speechSeq)return;done=true;clearTimeout(watchdog);idx++;
-   setTimeout(next,160);
+ vxStatus("يجهز صوته...",0);
+ /* مقطع مخصص عند التطابق التام فقط، وأي فشل يرجع لنطق الجهاز بنفس النص */
+ var CLIP="هلا بالمدريديستا، أنا مساعد فلادركس. كلّمني على راحتك، وأنا أرد عليك وأبحث لك داخل الموقع. هلا مدريد.";
+ if(text===CLIP){
+  var clipDone=false;
+  var clipFail=function(){if(!clipDone&&my===speechSeq){clipDone=true;speakDevice()}};
+  var playClip=function(){
+   if(my!==speechSeq)return;
+   var src=window.__vxVoiceClips&&window.__vxVoiceClips.hala;
+   if(!src){clipFail();return}
+   vxStatus("يتحدث...",0);
+   try{
+    var au=new Audio(src);
+    au.onended=function(){clipDone=true;vxStatus("يتحدث...",150)};
+    au.onerror=clipFail;
+    var pr=au.play();if(pr&&pr.catch)pr.catch(clipFail);
+   }catch(e){clipFail()}
   };
-  u.onerror=function(ev){
-   if(done||my!==speechSeq)return;
-   var err=ev&&ev.error;
-   if(err==="interrupted"||err==="canceled")return;
-   clearTimeout(watchdog);
-   if(!started&&idx===0&&!retried){
-    retried=true;setTimeout(next,150);return;
-   }
-   done=true;idx++;setTimeout(next,120);
-  };
-  try{nativeSpeak.call(synth,u)}catch(e){
-   clearTimeout(watchdog);
-   if(idx===0&&!retried){retried=true;setTimeout(next,150)}
+  if(window.__vxVoiceClips)playClip();
+  else{
+   var sc=document.createElement("script");sc.src="voice-clips.js?v=fix0068";
+   sc.onload=playClip;sc.onerror=clipFail;
+   (document.head||document.documentElement||document.body).appendChild(sc);
+   setTimeout(clipFail,6000);
   }
-  try{synth.resume()}catch(e){}
+  return true;
  }
- /* الأصوات قد تتأخر بالتحميل: محاولة فورية، وإن ما فيه صوت عربي ننطق بلغة ar-SA بدل السكوت */
- next();
+ speakDevice();
  return true;
+ function speakDevice(){
+  if(my!==speechSeq)return;
+  if(!synth||!NativeUtterance||!nativeSpeak){
+   vxStatus("يتحدث...",400);return;
+  }
+  try{if(nativeCancel)nativeCancel.call(synth)}catch(e){}
+  try{synth.resume()}catch(e){}
+  var cs=chunksExact(text),idx=0,retried=false;
+  function finish(){if(my===speechSeq)vxStatus("يتحدث...",150)}
+  function next(){
+   if(my!==speechSeq)return;
+   if(idx>=cs.length){finish();return}
+   var chunk=cs[idx],done=false,started=false;
+   var u=new NativeUtterance(chunk);
+   var v=arabicVoice();
+   if(v&&!retried)u.voice=v;
+   u.lang=v&&!retried?String(v.lang).replace(/_/g,"-"):"ar-SA";
+   u.rate=((typeof CTX!=="undefined"&&CTX.voiceRate)||0.96);u.pitch=1;u.volume=1;
+   var watchdog=setTimeout(function(){
+    if(done||my!==speechSeq)return;
+    if(!started&&idx===0&&!retried){retry();return}
+    done=true;idx++;next();
+   },Math.max(4000,chunk.length*260));
+   function retry(){
+    if(done||my!==speechSeq)return;done=true;clearTimeout(watchdog);
+    retried=true;idx=0;
+    try{if(nativeCancel)nativeCancel.call(synth)}catch(e){}
+    try{synth.resume()}catch(e){}
+    vxStatus("يجهز صوته...",0);
+    setTimeout(next,220);
+   }
+   u.onstart=function(){started=true;if(my===speechSeq)vxStatus("يتحدث...",0)};
+   u.onend=function(){
+    if(done||my!==speechSeq)return;done=true;clearTimeout(watchdog);idx++;
+    setTimeout(next,140);
+   };
+   u.onerror=function(ev){
+    if(done||my!==speechSeq)return;
+    var err=ev&&ev.error;
+    if(err==="interrupted"||err==="canceled")return;
+    if(!started&&idx===0&&!retried){retry();return}
+    done=true;clearTimeout(watchdog);idx++;setTimeout(next,120);
+   };
+   try{nativeSpeak.call(synth,u)}catch(e){
+    if(idx===0&&!retried)retry();
+    else{done=true;clearTimeout(watchdog);idx++;setTimeout(next,120)}
+    return;
+   }
+   try{synth.resume()}catch(e){}
+  }
+  /* fix0068: إلغاء ثم نطق بنفس اللحظة يسكت بمتصفح هواوي/كروم جوال؛ مهلة قصيرة بعد الإلغاء */
+  setTimeout(next,190);
+ }
 }
 function primeVoice(){
  if(!synth)return;
@@ -15812,8 +15867,9 @@ var model=null,loading=false;
 function setStatus(t){if(statusEl){statusEl.textContent=t;statusEl.style.opacity="1";statusEl.style.visibility="visible"}}
 function note(t){
  if(!msgs)return;var d=document.createElement("div");
- d.className="vxai-msg vxai-bot";d.setAttribute("data-text",t);d.textContent=t;
+ d.className="vxai-msg vxai-bot";d.setAttribute("data-text",t);d.setAttribute("data-vx58","1");d.textContent=t;
  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+ try{if(window.__vxChatFix0058)window.__vxChatFix0058.speakExact(t)}catch(e){}
 }
 var api={enabled:false,
  chat:function(text,localAnswer){
@@ -15846,7 +15902,7 @@ box.addEventListener("click",function(e){
  btn.textContent="⏳ ينزّل النموذج المجاني بموافقتك...";
  setStatus("ينزّل النموذج المجاني...");
  /* أول تنزيل يبدأ هنا فقط، بعد الموافقة الصريحة */
- import("./vladrex-browser-model.js?v=fix0067").then(function(mod){
+ import("./vladrex-browser-model.js?v=fix0068").then(function(mod){
   model=new mod.VladrexBrowserModel({onProgress:function(r){
    var pct=r&&r.progress!=null?Math.round(r.progress*100):null;
    btn.textContent="⏳ ينزّل النموذج المجاني"+(pct!=null?" "+pct+"%":"")+"...";

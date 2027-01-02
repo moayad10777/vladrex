@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0053" />
+<meta name="vladrex-version" content="2027-01-02-fix0054" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0053"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0054"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -13898,6 +13898,30 @@ header .matchbar .mb-remind{flex:0 1 auto!important;min-width:0!important}
 header .matchbar .mb-remind .ics-btn{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;max-width:100%!important;overflow-wrap:break-word!important}
 header .matchbar .mb-remind .ics-btn span[dir="ltr"]{direction:ltr!important;unicode-bidi:isolate!important;white-space:nowrap!important}
 ::placeholder{color:#c9a94e!important;opacity:1!important}
+</style>
+<style id="vx-audit-fix0054">
+/* fix0054: فحص شامل — لا كلام داكن على أسود، لا ذهبي فوق ذهبي، زر تقويم مرتب. بلا تغيير تصميم وبلا لمس المساعد */
+.daily-card h3,.md-card h3,.cal-card h3{color:#ffd94d!important}
+body :where(h1,h2,h3,h4,h5,h6){color:#ffd94d!important}
+.comp-laliga :where(h1,h2,h3,h4),.t-laliga :where(h1,h2,h3,h4),.comp-laliga-panel h3{color:#ff8fa3!important}
+.comp-ucl :where(h1,h2,h3,h4),.ucl-panel :where(h1,h2,h3,h4),.t-ucl :where(h1,h2,h3,h4){color:#a9c4ff!important}
+.comp-copa :where(h1,h2,h3,h4),.t-copa :where(h1,h2,h3,h4){color:#5ff0bc!important}
+.t-supercopa :where(h1,h2,h3,h4),.t-europa :where(h1,h2,h3,h4){color:#ffb066!important}
+.t-uefasuper :where(h1,h2,h3,h4){color:#d3a6ff!important}
+.t-cwc :where(h1,h2,h3,h4){color:#ffe9a3!important}
+html body .acct-card h3,html body .acct-feature h3{color:#fff!important}
+.nm-tbc{color:#ff9a8a!important}
+.comp-card.comp-laliga .nm-head,.comp-laliga-chip{color:#ff8fa3!important}
+.comp-card.comp-copa .nm-head,.comp-copa-chip{color:#5ff0bc!important}
+.comp-card.comp-copa .team small,.comp-card.comp-copa .nm-meta{color:#f3d97b!important}
+.trust-official{color:#5ff0bc!important}.trust-trusted,.trust-confirmed{color:#a9c4ff!important}
+.trust-unconfirmed,.trust-rumor{color:#ffcf7a!important}.trust-report{color:#d3a6ff!important}
+.badge.unverified{color:#ffcf7a!important}
+/* زر التقويم: مرتب غير ضخم، سطر واحد، الوقت كامل 18:15 بلا قص */
+header .matchbar .mb-remind{display:flex!important;justify-content:center!important;width:100%!important;flex:1 1 100%!important;padding:2px 0 4px!important}
+header .matchbar .mb-remind .ics-btn{flex:0 1 auto!important;width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:12.5px!important;line-height:1.2!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;box-sizing:border-box!important}
+header .matchbar .mb-remind .ics-btn span[dir="ltr"]{direction:ltr!important;unicode-bidi:isolate!important;white-space:nowrap!important}
+@media(max-width:380px){header .matchbar .mb-remind .ics-btn{font-size:11.5px!important;padding:6px 10px!important}}
 </style>
 <style id="vx-assistant-restore-fix0053">
 /* fix0053: المساعد كما كان تمامًا قبل ألوان الموقع — ألوان الموقع لا تمسه */

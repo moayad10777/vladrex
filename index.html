@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0060" />
+<meta name="vladrex-version" content="2027-01-02-fix0061" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0060"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0061"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -14726,7 +14726,171 @@ function extraLayer60(text,q){
   return "عندي محادثة بسياق وذاكرة بموافقة، بحث بالموقع، أدوات ومهام وملاحظات ومؤقتات وتقويم، ملفات وصور وكاميرا وصلاحيات بطلبك، مشاركة ونسخ وتنزيل، حساب وتحويل وميزانية، مذاكرة وبطاقات وتلخيص وكتابة، ألعاب واختبارات وتحدي يومي ونقاط، قصص ونكت وخطط وسفر وأكل ومشاعر، وخطة نموذج حقيقي أشرحها لك. جرّب أي وحدة."}
  return null}
 
+/* ===== fix0061: كل شي مفيد ناقص، محليًا وآمنًا =====
+   أدوات نص وحساب وتواريخ ونسخ احتياطي وإمكانية وصول، بلا تغيير تصميم
+   الموقع القديم ولا خلفية المساعد ولا شخصيته، وبلا إرسال كلام الزائر برا. */
+function nums61(t){return (String(t).replace(/,/g,".").match(/-?\d+(?:\.\d+)?/g)||[]).map(Number)}
+function pct61(t,q){var ns=nums61(t);if(!ns.length)return null;
+ if(has(q,["خصم","تخفيض"])&&ns.length>=2){var price=Math.max(ns[0],ns[1]),rate=Math.min(ns[0],ns[1]);
+  if(rate<=100){var pay=price*(1-rate/100);
+  return "سعر "+fmt60(price)+" بعد خصم "+fmt60(rate)+"٪ يصير "+fmt60(pay)+"، وتوفر "+fmt60(price-pay)+". تبغى تضيف ضريبة القيمة المضافة عليه؟"}}
+ if(has(q,["ضريبة","vat"])&&ns.length>=1){var base=ns[0],rate=ns[1]&&ns[1]<=100?ns[1]:15;
+  return "المبلغ "+fmt60(base)+" مع ضريبة "+fmt60(rate)+"٪ يصير "+fmt60(base*(1+rate/100))+"، والضريبة لحالها "+fmt60(base*rate/100)+"."}
+ if(has(q,["زكاة","زكاتي"])&&ns.length>=1)
+  return "زكاة مالك إذا بلغ النصاب وحال عليه الحول هي 2.5٪، يعني "+fmt60(ns[0]*0.025)+" من "+fmt60(ns[0])+". ذا حساب تقريبي، وحكم النصاب والحول تأكد منه من أهل العلم.";
+ if(has(q,["كم بالمئة","كم بالمئه","نسبة","نسبه"])&&ns[1])
+  return fmt60(ns[0])+" من "+fmt60(ns[1])+" تساوي "+fmt60(ns[0]/ns[1]*100)+"٪.";
+ if(has(q,["قسم الفاتورة","تقسيم الفاتورة","نقسم الحساب"])&&ns[1])
+  return "الفاتورة "+fmt60(ns[0])+" على "+fmt60(ns[1])+" أشخاص، كل واحد يدفع "+fmt60(ns[0]/ns[1])+". بالعافية عليكم.";
+ if(has(q,["قسط","تقسيط"])&&ns.length>=2){var months=ns[1];
+  return "تقسيط "+fmt60(ns[0])+" على "+fmt60(months)+" شهر يعني "+fmt60(ns[0]/months)+" بالشهر، بدون فوائد أو رسوم. إذا فيه رسوم علمني نسبتها وأحسبها لك بدقة."}
+ if(has(q,["هدف ادخار","ادخر لهدف","اجمع مبلغ"])&&ns.length>=2)
+  return "عشان تجمع "+fmt60(ns[0])+" خلال "+fmt60(ns[1])+" شهر، ادخر "+fmt60(ns[0]/ns[1])+" كل شهر. ابدأ من أول ما يوصلك دخلك، مو من اللي يبقى آخر الشهر.";
+ return null}
+function date61(t,q){var m=t.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+ if(has(q,["التاريخ الهجري","هجري اليوم","كم هجري"])){
+  try{var h=new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
+   return "التاريخ الهجري اليوم حسب تقويم جهازك: "+h+". تبغى التاريخ الميلادي بعد؟"}
+  catch(e){return "متصفحك ما يدعم التقويم الهجري محليًا الحين، وما أبغى أخمن لك التاريخ."}}
+ if(has(q,["عمري","كم عمري"])&&m){var b=new Date(+m[1],+m[2]-1,+m[3]),now=new Date();
+  var age=now.getFullYear()-b.getFullYear();
+  if(now<new Date(now.getFullYear(),b.getMonth(),b.getDate()))age--;
+  return "عمرك "+age+" سنة حسب تاريخ ميلادك اللي عطيتني. الله يطول بعمرك على طاعته."}
+ if(has(q,["كم باقي","العد التنازلي","باقي على"])&&m){
+  var target=new Date(+m[1],+m[2]-1,+m[3]),days=Math.ceil((target-new Date())/86400000);
+  return days>0?"باقي "+days+" يوم على ذا التاريخ. تبغى أرتب لك خطة لين يجي؟":
+   days===0?"ذا التاريخ اليوم. الله يبارك لك فيه.":
+   "ذا التاريخ راح من "+Math.abs(days)+" يوم."}
+ if(has(q,["وقت المدن","الساعة في","كم الساعة في"])){
+  var cities=[["الرياض","Asia/Riyadh"],["مكة","Asia/Riyadh"],["دبي","Asia/Dubai"],
+   ["القاهرة","Africa/Cairo"],["لندن","Europe/London"],["باريس","Europe/Paris"],
+   ["مدريد","Europe/Madrid"],["نيويورك","America/New_York"],["طوكيو","Asia/Tokyo"]];
+  for(var i=0;i<cities.length;i++)if(q.indexOf(norm(cities[i][0]))>-1){
+   try{var tm=new Intl.DateTimeFormat("ar-SA",{timeZone:cities[i][1],hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
+    return "الساعة في "+cities[i][0]+" الحين "+tm+" حسب توقيت جهازك."}
+   catch(e){return "ما قدرت أقرأ توقيت "+cities[i][0]+" بمتصفحك الحين."}}
+  return "قل لي اسم المدينة، مثل مدريد أو لندن أو دبي، وأقول لك ساعتها الحين."}
+ return null}
+function text61(t,q){var body=t.replace(/^(لخص|لخّص|اختصر|عد كلمات|احسب كلمات|استخرج الكلمات المفتاحية من|كلمات مفتاحية|عنوان مناسب|اقترح عنوان|رتب|نظم)\s*[:：]?\s*/,"");
+ if(has(q,["عد كلمات","احسب كلمات","كم كلمة","كم حرف"])&&body.length>3){
+  var words=body.split(/\s+/).filter(Boolean);
+  return "نصك فيه "+words.length+" كلمة و"+body.length+" حرف. تبغى ألخصه لك بعد؟"}
+ if(has(q,["لخص النص","لخص ذا","اختصر ذا","لخص:","لخص :"])&&body.length>40)
+  return summary60(body);
+ if(has(q,["كلمات مفتاحية","الكلمات المهمة"])&&body.length>20){
+  var freq={},stop=["في","من","إلى","على","أن","إن","ما","لا","هو","هي","كان","مع","عن","بعد","قبل","عند","لدى","بين","غير","كل","أي","ذا","ذي","هذا","هذه","التي","الذي"];
+  norm(body).split(" ").forEach(function(w){if(w.length>3&&stop.indexOf(w)<0)freq[w]=(freq[w]||0)+1});
+  var top=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a]}).slice(0,8);
+  return top.length?"أهم كلمات نصك: "+top.join("، ")+". تبغى عنوان مناسب له بعد؟":
+   "نصك قصير، ما طلعت منه كلمات مفتاحية واضحة. عطني نص أطول شوي."}
+ if(has(q,["عنوان مناسب","اقترح عنوان","عنوان للنص"])&&body.length>10){
+  var first=body.split(/[.!؟\n]/)[0].trim().slice(0,60);
+  return "عنوان مقترح من نصك نفسه: «"+first+"». وبديل أقصر: «"+first.split(" ").slice(0,5).join(" ")+"». أيهم أقرب لذوقك؟"}
+ if(has(q,["اكتب ايميل","اكتب إيميل","صياغة ايميل","رسالة رسمية"])){
+  var topic=t.replace(/.*?(?:عن|بخصوص)\s+/,"").slice(0,80)||"الموضوع";
+  return "ذا قالب جاهز تعدله على راحتك: السلام عليكم ورحمة الله وبركاته، أكتب لكم بخصوص "+topic+". أرجو إفادتي بالإجراء المناسب، وشاكر لكم حسن تعاونكم. مع خالص التحية. تبغى نسخة أقصر ولا أطول؟"}
+ if(has(q,["سيرة ذاتية","cv","مقابلة عمل","مقابلة وظيفة"]))
+  return "للسيرة الذاتية: ابدأ باسمك ووسيلة تواصل مهنية، ثم ملخص سطرين، ثم خبراتك بنتائج وأرقام، ثم مهاراتك وتعليمك، صفحة وحدة إذا خبرتك قصيرة. وللمقابلة: حضّر قصص قصيرة عن موقف وتصرفك ونتيجته. وش الوظيفة اللي تستهدفها؟ أرتبها معك.";
+ if(has(q,["خطة مذاكرة","جدول مذاكرة","رتب مذاكرتي"])){
+  var ns=nums61(t),days=ns[0]||7;
+  return "خطة مذاكرة "+fmt60(days)+" يوم: كل يوم جلستين تركيز 25 دقيقة لكل مادة صعبة، وبينها راحة، وآخر كل يوم اختبار ذاتي قصير، وآخر يومين مراجعة وأسئلة بس بلا دروس جديدة. علمني موادك وأوزعها لك بالاسم."}
+ return null}
+function health61(t,q){var ns=nums61(t);
+ if(has(q,["موية","ماء","اشرب"])&&ns[0]&&has(q,["كم","احتياج","لتر"]))
+  return "احتياجك التقريبي من الموية حول "+fmt60(ns[0]*0.035)+" لتر باليوم لوزن "+fmt60(ns[0])+" كيلو، ويزيد مع الحر والرياضة. ذا تقدير عام مو نصيحة طبية.";
+ if(has(q,["سعرات","كالوري"])&&ns.length>=3)
+  return "تقدير سعرات الثبات التقريبي لوزن "+fmt60(ns[0])+" وطول "+fmt60(ns[1])+" وعمر "+fmt60(ns[2])+" حول "+fmt60(10*ns[0]+6.25*ns[1]-5*ns[2]+5)+" سعرة للرجل و"+fmt60(10*ns[0]+6.25*ns[1]-5*ns[2]-161)+" للمرأة، قبل نشاطك اليومي. ذا تقدير عام، ولخطة دقيقة راجع مختص تغذية.";
+ if(has(q,["دورات النوم","متى انام","متى أنام","اصحى الساعة","أصحى الساعة"])){
+  var m=t.match(/(\d{1,2})(?::(\d{2}))?/);
+  if(m){var wake=(+m[1])*60+(+(m[2]||0)),opts=[6,5,4].map(function(c){
+    var bed=((wake-c*90-15)%1440+1440)%1440;
+    return Math.floor(bed/60)+":"+("0"+(bed%60)).slice(-2)+" ("+c+" دورات)"});
+   return "عشان تصحى "+m[1]+":"+("0"+(m[2]||0)).slice(-2)+" مرتاح، نام حول: "+opts.join("، أو ")+". ذا حساب دورات نوم تقريبي."}
+  return "قل لي ساعة صحيانك، مثل أصحى الساعة 6، وأحسب لك أفضل أوقات النوم."}
+ return null}
+function access61(q){
+ var st={};try{st=JSON.parse(localStorage.getItem("vx61access")||"{}")}catch(e){}
+ function apply(){var el=document.getElementById("vx61AccessStyle");
+  if(!el){el=document.createElement("style");el.id="vx61AccessStyle";document.head.appendChild(el)}
+  el.textContent=(st.font?"html{font-size:"+st.font+"px!important}":"")+
+   (st.contrast?"body{filter:contrast(1.15)}":"")+
+   (st.motion?"*{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}":"");
+  try{localStorage.setItem("vx61access",JSON.stringify(st))}catch(e){}}
+ if(has(q,["كبر الخط","كبّر الخط","خط اكبر","خط أكبر"])){st.font=Math.min(22,(st.font||16)+2);apply();
+  return "كبّرت خط الموقع لك وحفظته بجهازك. قل صغّر الخط إذا ودك ترجعه."}
+ if(has(q,["صغر الخط","صغّر الخط","خط اصغر","خط أصغر"])){st.font=Math.max(13,(st.font||16)-2);apply();
+  return "صغّرت خط الموقع لك وحفظته بجهازك. قل كبّر الخط إذا ودك أكبر."}
+ if(has(q,["تباين عالي","زود التباين","وضع التباين"])){st.contrast=!st.contrast;apply();
+  return st.contrast?"فعّلت التباين العالي وحفظته بجهازك.":"طفيت التباين العالي ورجع الموقع كما كان."}
+ if(has(q,["قلل الحركة","تقليل الحركة","وقف الحركة","بدون حركة"])){st.motion=!st.motion;apply();
+  return st.motion?"قللت حركة الموقع وحفظتها بجهازك، أريح لعينك.":"رجعت حركة الموقع كما كانت."}
+ if(has(q,["رجع الاعدادات","رجّع الإعدادات","الغ الاعدادات","إلغاء الإعدادات"])){
+  st={};apply();return "رجعت إعدادات الخط والتباين والحركة كما كانت."}
+ return null}
+function data61(q){
+ if(has(q,["نسخة احتياطية","نزل بياناتي","صدّر بياناتي","صدر بياناتي"])){
+  var data={exported:new Date().toISOString(),memory:longMem,tasks:CTX.tasks||[],
+   notes:CTX.notes||[],fav:CTX.fav||"",points:points60(),
+   access:JSON.parse(localStorage.getItem("vx61access")||"{}")};
+  return downloadText("vladrex-assistant-backup.json",JSON.stringify(data,null,2))
+   ?"نزّلت نسختك الاحتياطية ملف بجهازك، فيها ذاكرتك ومهامك وملاحظاتك ونقاطك وإعداداتك. احفظها بمكان آمن، هي بياناتك أنت."
+   :"ما قدرت أنزّل النسخة الاحتياطية بمتصفحك الحين."}
+ if(has(q,["امسح المحادثة","احذف المحادثة","نظف المحادثة"])){
+  msgs.innerHTML="";CTX.lastBot="";CTX.lastUser="";saveCtx();
+  return "مسحت محادثتنا من الشاشة. ذاكرتك ومهامك وملاحظاتك ما انلمست، ومتى ما ودك نبدأ من جديد أنا جاهز."}
+ if(has(q,["ابحث بالمحادثة","دور بالمحادثة","وش قلنا عن"])){
+  var term=q.replace(/.*?(?:عن)\s+/,"").trim();
+  var lines=chatText().split("\n").filter(function(l){return norm(l).indexOf(term)>-1});
+  return lines.length?"لقيت بمحادثتنا: "+lines.slice(0,3).join(" | "):
+   "بحثت بمحادثتنا وما لقيت شي عن ذا. يمكن ما تكلمنا عنه لسه."}
+ if(has(q,["حالة الاتصال","انا متصل","بدون انترنت","بدون إنترنت"]))
+  return navigator.onLine?"أنت متصل بالإنترنت الحين، والموقع يشتغل معك كامل. ومساعدك المحلي يشتغل حتى لو انقطع النت بعد ما تحملت الصفحة.":
+   "أنت بدون إنترنت الحين، بس مساعدك المحلي ومحتوى الصفحة المحملة يشتغلون معك. الأخبار الجديدة تنتظر رجعة النت.";
+ if(has(q,["انسخ رابط الموقع","رابط الموقع"])){
+  var url="https://moayad10777.github.io/vladrex/";
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(url).catch(function(){});
+  return "رابط الموقع هو "+url+" ونسخته لك إذا متصفحك يسمح. شاركه مع المدريديستا."}
+ return null}
+function misc61(t,q){
+ if(has(q,["اختر لي","اختار لي","قرعة","عجلة الاختيار"])){
+  var list=t.replace(/.*?(?:بين|:)\s*/,"").split(/،|,| أو | او /).map(function(x){return x.trim()}).filter(Boolean);
+  if(list.length>=2)return "اخترت لك: "+list[Math.floor(Math.random()*list.length)]+". ذا اختيار عشوائي للوناسة، والقرار الأخير لك.";
+  return "عطني خياراتك مفصولة بفواصل، مثل اختر لي بين شاي، قهوة، عصير، وأختار لك واحد."}
+ if(has(q,["قوة كلمة السر","قوة الباسورد","كلمة سري قوية"])){
+  var pw=t.split(/\s+/).pop()||"",score=0;
+  if(pw.length>=12)score++;if(/[A-Z]/.test(pw))score++;if(/[a-z]/.test(pw))score++;
+  if(/\d/.test(pw))score++;if(/[^A-Za-z0-9]/.test(pw))score++;
+  return "قوة كلمة سرك "+score+" من 5 حسب الطول والتنوع. ما حفظتها ولا أرسلتها برا، وبرضو لا تعيد استخدامها بحسابات ثانية وفعل التحقق بخطوتين."}
+ if(has(q,["ولد كلمة سر","ولّد كلمة سر","اصنع كلمة سر","باسورد جديد"])){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%";
+  var out="";try{var arr=new Uint32Array(16);crypto.getRandomValues(arr);
+   for(var i=0;i<16;i++)out+=chars[arr[i]%chars.length]}catch(e){
+   for(var j=0;j<16;j++)out+=chars[Math.floor(Math.random()*chars.length)]}
+  return "كلمة سر مولدة بجهازك بس: "+out+" احفظها بمدير كلمات سر ولا تشاركها مع أحد، وأنا ما حفظتها عندي."}
+ if(has(q,["الوان متناسقة","ألوان متناسقة","لوحة الوان","لوحة ألوان"])){
+  var palettes=[["كحلي وذهبي وأبيض","هوية ملكية هادية"],["أخضر زمردي وبيج وبني","طبيعي ودافئ"],
+   ["أسود وأحمر ورمادي","جريء وحاد"],["سماوي وأبيض ورملي","منعش ونظيف"]];
+  var p=palettes[Math.floor(Math.random()*palettes.length)];
+  return "لوحة ألوان مقترحة: "+p[0]+"، جوها "+p[1]+". تبغى وحدة ثانية لاستخدام معين؟"}
+ if(has(q,["وش الجديد عندك","جديد المساعد","اخر تحديث","آخر تحديث"]))
+  return "جديدي الحين: حساب خصم وضريبة وزكاة وتقسيط وادخار، تاريخ هجري وعمر وعد تنازلي وساعات مدن، تلخيص نص وعد كلمات وكلمات مفتاحية وعناوين وقوالب إيميل وسيرة ومقابلات وخطة مذاكرة، موية وسعرات ودورات نوم، تكبير خط وتباين وتقليل حركة، نسخة احتياطية ومسح وبحث محادثة وحالة اتصال، قرعة وكلمات سر ولوحات ألوان. جرّب أي وحدة.";
+ if(has(q,["مساعدة","وش الاوامر","وش الأوامر","قائمة الاوامر","قائمة الأوامر"]))
+  return "أوامر تنفعك: احفظ ذاكرتي، امسح ذاكرتك، مهامي، ملاحظاتي، تحدي اليوم، نقاطي، بومودورو، مؤقت، ابحث بالموقع عن، افتح قسم، لخص المحادثة، نزّل المحادثة، نسخة احتياطية، كبّر الخط، تباين عالي، قلل الحركة، التاريخ الهجري، كم الساعة في مدريد، خصم وضريبة وزكاة، خطة مذاكرة، وكلمني سوالف على راحتك.";
+ return null}
+function useful61(text,q){
+ return access61(q)||data61(q)||pct61(text,q)||date61(text,q)||
+  health61(text,q)||text61(text,q)||misc61(text,q)||null}
+try{var savedAccess=JSON.parse(localStorage.getItem("vx61access")||"{}");
+ if(savedAccess.font||savedAccess.contrast||savedAccess.motion){
+  var el61=document.createElement("style");el61.id="vx61AccessStyle";
+  el61.textContent=(savedAccess.font?"html{font-size:"+savedAccess.font+"px!important}":"")+
+   (savedAccess.contrast?"body{filter:contrast(1.15)}":"")+
+   (savedAccess.motion?"*{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}":"");
+  document.head.appendChild(el61);}}catch(e){}
+window.__vxUsefulFix0061={useful:useful61};
 function toolLayer(text,q){
+ var usefulAns=useful61(text,q);if(usefulAns)return usefulAns;
  var extraAns=extraLayer60(text,q);if(extraAns)return extraAns;
  if(has(q,["احفظ ذاكرتي","تذكرني دايم","تذكرني دائم","وافق على الذاكرة","احفظ معلوماتي"])){
   longMem={consent:true,name:CTX.name||"",topic:CTX.topic||"",mood:CTX.mood||"",prefs:[]};

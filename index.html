@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0069" />
+<meta name="vladrex-version" content="2027-01-02-fix0070" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0069"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0070"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -16035,7 +16035,7 @@ html body #vxaiPanel #vxFreeModelCancel{border:1.5px solid #c9a227!important;bac
 var panel=document.getElementById("vxaiPanel");if(!panel||window.__vxFreeModel67)return;
 var msgs=document.getElementById("vxaiMsgs"),statusEl=document.getElementById("vxaiStatus");
 var btn=document.createElement("button");btn.id="vxFreeModelBtn";btn.type="button";
-btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+btn.textContent="🧠 نموذج حقيقي بلا حساب (اختياري — المحلي شغال للكل)";
 btn.setAttribute("aria-label","تفعيل نموذج المتصفح المجاني الاختياري بموافقتك");
 if(msgs&&msgs.parentNode===panel)panel.insertBefore(btn,msgs);else panel.appendChild(btn);
 var box=document.createElement("div");box.id="vxFreeModelPanel";box.hidden=true;
@@ -16043,7 +16043,7 @@ box.setAttribute("role","dialog");box.setAttribute("aria-label","موافقة ت
 box.innerHTML="<h3>🧠 نموذج متصفح مجاني 100%</h3>"+
 "<p>اختياري بالكامل. مجاني بلا حساب ولا بطاقة ولا مفتاح، وكلامك ما يغادر جهازك أبدًا.</p>"+
 "<ul>"+
-"<li>⚠️ التنزيل كبير: ملفات النموذج تقريبًا من 0.9 إلى 1.6 غيغابايت حسب جهازك، وتُحفظ بمتصفحك.</li>"+
+"<li>⚠️ اخترنا أصغر نموذج عربي ممكن: التنزيل تقريبًا 285 ميغابايت مرة وحدة ويُحفظ بمتصفحك. ما ينزّل إلا إذا وافقت، ويفضل واي فاي.</li>"+
 "<li>⚠️ ممكن يبطئ جهازك ويسخّنه ويستهلك البطارية، خصوصًا على الجوال.</li>"+
 "<li>⚠️ يحتاج WebGPU؛ إذا متصفحك ما يدعمه يرجع المساعد المحلي فورًا بلا ما ينكسر شي.</li>"+
 "<li>ملفات النموذج تُنزّل من مصدرها العام فقط بعد موافقتك، وكلامك ما يُرسل لأي مكان.</li>"+
@@ -16076,7 +16076,7 @@ window.__vxFreeModel67=api;
 btn.addEventListener("click",function(){
  if(loading)return;
  if(api.enabled&&model){
-  api.enabled=false;btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+  api.enabled=false;btn.textContent="🧠 نموذج حقيقي بلا حساب (اختياري — المحلي شغال للكل)";
   model.disable();model=null;
   note("أوقفت نموذج المتصفح المجاني، ورجعنا للمساعد المحلي. كلامك بقى بجهازك.");
   return;
@@ -16091,7 +16091,7 @@ box.addEventListener("click",function(e){
  btn.textContent="⏳ ينزّل النموذج المجاني بموافقتك...";
  setStatus("ينزّل النموذج المجاني...");
  /* أول تنزيل يبدأ هنا فقط، بعد الموافقة الصريحة */
- import("./vladrex-browser-model.js?v=fix0069").then(function(mod){
+ import("./vladrex-browser-model.js?v=fix0070").then(function(mod){
   model=new mod.VladrexBrowserModel({onProgress:function(r){
    var pct=r&&r.progress!=null?Math.round(r.progress*100):null;
    btn.textContent="⏳ ينزّل النموذج المجاني"+(pct!=null?" "+pct+"%":"")+"...";
@@ -16106,14 +16106,14 @@ box.addEventListener("click",function(e){
    note("اشتغل نموذج المتصفح المجاني على جهازك، بلا حساب ولا بطاقة ولا مفتاح، وكلامك ما يغادر جهازك. كلمني على راحتك، وإذا تعب جهازك اضغط زر الإيقاف وأرجع للمحلي فورًا.");
   }else{
    api.enabled=false;model=null;
-   btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+   btn.textContent="🧠 نموذج حقيقي بلا حساب (اختياري — المحلي شغال للكل)";
    note(r&&r.reason==="webgpu_unavailable"
     ?"متصفحك ما يدعم WebGPU، فما نزّلت النموذج ورجعنا للمساعد المحلي فورًا. ما انكسر شي."
     :"ما قدر النموذج المجاني يشتغل على جهازك، فرجعنا للمساعد المحلي فورًا. ما انكسر شي، وتقدر تحاول بعدين.");
   }
  }).catch(function(){
   loading=false;api.enabled=false;model=null;setStatus("");
-  btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+  btn.textContent="🧠 نموذج حقيقي بلا حساب (اختياري — المحلي شغال للكل)";
   note("تعذر تنزيل النموذج المجاني، فرجعنا للمساعد المحلي فورًا. ما انكسر شي.");
  });
 });

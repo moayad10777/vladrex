@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0090" />
+<meta name="vladrex-version" content="2027-01-02-fix0091" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1673,7 +1673,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0090"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0091"></head>
 <body><script>/* fix0084: مصدر بيانات المباراة الواحد — كل العدّادات والأقسام تقرأ منه */
 window.VX_MATCH_CORE={next:{home:"ريال مدريد",away:"خيتافي",kickoff:"2027-01-03T18:15:00+03:00",label:"الأحد 3 يناير 2027 · 18:15 بتوقيت الرياض",venue:"سانتياغو برنابيو",comp:"الليغا"},last:{home:"ديبورتيفو لا كورونيا",away:"ريال مدريد",score:"0-3",scorers:"مبابي 20 جزاء و65، بيلينغهام 78",date:"20 ديسمبر 2026"},ronaldo:{goals:992,left:8},verified:"2 يناير 2027"};</script>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
@@ -15825,7 +15825,7 @@ function reply(raw){
  if(/^(السلام عليكم|سلام عليكم|هلا والله|هلا|مرحبا|اهلا وسهلا|اهلا|صباح الخير|مساء الخير|هاي|hi|hello)( |$)/.test(q)||has(q,["اخبارك","علومك","كيف حالك","كيفك","شلونك"]))
   return done("هلا بك في VLADREX 👑 أنا مساعد ومرشد الموقع: أجاوبك عن المباراة والتشكيلة والإصابات والترتيب والهدافين وعدّاد رونالدو وأخبار ريال مدريد ورونالدو، وأدلك على أقسام الموقع وحساباته. اختر من تحت أو اسألني عن الموقع.","مرشد VLADREX","");
  if(has(q,["وش تقدر تسوي","وش تسوي","قدراتك","كيف تساعدني","وش فايدتك","وش عندك بالموقع","اقسام الموقع","أقسام الموقع","وش الاقسام","وش الأقسام"]))
-  return done("أنا مرشد VLADREX داخل الموقع بس: بحث وتنقل بالأقسام، أخبار ريال مدريد ورونالدو، المباراة والتشكيلة والإصابات، ترتيب الليغا والهدافون، عدّاد رونالدو، وحسابات VLADREX. كل جواب من بيانات الموقع مع مصدره وتاريخه، وإذا مو مذكور عندنا أقولها بصراحة.","مرشد VLADREX","");
+  pendingActions89=[["الأخبار","#news"],["المباراة الجاية","#next"],["الألعاب","#games"],["الإشعارات","#center"]];return done("أنا مرشد VLADREX وأنفذ طلباتك داخل الموقع: أفتح أي قسم أو خبر أو لاعب، أبحث، أضيف تذكير التقويم، أنسخ وأشارك الروابط، أشغّل وأوقف الإشعارات وأنواعها، أوديك للألعاب والتوقعات والنقاط والاختبارات، أثبّت الموقع، أضبط الخط والتباين، أنزّل نسخة إعداداتك أو أمسح بياناتك بموافقتك، وأفتح الحسابات والملخصات والأهداف والمباشرة. قل لي وش تبغى وأسويه لك بزر تنفيذ.","مرشد VLADREX","");
  if(has(q,["حساباتك","حسابات الموقع","حساباتي","انستا","انستقرام","يوتيوب","سناب","واتساب","تيك توك","قنواتك"]))
   return done("حسابات VLADREX: إنستغرام وتيك توك وسناب شات @moayad.10777، يوتيوب @VLADREX-o5c، وقناة واتساب VLADREX. تلقاها كلها بقسم «حساباتي وقنواتي» بالموقع. المصدر: قسم الحسابات بالموقع، آخر تحقق 2 يناير 2027، الثقة: مؤكد.","حسابات VLADREX","");
 
@@ -15880,6 +15880,43 @@ function reply(raw){
   act90=["أوديك لملخصات وأهداف الملكي بالموقع.",[["🎬 افتح الملخصات والأهداف",go90("#highlights")]]];
  }
  if(act90){pendingChips81=[];pendingActions89=act90[1];return done(act90[0],"مرشد VLADREX","");}
+
+ /* fix0091: جرد قدرات الموقع كلها مربوط بالمرشد — أقسام وأزرار وروابط */
+ var allSec91=[["لك في","#foryou"],["يومك","#myday"],["يوم المباراة","#matchday"],["صفحات المباريات","#matchpages"],["المباراة الجاية","#next"],["رونالدو","#ronaldo"],["المباشرة","#live"],["الاساطير","#legends"],["الأساطير","#legends"],["اختراعات","#inventions"],["كنوز","#treasures"],["مدرجات","#fans"],["الحسابات","#accounts"],["فيديوهات","#media"],["البحث","#globalsearch"],["فاتك","#missed"],["الأخبار","#news"],["الاخبار","#news"],["المحتوى الاصلي","#original"],["المحتوى الأصلي","#original"],["المباريات","#matches"],["التقويم","#calendar"],["الارشيف","#archive"],["الأرشيف","#archive"],["بطاقات الاهداف","#goals"],["بطاقات الأهداف","#goals"],["البيانات","#data"],["الترتيب","#table"],["التشكيلة","#xi"],["الاصابات","#injuries"],["الإصابات","#injuries"],["صانع التشكيلة","#builder"],["نجم الموسم","#spotlight"],["البطولات","#trophies"],["ركن المدريديستا","#community"],["التقييم","#ratings"],["نقاطي","#points"],["النقاط","#points"],["ارينا","#arena"],["ARENA","#arena"],["محفوظاتي","#myvladrex"],["اللاعبين","#players"],["اللاعبون","#players"],["قائمة الفريق","#squad"],["التاريخ","#history"],["الانتقالات","#transfers"],["مثل هذا اليوم","#onthisday"],["الوسائط","#media"],["خلفيات","#media"],["مساحتي","#myhub"],["المدرب","#coach"],["التوقعات","#predictions"],["انجازاتي","#badges"],["إنجازاتي","#badges"],["الشارات","#badges"],["احصائيات","#charts"],["إحصائيات","#charts"],["الاستوديو","#studio"],["الاختبارات","#quizpro"],["المجتمع","#community"],["عن الموقع","#about"],["الالعاب","#games"],["الألعاب","#games"],["الملخصات","#highlights"],["الاهداف","#goals"],["الأهداف","#goals"],["الاشعارات","#center"],["الإشعارات","#center"],["التقنيات","#vxTechPanel"],["التثبيت","#installApp"]];
+ function clickBtn91(label){return function(){var btns=[].slice.call(document.querySelectorAll("button"));var b=btns.filter(function(x){return norm(x.textContent).indexOf(norm(label))>-1&&!x.closest("#vxaiPanel")})[0];if(!b)return Promise.reject(new Error("no"));var c=document.getElementById("vxaiClose");if(c)c.click();setTimeout(function(){b.scrollIntoView({behavior:"smooth",block:"center"});b.click()},250);return null}}
+ if(has(q,["افتح","ودني","وديني","خذني","روح لقسم","روح الى","روح إلى","ورني","ورّني"])){
+  for(var ai91=0;ai91<allSec91.length;ai91++){if(q.indexOf(norm(allSec91[ai91][0]))>-1){
+   pendingChips81=[];pendingActions89=[["افتح القسم",go90(allSec91[ai91][1])]];
+   return done("جاهز 👑 اضغط الزر وأوديك لقسم «"+allSec91[ai91][0]+"» مباشرة.","مرشد VLADREX","");}}
+ }
+ if(has(q,["افتح لاعب","صفحة لاعب","ورني لاعب","ورّني لاعب"])){
+  var pl91=["مبابي","فينيسيوس","بيلينغهام","رودريغو","كورتوا","لونين","غولر","فالفيردي","ترينت","هاوسن","إندريك","أسينسيو","ميليتاو","براهيم"].filter(function(n){return q.indexOf(norm(n))>-1})[0];
+  if(pl91){pendingChips81=[];pendingActions89=[["افتح صفحة "+pl91,clickBtn91(pl91)]];return done("جاهز 👑 اضغط الزر وأفتح لك صفحة "+pl91+" بالموقع.","مرشد VLADREX","");}
+ }
+ if(has(q,["افتح حساب","ودني لحساب","رابط حساب"])){
+  var app91=[["انستا","instagram"],["انستقرام","instagram"],["يوتيوب","youtube"],["سناب","snapchat"],["واتساب","whatsapp"],["تيك توك","tiktok"]].filter(function(a){return q.indexOf(norm(a[0]))>-1})[0];
+  if(app91){pendingChips81=[];pendingActions89=[["افتح حساب "+app91[0],function(){var a=document.querySelector('#accounts a[href*="'+app91[1]+'"]');if(!a)return Promise.reject(new Error("no"));window.open(a.href,"_blank","noopener");return "فتحت لك حساب "+app91[0]+" 👑"}]];return done("جاهز 👑 اضغط الزر وأفتح لك حساب "+app91[0]+".","مرشد VLADREX","");}
+ }
+ if(has(q,["اضغط زر","شغل زر","فعّل زر","فعل زر"])){
+  var lab91=text.replace(/.*?(اضغط زر|شغل زر|فعّل زر|فعل زر)\s*/,"").trim();
+  if(lab91){pendingChips81=[];pendingActions89=[["نفّذ: "+lab91,clickBtn91(lab91)]];return done("جاهز 👑 اضغط الزر وأنفذ لك «"+lab91+"» بالموقع.","مرشد VLADREX","");}
+ }
+ if(has(q,["فلتر الاخبار","فلتر الأخبار","اخبار الاصابات","أخبار الإصابات","اخبار الانتقالات","أخبار الانتقالات","اخبار المؤتمرات","أخبار المؤتمرات"])){
+  var f91=has(q,["اصابات","إصابات"])?"إصابات":has(q,["انتقالات"])?"انتقالات":"مؤتمرات";
+  pendingChips81=[];pendingActions89=[["افتح أخبار "+f91,function(){go90("#news")();setTimeout(function(){var b=[].slice.call(document.querySelectorAll("button")).filter(function(x){return norm(x.textContent)===norm(f91)})[0];if(b)b.click()},450);return null}]];
+  return done("جاهز 👑 أفتح لك الأخبار مفلترة على "+f91+".","مرشد VLADREX","");}
+ if(has(q,["اقرا الاشعارات","اقرأ الإشعارات","تحديد الكل كمقروء"])){
+  pendingChips81=[];pendingActions89=[["علّم الإشعارات مقروءة",clickBtn91("تحديد الكل كمقروء")]];
+  return done("جاهز 👑 اضغط الزر وأعلّم سجل إشعاراتك كمقروء.","مرشد VLADREX","");}
+ if(has(q,["احذف سجل الاشعارات","احذف سجل الإشعارات"])){
+  pendingChips81=[];pendingActions89=[["أكّد حذف سجل الإشعارات",clickBtn91("حذف السجل")]];
+  return done("ذا يحذف سجل إشعاراتك من جهازك، وما ينحذف إلا بضغطك الزر تأكيدًا.","مرشد VLADREX","");}
+ if(has(q,["اعلى الصفحة","أعلى الصفحة","ارجع فوق"])){
+  pendingChips81=[];pendingActions89=[["ارجع لأعلى الموقع",function(){var c=document.getElementById("vxaiClose");if(c)c.click();setTimeout(function(){window.scrollTo({top:0,behavior:"smooth"})},150);return null}]];
+  return done("جاهز 👑 اضغط الزر وأرجعك لأعلى الموقع.","مرشد VLADREX","");}
+ if(has(q,["انجليزي","English","english"])){
+  pendingChips81=[];pendingActions89=[["بدّل لغة الموقع",clickBtn91("English")]];
+  return done("جاهز 👑 اضغط الزر وأبدّل لغة الموقع.","مرشد VLADREX","");}
  var sec89=[["اشعارات","#center","مركز الإشعارات"],["العاب","#games","ألعاب وتحديات الملكي"],["اخبار","#news","الأخبار"],["لاعبين","#players","اللاعبون"],["اهداف","#goals","الأهداف"],["اساطير","#legends","تجربة الأساطير"],["اصابات","#injuries","الإصابات"],["الاخبار","#news","الأخبار"],["الأخبار","#news","الأخبار"],["المباشرة","#live","المباشرة"],["المباريات","#matches","المباريات"],["المباراة","#next","المباراة الجاية"],["الترتيب","#table","ترتيب الليغا"],["اللاعبين","#players","اللاعبون"],["اللاعبون","#players","اللاعبون"],["القائمة","#squad","قائمة الفريق"],["التشكيلة","#xi","التشكيلة"],["رونالدو","#ronaldo","رونالدو"],["الحسابات","#accounts","حساباتي وقنواتي"],["الالعاب","#games","ألعاب وتحديات الملكي"],["الألعاب","#games","ألعاب وتحديات الملكي"],["التقويم","#calendar","التقويم"],["الاشعارات","#center","مركز الإشعارات"],["الإشعارات","#center","مركز الإشعارات"],["الاصابات","#injuries","الإصابات"],["الإصابات","#injuries","الإصابات"],["الاهداف","#goals","الأهداف"],["الأهداف","#goals","الأهداف"],["الملخصات","#highlights","الملخصات"],["البطولات","#trophies","البطولات"],["التاريخ","#history","التاريخ"],["الاساطير","#legends","تجربة الأساطير"],["الأساطير","#legends","تجربة الأساطير"],["التوقعات","#predictions","التوقعات"],["النقاط","#points","النقاط"],["التقييم","#ratings","التقييم"],["البحث","#globalsearch","بحث الموقع"],["الارشيف","#archive","الأرشيف"],["الأرشيف","#archive","الأرشيف"],["المدرب","#coach","المدرب"],["المجتمع","#community","المجتمع"],["الجماهير","#fans","الجماهير"],["التثبيت","#installApp","تثبيت الموقع"],["عن الموقع","#about","عن VLADREX"],["يوم المباراة","#matchday","يوم المباراة"],["صانع التشكيلة","#builder","صانع التشكيلة"]];
  if(has(q,["افتح قسم","ودني","خذني","وديني","وين قسم","رابط قسم"])){
   for(var si89=0;si89<sec89.length;si89++){if(q.indexOf(norm(sec89[si89][0]))>-1){

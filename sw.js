@@ -1,5 +1,5 @@
-/* VLADREX service worker fix0098 */
-const VX_VERSION="fix0098";
+/* VLADREX service worker fix0099 */
+const VX_VERSION="fix0099";
 const CACHE="vladrex-"+VX_VERSION;
 const CORE=["./","offline.html",0,1,2,3,4].map(x=>typeof x==="number"?"vx-data-"+x+".js?v=fix0041":x);
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))))});

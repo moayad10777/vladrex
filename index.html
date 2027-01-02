@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0098" />
+<meta name="vladrex-version" content="2027-01-02-fix0099" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1673,7 +1673,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0098"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0099"></head>
 <body><script>/* fix0084: مصدر بيانات المباراة الواحد — كل العدّادات والأقسام تقرأ منه */
 window.VX_MATCH_CORE={next:{home:"ريال مدريد",away:"خيتافي",kickoff:"2027-01-03T18:15:00+03:00",label:"الأحد 3 يناير 2027 · 18:15 بتوقيت الرياض",venue:"سانتياغو برنابيو",comp:"الليغا"},last:{home:"ديبورتيفو لا كورونيا",away:"ريال مدريد",score:"0-3",scorers:"مبابي 20 جزاء و65، بيلينغهام 78",date:"20 ديسمبر 2026"},ronaldo:{goals:992,left:8},verified:"2 يناير 2027"};</script>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
@@ -7011,7 +7011,7 @@ sections.forEach(function(s,i){
       bar.addEventListener("click",function(){
         bar.disabled=true;bar.textContent="جارٍ التحديث…";
         try{sessionStorage.setItem("vx-restore-y",String(window.scrollY||0));}catch(e){}
-        var target=ver||"fix0098";
+        var target=ver||"fix0099";
         var done=function(){bar.remove();location.replace(location.pathname+"?v="+target+"-"+Date.now()+(location.hash||""))};
         var jobs=[];
         if("caches" in window)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));
@@ -7036,11 +7036,11 @@ sections.forEach(function(s,i){
         check();
         setInterval(check,5*60*1000);
         document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
-        if(reg.waiting&&navigator.serviceWorker.controller)vxShowUpdateBar("fix0098");
+        if(reg.waiting&&navigator.serviceWorker.controller)vxShowUpdateBar("fix0099");
         reg.addEventListener("updatefound",function(){
           var nw=reg.installing;if(!nw)return;
           nw.addEventListener("statechange",function(){
-            if(nw.state==="installed"&&navigator.serviceWorker.controller)vxShowUpdateBar("fix0098");
+            if(nw.state==="installed"&&navigator.serviceWorker.controller)vxShowUpdateBar("fix0099");
           });
         });
       }).catch(function(){});
@@ -7916,7 +7916,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.class
 /* restore chat */
 var restored=false;
 try{var old=JSON.parse(localStorage.getItem("vxaiChat")||"[]");
-  if(old.length){old.forEach(function(m){bubble(m.x,m.t)});restored=true}}catch(e){}
+  if(old.length){old=old.filter(function(m){return m&&String(m.x||"").trim()&&!/^(افتح الأقسام|نسخ|اسمع الرد)+$/.test(String(m.x).replace(/[\s🔊]/g,""))});try{localStorage.setItem("vxaiChat",JSON.stringify(old))}catch(e){}old.forEach(function(m){bubble(m.x,m.t)});restored=true}}catch(e){}
 /* fix0097: الترحيب مرة وحدة من المرشد فقط */
 var chips=["متى المباراة الجاية؟","كم عدّاد رونالدو؟","من المصاب؟","التشكيلة المتوقعة","وش آخر الأخبار؟","وين ختم الملكي؟","وين الكنز؟","حسابات VLADREX","ابحث لي عن كورتوا"];
 chips.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;
@@ -14178,7 +14178,12 @@ s112:"فتحت لك الحساب المطلوب.",
 s113:"علّمت سجل إشعاراتك كمقروء.",
 s114:"حذفت سجل إشعاراتك من جهازك.",
 s115:"وعليكم السلام ورحمة الله وبركاته.",
-s116:"بيانات الجدول بتاريخ واحد وعشرين ديسمبر ألفين وستة وعشرين، وريال مدريد لعب ثمانية عشر مباراة."};
+s116:"بيانات الجدول بتاريخ واحد وعشرين ديسمبر ألفين وستة وعشرين، وريال مدريد لعب ثمانية عشر مباراة.",
+s117:"موقع فلادركس يقدم لك أخبار ريال مدريد ورونالدو بمصدر وتاريخ، والمباراة الجاية وعدّادها، والترتيب والإصابات والتشكيلة واللاعبين، والأهداف والملخصات، والحسابات والألعاب والتوقعات والنقاط، والتقويم والإشعارات والبحث، وأنا مرشدك داخله أنفذ طلباتك.",
+s118:"آخر أخبار الموقع هي ذي.",
+s119:"مورينيو حسمها: رودريغو يتدرب بس مب جاهز يلعب، وترينت يحتاج ثلاثة أسابيع، ولا صفقات في يناير. تاريخ الخبر اثنين يناير ألفين وسبعة وعشرين، والمصادر المؤتمر الرسمي وفلاش سكور وآس.",
+s120:"ترينت وهاوسن خارج مباراة خيتافي الأحد ثلاثة يناير. تاريخ الخبر واحد يناير ألفين وسبعة وعشرين، والمصادر آس وإي إف إي.",
+s121:"ليلة صعبة على رونالدو في الديربي: خسارة بهدف وحيد للهلال والعدّاد ثابت تسعمية واثنين وتسعين من ألف. تاريخ الخبر واحد يناير ألفين وسبعة وعشرين، والمصادر الشرق رياضة وسبورترادار."};
 var VX_SENT_KEY={};for(var _k in VX_SENT)VX_SENT_KEY[VX_SENT[_k]]=_k;
 var vxAudio=null,vxUnlocked=false,vxLastUserText="",vxClipRotate=0;
 function vxNoDevVoice(){try{return sessionStorage.getItem("vxNoDevVoice")==="1"}catch(e){return false}}
@@ -14241,7 +14246,9 @@ function voiceCover(text){
  if(/تقويم|تذكير المباراة/.test(t))return J("s98");
  if(/خارج صلاحياتي|ما أكشف|حدودي/.test(t))return J("s75","s74");
  if(/مساعد VLADREX|مرشد|مميزات|قدرات/.test(t))return J("s73","s74");
- if(/آخر خبر|آخر أخبار|أخبار|خبر/.test(t))return J("s97");
+ if(/يقدم لك أخبار ريال مدريد/.test(t))return J("s117");
+ if(/آخر أخبار الموقع هي ذي/.test(t))return J("s118","s119","s120","s121");
+ if(/آخر خبر|آخر أخبار|أخبار|خبر/.test(t))return J("s118","s119","s120","s121");
  if(/ما قدرت|فشل|تعذر/.test(t))return J("s96");
  if(/اشتغلت إشعارات/.test(t))return J("s99");
  if(/توقفت إشعارات/.test(t))return J("s100");
@@ -14270,7 +14277,7 @@ function vxLoadChunk(key,cb){
  vxChunkLoaded[chunk]=true;
  var sc=document.createElement("script"),done=false;
  function once(){if(done)return;done=true;cb()}
- sc.src="voice2-"+chunk+".js?v=fix0097";
+ sc.src="voice2-"+chunk+".js?v=fix0099";
  sc.onload=once;sc.onerror=once;
  (document.head||document.documentElement||document.body).appendChild(sc);
  setTimeout(once,8000);
@@ -15927,6 +15934,15 @@ function reply(raw){
   return done(VX_SENT.s115+" "+VX_SENT.s73+" "+VX_SENT.s74,"مرشد VLADREX","");
  if(/^(هلا والله|هلا|مرحبا|اهلا وسهلا|اهلا|صباح الخير|مساء الخير|هاي|hi|hello)( |$)/.test(q)||has(q,["اخبارك","علومك","كيف حالك","كيفك","شلونك"]))
   return done(VX_SENT.s73+" "+VX_SENT.s74,"مرشد VLADREX","");
+ /* fix0099: خدمات الموقع سؤال داخل الصلاحيات، و«افتح الأقسام» يفتح قائمة الأقسام فعليًا */
+ if((has(q,["يقدم","تقدم","خدمات","فايدة","فائدة","وش فيه","ماذا فيه","وش عندك فيه","وش يوفر","يوفر"])&&has(q,["الموقع","موقع","فلادركس","vladrex"]))||has(q,["خدمات الموقع","وش يقدم الموقع","ماذا يقدم الموقع","وش يقدم فلادركس","ماذا يقدم فلادركس"])){
+  pendingActions89=[["افتح الأخبار","#news"],["افتح المباراة الجاية","#next"]];
+  return done(VX_SENT.s117,"خدمات VLADREX","");
+ }
+ if(has(q,["افتح الاقسام","افتح الأقسام","ودني الاقسام","ودني الأقسام","ورني الاقسام","ورني الأقسام","خذني الاقسام","خذني الأقسام"])){
+  pendingActions89=[["افتح الأقسام",function(){var c=document.getElementById("vxaiClose");if(c)c.click();setTimeout(function(){var b=document.getElementById("mnavSectionsBtn");if(b)b.click()},150);return null}]];
+  return done(VX_SENT.s92+" "+VX_SENT.s105,"أقسام VLADREX","");
+ }
  if(has(q,["وش تقدر تسوي","وش تسوي","قدراتك","مميزاتك","كل مميزاتك","عرف بنفسك","كيف تساعدني","وش فايدتك","وش عندك بالموقع"])){
   pendingActions89=[["الأخبار","#news"],["المباراة الجاية","#next"],["الألعاب","#games"],["الإشعارات","#center"]];
   return done(VX_SENT.s73+" "+VX_SENT.s74,"مرشد VLADREX","");
@@ -16054,9 +16070,14 @@ function reply(raw){
   pendingActions89=[["افتح قسم رونالدو","#ronaldo"]];
   return done(VX_SENT.s57+" "+VX_SENT.s77,"رونالدو","");
  }
- if(has(q,["آخر الأخبار","اخر الاخبار","آخر خبر","اخر خبر"])){
+ if(has(q,["آخر الأخبار","اخر الاخبار","آخر خبر","اخر خبر","وش الجديد","اخر المستجدات","آخر المستجدات"])){
   pendingActions89=[["افتح الأخبار","#news"]];
-  return done(VX_SENT.s97,"آخر الأخبار","");
+  var cards99=newsCards81().slice(0,3),titles99=cards99.map(function(c){var h=c.querySelector("h3");return h?txt81(h):""});
+  if(titles99[0]&&titles99[0].indexOf("رودريغو")>-1&&titles99[1]&&titles99[1].indexOf("ترينت وهاوسن")>-1&&titles99[2]&&titles99[2].indexOf("رونالدو في الديربي")>-1)
+   return done([VX_SENT.s118,VX_SENT.s119,VX_SENT.s120,VX_SENT.s121].join(" "),"آخر الأخبار","");
+  var dyn99=cards99.map(function(c){var h=c.querySelector("h3"),sp=c.querySelectorAll(".news-meta span");
+   return (h?txt81(h):"")+". تاريخ الخبر "+(sp[0]?txt81(sp[0]):"")+"، و"+(sp[1]?txt81(sp[1]).replace(/VLADREX \| @moayad\.10777/g,""):"")+"."});
+  return done("آخر أخبار الموقع هي ذي. "+dyn99.join(" "),"آخر الأخبار","");
  }
  /* fix0084: أسئلة الموقع المباشرة وذاكرة ومركّب — قبل أي طبقة عامة */
  var prevUser83=CTX.prevUser||""; CTX.prevUser=text;
@@ -16649,7 +16670,7 @@ function bubble(text,who,spoken){
   var arow=document.createElement("div");
   arow.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px";
   pendingActions89.forEach(function(act){
-   var ab=document.createElement("button");ab.type="button";ab.textContent=(typeof act[1]==="function"?act[0]:"افتح "+act[0]);
+   var ab=document.createElement("button");ab.type="button";ab.textContent=(typeof act[1]==="function"||/^افتح\s/.test(act[0])?act[0]:"افتح "+act[0]);
    ab.style.cssText="border:0;background:#0a1f44;color:#f3d97b;border-radius:999px;padding:8px 14px;font:inherit;font-weight:900;cursor:pointer";
    ab.addEventListener("click",function(){
     if(typeof act[1]==="function"){try{var r90=act[1]();if(r90&&r90.then)r90.then(function(m){if(m){var mm=deviceArabicOk()?m:voiceCover(m);bubble(mm,"bot",mm);speakExact(mm)}}).catch(function(){var mm=VX_SENT.s96;bubble(mm,"bot",mm);speakExact(mm)});else if(r90){var mm2=deviceArabicOk()?r90:voiceCover(r90);bubble(mm2,"bot",mm2);speakExact(mm2)}}catch(e){var mm3=VX_SENT.s96;bubble(mm3,"bot",mm3);speakExact(mm3)}return}
@@ -16755,6 +16776,10 @@ if(window.MutationObserver){
   muts.forEach(function(m){
    Array.prototype.forEach.call(m.addedNodes,function(n){
     if(!n||n.nodeType!==1||!n.classList)return;
+    if(n.classList.contains("vxai-msg")){
+     var cl99=n.cloneNode(true);cl99.querySelectorAll("button,a,.vxai-actions,.vxai-time,.vx81-chips").forEach(function(x){x.remove()});
+     if(!(n.getAttribute("data-text")||"").trim()&&!cl99.textContent.trim()){if(n.parentNode)n.parentNode.removeChild(n);return}
+    }
     if(!n.classList.contains("vxai-bot")||n.getAttribute("data-vx58")==="1")return;
     var t=(n.getAttribute("data-text")||n.textContent||"").replace(/\s+/g," ").trim();
     if(!t)return;
@@ -16776,6 +16801,11 @@ function stopAllSpeech(){speechSeq++;try{if(vxAudio){vxAudio.onended=null;vxAudi
 ["click","touchend"].forEach(function(ev){window.addEventListener(ev,function(e){
  var t=e.target;if(t&&t.closest&&t.closest("#vxaiClose"))stopAllSpeech();},true);});
 
+/* fix0099: مسح أي فقاعة فارغة مستعادة عند التحميل */
+try{msgs.querySelectorAll(".vxai-msg").forEach(function(n){
+ var cl=n.cloneNode(true);cl.querySelectorAll("button,a,.vxai-actions,.vxai-time,.vx81-chips").forEach(function(x){x.remove()});
+ if(!(n.getAttribute("data-text")||"").trim()&&!cl.textContent.trim())n.remove();
+});}catch(e){}
 /* fix0097: ترحيب أول مرة لكل زائر — مرة وحدة بس، بصوت مطابق حرفيًا */
 try{
  var vxWelcomed=false;

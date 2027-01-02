@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0087" />
+<meta name="vladrex-version" content="2027-01-02-fix0088" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1673,7 +1673,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0087"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0088"></head>
 <body><script>/* fix0084: مصدر بيانات المباراة الواحد — كل العدّادات والأقسام تقرأ منه */
 window.VX_MATCH_CORE={next:{home:"ريال مدريد",away:"خيتافي",kickoff:"2027-01-03T18:15:00+03:00",label:"الأحد 3 يناير 2027 · 18:15 بتوقيت الرياض",venue:"سانتياغو برنابيو",comp:"الليغا"},last:{home:"ديبورتيفو لا كورونيا",away:"ريال مدريد",score:"0-3",scorers:"مبابي 20 جزاء و65، بيلينغهام 78",date:"20 ديسمبر 2026"},ronaldo:{goals:992,left:8},verified:"2 يناير 2027"};</script>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
@@ -16530,7 +16530,7 @@ window.__vxLayersFix0059={persona:PERSONA,verify:verifyAnswer,tools:toolLayer,me
 </script>
 
 <style id="vx-free-model-fix0067-css">
-html body #vxaiPanel #vxFreeModelBtn{display:block!important;width:calc(100% - 24px)!important;margin:6px 12px 2px!important;min-height:36px!important;padding:6px 12px!important;flex:0 0 auto!important;border-radius:999px!important;border:1.5px solid #c9a227!important;background:#101a3a!important;color:#f3d97b!important;font:inherit!important;font-size:13.5px!important;font-weight:900!important;cursor:pointer!important;white-space:normal!important;line-height:1.5!important}
+html body #vxaiPanel #vxFreeModelBtn{display:inline-flex!important;align-items:center!important;width:auto!important;max-width:calc(100% - 24px)!important;margin:4px 12px 2px!important;min-height:30px!important;padding:3px 12px!important;flex:0 0 auto!important;align-self:flex-start!important;border-radius:999px!important;border:1.5px solid #c9a227!important;background:#101a3a!important;color:#f3d97b!important;font:inherit!important;font-size:12px!important;font-weight:900!important;cursor:pointer!important;white-space:nowrap!important;line-height:1.4!important}
 html body #vxaiPanel #vxFreeModelPanel{position:absolute!important;inset:auto 10px 86px 10px!important;max-height:min(68dvh,560px)!important;overflow-y:auto!important;z-index:85!important;background:#fff!important;color:#101a3a!important;border:1px solid #e3e8f5!important;border-radius:22px!important;box-shadow:0 18px 50px rgba(16,26,58,.28)!important;padding:16px!important;box-sizing:border-box!important}
 html body #vxaiPanel #vxFreeModelPanel[hidden]{display:none!important}
 html body #vxaiPanel #vxFreeModelPanel h3{margin:0 0 8px!important;font-size:17px!important;color:#101a3a!important}
@@ -16550,7 +16550,7 @@ html body #vxaiPanel #vxFreeModelCancel{border:1.5px solid #c9a227!important;bac
 var panel=document.getElementById("vxaiPanel");if(!panel||window.__vxFreeModel67)return;
 var msgs=document.getElementById("vxaiMsgs"),statusEl=document.getElementById("vxaiStatus");
 var btn=document.createElement("button");btn.id="vxFreeModelBtn";btn.type="button";
-btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+btn.textContent="🧠 نموذج مجاني (اختياري)";
 btn.setAttribute("aria-label","تفعيل نموذج المتصفح المجاني الاختياري بموافقتك");
 if(msgs&&msgs.parentNode===panel)panel.insertBefore(btn,msgs);else panel.appendChild(btn);
 var box=document.createElement("div");box.id="vxFreeModelPanel";box.hidden=true;
@@ -16591,7 +16591,7 @@ window.__vxFreeModel67=api;
 btn.addEventListener("click",function(){
  if(loading)return;
  if(api.enabled&&model){
-  api.enabled=false;btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+  api.enabled=false;btn.textContent="🧠 نموذج مجاني (اختياري)";
   model.disable();model=null;
   note("أوقفت نموذج المتصفح المجاني، ورجعنا للمساعد المحلي. كلامك بقى بجهازك.");
   return;
@@ -16621,14 +16621,14 @@ box.addEventListener("click",function(e){
    note("اشتغل نموذج المتصفح المجاني على جهازك، بلا حساب ولا بطاقة ولا مفتاح، وكلامك ما يغادر جهازك. كلمني على راحتك، وإذا تعب جهازك اضغط زر الإيقاف وأرجع للمحلي فورًا.");
   }else{
    api.enabled=false;model=null;
-   btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+   btn.textContent="🧠 نموذج مجاني (اختياري)";
    note(r&&r.reason==="webgpu_unavailable"
     ?"متصفحك ما يدعم WebGPU، فما نزّلت النموذج ورجعنا للمساعد المحلي فورًا. ما انكسر شي."
     :"ما قدر النموذج المجاني يشتغل على جهازك، فرجعنا للمساعد المحلي فورًا. ما انكسر شي، وتقدر تحاول بعدين.");
   }
  }).catch(function(){
   loading=false;api.enabled=false;model=null;setStatus("");
-  btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+  btn.textContent="🧠 نموذج مجاني (اختياري)";
   note("تعذر تنزيل النموذج المجاني، فرجعنا للمساعد المحلي فورًا. ما انكسر شي.");
  });
 });

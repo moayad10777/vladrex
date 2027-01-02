@@ -1,5 +1,5 @@
-/* VLADREX service worker fix0058 */
-const VX_VERSION="fix0058";
+/* VLADREX service worker fix0059 */
+const VX_VERSION="fix0059";
 const CACHE="vladrex-"+VX_VERSION;
 self.addEventListener("install",e=>{self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{

@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0058" />
+<meta name="vladrex-version" content="2027-01-02-fix0059" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0057"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0059"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -14039,8 +14039,8 @@ document.addEventListener("click",function(e){remember(e);setTimeout(settle,0);s
 new MutationObserver(function(){if(panel.classList.contains("open")){settle();requestAnimationFrame(settle)}}).observe(panel,{attributes:true,attributeFilter:["class"]});
 })();
 </script>
-<script id="vx-ai-chat-voice-fix0058">
-/* fix0058: مالك أخير واحد للمحادثة والصوت.
+<script id="vx-ai-layers-fix0059">
+/* fix0059: طبقات محلية آمنة فوق مالك المحادثة والصوت fix0058.
    الجذر: معالجات إرسال متراكبة ترد ردودًا ثابتة، وطبقة صوت تقص الرد وتبدّل كلامه.
    الحين: اعتراض الإرسال قبل كل الطبقات، محادثة بسياق الجلسة، وصوت ينطق الرد المكتوب نفسه كاملًا.
    بلا تغيير خلفية المساعد ولا تصميمه ولا شخصيته. */
@@ -14163,6 +14163,124 @@ try{
  if(saved)for(var k in saved)if(k in CTX)CTX[k]=saved[k];
 }catch(e){}
 function saveCtx(){try{sessionStorage.setItem("vx58ctx",JSON.stringify(CTX))}catch(e){}}
+/* ===== fix0059: شخصية + ذاكرة + معرفة موقع + أدوات + تحقق، كلها محلية =====
+   بلا مفتاح API، بلا خادم، وبلا إرسال كلام الزائر لأي خدمة خارجية.
+   الذاكرة الطويلة بجهاز الزائر فقط وبموافقته الصريحة، ويقدر يمسحها متى ما طلب. */
+var PERSONA={name:"مساعد فلادركس",dialect:"سعودي طبيعي",rules:[
+ "رد بنفس لغة الزائر وعلى قد كلامه، واسأل متابعة طبيعية",
+ "الكورة بس إذا طلبها الزائر، ولا تحوّل كل موضوع لها",
+ "إذا ما عرفت قل ما أعرف بصراحة ولا تخترع معلومة",
+ "معلومات الموقع من محتوى الموقع نفسه، وصحح عدّاد رونالدو 992/1000 دائمًا",
+ "انطق الرد المكتوب نفسه كاملًا بلا قص ولا تبديل"]};
+var LONG_KEY="vx59longMemory",longMem=null;
+function loadLong(){try{longMem=JSON.parse(localStorage.getItem(LONG_KEY)||"null")}catch(e){longMem=null}
+ if(longMem&&longMem.consent){if(longMem.name&&!CTX.name)CTX.name=longMem.name;
+  if(longMem.topic&&!CTX.topic)CTX.topic=longMem.topic;
+  if(longMem.mood&&!CTX.mood)CTX.mood=longMem.mood;}}
+function saveLong(){if(!longMem||!longMem.consent)return;
+ longMem.name=CTX.name||longMem.name||"";longMem.topic=CTX.topic||longMem.topic||"";
+ longMem.mood=CTX.mood||longMem.mood||"";longMem.updated=Date.now();
+ try{localStorage.setItem(LONG_KEY,JSON.stringify(longMem))}catch(e){}}
+loadLong();
+function learnLong(text){
+ var m=text.match(/(?:لاعبي المفضل|فريقي المفضل|لوني المفضل|أكلتي المفضلة|اكلتي المفضلة)\s+(?:هو\s+|هي\s+)?([\u0600-\u06FF ]{2,30})/);
+ var pref=m?m[0].trim():"";
+ if(!pref){var m2=text.match(/^(?:أحب|احب)\s+([\u0600-\u06FF ]{2,30})$/);if(m2)pref="يحب "+m2[1].trim();}
+ if(!pref)return "";
+ if(longMem&&longMem.consent){longMem.prefs=longMem.prefs||[];
+  if(longMem.prefs.indexOf(pref)<0)longMem.prefs.push(pref);
+  longMem.prefs=longMem.prefs.slice(-12);saveLong();return "saved";}
+ CTX.pendingPref=pref;return "ask";}
+function chatText(){var out=[];
+ Array.prototype.forEach.call(msgs.querySelectorAll(".vxai-msg"),function(n){
+  var t=(n.getAttribute("data-text")||n.textContent||"").trim();if(!t)return;
+  out.push((n.classList.contains("vxai-me")?"أنت: ":"مساعد فلادركس: ")+t);});
+ return out.join("\n");}
+function downloadText(name,text){try{var b=new Blob([text],{type:"text/plain;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);return true}catch(e){return false}}
+function toolLayer(text,q){
+ if(has(q,["احفظ ذاكرتي","تذكرني دايم","تذكرني دائم","وافق على الذاكرة","احفظ معلوماتي"])){
+  longMem={consent:true,name:CTX.name||"",topic:CTX.topic||"",mood:CTX.mood||"",prefs:[]};
+  if(CTX.pendingPref){longMem.prefs.push(CTX.pendingPref);CTX.pendingPref="";}
+  saveLong();
+  return "تمام، وافقت وحفظت ذاكرتك بجهازك بس، ما تطلع لأي خدمة خارجية. أذكر اسمك وموضوعك وتفضيلاتك بزياراتك الجاية، ومتى ما قلت امسح ذاكرتك أنساها على طول.";}
+ if(has(q,["امسح ذاكرتك","انساني","انسى ذاكرتي","احذف ذاكرتك","لا تتذكرني"])){
+  longMem=null;try{localStorage.removeItem(LONG_KEY)}catch(e){}
+  return "تم، مسحت ذاكرتك الطويلة من جهازك نهائيًا. محادثتنا بهذي الجلسة بس هي اللي باقية الحين.";}
+ if(has(q,["وش تذكر عني","وش تعرف عني","ذاكرتك عني"])){
+  if(!longMem||!longMem.consent)
+   return "ذاكرتك الطويلة مو مفعلة، فما أحفظ عنك شي بعد ما تسكر الصفحة. بهذي الجلسة "+(CTX.name?("اسمك "+CTX.name):"لسه ما علمتني اسمك")+(CTX.topic?(" وموضوعنا "+CTX.topic):"")+". إذا ودك أتذكرك بزياراتك الجاية قل احفظ ذاكرتي.";
+  var bits=[];if(longMem.name)bits.push("اسمك "+longMem.name);
+  if(longMem.topic)bits.push("آخر موضوعنا "+longMem.topic);
+  if(longMem.prefs&&longMem.prefs.length)bits.push("تفضيلاتك: "+longMem.prefs.join("، "));
+  return "اللي أذكره عنك بجهازك: "+(bits.length?bits.join("، "):"لسه ما حفظت تفاصيل")+". ومتى ما قلت امسح ذاكرتك أنساها.";}
+ if(has(q,["ادواتك","أدواتك","الادوات","الأدوات","وش تقدر تنفذ"])){
+  return "أدواتي داخل الموقع: أبحث لك بالموقع، أفتح لك قسم، أحسب، ألخص محادثتنا، أنسخ آخر رد، أنزّل المحادثة ملف، أضيف مباراة خيتافي لتقويمك، وأحفظ ذاكرتك بجهازك إذا وافقت. جرّب أي وحدة منها.";}
+ if(has(q,["لخص المحادثة","لخص محادثتنا","ملخص المحادثة"])){
+  var lines=chatText().split("\n").filter(Boolean);
+  return "ملخص محادثتنا: تبادلنا "+lines.length+" رسالة"+(CTX.topic?(" وموضوعنا الأساسي "+CTX.topic):"")+(CTX.name?("، وأنت "+CTX.name):"")+". تبغى أنزّلها لك ملف ولا نكمل؟";}
+ if(has(q,["نزل المحادثة","نزّل المحادثة","حمل المحادثة","احفظ المحادثة ملف"])){
+  return downloadText("vladrex-chat.txt",chatText())
+   ?"نزّلت لك محادثتنا ملف نصي بجهازك. تبغى نكمل سوالفنا؟"
+   :"ما قدرت أنزّل الملف بمتصفحك الحين. جرّب لخص المحادثة أو انسخ آخر رد.";}
+ if(has(q,["انسخ اخر رد","انسخ آخر رد","انسخ ردك"])){
+  var last=CTX.lastBot||"";
+  if(last&&navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(last).catch(function(){});
+   return "نسخت لك آخر رد. الصقه وين ما ودك، ونكمل؟";}
+  return "ما قدرت أوصل للحافظة بمتصفحك الحين. حدد الرد بنفسك وانسخه، وأنا معك.";}
+ if(has(q,["اضف المباراة للتقويم","أضف المباراة للتقويم","ذكرني بالمباراة","نزل تقويم المباراة"])){
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VLADREX//Assistant//AR","BEGIN:VEVENT",
+   "UID:vladrex-getafe-20270103@local","DTSTAMP:20270102T000000Z",
+   "DTSTART:20270103T151500Z","DTEND:20270103T171500Z",
+   "SUMMARY:ريال مدريد ضد خيتافي","DESCRIPTION:المباراة الجاية على VLADREX",
+   "BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:المباراة بعد ساعة","END:VALARM",
+   "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  return downloadText("vladrex-getafe.ics",ics)
+   ?"جهزت لك ملف تقويم مباراة ريال مدريد وخيتافي الأحد 3 يناير 18:15 بتوقيت الرياض، مع تنبيه قبلها بساعة. افتحه وأضفه لتقويمك."
+   :"ما قدرت أنزّل ملف التقويم بمتصفحك الحين. المباراة الأحد 3 يناير 18:15 بتوقيت الرياض.";}
+ var openM=q.match(/^(?:افتح|ودني|روح)\s+(?:قسم\s+)?(.+)$/);
+ if(openM){
+  var target=openM[1],map=[["الاخبار","#news"],["الأخبار","#news"],["المباشرة","#live"],
+   ["المباريات","#matches"],["التشكيلة","#lineup"],["رونالدو","#ronaldo"],
+   ["الاساطير","#legends"],["الأساطير","#legends"],["حساباتي","#accounts"],["الاقسام","#sections"],["الأقسام","#sections"]];
+  for(var i=0;i<map.length;i++){if(target.indexOf(norm(map[i][0]))>-1){
+   var el=document.querySelector(map[i][1]);
+   if(el){setTimeout(function(){try{panel.classList.remove("open")}catch(e){}
+     el.scrollIntoView({behavior:"smooth",block:"start"});},700);
+    return "أبشر، أوديك لقسم "+map[i][0]+" الحين. ارجع لي متى ما ودك نكمل.";}
+   return "ما لقيت قسم "+map[i][0]+" بمكانه المعتاد الحين، وما أبغى أوديك مكان غلط. جرّب اسم قسم ثاني.";}}}
+ var searchM=text.match(/^(?:ابحث|دور|دوّر)\s+(?:لي\s+)?(?:بالموقع\s+|في الموقع\s+)?(?:عن\s+)?(.+)$/);
+ if(searchM&&searchM[1].trim().length>1){
+  var found=siteSearch(searchM[1],norm(searchM[1]));
+  if(found)return found;
+  return "بحثت بالموقع عن "+searchM[1].trim()+" وما لقيت نتيجة أكيدة، وما أبغى أخترع لك خبر. جرّب كلمة أقرب لعنوان الخبر.";}
+ var learned=learnLong(text);
+ if(learned==="saved")return "حفظتها بذاكرتك بجهازك. وش بعد؟ علمني أكثر عن ذوقك أو نكمل سوالفنا.";
+ if(learned==="ask")return "سجلتها عندي بهذي الجلسة. تبغاني أحفظها بذاكرتك بجهازك لزياراتك الجاية؟ قل احفظ ذاكرتي، أو خلها جلسة بس على راحتك.";
+ return null;}
+function verifyAnswer(answer,raw){
+ answer=String(answer||"").replace(/\s+/g," ").trim();
+ if(!answer)answer="ما أعرف جواب أكيد عن ذا الحين، وما أبغى أخترع لك معلومة. قرّب لي سؤالك وأكمل معك.";
+ /* تصحيح حقائق الموقع الثابتة ومنع الهبد بالأرقام */
+ answer=answer.replace(/99[013-9]\s*\/\s*1000/g,"992/1000")
+  .replace(/باقي له\s*\d+\s*أهداف عن الألف/g,"باقي له 8 أهداف عن الألف");
+ var rq=norm(raw),footballAsked=has(rq,["ريال مدريد","رونالدو","مباراة","تشكيلة","اخبار","أخبار","خيتافي","الليغا","هدف","اصابة","إصابة","الموقع","كورة","كرة"]);
+ if(!footballAsked&&/ريال مدريد|رونالدو|خيتافي/.test(answer)&&
+    !/^(أدواتي|جهزت لك|بحثت بالموقع|لقيت لك بالموقع|نسخت لك|نزّلت لك|ملخص محادثتنا|تمام، وافقت|اللي أذكره عنك)/.test(answer)&&
+    !has(rq,["وش اسمك","من انت","من أنت","عرف بنفسك"]))
+  answer="سمعتك زين. خلينا بموضوعك أنت: "+String(raw).slice(0,70)+"، وش صار بعدها؟ كمل لي.";
+ if(/[؟?]\s*$/.test(String(raw))&&/^(سمعتك|فهمت قصدك|كلامك واضح|أنا معك بموضوع)/.test(answer)&&
+    !has(rq,["كمل","وبعدين","ليه","ليش","صدق"]))
+  answer="ما أعرف جواب أكيد عن سؤالك الحين، وما أبغى أخترع لك معلومة. قرّبه لي أو قل لي مجاله، وأكمل معك بأقرب شي أعرفه بصدق.";
+ if(answer===CTX.lastBot)
+  answer=answer.replace(/[؟?]\s*$/,"")+"، وعلمني وش تغير من آخر مرة كلمنا فيها؟";
+ if(answer.length>900)answer=answer.slice(0,897).trim()+"...";
+ saveLong();
+ return answer;}
+
 function norm(t){return String(t||"").toLowerCase()
  .replace(/[ً-ٰٟ]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه")
  .replace(/ى/g,"ي").replace(/[؟?!.،,:؛«»"']/g," ")
@@ -14218,6 +14336,7 @@ function siteSearch(raw,q){
 function reply(raw){
  var text=String(raw||"").trim(),q=norm(text);
  CTX.turns++;
+ var toolAns=toolLayer(text,q);if(toolAns)return toolAns;
  var prevTopic=CTX.topic,prevPending=CTX.pending;
  CTX.pending="";
  /* إجابة على سؤالنا السابق */
@@ -14239,7 +14358,7 @@ function reply(raw){
  }
  var nm=text.match(/(?:اسمي|أنا اسمي|انا اسمي)\s+([\u0600-\u06FF]{2,20})/);
  if(nm){CTX.name=nm[1];CTX.topic="التعرف عليك";CTX.pending="day";
-  return "تشرفت فيك يا "+CTX.name+". حفظت اسمك عندي بهذي الجلسة. كيف كان يومك اليوم؟"}
+  return "تشرفت فيك يا "+CTX.name+". حفظت اسمك عندي بهذي الجلسة"+((longMem&&longMem.consent)?" وبذاكرتك بجهازك":"، وإذا ودك أتذكرك بزياراتك الجاية قل احفظ ذاكرتي")+". كيف كان يومك اليوم؟"}
  if(has(q,["وش اسمي","تعرف اسمي","تذكر اسمي","ما اسمي"]))
   return CTX.name?"أكيد أذكر، اسمك "+CTX.name+". وش ودك نسولف عنه الحين؟"
    :"لسه ما علمتني اسمك. قل لي اسمك وأحفظه عندي، وبعدها نكمل سوالفنا.";
@@ -14431,7 +14550,7 @@ function handleSend(raw){
  bubble(text,"me");
  input.value="";
  try{input.dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}
- var answer=reply(text);
+ var answer=verifyAnswer(reply(text),text);
  CTX.lastUser=text;CTX.lastBot=answer;saveCtx();
  setTimeout(function(){
   bubble(answer,"bot");
@@ -14513,6 +14632,7 @@ if(window.MutationObserver){
  }).observe(msgs,{childList:true});
 }
 window.__vxChatFix0058={reply:reply,speakExact:speakExact,ctx:function(){return CTX}};
+window.__vxLayersFix0059={persona:PERSONA,verify:verifyAnswer,tools:toolLayer,memoryOn:function(){return !!(longMem&&longMem.consent)}};
 })();
 </script>
 </body>

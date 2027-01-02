@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0056" />
+<meta name="vladrex-version" content="2027-01-02-fix0057" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0056"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0057"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -13956,6 +13956,30 @@ header .matchbar .mb-remind .ics-btn span[dir="ltr"]{color:#fff!important;direct
 .mnav .mnav-lbl{color:#fff!important}
 @media(max-width:380px){header .matchbar .mb-remind .ics-btn{font-size:11.5px!important;padding:6px 10px!important}}
 </style>
+<style id="vx-competition-colors-fix0057">
+/* fix0057: كل بطولة لونها المخصص 100٪ — عناوين وبطاقات وشارات وروابط وأزرار وحدود، بلا خلط وبلا ذهبي فوق ذهبي. التصميم القديم يبقى والمساعد لا يُمس */
+[data-vx-comp="laliga"]{--comp:#ff8fa3;--comp-strong:#ff5c8a;--comp-bg:rgba(255,92,138,.16)}
+[data-vx-comp="ucl"]{--comp:#a9c4ff;--comp-strong:#6ea8ff;--comp-bg:rgba(110,168,255,.16)}
+[data-vx-comp="copa"]{--comp:#5ff0bc;--comp-strong:#2ee6a8;--comp-bg:rgba(46,230,168,.15)}
+[data-vx-comp="supercopa"]{--comp:#ffb066;--comp-strong:#ff8a3d;--comp-bg:rgba(255,138,61,.16)}
+[data-vx-comp="uefasuper"]{--comp:#d3a6ff;--comp-strong:#b388ff;--comp-bg:rgba(179,136,255,.17)}
+[data-vx-comp="cwc"]{--comp:#ffe9a3;--comp-strong:#eec33f;--comp-bg:rgba(238,195,63,.15)}
+[data-vx-comp="europa"]{--comp:#ff9a7a;--comp-strong:#ff6b4a;--comp-bg:rgba(255,107,74,.16)}
+[data-vx-comp="saudisuper"]{--comp:#7deeff;--comp-strong:#38e1ff;--comp-bg:rgba(56,225,255,.15)}
+[data-vx-comp="roshn"]{--comp:#c4f06a;--comp-strong:#9be15d;--comp-bg:rgba(155,225,93,.15)}
+/* البطاقة/اللوحة نفسها */
+:where(.news-card,.card,.nm-card,.hl-card,.panel,.comp-card,.trophy,article,li,tr,.mc,.live-card,.daily-card,.md-card,.cal-card)[data-vx-comp]{border-color:var(--comp-strong)!important;box-shadow:inset 0 3px 0 var(--comp-strong)!important}
+/* العناوين والروابط والشارات داخل بطاقة البطولة أو العنصر الموسوم نفسه */
+[data-vx-comp] :where(h1,h2,h3,h4,h5,h6,.nm-head,.comp-line,.live-comp){color:var(--comp)!important}
+:where(h1,h2,h3,h4,h5,h6,.nm-head,.comp-line,.live-comp)[data-vx-comp]{color:var(--comp)!important}
+[data-vx-comp] a{color:var(--comp)!important;text-decoration-color:var(--comp-strong)!important;border-color:var(--comp-strong)!important}
+a[data-vx-comp]{color:var(--comp)!important;text-decoration-color:var(--comp-strong)!important;border-color:var(--comp-strong)!important}
+[data-vx-comp] :where(.badge,.comp-tag,.tag,.hl-badge,.chip,.comp-laliga-chip,.comp-copa-chip),:where(.badge,.comp-tag,.tag,.hl-badge,.chip)[data-vx-comp]{background:var(--comp-bg)!important;background-image:none!important;color:var(--comp)!important;border:1.5px solid var(--comp-strong)!important}
+[data-vx-comp] :where(button,.btn,.ics-btn),button[data-vx-comp],.btn[data-vx-comp]{background:var(--comp)!important;background-image:none!important;color:#000!important;border-color:var(--comp-strong)!important}
+[data-vx-comp] :where(hr,td,th,.comp-logo){border-color:var(--comp-strong)!important}
+tr[data-vx-comp] td{border-color:var(--comp-strong)!important}
+tr[data-vx-comp] td:first-child{color:var(--comp)!important}
+</style>
 <style id="vx-assistant-restore-fix0053">
 /* fix0053: المساعد كما كان تمامًا قبل ألوان الموقع — ألوان الموقع لا تمسه */
 html body #vxaiPanel{background:#f7f8fc!important;background-image:none!important;color:#101a3a!important}
@@ -13971,6 +13995,40 @@ html body #vxaiPanel #vxaiIn{color:#101a3a!important}
 html body #vxaiPanel #vxaiIn::placeholder{color:#9aa1b5!important;opacity:1!important}
 html body #vxaiPanel .badge,html body #vxaiPanel .comp-tag,html body #vxaiPanel .hl-badge{background:rgba(212,175,55,.14)!important;color:#0a1742!important;border-color:rgba(212,175,55,.55)!important}
 </style>
+<script id="vx-competition-colors-fix0057-js">
+/* تصنيف كل بطولة بلونها المخصص من شارتها/عنوانها/كلاسها — خارج المساعد نهائيًا */
+(function(){"use strict";
+var TERMS=[
+["saudisuper",["كأس السوبر السعودي","السوبر السعودي"]],
+["uefasuper",["السوبر الأوروبي","كأس السوبر الأوروبي"]],
+["supercopa",["السوبر الإسباني","كأس السوبر الإسباني","السوبر الإسباني"]],
+["cwc",["كأس العالم للأندية","مونديال الأندية"]],
+["europa",["الدوري الأوروبي","يوروبا ليغ"]],
+["ucl",["دوري أبطال أوروبا","دوري الأبطال","الأبطال"]],
+["copa",["كأس ملك إسبانيا","كأس الملك"]],
+["laliga",["الليغا","الدوري الإسباني","لاليغا"]],
+["roshn",["دوري روشن"]]
+];
+var CLASSES=[["laliga","laliga"],["ucl","ucl"],["copa","copa"],["supercopa","supercopa"],["uefasuper","uefasuper"],["cwc","cwc"],["europa","europa"]];
+function compOf(text){text=(text||"").replace(/\s+/g," ");for(var i=0;i<TERMS.length;i++){for(var j=0;j<TERMS[i][1].length;j++){if(text.indexOf(TERMS[i][1][j])>-1)return TERMS[i][0]}}return null}
+function compsIn(text){var out=[];TERMS.forEach(function(t){if(t[1].some(function(x){return (text||"").indexOf(x)>-1}))out.push(t[0])});return out}
+function tag(el,comp){if(el&&comp&&!el.closest("#vxaiPanel"))el.setAttribute("data-vx-comp",comp)}
+/* كلاسات معروفة */
+CLASSES.forEach(function(c){
+ document.querySelectorAll(".comp-"+c[0]+",.t-"+c[0]+",.badge."+c[1]+",.comp-tag."+c[1]+",.hl-badge."+c[1]+",.comp-"+c[0]+"-panel,.comp-"+c[0]+"-dark,.comp-"+c[0]+"-chip").forEach(function(el){tag(el,c[0])});
+});
+/* شارات وعناوين وروابط وأزرار تحمل اسم البطولة */
+document.querySelectorAll(".badge,.comp-tag,.tag,.hl-badge,.comp-line,.nm-head,h1,h2,h3,h4,h5,h6,a,button").forEach(function(el){
+ if(el.closest("#vxaiPanel"))return;
+ var comp=compOf(el.textContent);if(!comp)return;
+ /* عنوان عام يذكر بطولتين لا يُلوّن بلون وحدة */
+ if(/^H[1-6]$/.test(el.tagName)&&compsIn(el.textContent).length>1)return;
+ tag(el,comp);
+ var card=el.closest(".news-card,.card,.nm-card,.hl-card,.panel,.comp-card,.trophy,article,li,tr,.mc,.live-card,.daily-card,.md-card,.cal-card");
+ if(card&&compsIn(card.textContent).length<=1)tag(card,comp);
+});
+})();
+</script>
 <script id="vx-ai-open-position-fix0056">
 /* fix0056: فتح المساعد بمكانه فقط — لا قفز لأعلى الصفحة ولا لأول المحادثة. بلا تغيير تصميم/شخصية/صوت/ردود */
 (function(){"use strict";var panel=document.getElementById("vxaiPanel"),msgs=document.getElementById("vxaiMsgs"),savedY=null;

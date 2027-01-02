@@ -110,7 +110,7 @@ try{
 })();
 </script>
 <meta name="description" content="فلادركس VLADREX — بيت المدريديستا: موقع جماهيري عربي لأخبار ريال مدريد أول بأول، التشكيلات والأهداف والنتائج، وتغطية كريستيانو رونالدو عند 992 هدفاً نحو الألفية. فاز الملكي على ديبورتيفو 3-0، والقادم خيتافي 3 يناير 2027." />
-<meta name="vladrex-version" content="2027-01-02-fix0066" />
+<meta name="vladrex-version" content="2027-01-02-fix0067" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="format-detection" content="telephone=no" />
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
@@ -1699,7 +1699,7 @@ body{background-color:#071233!important}
 .matchbar .mb-remind{flex:0 1 auto!important;width:auto!important;padding:0!important}
 .matchbar .mb-remind .ics-btn{width:auto!important;max-width:100%!important;min-height:38px!important;height:38px!important;padding:6px 14px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;flex-direction:row!important}
 @media(max-width:640px){.matchbar .mb-remind .ics-btn small{display:none!important}}
-</style><meta name="vx-version" content="2027-01-02-fix0066"></head>
+</style><meta name="vx-version" content="2027-01-02-fix0067"></head>
 <body>
 <div id="vxSplash" aria-hidden="true"><img src="icon-512.png" alt="" width="104" height="104" /><b dir="ltr">VLADREX</b><i></i><span>فلادركس — بيت المدريديستا</span></div>
 <script>(function(){var sp=document.getElementById("vxSplash");if(!sp)return;try{if(localStorage.getItem("vxSplashSeen")){sp.parentNode.removeChild(sp);return}localStorage.setItem("vxSplashSeen","1")}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("vx-hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},520)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(hide,350)});else setTimeout(hide,350);setTimeout(hide,1600)})();</script>
@@ -15677,12 +15677,19 @@ function handleSend(raw){
  input.value="";
  try{input.dispatchEvent(new Event("input",{bubbles:true}))}catch(e){}
  var answer=verifyAnswer(reply(text),text);
- CTX.lastUser=text;CTX.lastBot=answer;saveCtx();
- setTimeout(function(){
-  bubble(answer,"bot");
-  speakExact(answer);
+ CTX.lastUser=text;saveCtx();
+ var finish=function(finalAnswer){
+  CTX.lastBot=finalAnswer;saveCtx();
+  bubble(finalAnswer,"bot");
+  speakExact(finalAnswer);
   busy=false;
- },1000);
+ };
+ /* fix0067: نموذج متصفح مجاني اختياري بموافقة الزائر؛ أي فشل يرجع للرد المحلي فورًا */
+ if(window.__vxFreeModel67&&window.__vxFreeModel67.enabled){
+  window.__vxFreeModel67.chat(text,answer).then(finish,function(){finish(answer)});
+ }else{
+  setTimeout(function(){finish(answer)},1000);
+ }
 }
 window.addEventListener("keydown",function(e){
  if(e.target===input&&(e.key==="Enter"||e.keyCode===13)&&input.value.trim()){
@@ -15760,6 +15767,111 @@ if(window.MutationObserver){
 window.__vxChatFix0058={reply:reply,speakExact:speakExact,ctx:function(){return CTX}};
 window.__vxLayersFix0060={plan:PLAN60,extra:extraLayer60,selfEval:selfEval60};
 window.__vxLayersFix0059={persona:PERSONA,verify:verifyAnswer,tools:toolLayer,memoryOn:function(){return !!(longMem&&longMem.consent)}};
+})();
+</script>
+
+<style id="vx-free-model-fix0067-css">
+html body #vxaiPanel #vxFreeModelBtn{display:block!important;width:calc(100% - 24px)!important;margin:8px 12px 0!important;min-height:40px!important;padding:8px 12px!important;border-radius:999px!important;border:1.5px solid #c9a227!important;background:#101a3a!important;color:#f3d97b!important;font:inherit!important;font-size:13.5px!important;font-weight:900!important;cursor:pointer!important;white-space:normal!important;line-height:1.5!important}
+html body #vxaiPanel #vxFreeModelPanel{position:absolute!important;inset:auto 10px 86px 10px!important;max-height:min(68dvh,560px)!important;overflow-y:auto!important;z-index:85!important;background:#fff!important;color:#101a3a!important;border:1px solid #e3e8f5!important;border-radius:22px!important;box-shadow:0 18px 50px rgba(16,26,58,.28)!important;padding:16px!important;box-sizing:border-box!important}
+html body #vxaiPanel #vxFreeModelPanel[hidden]{display:none!important}
+html body #vxaiPanel #vxFreeModelPanel h3{margin:0 0 8px!important;font-size:17px!important;color:#101a3a!important}
+html body #vxaiPanel #vxFreeModelPanel p,html body #vxaiPanel #vxFreeModelPanel li{font-size:13.5px!important;line-height:1.8!important;color:#333d5e!important}
+html body #vxaiPanel #vxFreeModelPanel ul{margin:6px 0!important;padding-inline-start:20px!important}
+html body #vxaiPanel .vx-free-actions{display:flex!important;gap:8px!important;margin-top:12px!important}
+html body #vxaiPanel .vx-free-actions button{flex:1 1 0!important;min-height:44px!important;border-radius:999px!important;font:inherit!important;font-weight:900!important;font-size:14px!important;cursor:pointer!important}
+html body #vxaiPanel #vxFreeModelConfirm{border:0!important;background:#101a3a!important;color:#f3d97b!important}
+html body #vxaiPanel #vxFreeModelCancel{border:1.5px solid #c9a227!important;background:#fff!important;color:#101a3a!important}
+</style>
+<script id="vx-free-model-fix0067">
+/* fix0067: نموذج متصفح مجاني 100% اختياري داخل المساعد فقط.
+   صفر تنزيل قبل موافقة صريحة: لا استيراد للوحدة ولا للنموذج إلا بعد ضغط «أوافق، نزّل وفعّل».
+   بلا حساب ولا بطاقة ولا مفتاح، وكلام الزائر ما يغادر جهازه. أي فشل يرجع للمساعد المحلي فورًا.
+   بلا تغيير تصميم الموقع القديم ولا خلفية المساعد ولا تصميمه ولا شخصيته. */
+(function(){"use strict";
+var panel=document.getElementById("vxaiPanel");if(!panel||window.__vxFreeModel67)return;
+var msgs=document.getElementById("vxaiMsgs"),statusEl=document.getElementById("vxaiStatus");
+var btn=document.createElement("button");btn.id="vxFreeModelBtn";btn.type="button";
+btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+btn.setAttribute("aria-label","تفعيل نموذج المتصفح المجاني الاختياري بموافقتك");
+if(msgs&&msgs.parentNode===panel)panel.insertBefore(btn,msgs);else panel.appendChild(btn);
+var box=document.createElement("div");box.id="vxFreeModelPanel";box.hidden=true;
+box.setAttribute("role","dialog");box.setAttribute("aria-label","موافقة تفعيل نموذج المتصفح المجاني");
+box.innerHTML="<h3>🧠 نموذج متصفح مجاني 100%</h3>"+
+"<p>اختياري بالكامل. مجاني بلا حساب ولا بطاقة ولا مفتاح، وكلامك ما يغادر جهازك أبدًا.</p>"+
+"<ul>"+
+"<li>⚠️ التنزيل كبير: ملفات النموذج تقريبًا من 0.9 إلى 1.6 غيغابايت حسب جهازك، وتُحفظ بمتصفحك.</li>"+
+"<li>⚠️ ممكن يبطئ جهازك ويسخّنه ويستهلك البطارية، خصوصًا على الجوال.</li>"+
+"<li>⚠️ يحتاج WebGPU؛ إذا متصفحك ما يدعمه يرجع المساعد المحلي فورًا بلا ما ينكسر شي.</li>"+
+"<li>ملفات النموذج تُنزّل من مصدرها العام فقط بعد موافقتك، وكلامك ما يُرسل لأي مكان.</li>"+
+"</ul>"+
+"<p>إذا ضغطت إلغاء، ما يُنزّل أي شي ويبقى المساعد المحلي مثل ما هو.</p>"+
+'<div class="vx-free-actions"><button type="button" id="vxFreeModelConfirm">أوافق، نزّل وفعّل</button>'+
+'<button type="button" id="vxFreeModelCancel">إلغاء، بلا تنزيل</button></div>';
+panel.appendChild(box);
+var model=null,loading=false;
+function setStatus(t){if(statusEl){statusEl.textContent=t;statusEl.style.opacity="1";statusEl.style.visibility="visible"}}
+function note(t){
+ if(!msgs)return;var d=document.createElement("div");
+ d.className="vxai-msg vxai-bot";d.setAttribute("data-text",t);d.textContent=t;
+ msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+var api={enabled:false,
+ chat:function(text,localAnswer){
+  /* أدوات الموقع والمباريات تبقى على الرد المحلي الدقيق */
+  if(/رونالدو|ريال مدريد|مباراة|تشكيلة|احسب|كم يساوي|نزّل الخطة|اعرض الخطة|صلاحيات|مؤقت|تقويم|افتح قسم|ابحث بالموقع/.test(text))
+   return Promise.resolve(localAnswer);
+  setStatus("يفكر بالنموذج المجاني...");
+  return model.chat(text).then(function(r){
+   setStatus("");
+   if(r&&r.ok&&r.source==="browser_model"&&r.reply)return r.reply;
+   return localAnswer; /* رجوع محلي فوري عند أي فشل */
+  },function(){setStatus("");return localAnswer});
+ }};
+window.__vxFreeModel67=api;
+btn.addEventListener("click",function(){
+ if(loading)return;
+ if(api.enabled&&model){
+  api.enabled=false;btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+  model.disable();model=null;
+  note("أوقفت نموذج المتصفح المجاني، ورجعنا للمساعد المحلي. كلامك بقى بجهازك.");
+  return;
+ }
+ box.hidden=!box.hidden;
+});
+box.addEventListener("click",function(e){
+ var t=e.target&&e.target.closest?e.target.closest("button"):null;if(!t)return;
+ if(t.id==="vxFreeModelCancel"){box.hidden=true;return} /* صفر تنزيل */
+ if(t.id!=="vxFreeModelConfirm"||loading)return;
+ box.hidden=true;loading=true;
+ btn.textContent="⏳ ينزّل النموذج المجاني بموافقتك...";
+ setStatus("ينزّل النموذج المجاني...");
+ /* أول تنزيل يبدأ هنا فقط، بعد الموافقة الصريحة */
+ import("./vladrex-browser-model.js?v=fix0067").then(function(mod){
+  model=new mod.VladrexBrowserModel({onProgress:function(r){
+   var pct=r&&r.progress!=null?Math.round(r.progress*100):null;
+   btn.textContent="⏳ ينزّل النموذج المجاني"+(pct!=null?" "+pct+"%":"")+"...";
+   setStatus("ينزّل النموذج المجاني"+(pct!=null?" "+pct+"%":"")+"...");
+  }});
+  return model.enable({consent:true});
+ }).then(function(r){
+  loading=false;setStatus("");
+  if(r&&r.ok){
+   api.enabled=true;
+   btn.textContent="🧠 النموذج المجاني شغال — اضغط للإيقاف";
+   note("اشتغل نموذج المتصفح المجاني على جهازك، بلا حساب ولا بطاقة ولا مفتاح، وكلامك ما يغادر جهازك. كلمني على راحتك، وإذا تعب جهازك اضغط زر الإيقاف وأرجع للمحلي فورًا.");
+  }else{
+   api.enabled=false;model=null;
+   btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+   note(r&&r.reason==="webgpu_unavailable"
+    ?"متصفحك ما يدعم WebGPU، فما نزّلت النموذج ورجعنا للمساعد المحلي فورًا. ما انكسر شي."
+    :"ما قدر النموذج المجاني يشتغل على جهازك، فرجعنا للمساعد المحلي فورًا. ما انكسر شي، وتقدر تحاول بعدين.");
+  }
+ }).catch(function(){
+  loading=false;api.enabled=false;model=null;setStatus("");
+  btn.textContent="🧠 فعّل نموذج المتصفح المجاني (اختياري)";
+  note("تعذر تنزيل النموذج المجاني، فرجعنا للمساعد المحلي فورًا. ما انكسر شي.");
+ });
+});
 })();
 </script>
 </body>
